@@ -6487,3 +6487,10 @@ details.sp-fold > summary .cp3-picked { margin-inline-start: auto; }
 #race-trials .rt-list label { display: inline-flex; align-items: center; gap: .4rem; margin-right: .8rem; }
 #race-trials .rt-list input { width: 8rem; }
 #race-trials .rt-group { display: block; margin-top: .6rem; }
+
+
+/* races won, track by track (trackRaces in app.js) */
+.tr-time { display: inline-flex; align-items: center; gap: .4rem; margin-top: .4rem; font-weight: 400; }
+.tr-time input { width: 8rem; }
+.tr-groups { margin-top: .4rem; }
+.tr-sub { display: block; margin-top: .6rem; }
