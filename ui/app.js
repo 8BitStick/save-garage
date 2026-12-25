@@ -1526,6 +1526,11 @@
     // or null for not known), else from state.garlic
     const gs = GS_CODES.includes(raw) ? (ctx.garlicStats !== undefined ? ctx.garlicStats : gsNow()) : null;
     if (gs && gs.ok !== false) gsCard(p, code, gs, ctx.priority !== undefined ? (ctx.priority === null ? null : ctx.priority === true) : gsPrioOf());
+    // 1.70.0 (Discord, thegoobermd: "0 waiting" on the card, "then why is Save Garage lying"): at the sign-in's limit the
+    // request never got into the queue, so an open queue's count isn't shown, and a send that got no keys says it was the limit
+    const lateLimit = raw === 'send_keys_late' && /rate limited/.test(e.detail || '');
+    if (lateLimit) p.why = RATE_LIMITED;
+    if ((lateLimit || LIMIT_CODES_PB.includes(raw)) && !gs?.closed && !gs?.cooldown) p.live = [];
     if (raw === 'garlic_unreachable' && GS_STUCK_RE.test(e.detail || '')) { p.title = GS_STUCK.title; p.why = GS_STUCK.why; p.steps = [...GS_STUCK.steps]; }
     if (LIMIT_CODES_PB.includes(raw) && e.until) {
       const left = Math.ceil((e.until * 1000 - Date.now()) / 60000);
