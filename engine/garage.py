@@ -3083,10 +3083,11 @@ def _finish_view(fs):
 def paint_finishes():
     """The page's paint finishes (PAINT FINISH), in their order: item, the game's name (None for a finish the shop
     doesn't sell), shift (a colour shift: a thin film), shop, film (its thickness), flakes, and seenOn (the game's own
-    cars that wear an unnamed one)."""
+    cars that wear an unnamed one) and parts (its three type words, for the 3D preview)."""
     return [{'item': fl.hexid(it), 'name': gpaint.FINISHES[it]['name'], 'shift': gpaint.FINISHES[it]['shift'],
              'shop': gpaint.FINISHES[it]['shop'], 'film': gpaint.FINISHES[it]['film'],
-             'flakes': gpaint.FINISHES[it]['flakes'], 'seenOn': list(gpaint.SEEN.get(it, ()))} for it in gpaint.OFFER]
+             'flakes': gpaint.FINISHES[it]['flakes'], 'seenOn': list(gpaint.SEEN.get(it, ())),
+             'parts': [fl.hexid(p) for p in gpaint.FINISHES[it]['parts']]} for it in gpaint.OFFER]
 
 
 def _apply_mods(b, req):

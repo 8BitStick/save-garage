@@ -20321,6 +20321,9 @@
   // then the nine the shop doesn't sell (no name in the game: "Colour shift" and a number, with a car that wears it),
   // then the shop's other finishes. A pick is the draft's g.finish[key], written by Save edits with Experimental on.
   const GE_FINISH_NOTE = 'The game’s own paint types, the mod shop’s Paint Type. Colour shift finishes (holographic, chameleon) change colour with the light and the angle, between the car’s colour and its partner colour, so how one looks depends on the car and its colour. New and not tested on a PS5 yet: keep a backup.';
+  // the first three paint layers' finishes in the high-quality studio (stPaintUi): the same words of the record that a
+  // paint finish for the whole car sets, so a pick of one takes the other back
+  const GE_FINISH_LAY = ['pPf', 'pSf', 'pTf'];
   const GE_FINISH_WHY = {paint_pns: 'This car has a Pay ’n’ Spray respray, so its paint finish is left alone.',
     paint_layout: 'This car’s paint isn’t laid out the way the game writes it, so it’s left alone.'};
   function geFinishName(file, it) {
@@ -20346,9 +20349,9 @@
       <p class="${st ? 'st-note' : 'ge-fine'}">${esc(T(GE_FINISH_NOTE))}</p>
       ${why ? `<p class="${st ? 'st-note' : 'note'}">${esc(why)}</p>` : ''}
       ${now ? `<p class="${st ? 'st-note' : 'ge-fine'}">${esc(T('In your save'))}: <b data-no-i18n>${esc(geFinishName(file, now))}</b>${pick ? ` <button type="button" class="${st ? 'st-chip' : 'btn small quiet'}" data-act="ge-finish" data-item="${esc(now)}">${ic('restore')}${esc(T('Reset'))}</button>` : ''}</p>` : ''}
-      <p class="${st ? 'st-note' : 'ge-fine'}"><b>${esc(T('Colour shift'))}</b></p>
+      ${st ? `<h4 class="st-gh">${esc(T('Colour shift'))}</h4>` : `<p class="ge-fine"><b>${esc(T('Colour shift'))}</b></p>`}
       <div class="${wrap}" role="radiogroup" aria-labelledby="ge-finish-h">${shift.map(chip).join('')}</div>
-      <p class="${st ? 'st-note' : 'ge-fine'}"><b>${esc(T('Other finishes'))}</b></p>
+      ${st ? `<h4 class="st-gh">${esc(T('Other finishes'))}</h4>` : `<p class="ge-fine"><b>${esc(T('Other finishes'))}</b></p>`}
       <div class="${wrap}" role="radiogroup" aria-labelledby="ge-finish-h">${plain.map(chip).join('')}</div>${st ? '' : '</section>'}`;
   }
   // FORCE override (garage.py MODS FORCE; EXPERIMENTAL and OFFLINE only, 1.56.0): a loud opt-in, off by default, for a
@@ -21979,6 +21982,13 @@
       for (const w of m.drop || []) { const k = list.indexOf(parseInt(w, 16) >>> 0); if (k >= 0) list.splice(k, 1); }
       for (const w of m.put || []) { const x = parseInt(w, 16) >>> 0; if (!list.includes(x)) list.push(x); }
     }
+    // a paint finish picked for the whole car (geFinishUi): its three type words in, the car's own three out
+    const fins = S.garage[file]?.paintFinishes?.items || [], fin = car.kind === 'car' ? fins.find(f => f.item === gaDraft(file).finish?.[car.v.key]) : null;
+    if (fin?.parts) {
+      const known = new Set(fins.flatMap(f => f.parts || []).map(h => parseInt(h, 16) >>> 0));
+      for (let k = list.length - 1; k >= 0; k--) if (known.has(list[k]) || GE_FINISH_LAY.includes(stPaintKind(list[k]))) list.splice(k, 1);
+      list.push(...fin.parts.map(h => parseInt(h, 16) >>> 0));
+    }
     for (const [slot, part] of Object.entries(gePicks(file, car))) {
       const cat = parseInt(joaat(slot), 16) >>> 0;
       // A shared lamp tint can be missing from the model's categories. Replace its saved word in the preview too.
@@ -22533,7 +22543,8 @@
     };
     return {slots, picks, has, now, cur, name, changed: sl => has(sl) || !!sw[sl.slot]};
   }
-  const stCountHq = (s, car) => new Set([...Object.keys(gePicks(s.file, car)), ...Object.keys(geSwaps(s.file, car)), ...Object.entries(pmStore(s.file, car, false)).filter(([, m]) => !m?.saved).map(([k]) => k)]).size;
+  const stCountHq = (s, car) => new Set([...Object.keys(gePicks(s.file, car)), ...Object.keys(geSwaps(s.file, car)), ...Object.entries(pmStore(s.file, car, false)).filter(([, m]) => !m?.saved).map(([k]) => k),
+    ...(car.kind === 'car' && gaDraft(s.file).finish?.[car.v.key] ? ['paint:finish'] : [])]).size;
   // EXPCODES' FORK: EVERY CATEGORY. On a car with a high-quality model the studio lists every category of its record the
   // way the game names them (the car files' lists: <car>.opts.json), in the studio's sections. A pick of a category Save
   // Garage has a slot for goes through the Mod shop (geSelect, with the shop's row); any other is a part swap entry
@@ -22911,7 +22922,7 @@
             ${CH && (CH.cats.some(x => x.mod) || hq.merged?.length || CH.words.some(w => stLightKind(w)) || Object.values(pmStore(s.file, car, false)).some(m => m?.saved)) ? `<button type="button" class="st-chip" data-act="st-fresh" title="${esc(T('Every option back to the factory one and every part of another car off, on this car only. Written when you save edits.'))}">${ic('restore')}${esc(T('Back to factory'))}</button>` : ''}</div>
           ${car.kind === 'car' && canWrite && !gaExpOn(s.file) ? `<div class="st-exp"><label class="toggle exp-switch"><input type="checkbox" role="switch" data-ga-exp><span class="track" aria-hidden="true"></span> ${sign('caution')}<strong>Experimental</strong></label></div>` : ''}
           ${geForceCtl(s.file, car, canWrite && gaExpOn(s.file))}`,
-        paint: CH && MMHQ.game?.paint ? stPaintUi(s, car, CH) + stDoorUi(s, car, CH) + stLivUi(s, car, hq, X) : (sw.length ? `<h4 class="st-gh">${esc(T('Body paint'))} <span class="st-only">${esc(T('Shown only'))}</span></h4>${CH ? `<p class="st-note">${esc(T('Where the save keeps the body colour isn’t known yet, so this colours the 3D only. The car starts in its factory colours.'))}</p>` : ''}<div class="st-sw">${sw.map((c, i) => (mmHex(String(c).slice(1)) && c[0] === '#' ? `<button type="button" class="st-swb${c === paint ? ' is-on' : ''}" data-act="ge-paint" data-rgb="${c}" style="--sw:${c}" aria-label="${esc(allSw ? MMHQ.colours[i]?.name || c : c)}" title="${esc(allSw ? MMHQ.colours[i]?.name || c : c)}"></button>` : '')).join('')}</div>` : ''),
+        paint: geFinishUi(s.file, car, true) + (CH && MMHQ.game?.paint ? stPaintUi(s, car, CH) + stDoorUi(s, car, CH) + stLivUi(s, car, hq, X) : (sw.length ? `<h4 class="st-gh">${esc(T('Body paint'))} <span class="st-only">${esc(T('Shown only'))}</span></h4>${CH ? `<p class="st-note">${esc(T('Where the save keeps the body colour isn’t known yet, so this colours the 3D only. The car starts in its factory colours.'))}</p>` : ''}<div class="st-sw">${sw.map((c, i) => (mmHex(String(c).slice(1)) && c[0] === '#' ? `<button type="button" class="st-swb${c === paint ? ' is-on' : ''}" data-act="ge-paint" data-rgb="${c}" style="--sw:${c}" aria-label="${esc(allSw ? MMHQ.colours[i]?.name || c : c)}" title="${esc(allSw ? MMHQ.colours[i]?.name || c : c)}"></button>` : '')).join('')}</div>` : '')),
         wheels: CH ? stFitUiHq(s, car, CH, X) : '',
         presets: stPreUiHq(s, car, hq, CH, X),
         // PR #391 (zemabinks): a lamp tint the model's own lists leave out gets the Mod shop's row here; a slot the game
@@ -23621,6 +23632,7 @@
     const kinds = k === 'gk' && w != null ? ['gk', 'gA', 'gB', 'gC'] : [k];
     const saved = kinds.flatMap(x => stLightSaved(car, x)), was = st[key];
     delete st[key];
+    if (GE_FINISH_LAY.includes(k) && car.kind === 'car') delete gaDraft(s.file).finish?.[car.v.key];
     const again = !keep && was && !was.saved && (w == null ? !(was.put || []).length : was.part === hex(w));   // picked again: back to what the save has
     if (!again) {
       if (kinds.length > 1) for (const x of kinds.slice(1)) delete st['mg:lt:' + x];
@@ -24434,12 +24446,12 @@
   // a snapshot of what the studio can change (the draft's mods and part swaps, and the tried-on looks), for Undo and Redo
   function stSnapHq(file) {
     const g = gaDraft(file);
-    return {file, mods: JSON.stringify(g.mods || {}), swaps: JSON.stringify(g.mm || {}), look: JSON.stringify(S.ga.ge.look || {}),
+    return {file, mods: JSON.stringify(g.mods || {}), swaps: JSON.stringify(g.mm || {}), finish: JSON.stringify(g.finish || {}), look: JSON.stringify(S.ga.ge.look || {}),
       adds: JSON.stringify(Object.fromEntries(Object.entries(g.add || {}).map(([k, a]) => [k, {mods: a.mods || null, mm: a.mm || null}]))), bp: stBpSnap(g)};
   }
   function stRestoreHq(x) {
     const g = gaDraft(x.file);
-    g.mods = JSON.parse(x.mods); g.mm = JSON.parse(x.swaps); S.ga.ge.look = JSON.parse(x.look);
+    g.mods = JSON.parse(x.mods); g.mm = JSON.parse(x.swaps); if (x.finish != null) g.finish = JSON.parse(x.finish); S.ga.ge.look = JSON.parse(x.look);
     for (const [k, m] of Object.entries(JSON.parse(x.adds))) if (g.add[k]) { for (const f of ['mods', 'mm']) if (m?.[f]) g.add[k][f] = m[f]; else delete g.add[k][f]; }
     if (x.car && x.pm != null) { S.ga.ge.pm ||= {}; S.ga.ge.pm[x.car] = JSON.parse(x.pm); }   // a car that is shown only
     stBpRestore(g, x.bp);
@@ -26155,8 +26167,11 @@
     if (a === 'ge-finish') {                       // 1.57.0 PAINT FINISH: a pick, or the car's own finish back
       const car = geCar(), g = s && gaDraft(s.file), it = b.dataset.item;
       if (car?.kind !== 'car' || !car.v?.paintFinish?.edit || !/^[0-9a-f]{8}$/.test(it || '')) return;
-      if (ST.on) { ST.hist.push(stSnap(s.file, car)); if (ST.hist.length > 100) ST.hist.shift(); ST.fut = []; }   // the studio can undo it
+      if (ST.on) { ST.hist.push(ST.hqWay ? {...stSnapHq(s.file), pm: JSON.stringify(S.ga.ge.pm?.[car.id] || {}), car: car.id} : stSnap(s.file, car)); if (ST.hist.length > 100) ST.hist.shift(); ST.fut = []; }   // the studio can undo it
       if (it === car.v.paintFinish.item) delete g.finish[car.v.key]; else g.finish[car.v.key] = it;
+      const pm = pmStore(s.file, car, false);
+      if (pm) { for (const k of GE_FINISH_LAY) if (pm['mg:lt:' + k] && !pm['mg:lt:' + k].saved) delete pm['mg:lt:' + k]; pmDropEmpty(s.file, car); }
+      if (ST.on && ST.hqWay) { const l = main.querySelector('.st .st-list'); ST.y = l ? l.scrollTop : 0; }
       gaTidy(s.file); gaRender(); return;
     }
     if (a === 'ge-siren-reset') {
@@ -31452,7 +31467,7 @@
     ['Ready-made outfits', [W_EDIT, W_WD, 'Saved outfits'], 'ready made outfits share codes import', {tab: 'wardrobe', wd: 'outfits', ofv: 'ready', find: 'Ready-made outfits'}],
     ['Your outfit slots', [W_EDIT, W_WD, 'Saved outfits'], 'empty replace remove outfit slot download outfits file', {tab: 'wardrobe', wd: 'outfits', ofv: 'slots', find: 'Your outfit slots'}],
     ['Import a shared outfit', [W_EDIT, W_WD, 'Outfit editor'], 'share code SG2 SG1 outfit file import paste put insert outfit code', {tab: 'wardrobe', wd: 'editor', find: 'Import a shared outfit'}],
-    ['Outfit editor', [W_EDIT, W_WD], 'outfit editor build custom outfit hash pieces 3d costume bondage suit gimp latex bodysuit furry mascot animal onesie fursuit tail mermaid antlers werewolf rabbit bunny mask try on other characters advanced options put insert piece code chains rings glasses jewelry vest holster', {tab: 'wardrobe', wd: 'editor'}],
+    ['Outfit editor', [W_EDIT, W_WD], 'outfit editor remove all clothing naked nude undress bare build custom outfit hash pieces 3d costume bondage suit gimp latex bodysuit furry mascot animal onesie fursuit tail mermaid antlers werewolf rabbit bunny mask try on other characters advanced options put insert piece code chains rings glasses jewelry vest holster', {tab: 'wardrobe', wd: 'editor'}],
     // 1.54.0: the costume looks under Ready-made outfits (moddedlooks.py, group 'costume')
     ['Costume looks', [W_EDIT, W_WD, 'Saved outfits'], 'costume costumes furry fursuit mascot animal onesie bunny rabbit werewolf cat eagle reindeer merman mermaid firefighter pilot doctor maid devil demon halloween dress up', {tab: 'wardrobe', wd: 'outfits', ofv: 'ready', find: 'Costume looks'}],
     ['Tattoos', [W_EDIT, W_WD, 'Clothing & style'], 'tattoo tattoos tattoo parlour ink wreath significant other owned worn', {tab: 'wardrobe', wd: 'clothing', cat: 'tattoos'}],
@@ -31496,7 +31511,7 @@
     ['Add a car', [W_EDIT, W_GA], 'add car vehicle new spawn bike pulsebike rocket bike', {tab: 'garage', ga: 'add'}],
     ['Import a shared car', [W_EDIT, W_GA, 'Share & import'], 'share code paste sgv sgv2 sgv1 car vehicle friend import file sgvehicle', {tab: 'garage', ga: 'share', find: 'Import a shared car'}],
     ['Fire truck', [W_EDIT, W_GA, 'Share & import'], 'fire truck firetruck tanker benson fire department ready made car', {tab: 'garage', ga: 'share', find: 'Ready-made cars'}],
-    ['Police & emergency', [W_EDIT, W_GA], 'police cop vcpd sheriff fire ems ambulance lights siren unmarked police spec montagne riot', {tab: 'garage', ga: 'police'}],
+    ['Police & emergency', [W_EDIT, W_GA], 'police cop vcpd sheriff fire ems ambulance lights light bar lightbar siren unmarked police spec montagne riot', {tab: 'garage', ga: 'police'}],
     ['Edition & Special', [W_EDIT, W_GA], 'edition standout special planes helicopters tank rhino lazer caracara pulsebike rocket bike jet fuel refuel', {tab: 'garage', ga: 'special'}],
     ['Standout vehicles', [W_EDIT, W_GA, 'Edition & Special'], 'standout unique', {tab: 'garage', ga: 'special', find: 'Standout vehicles'}],
     ['Game configuration looks', [W_EDIT, W_GA, 'Edition & Special'], 'widebody comet config hardtop elegy dubsta impaler pig police anime akane wrap itasha', {tab: 'garage', ga: 'special', find: 'Game configuration looks'}],

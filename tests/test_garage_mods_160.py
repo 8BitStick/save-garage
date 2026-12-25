@@ -406,6 +406,7 @@ assert.match(panel(), /\[light_tint_rear\]/);
 assert.doesNotMatch(panel(), /light_tint_front|data-k=/);
 // Clearing the rear tint must remove its old colour from the preview even without an optCat entry.
 const gePicks = () => ({light_tint_rear:'ef849027'});
+const S = {garage: {}}, gaDraft = () => ({}), GE_FINISH_LAY = ['pPf', 'pSf', 'pTf'];
 assert.deepEqual(mmHqWords('file', car, M.d), [0x87781935, 0xef849027]);
 """
         result = nodescript.run(['node', '-e', script], capture_output=True, text=True)
