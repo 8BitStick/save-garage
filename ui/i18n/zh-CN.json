@@ -11269,5 +11269,11 @@
 "In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "在电脑的文件列表中，把文件改名为它原来的存档名，例如 SARC0001。自动存档是 memory.dat。",
 "Not sure which one? Look at the name of the file you opened in the other tool.": "不确定是哪个？看看你在另一个工具里打开的文件叫什么名字。",
 "Then choose the file here again.": "然后在这里重新选择该文件。",
-"If you see this again, leave it for a few hours. Every try can use up more of the limit.": "如果再次看到这条提示，请等几个小时。每次尝试都可能继续消耗额度。"
+"If you see this again, leave it for a few hours. Every try can use up more of the limit.": "如果再次看到这条提示，请等几个小时。每次尝试都可能继续消耗额度。",
+"Save Garage can give Lucia her own face, hair and skin back. Press the button, save your edits and send the save back. This hasn’t been tried on a console yet, so keep a copy. A download from before it happened works too.": "Save Garage 可以把 Lucia 自己的脸、头发和皮肤还给她。按下按钮，保存编辑，再把存档发回去。这还没有在任何主机上试过，所以请保留一份副本。用出问题之前下载的存档也可以。",
+"Save Garage can give Jason his own face, hair and skin back. Press the button, save your edits and send the save back. This hasn’t been tried on a console yet, so keep a copy. A download from before it happened works too.": "Save Garage 可以把 Jason 自己的脸、头发和皮肤还给他。按下按钮，保存编辑，再把存档发回去。这还没有在任何主机上试过，所以请保留一份副本。用出问题之前下载的存档也可以。",
+"Give Lucia her own face back": "恢复 Lucia 自己的脸",
+"Give Jason his own face back": "恢复 Jason 自己的脸",
+"Lucia gets her own face back when you save your edits.": "保存编辑后，Lucia 会恢复自己的脸。",
+"Jason gets his own face back when you save your edits.": "保存编辑后，Jason 会恢复自己的脸。"
 }

@@ -148,6 +148,8 @@ class Write(unittest.TestCase):
             e = MS.ent(out, who)
             self.assertEqual((e[L.K_ACTIVE]['$data'], e[L.K_LAST]['$data']), ('0x9d26590d', '0x9d26590d'))
             ids = [x[P.K_KIT]['$data'][2:] for x in e[L.K_CACHE]]
+            whole, ids = ids, MS.unfitted(out, who)             # 1.70.0: without the pieces in the first zone's free places
+            self.assertLessEqual({k for k in whole if k in L.ALL_CACHE}, set(worn))
             self.assertEqual(ids[:L.CACHE_A], [x[P.K_KIT]['$data'][2:] for x in MS.ent(b, who)[L.K_CACHE]][:L.CACHE_A])
             zr = L.zone_roles(who)                              # 1.59.0: Jason's in the Hulk save's order
             zone = sorted((k for k in worn if L.ROLES[k] in zr), key=lambda k: zr.index(L.ROLES[k]))[:L.CACHE_B]

@@ -11266,5 +11266,11 @@
 "In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "パソコンのファイル一覧で、ファイル名を元になったセーブの名前（SARC0001など）に変更してください。オートセーブはmemory.datです。",
 "Not sure which one? Look at the name of the file you opened in the other tool.": "どれかわからない場合は、ほかのツールで開いたファイルの名前を確認してください。",
 "Then choose the file here again.": "そのあと、ここでもう一度ファイルを選んでください。",
-"If you see this again, leave it for a few hours. Every try can use up more of the limit.": "もう一度これが表示されたら、数時間待ってください。試すたびに上限をさらに使うことがあります。"
+"If you see this again, leave it for a few hours. Every try can use up more of the limit.": "もう一度これが表示されたら、数時間待ってください。試すたびに上限をさらに使うことがあります。",
+"Save Garage can give Lucia her own face, hair and skin back. Press the button, save your edits and send the save back. This hasn’t been tried on a console yet, so keep a copy. A download from before it happened works too.": "Save GarageでLucia本人の顔、髪、肌を元に戻せます。ボタンを押し、編集を保存して、セーブを送り返してください。まだ本体で試した人がいないので、コピーを残しておいてください。問題が起きる前にダウンロードしたセーブでも直せます。",
+"Save Garage can give Jason his own face, hair and skin back. Press the button, save your edits and send the save back. This hasn’t been tried on a console yet, so keep a copy. A download from before it happened works too.": "Save GarageでJason本人の顔、髪、肌を元に戻せます。ボタンを押し、編集を保存して、セーブを送り返してください。まだ本体で試した人がいないので、コピーを残しておいてください。問題が起きる前にダウンロードしたセーブでも直せます。",
+"Give Lucia her own face back": "Lucia本人の顔に戻す",
+"Give Jason his own face back": "Jason本人の顔に戻す",
+"Lucia gets her own face back when you save your edits.": "編集を保存すると、Luciaの顔が元に戻ります。",
+"Jason gets his own face back when you save your edits.": "編集を保存すると、Jasonの顔が元に戻ります。"
 }

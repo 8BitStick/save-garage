@@ -11266,5 +11266,11 @@
 "In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "في قائمة الملفات على جهاز الكمبيوتر، أعد تسمية الملف باسم الحفظ الذي صُنع منه، مثل SARC0001. الحفظ التلقائي هو memory.dat.",
 "Not sure which one? Look at the name of the file you opened in the other tool.": "لست متأكدًا أيها؟ انظر إلى اسم الملف الذي فتحته في الأداة الأخرى.",
 "Then choose the file here again.": "ثم اختر الملف هنا مرة أخرى.",
-"If you see this again, leave it for a few hours. Every try can use up more of the limit.": "إذا رأيت هذا مرة أخرى، فاتركه لبضع ساعات. كل محاولة قد تستهلك المزيد من الحد."
+"If you see this again, leave it for a few hours. Every try can use up more of the limit.": "إذا رأيت هذا مرة أخرى، فاتركه لبضع ساعات. كل محاولة قد تستهلك المزيد من الحد.",
+"Save Garage can give Lucia her own face, hair and skin back. Press the button, save your edits and send the save back. This hasn’t been tried on a console yet, so keep a copy. A download from before it happened works too.": "يستطيع Save Garage أن يعيد إلى Lucia وجهها وشعرها وبشرتها. اضغط الزر واحفظ تعديلاتك وأرسل الحفظ إلى الجهاز. لم يُجرَّب هذا على أي جهاز بعد، لذا احتفظ بنسخة. وينفع أيضًا تنزيل من قبل حدوث المشكلة.",
+"Save Garage can give Jason his own face, hair and skin back. Press the button, save your edits and send the save back. This hasn’t been tried on a console yet, so keep a copy. A download from before it happened works too.": "يستطيع Save Garage أن يعيد إلى Jason وجهه وشعره وبشرته. اضغط الزر واحفظ تعديلاتك وأرسل الحفظ إلى الجهاز. لم يُجرَّب هذا على أي جهاز بعد، لذا احتفظ بنسخة. وينفع أيضًا تنزيل من قبل حدوث المشكلة.",
+"Give Lucia her own face back": "أعد إلى Lucia وجهها",
+"Give Jason his own face back": "أعد إلى Jason وجهه",
+"Lucia gets her own face back when you save your edits.": "تستعيد Lucia وجهها عندما تحفظ تعديلاتك.",
+"Jason gets his own face back when you save your edits.": "يستعيد Jason وجهه عندما تحفظ تعديلاتك."
 }

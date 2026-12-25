@@ -11266,5 +11266,11 @@
 "In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "Bilgisayarınızın dosya listesinde dosyayı, yapıldığı kaydın adıyla yeniden adlandırın, örneğin SARC0001. Otomatik kayıt memory.dat’tır.",
 "Not sure which one? Look at the name of the file you opened in the other tool.": "Hangisi olduğundan emin değil misiniz? Diğer araçta açtığınız dosyanın adına bakın.",
 "Then choose the file here again.": "Sonra dosyayı burada yeniden seçin.",
-"If you see this again, leave it for a few hours. Every try can use up more of the limit.": "Bunu tekrar görürseniz birkaç saat bekleyin. Her deneme sınırın daha fazlasını kullanabilir."
+"If you see this again, leave it for a few hours. Every try can use up more of the limit.": "Bunu tekrar görürseniz birkaç saat bekleyin. Her deneme sınırın daha fazlasını kullanabilir.",
+"Save Garage can give Lucia her own face, hair and skin back. Press the button, save your edits and send the save back. This hasn’t been tried on a console yet, so keep a copy. A download from before it happened works too.": "Save Garage, Lucia’ya kendi yüzünü, saçını ve tenini geri verebilir. Düğmeye basın, düzenlemelerinizi kaydedin ve kaydı geri gönderin. Bu henüz hiçbir konsolda denenmedi, o yüzden bir kopya saklayın. Öncesinden kalma bir indirme de işe yarar.",
+"Save Garage can give Jason his own face, hair and skin back. Press the button, save your edits and send the save back. This hasn’t been tried on a console yet, so keep a copy. A download from before it happened works too.": "Save Garage, Jason’a kendi yüzünü, saçını ve tenini geri verebilir. Düğmeye basın, düzenlemelerinizi kaydedin ve kaydı geri gönderin. Bu henüz hiçbir konsolda denenmedi, o yüzden bir kopya saklayın. Öncesinden kalma bir indirme de işe yarar.",
+"Give Lucia her own face back": "Lucia’ya kendi yüzünü geri ver",
+"Give Jason his own face back": "Jason’a kendi yüzünü geri ver",
+"Lucia gets her own face back when you save your edits.": "Düzenlemelerinizi kaydettiğinizde Lucia kendi yüzüne kavuşur.",
+"Jason gets his own face back when you save your edits.": "Düzenlemelerinizi kaydettiğinizde Jason kendi yüzüne kavuşur."
 }

@@ -11266,5 +11266,11 @@
 "In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "В файлах на компьютере переименуй файл в то сохранение, из которого он сделан, например SARC0001. Автосохранение: memory.dat.",
 "Not sure which one? Look at the name of the file you opened in the other tool.": "Не знаешь, какое? Посмотри имя файла, который был открыт в другом инструменте.",
 "Then choose the file here again.": "Затем выбери файл здесь ещё раз.",
-"If you see this again, leave it for a few hours. Every try can use up more of the limit.": "Если это появится снова, подожди несколько часов. Каждая попытка может расходовать лимит дальше."
+"If you see this again, leave it for a few hours. Every try can use up more of the limit.": "Если это появится снова, подожди несколько часов. Каждая попытка может расходовать лимит дальше.",
+"Save Garage can give Lucia her own face, hair and skin back. Press the button, save your edits and send the save back. This hasn’t been tried on a console yet, so keep a copy. A download from before it happened works too.": "Save Garage может вернуть Lucia её собственные лицо, волосы и кожу. Нажми кнопку, сохрани изменения и отправь сохранение обратно. На консоли это ещё никто не проверял, поэтому оставь себе копию. Подойдёт и загрузка, сделанная до этого.",
+"Save Garage can give Jason his own face, hair and skin back. Press the button, save your edits and send the save back. This hasn’t been tried on a console yet, so keep a copy. A download from before it happened works too.": "Save Garage может вернуть Jason его собственные лицо, волосы и кожу. Нажми кнопку, сохрани изменения и отправь сохранение обратно. На консоли это ещё никто не проверял, поэтому оставь себе копию. Подойдёт и загрузка, сделанная до этого.",
+"Give Lucia her own face back": "Вернуть Lucia её лицо",
+"Give Jason his own face back": "Вернуть Jason его лицо",
+"Lucia gets her own face back when you save your edits.": "Lucia получит своё лицо обратно, когда ты сохранишь изменения.",
+"Jason gets his own face back when you save your edits.": "Jason получит своё лицо обратно, когда ты сохранишь изменения."
 }

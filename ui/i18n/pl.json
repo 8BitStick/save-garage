@@ -11266,5 +11266,11 @@
 "In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "W plikach na komputerze zmień nazwę pliku na nazwę zapisu, z którego powstał, na przykład SARC0001. Autozapis to memory.dat.",
 "Not sure which one? Look at the name of the file you opened in the other tool.": "Nie wiesz, który to? Sprawdź nazwę pliku, który otwarto w innym narzędziu.",
 "Then choose the file here again.": "Potem wybierz plik tutaj jeszcze raz.",
-"If you see this again, leave it for a few hours. Every try can use up more of the limit.": "Jeśli zobaczysz to ponownie, odczekaj kilka godzin. Każda próba może zużyć kolejną część limitu."
+"If you see this again, leave it for a few hours. Every try can use up more of the limit.": "Jeśli zobaczysz to ponownie, odczekaj kilka godzin. Każda próba może zużyć kolejną część limitu.",
+"Save Garage can give Lucia her own face, hair and skin back. Press the button, save your edits and send the save back. This hasn’t been tried on a console yet, so keep a copy. A download from before it happened works too.": "Save Garage może przywrócić Lucia jej własną twarz, włosy i skórę. Naciśnij przycisk, zapisz zmiany i odeślij zapis. Nikt nie sprawdził tego jeszcze na konsoli, więc zachowaj kopię. Zadziała też pobrany zapis sprzed problemu.",
+"Save Garage can give Jason his own face, hair and skin back. Press the button, save your edits and send the save back. This hasn’t been tried on a console yet, so keep a copy. A download from before it happened works too.": "Save Garage może przywrócić Jason jego własną twarz, włosy i skórę. Naciśnij przycisk, zapisz zmiany i odeślij zapis. Nikt nie sprawdził tego jeszcze na konsoli, więc zachowaj kopię. Zadziała też pobrany zapis sprzed problemu.",
+"Give Lucia her own face back": "Przywróć Lucia jej własną twarz",
+"Give Jason his own face back": "Przywróć Jason jego własną twarz",
+"Lucia gets her own face back when you save your edits.": "Lucia odzyska swoją twarz, gdy zapiszesz zmiany.",
+"Jason gets his own face back when you save your edits.": "Jason odzyska swoją twarz, gdy zapiszesz zmiany."
 }

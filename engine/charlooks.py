@@ -1555,6 +1555,37 @@ def records(t, who):
     return out
 
 
+LOOK_SLOTS = frozenset((0x13cbed55, 0x2750d0b2, 0x3db5f65a, 0xa714bf1a))      # the only look records in 206 saves
+FACELESS_OWN = 6
+
+
+def faceless(t, who):
+    """(1.70.0, GitHub #574) The look records of a character whose face the game took out, in records()' form; [] when a
+    record still holds a head, or when these can't be told from a save before the Prologue's end. The game takes a kit it
+    has no drawing entry for and doesn't know out of the look when it saves (THE GAME KEEPS 23 ENTRIES), and after some
+    hours with another character's look that was the head too: no record holds one, and she is hair, teeth and clothes.
+    Her own look can go back in, as it is the same 25 (Jason: his) kits in every save on hand. A record counts when it
+    still holds at least FACELESS_OWN of those: the teeth, eye caps and overlays the game always keeps."""
+    if records(t, who):
+        return []
+    own = {k for g in GROUPS for k, _ in _preset(who, 'own')[g]}
+    return [(slot, span, kits) for slot, (span, kits) in _slots(t, who).items()
+            if slot in LOOK_SLOTS and kits and len(own & {k for k, _ in kits}) >= FACELESS_OWN]
+
+
+def _whole_groups(who, kits, preset, parts):
+    """(1.70.0, GitHub #574) The kits with each group of the own look in: reskin puts a group where the record holds a kit
+    of it, and a record the game emptied can hold none (no hands and no feet). Before the hair, as the game has them.
+    In 206 saves no record with a head lacks one of the groups, so an own look written anywhere else is as it was."""
+    have = {k for k, _ in kits}
+    out = list(kits)
+    for g in parts:
+        if not any(group_of(who, k) == g for k in have):
+            at = next((i for i, (k, _) in enumerate(out) if group_of(who, k) == 'hair'), len(out))
+            out[at:at] = [(k, s) for k, s in preset[g]]
+    return out
+
+
 def shop_piercing(kit):
     """(1.61.0, GitHub #400) A face piercing the shop sells: a catalogue piercing of the main list (items 'l' 1, the 28
     of Lucia's that items.py's Remove takes), worn as a kit in the look records. The game's ear piercings (list 4) are
@@ -3106,6 +3137,8 @@ def plan(t, who, choice):
         return recipe_plan(t, who, arg[0], pick)
     if kind == 'preset' and arg[0].get('rawworn'):  # 1.65.0 (forcelooks-165): no head kit of its own; the worn record
         return []                                   # and render cache carry it (extras), the look records are left as is
+    if not recs and kind == 'preset' and arg[0].get('id') == 'own' and set(GROUPS) <= set(arg[1]):
+        recs = faceless(t, who)                    # 1.70.0 (GitHub #574): her face back into the records that lost it
     if not recs:
         raise fl.FeatureError('no_look')
     if kind == 'custom':                           # 1.62.0 (anyhash-162): custom hashes (charlookshash.py)
@@ -3132,6 +3165,8 @@ def plan(t, who, choice):
             new = body_shape(who, reskin(who, kits, pp, parts if slot in by else [g for g in parts if preset[g]]), pick)
         else:
             new = look_shape(who, kits, preset, parts, pick) if kind == 'preset' else body_shape(who, kits, pick)
+            if kind == 'preset' and preset.get('id') == 'own':
+                new = _whole_groups(who, new, preset, parts)
         if kind == 'preset' and preset.get('hashes'):  # 1.62.0 (anyhash-162): the custom hashes of these parts come out
             new = hashes_out(who, new, preset, parts)
         if new != kits:
@@ -3360,6 +3395,7 @@ def read(b, lazy=False):
                 c['problem'], c['detail'] = 'looks_layout', odd
             elif not recs:
                 c['problem'] = 'no_look'
+                c['faceBack'] = bool(faceless(t, who))           # 1.70.0 (GitHub #574): the own look can go back in
             else:
                 c['shape'] = shape_now(who, recs)
                 # resetsliders-164: any body-slider control kit present (the opt kits shape_now names and the body-shape

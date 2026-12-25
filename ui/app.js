@@ -11717,21 +11717,30 @@
   // face and c.problem === 'no_look'. The old guidance ("play past the prologue") is false for that case and was driving
   // people to downgrade, and the three looks panels dead-ended on it. So the no_look card now tells the truth and points
   // to the one guaranteed recovery: an earlier download or backup from before the swap (Earlier downloads on the
-  // Download step). No auto-rebuild, the game-stripped record can't be rebuilt safely; the invisible render itself is
-  // console/render-cache bound and still needs a console A/B.
+  // Download step).
+  // 1.70.0 (GitHub #574): why it happens is known (charlooks THE GAME KEEPS 23 ENTRIES), and the character's own look is the
+  // same kits in every save, so where the look records are still there (c.faceBack) the card offers to put it back.
   const CL_NO_LOOK_TITLE = {lucia: 'Lucia’s face isn’t stored in this save', jason: 'Jason’s face isn’t stored in this save'};
   const CL_NO_LOOK_FIX = 'The reliable fix is to restore one of your earlier downloads or backups from before the swap. Open Earlier downloads on the Download step, pick a save from before it happened and send that one back: it still has the character’s face. If this is instead a new save from before you get past the prologue, play past the prologue, save in the game and download again. Save Garage can’t rebuild a face the game has already removed, and restoring an older save won’t make an invisible swap show in the game, which is the console’s own display.';
+  const CL_FACE_FIX = {
+    lucia: 'Save Garage can give Lucia her own face, hair and skin back. Press the button, save your edits and send the save back. This hasn’t been tried on a console yet, so keep a copy. A download from before it happened works too.',
+    jason: 'Save Garage can give Jason his own face, hair and skin back. Press the button, save your edits and send the save back. This hasn’t been tried on a console yet, so keep a copy. A download from before it happened works too.'};
+  const CL_FACE_GO = {lucia: 'Give Lucia her own face back', jason: 'Give Jason his own face back'};
+  const CL_FACE_ON = {lucia: 'Lucia gets her own face back when you save your edits.', jason: 'Jason gets his own face back when you save your edits.'};
   const CL_PROBLEM_FIX = 'Load a save the game wrote after the prologue, then try again.';
   // the problem card for the three looks panels (Character looks, NPC swap, Body sliders): the save's own message under
   // "What is wrong", and under "How to fix it" either the honest no_look recovery with an Earlier downloads button (when
   // the Download step is open), or the plain prologue line for every other looks problem.
-  function clProblemCard(who, c) {
+  function clProblemCard(who, c, file) {
     const noLook = c?.problem === 'no_look', dl = noLook && available('download', S.state || {});
+    const mend = noLook && c.faceBack === true && !!file, picked = mend && clEdit(draftOf(file).charLooks)[who]?.preset === 'own';
+    const go = !mend ? '' : picked ? `<p class="cl-face-on" role="status">${ic('check')}<span>${esc(CL_FACE_ON[who])}</span></p><button type="button" class="btn small quiet" data-act="cl-unpick" data-who="${who}">${esc('Remove pick')}</button>`
+      : `<button type="button" class="btn small primary" data-act="cl-own" data-who="${who}">${ic('user')}<span>${esc(CL_FACE_GO[who])}</span></button>`;
     return wd3Problem({
       title: noLook ? CL_NO_LOOK_TITLE[who] : (who === 'jason' ? 'Jason’s look can’t be changed in this save' : 'Lucia’s look can’t be changed in this save'),
       what: esc(ERR['save_' + (c?.problem || 'looks_layout')] || ERR.save_looks_layout),
-      fix: esc(noLook ? CL_NO_LOOK_FIX : CL_PROBLEM_FIX),
-      acts: dl ? `<button type="button" class="btn small primary" data-act="pb-go" data-go="${esc(JSON.stringify({view: 'download', open: 'dlEarlier'}))}">${ic('restore')}<span>${esc('Earlier downloads')}</span></button>` : ''})
+      fix: esc(mend ? CL_FACE_FIX[who] : noLook ? CL_NO_LOOK_FIX : CL_PROBLEM_FIX),
+      acts: go + (dl ? `<button type="button" class="btn small${mend ? '' : ' primary'}" data-act="pb-go" data-go="${esc(JSON.stringify({view: 'download', open: 'dlEarlier'}))}">${ic('restore')}<span>${esc('Earlier downloads')}</span></button>` : '')})
       + (c?.detail ? `<p class="note" data-no-i18n>${esc(c.problem + ': ' + c.detail)}</p>` : '');
   }
   function wdCharLooksStage(s, who) {
@@ -11742,7 +11751,7 @@
     const how = clHowFold(R, who);
     const body = `<section class="group bb-sec cl-sec" aria-labelledby="cl-h-${who}">${head}`;
     if (!R || !c) return body + intro + `<div class="callout">${esc('Character looks can’t read this save.')}</div></section>`;
-    if (c.problem) return body + intro + how + clProblemCard(who, c) + '</section>';
+    if (c.problem) return body + intro + how + clProblemCard(who, c, s.file) + '</section>';
     const d = draftOf(s.file), pick = clEdit(d.charLooks)[who], on = wdExp() || !!pick;
     const gate = `<div class="bb-head">${riskTag('experimental')}${on ? '' : `<p class="note">${esc(WD_EXP_GO)}</p>`}</div>`;
     const list = (R.presets?.[who] || []).filter(p => p.id !== 'own');
@@ -12019,7 +12028,7 @@
     if (a === 'cl-addc-x') { await addcRemove(who, b.dataset.id, false); return; }
     if (a === 'cl-addc-clear') { await addcRemove(who, null, true); return; }
     const R = S.items[s.file]?.charLooks, c = R?.characters?.[who], d = draftOf(s.file);
-    if (!c || c.problem) return;
+    if (!c || (c.problem && !(c.faceBack === true && ['cl-own', 'cl-unpick'].includes(a)))) return;   // 1.70.0: her face back
     const shapeNow = clEdit(d.charLooks)[who]?.shape;        // BODY SLIDERS stay staged when a look is picked or its pick removed
     // shapesync-164 (GitHub #506): the body-slider kits the save holds now, from the save as last written (clNowOf),
     // not the download, so Copy code, per-row remove, clear-all and apply act on the effective state after a saved
@@ -13101,7 +13110,7 @@
     if (!R?.characters) return wrap(top + `<div class="callout">${esc('Character looks can’t read this save.')}</div>`);
     const cw = clNowOf(s, R, who);           // 1.60.0 (npcnow): the warning, as the now line, from the save as last written
     const whoHtml = nsWho(s, R, who) + (cw?.cacheMissing && CL_SKIP[who] ? `<div class="callout warn cl-skip" role="note">${sign('caution')}<span>${esc(CL_SKIP[who])}</span></div>` : '');
-    if (!c || c.problem) return wrap(top + whoHtml + clProblemCard(who, c) + nsAdvanced(s, who));
+    if (!c || c.problem) return wrap(top + whoHtml + clProblemCard(who, c, s.file) + nsAdvanced(s, who));
     const pick = clEdit(draftOf(s.file).charLooks)[who], list = (R.presets?.[who] || []).filter(p => p.id !== 'own');
     const back = clBackHtml(s, who, c, pick, 'ns');
     const pierce = clPierceFixHtml(s, who, c, 'ns');   // 1.62.0 (piercebuy, GitHub #400)
@@ -13179,7 +13188,7 @@
     const wrap = h => `<div class="bs-view">${h}</div>`;
     if (!R?.characters) return wrap(head + `<div class="callout">${esc('Character looks can’t read this save.')}</div>`);
     const whoHtml = nsWho(s, R, who);
-    if (!c || c.problem) return wrap(head + whoHtml + clProblemCard(who, c));
+    if (!c || c.problem) return wrap(head + whoHtml + clProblemCard(who, c, s.file));
     const pick = clEdit(draftOf(s.file).charLooks)[who], card = clSliders(s, who, R, c, pick, on || !!pick, true);
     if (!card) return wrap(head + whoHtml + `<div class="callout">${esc('Character looks can’t read this save.')}</div>`);
     // the approximate 3D preview (GitHub #465): a button that opens a live figure built from the slider amounts, and

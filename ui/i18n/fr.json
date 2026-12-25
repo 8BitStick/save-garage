@@ -11266,5 +11266,11 @@
 "In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "Dans les fichiers de votre ordinateur, renommez le fichier avec le nom de la sauvegarde d’origine, par exemple SARC0001. La sauvegarde automatique est memory.dat.",
 "Not sure which one? Look at the name of the file you opened in the other tool.": "Vous ne savez pas laquelle ? Regardez le nom du fichier que vous avez ouvert dans l’autre outil.",
 "Then choose the file here again.": "Puis choisissez de nouveau le fichier ici.",
-"If you see this again, leave it for a few hours. Every try can use up more of the limit.": "Si ce message revient, attendez quelques heures. Chaque essai peut consommer une partie de la limite."
+"If you see this again, leave it for a few hours. Every try can use up more of the limit.": "Si ce message revient, attendez quelques heures. Chaque essai peut consommer une partie de la limite.",
+"Save Garage can give Lucia her own face, hair and skin back. Press the button, save your edits and send the save back. This hasn’t been tried on a console yet, so keep a copy. A download from before it happened works too.": "Save Garage peut rendre à Lucia son visage, ses cheveux et sa peau. Appuyez sur le bouton, enregistrez vos modifications et renvoyez la sauvegarde. Cela n’a encore été essayé sur aucune console, gardez donc une copie. Un téléchargement d’avant le problème fonctionne aussi.",
+"Save Garage can give Jason his own face, hair and skin back. Press the button, save your edits and send the save back. This hasn’t been tried on a console yet, so keep a copy. A download from before it happened works too.": "Save Garage peut rendre à Jason son visage, ses cheveux et sa peau. Appuyez sur le bouton, enregistrez vos modifications et renvoyez la sauvegarde. Cela n’a encore été essayé sur aucune console, gardez donc une copie. Un téléchargement d’avant le problème fonctionne aussi.",
+"Give Lucia her own face back": "Rendre à Lucia son propre visage",
+"Give Jason his own face back": "Rendre à Jason son propre visage",
+"Lucia gets her own face back when you save your edits.": "Lucia retrouve son propre visage quand vous enregistrez vos modifications.",
+"Jason gets his own face back when you save your edits.": "Jason retrouve son propre visage quand vous enregistrez vos modifications."
 }
