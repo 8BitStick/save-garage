@@ -11259,5 +11259,7 @@
 "One player tried the same save with and without it on a PS5 Pro: with it the vault gave about 55 seconds on the first try, without it ten tries fell short.": "Jeden gracz sprawdził ten sam zapis z tym i bez tego na PS5 Pro: z tym skarbiec dał około 55 sekund za pierwszym razem, bez tego dziesięć prób nie wystarczyło.",
 "Not tested on an Xbox, so keep a backup of your save.": "Nie testowano na Xboksie, więc zachowaj kopię zapasową zapisu.",
 "Experimental: on an Xbox Series X the game went back to autumn in a finished save.": "Eksperymentalne: na Xbox Series X gra wróciła do jesieni w ukończonym zapisie.",
-"It may stay if you restore Jason’s house too, but nobody has tried that yet.": "Może zostanie, jeśli przywrócisz też dom Jasona, ale nikt tego jeszcze nie sprawdził."
+"It may stay if you restore Jason’s house too, but nobody has tried that yet.": "Może zostanie, jeśli przywrócisz też dom Jasona, ale nikt tego jeszcze nie sprawdził.",
+"Added.": "Dodano.",
+"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "Gra potrzebuje danych rysowania dla tego elementu, a Edytor strojów ich nie dodaje, więc element może się nie pokazać. Dodaj go zamiast tego w Zamianie na NPC, Własny hash."
 }

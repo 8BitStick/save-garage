@@ -11259,5 +11259,7 @@
 "One player tried the same save with and without it on a PS5 Pro: with it the vault gave about 55 seconds on the first try, without it ten tries fell short.": "Een speler probeerde dezelfde save met en zonder op een PS5 Pro: met gaf de kluis bij de eerste poging ongeveer 55 seconden, zonder kwamen tien pogingen tijd tekort.",
 "Not tested on an Xbox, so keep a backup of your save.": "Niet getest op een Xbox, dus bewaar een back-up van je save.",
 "Experimental: on an Xbox Series X the game went back to autumn in a finished save.": "Experimenteel: op een Xbox Series X zette de game in een uitgespeelde save de herfst terug.",
-"It may stay if you restore Jason’s house too, but nobody has tried that yet.": "Misschien blijft het als je ook Jasons huis herstelt, maar dat heeft nog niemand geprobeerd."
+"It may stay if you restore Jason’s house too, but nobody has tried that yet.": "Misschien blijft het als je ook Jasons huis herstelt, maar dat heeft nog niemand geprobeerd.",
+"Added.": "Toegevoegd.",
+"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "De game heeft tekengegevens nodig voor dit stuk en de Outfit-editor voegt die niet toe, dus het stuk is misschien niet te zien. Voeg het in plaats daarvan toe via NPC-wissel, Eigen hash."
 }

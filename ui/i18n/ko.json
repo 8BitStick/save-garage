@@ -11259,5 +11259,7 @@
 "One player tried the same save with and without it on a PS5 Pro: with it the vault gave about 55 seconds on the first try, without it ten tries fell short.": "한 플레이어가 같은 세이브를 PS5 Pro에서 있을 때와 없을 때로 시험했습니다. 있을 때는 첫 시도에 금고가 약 55초를 주었고, 없을 때는 열 번 모두 시간이 모자랐습니다.",
 "Not tested on an Xbox, so keep a backup of your save.": "Xbox에서는 시험하지 않았으니 세이브를 백업해 두세요.",
 "Experimental: on an Xbox Series X the game went back to autumn in a finished save.": "실험적: Xbox Series X에서는 스토리를 끝낸 세이브에서 게임이 다시 가을로 되돌렸습니다.",
-"It may stay if you restore Jason’s house too, but nobody has tried that yet.": "Jason의 집도 함께 복원하면 유지될 수도 있지만, 아직 아무도 시험해 보지 않았습니다."
+"It may stay if you restore Jason’s house too, but nobody has tried that yet.": "Jason의 집도 함께 복원하면 유지될 수도 있지만, 아직 아무도 시험해 보지 않았습니다.",
+"Added.": "추가했어요.",
+"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "이 부위에는 게임의 그리기 데이터가 필요한데 의상 편집기는 추가하지 않아서 보이지 않을 수 있어요. 대신 NPC 교체의 사용자 지정 해시에서 추가하세요."
 }

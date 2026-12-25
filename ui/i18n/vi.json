@@ -11259,5 +11259,7 @@
 "One player tried the same save with and without it on a PS5 Pro: with it the vault gave about 55 seconds on the first try, without it ten tries fell short.": "Một người chơi đã thử cùng một bản lưu khi có và không có dấu này trên PS5 Pro: có thì hầm cho khoảng 55 giây ngay lần đầu, không có thì mười lần đều thiếu giờ.",
 "Not tested on an Xbox, so keep a backup of your save.": "Chưa thử trên Xbox, nên hãy giữ một bản sao lưu của bản lưu.",
 "Experimental: on an Xbox Series X the game went back to autumn in a finished save.": "Thử nghiệm: trên Xbox Series X, trò chơi đã trở lại mùa thu trong một bản lưu đã hoàn thành.",
-"It may stay if you restore Jason’s house too, but nobody has tried that yet.": "Mùa có thể giữ nguyên nếu bạn cũng khôi phục nhà của Jason, nhưng chưa ai thử điều đó."
+"It may stay if you restore Jason’s house too, but nobody has tried that yet.": "Mùa có thể giữ nguyên nếu bạn cũng khôi phục nhà của Jason, nhưng chưa ai thử điều đó.",
+"Added.": "Đã thêm.",
+"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "Trò chơi cần dữ liệu vẽ cho món này, mà Trình chỉnh sửa trang phục không thêm dữ liệu đó, nên món này có thể không hiện. Hãy thêm nó trong Đổi nhân vật NPC, Băm tùy chỉnh."
 }

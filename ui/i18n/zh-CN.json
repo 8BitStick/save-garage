@@ -11262,5 +11262,7 @@
 "One player tried the same save with and without it on a PS5 Pro: with it the vault gave about 55 seconds on the first try, without it ten tries fell short.": "一位玩家在 PS5 Pro 上用同一个存档试了有和没有这个标记的情况：有标记时第一次金库就给了约 55 秒，没有时十次都不够。",
 "Not tested on an Xbox, so keep a backup of your save.": "未在 Xbox 上测试，请保留存档的备份。",
 "Experimental: on an Xbox Series X the game went back to autumn in a finished save.": "实验性：在 Xbox Series X 上，游戏在已通关的存档里又改回了秋季。",
-"It may stay if you restore Jason’s house too, but nobody has tried that yet.": "如果同时恢复 Jason 的家，季节也许会保留，但还没有人试过。"
+"It may stay if you restore Jason’s house too, but nobody has tried that yet.": "如果同时恢复 Jason 的家，季节也许会保留，但还没有人试过。",
+"Added.": "已添加。",
+"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "游戏需要这件物品的绘制数据，而服装编辑器不会添加，因此它可能不会显示。请改用 NPC 换装的自定义哈希来添加。"
 }

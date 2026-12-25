@@ -7985,6 +7985,8 @@
   const npcFrom = data => { for (const c of data?.characters || []) for (const x of [c.current, ...(c.slots || [])]) for (const k of x?.kits || []) if (k.npc) npcAdd(k.npc); };
   // 1.60.0 (npcword, GitHub #312): the gilet showed mixed with Jason's own clothes; outfits of only NPC pieces came out empty
   const NPC_NOTE = 'NPC piece: a player got one to show in the game by mixing it into an outfit with the character’s own clothes. An outfit made only of NPC pieces comes out empty.';
+  // 1.70.0 (edgar_44_ and 120_anxiety on Discord: Vicki's shorts put in here show the default trousers, in NPC swap they show)
+  const OE_DRAWN = 'The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.';
   const NPC_EXP = 'Experimental: only a few NPC pieces are confirmed on a PS5.';
   const NPC_FEW = 'Only a few NPC pieces are confirmed on a PS5.';
   const NPC_OK = 'Confirmed by a player on a {0} ({1}).';
@@ -14609,11 +14611,14 @@
       return;
     }
     oeSet(s.file, who, slot, {...t, kits: [...t.kits, [id, state]], ...(force ? {allowUnwritten: true} : {})});
+    let drawn = '';                                            // 1.70.0: a piece only NPC swap writes with its drawing data
+    if (force && !tr && !np?.confirmed) { try { if ((await api(`/api/charlooks/hash?who=${who}&part=piece&hash=${id}`))?.cache === true) drawn = T(OE_DRAWN); } catch { /* the usual line */ } }
     const maskTip = oeHeads(s.file).has(id) ? HEAD_TIP : oeMasks(s.file).has(id) ? MASK_TIP : '';   // 1.55.0: the car trunk tip; 1.61.0: HEAD_TIP
     const maskLine = maskTip ? ' ' + T(maskTip) : '';
     if (tr) toast((allowed ? T(tryOnLine(id)) : `${T(tryOnLine(id))} ${T(tryOnHow())}`) + (tr.sub === 'bags' ? ' ' + T(BAG_LINE) : '') + maskLine);
-    else if (np) toast(`${npcName(np) || '0x' + id.toUpperCase()}: ${T(NPC_NOTE)} ${np.confirmed ? npcOkLine(np) : T(NPC_EXP)}${allowed ? '' : ' ' + T(npcAllowLine())}`);
+    else if (np) toast(drawn ? `${npcName(np) || '0x' + id.toUpperCase()}: ${drawn}` : `${npcName(np) || '0x' + id.toUpperCase()}: ${T(NPC_NOTE)} ${np.confirmed ? npcOkLine(np) : T(NPC_EXP)}${allowed ? '' : ' ' + T(npcAllowLine())}`);
     else if (maskLine) toast(T(maskTip));
+    else if (drawn) toast(`${T('Added.')} ${drawn}`);
     else if (!known.name && !st) toast(allowed ? 'Added. Save Garage doesn’t know this code: it is saved only because you are forcing a piece the game hasn’t given.' : 'Added. Save Garage doesn’t know this code, so the outfit can’t be saved with it unless you allow such pieces (experimental).');
     wdRender(true);
   }

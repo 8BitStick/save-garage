@@ -11259,5 +11259,7 @@
 "One player tried the same save with and without it on a PS5 Pro: with it the vault gave about 55 seconds on the first try, without it ten tries fell short.": "Bir oyuncu aynı kaydı PS5 Pro’da bununla ve bunsuz denedi: bununla kasa ilk denemede yaklaşık 55 saniye verdi, bunsuz on deneme yetmedi.",
 "Not tested on an Xbox, so keep a backup of your save.": "Xbox’ta test edilmedi, bu yüzden kaydının bir yedeğini sakla.",
 "Experimental: on an Xbox Series X the game went back to autumn in a finished save.": "Deneysel: Xbox Series X’te oyun, bitirilmiş bir kayıtta sonbahara geri döndü.",
-"It may stay if you restore Jason’s house too, but nobody has tried that yet.": "Jason’ın evini de geri getirirsen kalabilir, ama bunu henüz kimse denemedi."
+"It may stay if you restore Jason’s house too, but nobody has tried that yet.": "Jason’ın evini de geri getirirsen kalabilir, ama bunu henüz kimse denemedi.",
+"Added.": "Eklendi.",
+"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "Oyunun bu parça için çizim verilerine ihtiyacı var ve Kıyafet düzenleyici bunları eklemiyor, bu yüzden parça görünmeyebilir. Bunun yerine NPC değişimi, Özel hash bölümünden ekleyin."
 }
