@@ -11472,8 +11472,8 @@
   // 1.69.0 (GitHub #636, one PS5): ten hats and ten glasses picked up in the game took the places a look and added
   // clothes are drawn from, and five pieces were gone after a restart
   const CL_PICKUPS = {
-    lucia: 'While Lucia wears a look or clothes from here, don’t pick up hats or glasses in the game. The game can take the room they need, and pieces then disappear after the next restart. Keep a copy of the save that works.',
-    jason: 'While Jason wears a look or clothes from here, don’t pick up hats or glasses in the game. The game can take the room they need, and pieces then disappear after the next restart. Keep a copy of the save that works.'};
+    lucia: 'While Lucia wears a look or clothes from here, don’t pick up hats or glasses in the game. The game can take the room they need, and pieces then disappear after the next restart. Keep a copy of the save that works. On one PS5 this order worked: empty the hat and glasses collection in the game, save, add the look and the clothes here, then leave hats and glasses alone. Emptying the collection also takes out looks and clothes that are already on, so do it first.',
+    jason: 'While Jason wears a look or clothes from here, don’t pick up hats or glasses in the game. The game can take the room they need, and pieces then disappear after the next restart. Keep a copy of the save that works. On one PS5 this order worked: empty the hat and glasses collection in the game, save, add the look and the clothes here, then leave hats and glasses alone. Emptying the collection also takes out looks and clothes that are already on, so do it first.'};
   // which parts a pick changes (face, hair, body, and her clothes where a confirmed look is offered), in Character looks
   // and NPC swap: the boxes onCharLooksPart reads (data-cl-part)
   function clPartsHtml(who, list, pick, on, c) {
@@ -12255,7 +12255,7 @@
     return `<div class="ah-res" role="status">${head}${say}${add}</div>`;
   }
   // 1.70.0 (120_anxiety: new clothes didn't show with several special outfits saved; measured: dev notes, batch 773)
-  const NS_ROOM = 'The game keeps only so much drawing data for each character. About four saved outfits with special pieces fit, fewer while another character’s look is on. If new clothes don’t show, take a special outfit out or put the own look back, then try again.';
+  const NS_ROOM = 'The game keeps only so much drawing data for each character. About four saved outfits with special pieces fit, fewer while another character’s look is on. If new clothes don’t show, take a special outfit out or put the own look back, then try again. If the default clothes show the first time, load the save once more before you change anything.';
   function nsHashHtml(s, who, c, pick, on) {
     const A = S.wd.ah ||= {}, part = ahParts(who).includes(A.part) ? A.part : 'head';
     const list = pick?.custom || [], saved = clEdit(s.applied?.charLooks)[who]?.custom || [];
