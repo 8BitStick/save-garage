@@ -11132,5 +11132,6 @@
 "GarlicSaves makes those keys, and this happens when its key service is slow or busy.": "このキーはGarlicSavesが作るもので、キーサービスが遅いときや混雑しているときに起こります。",
 "Nothing has to be edited again.": "もう一度編集する必要はありません。",
 "If it keeps happening, try again later in the day.": "何度も続く場合は、時間をおいてからもう一度試してください。",
-"GarlicSaves limits how much one sign-in can ask for, and yours reached that limit. The limit lifts by itself, but on a very busy day it can come back for hours. Your saves are safe on this computer.": "GarlicSavesでは、一つのサインインで送れるリクエストの数に上限があり、あなたのサインインはその上限に達しました。この制限は自然に解除されますが、とても混んでいる日には何時間も繰り返しかかることがあります。セーブデータはこのコンピューターに安全に残っています。"
+"GarlicSaves limits how much one sign-in can ask for, and yours reached that limit. The limit lifts by itself, but on a very busy day it can come back for hours. Your saves are safe on this computer.": "GarlicSavesでは、一つのサインインで送れるリクエストの数に上限があり、あなたのサインインはその上限に達しました。この制限は自然に解除されますが、とても混んでいる日には何時間も繰り返しかかることがあります。セーブデータはこのコンピューターに安全に残っています。",
+"A bike has no windows, so that part does nothing here, and nothing protects the rider. The run-flat tyres and the body armour are the same parts the game fits on cars. No player has told us yet how they work on a bike.": "バイクには窓がないため、その部品はここでは効果がなく、乗っている人を守るものもありません。ランフラットタイヤとボディアーマーは、ゲームが車に取り付けるものと同じ部品です。バイクでどう働くかは、まだどのプレイヤーからも報告がありません。"
 }

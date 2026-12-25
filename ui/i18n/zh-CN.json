@@ -11135,5 +11135,6 @@
 "GarlicSaves makes those keys, and this happens when its key service is slow or busy.": "这些密钥由 GarlicSaves 生成，当它的密钥服务缓慢或繁忙时就会这样。",
 "Nothing has to be edited again.": "无需重新编辑任何内容。",
 "If it keeps happening, try again later in the day.": "如果一直这样，请当天晚些时候再试。",
-"GarlicSaves limits how much one sign-in can ask for, and yours reached that limit. The limit lifts by itself, but on a very busy day it can come back for hours. Your saves are safe on this computer.": "GarlicSaves 会限制一次登录能发出的请求数量，你的登录已达到上限。限制会自行解除，但在非常繁忙的日子里，它可能在几个小时内反复出现。你的存档安全地保存在这台电脑上。"
+"GarlicSaves limits how much one sign-in can ask for, and yours reached that limit. The limit lifts by itself, but on a very busy day it can come back for hours. Your saves are safe on this computer.": "GarlicSaves 会限制一次登录能发出的请求数量，你的登录已达到上限。限制会自行解除，但在非常繁忙的日子里，它可能在几个小时内反复出现。你的存档安全地保存在这台电脑上。",
+"A bike has no windows, so that part does nothing here, and nothing protects the rider. The run-flat tyres and the body armour are the same parts the game fits on cars. No player has told us yet how they work on a bike.": "摩托车没有车窗，所以那个部件在这里没有作用，也没有任何东西保护骑手。防爆轮胎和车身装甲与游戏装在汽车上的部件相同。目前还没有玩家告诉我们它们在摩托车上的效果。"
 }
