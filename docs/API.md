@@ -1153,7 +1153,7 @@ and `errors` says why:
 - `builder` (the Map builder tab, experimental, engine/placed.py): `items` (what this app placed: `k` a key of the
   catalogue, `p` `[x, y, z]`, `r` `[tilt, lean, heading]` in degrees, turned round y, then x, then z, `f` fixed in
   place, `g` the piece it belongs to, 0 for none), `others` (rows placed by the game or another tool), `catalogue`
-  (`groups`, `objects` with their measured `box`, `kinds`, `vehicles`), `maxItems`, `maxVehicles`, `bounds`, `lift` and
+  (`groups`, `kinds`, `objects` and `vehicles` with their measured `box`, `[x0, y0, z0, x1, y1, z1]` in metres), `maxItems`, `maxVehicles`, `bounds`, `lift` and
   `problem`. The edit is `{"world": {"builder": …}}` with any of `items` (the whole list, in place of what this app
   placed before), `start` (`[x, y, z]`, the surface the player is loaded in on, 1.5 m added; it wins over `teleport`) and
   `removeOthers` (`true`). Refusals: `builder_too_many`, `out_of_range`, `bad_request`, `layout_changed`.

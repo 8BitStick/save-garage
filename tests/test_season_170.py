@@ -88,7 +88,7 @@ class Page(unittest.TestCase):
                   "{tab: 'world', find: 'Season and colours'}"):
             self.assertIn(s, js)
         app = (ROOT / 'engine' / 'app.py').read_text(encoding='utf-8')
-        self.assertIn("'news', 'season')", app)
+        self.assertIn("'news', 'season'", app)
         self.assertIn("('season', season)", app)
         en = ['Season and colours', 'Season in this save:', 'Season picked:', 'Season to use', 'Use this season', 'not known']
         en += [''.join('{0}' if c.isdigit() else c for c in v) for v in SE.LABELS.values()]

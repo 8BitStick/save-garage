@@ -96,7 +96,7 @@ def catalogue():
             'objects': [{'k': o[0], 'group': o[1], 'name': o[3], 'shape': o[4], 'colour': o[5], 'box': list(o[6]), 'far': o[7]}
                         for o in D.OBJECTS],
             'kinds': [list(k) for k in D.VEHICLE_KINDS],
-            'vehicles': [{'k': k, 'kind': v[0], 'name': v[1], 'make': v[2]} for k, v in VEHICLES.items()]}
+            'vehicles': [{'k': k, 'kind': v[0], 'name': v[1], 'make': v[2], 'box': list(v[5])} for k, v in VEHICLES.items()]}
 
 
 def read(b):

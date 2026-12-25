@@ -86,6 +86,31 @@ class Wiring(unittest.TestCase):
         self.assertIn("['builder', 'Map builder', 'cube']", APP)
         self.assertIn("'cube', 'builder', '', ['builder']]", APP)
         self.assertIn('redesign/builder.css', (UI / 'index.html').read_text(encoding='utf-8'))
+        self.assertIn('data-act="mb-open"', APP)
+        self.assertIn("if (a === 'mb-open') { mbOpen(); return; }", APP)
+
+    def test_pictures(self):
+        """Every object has its picture, and there is none for an object that is gone."""
+        have = {p.stem for p in (UI / 'art' / 'props').glob('*.webp')}
+        self.assertEqual(have, set(placed.OBJECTS))
+
+    def test_the_teleport_map_is_untouched(self):
+        """What the builder needs of the shared map (ui/map3d/scene.js) is off unless asked for."""
+        js = (UI / 'map3d' / 'scene.js').read_text(encoding='utf-8')
+        for s in ('const VEX = opts.vex || RELIEF', 'opts.grain || 0', 'opts.grain ? grainTexture() : null', 'if (opts.walls && mat.map)', 'opts.beforeRender?.()'):
+            self.assertIn(s, js)
+        for other in ('teleport-map.js',):
+            t = (UI / other).read_text(encoding='utf-8')
+            for name in ('trueGround', 'freeCamera', 'walls:', 'grain:'):
+                self.assertNotIn(name, t)
+
+    def test_buttons_have_actions(self):
+        """Each data-mb of the studio is one of its actions (a checkbox is read in the change listener)."""
+        js = (UI / 'builder.js').read_text(encoding='utf-8')
+        acts = js[js.index('  const acts = {'):js.index('  function side(k)')]
+        used = set(re.findall(r'data-mb="([a-z]+)"', js)) | set(re.findall(r"btn\('([a-z]+)'", js)) | set(re.findall(r"cam\('([a-z]+)'", js))
+        for a in used - {'others'}:
+            self.assertRegex(acts, r'\b%s\(' % a)
 
     def test_shapes_known(self):
         """Every way an object is drawn that the engine names is drawn by the 3D view (a plain box needs no case)."""

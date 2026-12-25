@@ -2857,7 +2857,6 @@
     if (newView && motionOK()) { main.classList.remove('is-entering'); void main.offsetWidth; main.classList.add('is-entering'); }   // a new screen rises in
     if (view === 'edit' && S.tab === 'teleport' && main.querySelector('[data-tpm-host]')) tpMount();   // the 3D map, moved into this drawing
     if (S.mb) mbKeep(view);                      // the Map builder: put away while another tab is open
-    if (view === 'edit' && S.tab === 'builder' && main.querySelector('[data-mb-host]')) mbMount();
     w3dMount();                                  // the Wardrobe's 3D outfit view, moved into this drawing (or let go)
     gn3dMount();                                 // Weapon parts' gun in 3D, the same way
     b3dMount();                                  // Body sliders' approximate 3D preview (GitHub #465), the same way
@@ -6726,6 +6725,10 @@
       if (!m3dRefused(S.models3d) || Date.now() - (S.models3d.error.at || 0) < M3D_REASK) { m3dRenew(); return; }
       force = true;
     }
+    return (M3D_NOW = m3dLoadNow(force, again));
+  }
+  let M3D_NOW = null;                                   // the load under way, or the last one: done once the list is in or has failed
+  async function m3dLoadNow(force, again) {
     // 1.57.0: Try again after savegarage.dev refused the files asks the engine for a new grant (engine/assetgrant.py)
     const renew = force && [401, 403].includes(S.models3d?.error?.status) ? '?renew=1' : '';
     S.models3d = {loading: true};
@@ -29577,17 +29580,23 @@
     tpRedraw(s.file, false);
   }
 
-  // ---- Map builder (placed.py, 1.70.0, experimental): objects and vehicles placed in the world, on a page of its own
-  // (ui/builder.js, with the 3D view in ui/builder3d.js). It is made once for a save as read and moved into each new
-  // drawing of the tab; the draft (draft.world.builder: {items, start, removeOthers}) travels with the World edits.
+  // ---- Map builder (placed.py, 1.70.0, experimental): objects and vehicles placed in the world. The tab shows a card
+  // that opens the builder, a studio over the window as the Car Editor Studio is (ui/builder.js, its 3D view on the
+  // Teleport tab's map in ui/builder3d.js, its models in ui/builder-models.js). It is made once for a save as read; the
+  // draft (draft.world.builder: {items, start, removeOthers}) travels with the World edits.
   function panelBuilder(s) {
     const B = S.world[s.file]?.builder;
     const head = `<header class="mx-head"><p class="mx-eyebrow">Edit${riskTag('experimental')}</p><h2 class="mx-title">Map builder</h2>
       <p class="mx-lead">Build ramps, loops and decks, park cars on them, and start the game there if you like.</p></header>`;
     if (!B || B.problem) return `<div class="mb-page mx-page">${head}<div class="callout">This save has no list of placed objects, so nothing can be built in it. Save once in the game with the newest version and download it again.</div></div>`;
+    const d = draftOf(s.file).world.builder, items = d?.items || B.items, n = items.length, v = items.filter(x => x.k.startsWith('v:')).length;
     return `<div class="mb-page mx-page">${head}
       ${st3Trap(`<span>This is new and hasn’t been tested on a console yet.</span> <span>Keep a backup, and start with a small build.</span>`)}
-      <div data-mb-host>${S.mb?.read === B ? '' : S.mbFailed ? '<div class="callout danger">The builder couldn’t be loaded. Open the tab again to retry.</div>' : loading('Loading the builder…')}</div></div>`;
+      <section class="mb-open" aria-labelledby="mb-open-h"><div><h3 id="mb-open-h">${n ? 'Your build' : 'Build something'}</h3>
+        <p>${n ? `<span class="mb-now">${n} placed</span> · <span class="mb-now">${v} vehicles</span>${d?.start ? ' · <span>You start on it</span>' : ''}` : 'Build on the real map with the game’s own objects and vehicles, in a studio of its own.'}</p>
+        ${S.mbFailed ? '<p class="callout danger">The builder couldn’t be loaded. Try again.</p>' : ''}
+        <button type="button" class="btn primary" data-act="mb-open">${ic('cube')}<span>Open the Map builder</span></button></div>
+        <div class="mb-scene" aria-hidden="true">${['dock_crane', 'race_arch', 'boat_ramp_long', 'container_long'].map(k => `<img src="art/props/${k}.webp" alt="" width="240" height="160" decoding="async">`).join('')}</div></section></div>`;
   }
   function mbNoStart(file) {                               // a place picked on Teleport takes over from a start on the build
     const d = draftOf(file).world;
@@ -29596,20 +29605,36 @@
     if (!Object.keys(d.builder).length) delete d.builder;
     if (S.mb?.file === file) { S.mb.b.state.start = null; S.mb.b.state.sel.delete('start'); S.mb.staged = !!d.builder; S.mb.b.redraw(); }
   }
-  function mbKeep(view) {                                  // full screen never stays on over another page
-    if ((view !== 'edit' || S.tab !== 'builder') && S.mb.b.el.classList.contains('is-big')) S.mb.b.acts.big();
+  function mbKeep(view) {                                  // the studio never stays open over another page
+    if ((view !== 'edit' || S.tab !== 'builder') && S.mb.b.isOpen) S.mb.b.close(true);
   }
-  async function mbMount() {
+  // what the builder's models come from: the assets address (Settings, or savegarage.dev's), the map's pictures, and
+  // once the list is in the Garage's cars in the configuration their picture shows. null without an address: plain
+  // shapes on the bundled map
+  async function mbAssets() {
+    m3dLoad().catch(() => {});
+    while (S.models3d?.loading) await new Promise(r => setTimeout(r, 60));
+    const M = S.models3d, base = M?.assets?.base;
+    if (!base) return null;
+    const cars = M3D_NOW.catch(() => {}).then(() => {
+      const L = S.models3d?.manifest;
+      return {garage: L?.garage || {}, configs: Object.fromEntries(Object.entries(L?.carpics?.models || {}).filter(([k, v]) => v.startsWith(k + '/')).map(([k, v]) => [k, v.slice(9)]))};
+    });
+    return {base, cars, mapArt: M.mapArt || null};
+  }
+  async function mbOpen() {
     const file = S.slot, s = slotOf(file), read = S.world[file]?.builder;
-    if (!s || !read || read.problem) return;
+    if (!s || !read || read.problem || S.mbMaking) return;
     if (S.mb && S.mb.read !== read) { S.mb.b.dispose(); S.mb = null; }    // another save, or the same one read again
     if (!S.mb) {
-      if (S.mbMaking) return;
       S.mbMaking = true;
       try {
+        await Promise.race([m3dLoad().catch(() => {}), new Promise(r => setTimeout(r, 1500))]);      // the cars' pictures
         const {createBuilder} = await import('./builder.js');
-        const w = draftOf(file).world;
+        const w = draftOf(file).world, names = new Map(read.catalogue.vehicles.map(x => [x.k.slice(2), x.name]));
         S.mb = {file, read, b: createBuilder({read, draft: w.builder || null, position: S.world[file]?.teleport?.position || null, esc, ic, nf: nf2, keepFrame: !!S.keepFrames,
+          title: s.name || s.file, tag: riskTag('experimental'), assets: mbAssets, carPic: h => gaPicImg({model: h, name: names.get(h)}),
+          onClose() { S.mainKey = ''; renderMain(); $('[data-act="mb-open"]')?.focus({preventScroll: true}); if (dirty(s)) toast(`${T('Changes not saved yet')}. ${T('Save edits, at the bottom of the page, writes them.')}`, 'info', {act: 'save', label: T('Save')}); },
           onChange(edit) {
             const d = draftOf(file).world;
             if (edit) d.builder = edit; else delete d.builder;
@@ -29624,11 +29649,8 @@
       if (S.tab !== 'builder' || S.slot !== file) return;
       if (S.mbFailed) { S.mainKey = ''; renderMain(); return; }
     }
-    const host = $('[data-mb-host]');
-    if (!host) return;
     if (!draftOf(file).world.builder && S.mb.staged) S.mb.b.reset();      // the edits were discarded
-    if (S.mb.b.el.parentNode !== host) host.replaceChildren(S.mb.b.el);
-    S.mb.b.resize();
+    S.mb.b.open();
   }
 
   // ---- Teleport: places on the map (1.53.0; drawn by ui/map3d/ since 1.57.0). GTAVIMap's places (map data: GTAVIMap
@@ -35122,6 +35144,7 @@
     if (a === 'sd-home') { S.sd[S.slot].cur = null; S.sd[S.slot].node = null; S.mainKey = ''; renderMain(); return; }
     if (a === 'sd-open') { sdOpen(S.slot, b.dataset.section, JSON.parse(b.dataset.path), b.dataset.label, false); return; }
     if (a === 'sd-more') { const c = S.sd[S.slot].cur; sdOpen(S.slot, c.section, c.path, null, true); return; }
+    if (a === 'mb-open') { mbOpen(); return; }
     if (a === 'tp-fill') {                          // Teleport: the custom fields start from the marker or the save's position
       const s = slotOf(S.slot), P = s && S.world[s.file]?.teleport, st = s && tpx(s.file);
       if (!P || P.problem) return;

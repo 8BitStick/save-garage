@@ -110,7 +110,11 @@ class Builder(unittest.TestCase):
         for k, group, model, name, shape, colour, box, far in placeddata.OBJECTS:
             self.assertIn(group, groups)
             self.assertTrue(all(a < z for a, z in zip(box[:3], box[3:])), k)
-        self.assertTrue({v[0] for v in placeddata.VEHICLES} <= kinds)
+        self.assertEqual({v[0] for v in placeddata.VEHICLES}, kinds)
+        for v in placeddata.VEHICLES:                                              # measured: from a drone to an airliner
+            box = v[5]
+            self.assertTrue(all(0.1 < z - a < 75 for a, z in zip(box[:3], box[3:])), v[1])
+            self.assertTrue(all(a < 0 < z for a, z in zip(box[:3], box[3:])), v[1])
         json.dumps(placed.catalogue())
 
 

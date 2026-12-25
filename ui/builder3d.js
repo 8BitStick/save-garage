@@ -1,22 +1,29 @@
 // Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
-// The Map builder's 3D view (an ES module, loaded by builder.js with three.js): the ground round the building site,
-// drawn from the app's own map data (teleport-map.js, teleport-gamemap.js), and the placed objects as plain shapes at
-// their measured sizes. No model of the game is shown or needed. Everything is in the game's own metres, z up, and a
-// rotation is turned round y, then x, then z, as the game does it (three's 'ZXY').
+// The Map builder's 3D view (an ES module, loaded by builder.js with three.js): the Teleport tab's map (ui/map3d/: the
+// satellite picture, the terrain, the buildings) as the ground, at its real heights, and on it the placed objects and
+// vehicles as they look in the game (builder-models.js). A plain shape of the measured size stands in until a model is
+// here, and stays when it can't be had. Everything here is in the game's own metres, z up, and a rotation is turned
+// round y, then x, then z, as the game does it (three's 'ZXY'); the map's scene is y up round its own middle, and the
+// group `world` turns the one into the other.
 //
-// createView(host, o) with o.D (loadData), o.G (loadGameMap) and o.on {pick(id or null, add), drag(kind, value, phase),
-// moved()}. It returns {set(list, selected, start), look(x, y, z, distance), where(), top(), zoom(f), pan(dx, dy),
-// heading(), resize(), dispose()}. drag's kind is 'xy' ([dx, dy] metres), 'z' (metres) or 'turn' (degrees), always from where the drag
-// began; phase is 'start', 'move' or 'end'.
+// createView(host, o) with o.D (loadData), o.assets (a promise of {base, cars, mapArt} or null, see builder-models.js), o.look ('sat' or
+// 'map') and o.on {pick(id or null, add), drag(kind, value, phase), moved(), ground(x, y), lost(),
+// loading(n)}. It returns {set(list, selected), look(x, y, z, distance), where(), top(), zoom(f), pan(dx, dy),
+// setLook(style), at(clientX, clientY), heading(), resize(), dispose()}. drag's kind is 'xy' ([dx, dy] metres), 'z'
+// (metres) or 'turn' (degrees), always from where the drag began; phase is 'start', 'move' or 'end'.
 
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {groundAt, terrainZ} from './teleport-map.js';
-import {drawRegion, PAL_DARK, GM_KIND} from './teleport-gamemap.js';
+import {createScene} from './map3d/scene.js';
+import {loadBase, loadGameMap, loadMinimap, createTiles, readArt, checkGlb} from './map3d/data.js';
+import {createModels} from './builder-models.js';
 
-const PATCH = 640, CELL = 8, TEX = 2048, FAR = 9000;
-const BLOCK_H = [7, 15, 27, 44, 70, 105];                // metres each building layer stands, as teleport-gamemap.js
-const SKY = 0x131a2b, ACCENT = 0xfd5d62, TURN = 0x46ded6, START = 0xfbd26b;
+const PATCH = 512, CELL = 4;                             // the ground round the camera's target: its side and its grid
+const FARTHEST = 26000, WHOLE = 2600;                    // how far out the camera goes; from here on it is the whole map
+const ACCENT = 0xfd5d62, TURN = 0x46ded6, START = 0xfbd26b;
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // the ground's height at x, y: where people can walk, else the terrain, else the sea
 export function floorAt(D, x, y) {
@@ -121,9 +128,9 @@ function objectShape(o) {
 
 // a vehicle, by its kind: a plain model of about the right size, its front to the north
 export const VEHICLE_BOX = {car: [-0.98, -2.35, -0.55, 0.98, 2.35, 0.85], truck: [-1.3, -4.2, -0.9, 1.3, 4.2, 2.3], bike: [-0.38, -1.1, -0.5, 0.38, 1.1, 0.7],
-  boat: [-1.5, -4.2, -0.8, 1.5, 4.2, 1.2], heli: [-1.3, -5.6, -1.1, 1.3, 3.6, 2.1], plane: [-6.5, -5, -1.2, 6.5, 5, 2], trailer: [-1.2, -4, -0.9, 1.2, 4, 2.4]};
-function vehicleShape(kind) {
-  const g = new THREE.Group(), [x0, y0, z0, x1, y1, z1] = VEHICLE_BOX[kind] || VEHICLE_BOX.car;
+  boat: [-1.5, -4.2, -0.8, 1.5, 4.2, 1.2], heli: [-1.3, -5.6, -1.1, 1.3, 3.6, 2.1], plane: [-6.5, -5, -1.2, 6.5, 5, 2], quad: [-0.6, -1, -0.6, 0.6, 1.1, 0.7]};
+function vehicleShape(kind, b) {
+  const g = new THREE.Group(), [x0, y0, z0, x1, y1, z1] = b || VEHICLE_BOX[kind] || VEHICLE_BOX.car;
   const w = x1 - x0, l = y1 - y0, h = z1 - z0, paint = lambert(0xe9e4da), glass = lambert(0x26303f), dark = lambert(0x1a1d23), nose = lambert(0xfbd26b);
   const wheel = (x, y, r, t = 0.22) => { const c = new THREE.CylinderGeometry(r, r, t, 16); c.rotateZ(Math.PI / 2); const m = new THREE.Mesh(c, dark); m.position.set(x, y, z0 + r); g.add(m); };
   if (kind === 'heli') {
@@ -160,134 +167,116 @@ function vehicleShape(kind) {
   return g;
 }
 
-export const boxOf = (thing) => thing.box || VEHICLE_BOX[thing.kind] || VEHICLE_BOX.car;
+const boxOf = thing => thing.box || VEHICLE_BOX[thing.kind] || VEHICLE_BOX.car;
 
 // ------------------------------------------------------------------------------------------------------------ the view
 export async function createView(host, o) {
-  const {D, G} = o;
-  const renderer = new THREE.WebGLRenderer({antialias: true, powerPreference: 'low-power', preserveDrawingBuffer: !!o.keepFrame});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const {D} = o, A = await o.assets, B = await loadBase('map/', {ground: D.ground, places: {}});
+  let frameHook = () => {};
+  const map = await createScene(host, B, {vex: 1, trueGround: true, freeCamera: true, grain: 0.55, walls: true, nearArt: true, keepFrame: !!o.keepFrame, look: {style: o.look || 'sat'},
+    tiles: createTiles(B, {remote: A?.base ? A.base + 'map/m3d/' : null, ground: true, loadGround: async () => D.ground, log: m => console.info(m)}),
+    loadGameMap: () => loadGameMap(B), loadMinimap: () => loadMinimap(B), checkGlb, log: m => console.info(m), beforeRender: () => frameHook(), onLost: () => o.on.lost?.()});
+  const {scene, camera, renderer, origin: [ox, oy]} = map.three, canvas = map.canvas;
+  let gone = false;
+  if (A?.base) readArt(A.mapArt || A.base + 'map/', B.grid, m => console.info(m)).then(a => { if (a && !gone) map.setArt(a); }).catch(e => console.warn('Map builder: the map pictures', e));
+  canvas.classList.add('mb-canvas');
+  canvas.tabIndex = 0;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  const canvas = renderer.domElement;
-  canvas.className = 'mb-canvas';
-  host.append(canvas);
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color(SKY);
-  scene.fog = new THREE.Fog(SKY, 900, 4200);
-  const camera = new THREE.PerspectiveCamera(48, 1, 0.3, 6000);
-  camera.up.set(0, 0, 1);
-  scene.add(new THREE.HemisphereLight(0xe6edff, 0x4d566a, 3.1));
-  const sun = new THREE.DirectionalLight(0xfff1dc, 2.6);
+
+  const world = new THREE.Group();                        // game metres, z up
+  world.rotation.x = -Math.PI / 2; world.position.set(-ox, 0, oy);
+  scene.add(world); world.updateMatrixWorld(true);
+  const toScene = (x, y, z) => new THREE.Vector3(x - ox, z, oy - y), toGame = v => new THREE.Vector3(v.x + ox, oy - v.z, v.y);
+
+  // what the metal and the paint reflect, and a sun that throws shadows (the map's own light has none)
+  const pmrem = new THREE.PMREMGenerator(renderer), room = new RoomEnvironment(), env = pmrem.fromScene(room, 0.04).texture;
+  room.traverse(x => { x.geometry?.dispose(); x.material?.dispose?.(); }); pmrem.dispose();
+  scene.environment = env; scene.environmentIntensity = 0.45;
+  const sun = new THREE.DirectionalLight(0xfff1dc, 1.5);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, {left: -140, right: 140, top: 140, bottom: -140, near: 1, far: 900});
-  sun.shadow.normalBias = 0.12;
+  sun.shadow.normalBias = 0.06; sun.shadow.bias = -0.0004;
   scene.add(sun, sun.target);
 
   const controls = new OrbitControls(camera, canvas);
   controls.screenSpacePanning = false;
   controls.zoomToCursor = true;
-  controls.minDistance = 4; controls.maxDistance = 1500;
+  controls.minDistance = 3; controls.maxDistance = FARTHEST;
   controls.maxPolarAngle = Math.PI * 0.62;               // from a little below, to look at a deck's underside
   controls.mouseButtons = {LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN};
   controls.touches = {ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN};
+  controls.listenToKeyEvents = () => {};
+  const request = () => map.request(), target = () => toGame(controls.target), distance = () => camera.position.distanceTo(controls.target);
 
-  let frame = 0, gone = false, w = 1, h = 1;
-  const request = () => { if (!frame && !gone) frame = requestAnimationFrame(draw); };
-  const things = new Map();                              // id -> {root, key, item}
+  const things = new Map();                              // id -> {root, body, edge, key, box}
   const pieces = new THREE.Group(), gizmo = new THREE.Group(), marks = new THREE.Group();
-  scene.add(pieces, gizmo, marks);
+  world.add(pieces, gizmo, marks);
 
-  // ---- the ground: a sharp square round the camera's target, and a wide coarse one under it
-  let patch = null, wide = null;
-  const maxTex = Math.min(renderer.capabilities.maxTextureSize, TEX);
-  function drop(m) { if (!m) return; scene.remove(m); m.traverse(x => { x.geometry?.dispose?.(); x.material?.map?.dispose?.(); x.material?.dispose?.(); }); }
-  function groundMesh(cx, cy, size, tex, step, flat) {
-    const c = document.createElement('canvas');
-    c.width = c.height = tex;
-    drawRegion(c.getContext('2d'), G, cx - size / 2, cy + size / 2, size / tex, tex, tex, 1, {pal: PAL_DARK, blocks: false});
-    const t = new THREE.CanvasTexture(c);
-    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-    const n = flat === undefined ? Math.round(size / step) : 1, g = new THREE.PlaneGeometry(size, size, n, n);
-    if (flat === undefined) {
-      const p = g.attributes.position;
-      for (let i = 0; i < p.count; i++) p.setZ(i, floorAt(D, cx + p.getX(i), cy + p.getY(i)));
-      g.computeVertexNormals();
-    }
-    const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({map: t}));
-    m.position.set(cx, cy, flat ?? 0);
-    m.receiveShadow = true;
-    return m;
-  }
-  function blocks(cx, cy) {                               // the buildings round here, as grey blocks
-    const q = PATCH / 2, P = [], I = [];
-    let v = 0;
-    for (const L of G.layers) {
-      if (L.kind < GM_KIND.building) continue;
-      const top = BLOCK_H[L.kind - GM_KIND.building] || 7;
-      for (const c of L.chunks) {
-        if (c.box[0] > cx + q || c.box[2] < cx - q || c.box[1] > cy + q || c.box[3] < cy - q) continue;
-        for (const rings of c.shapes) {
-          const a = rings[0];
-          let mx = 0, my = 0;
-          for (let j = 0; j < a.length; j += 2) { mx += a[j]; my += a[j + 1]; }
-          mx /= a.length / 2; my /= a.length / 2;
-          if (Math.abs(mx - cx) > q || Math.abs(my - cy) > q) continue;
-          const z = floorAt(D, mx, my), rs = rings.map(r => { const out = []; for (let j = 0; j < r.length; j += 2) out.push(new THREE.Vector2(r[j], r[j + 1])); return out; });
-          const tris = THREE.ShapeUtils.triangulateShape(rs[0], rs.slice(1)), all = rs.flat(), b0 = v;
-          for (const p of all) { P.push(p.x - cx, p.y - cy, z + top); v++; }
-          for (const [i, j, k] of tris) I.push(b0 + i, b0 + j, b0 + k);
-          for (const r of rs) for (let j = 0; j < r.length; j++) {
-            const p = r[j], s = r[(j + 1) % r.length];
-            P.push(p.x - cx, p.y - cy, z - 2, s.x - cx, s.y - cy, z - 2, s.x - cx, s.y - cy, z + top, p.x - cx, p.y - cy, z + top);
-            I.push(v, v + 1, v + 2, v, v + 2, v + 3); v += 4;
-          }
-        }
-      }
-    }
-    if (!I.length) return null;
-    let g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
-    g.setIndex(I);
-    g = g.toNonIndexed(); g.computeVertexNormals();
-    const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({color: 0x46516a, side: THREE.DoubleSide, transparent: true, opacity: 0.86}));
-    m.position.set(cx, cy, 0);
-    return m;
-  }
+  // ---- the ground round the target: the map's own picture on the very heights things are put down on, with their
+  // shadows. The map leaves its own, coarser ground out there
+  let patch = null;
+  const PATCH_VERT = `varying vec2 vWorld; varying vec3 vNormal; varying float vDist; varying float vWet; uniform vec2 origin;
+    void main() { vWet = 0.0; vec4 wp = modelMatrix * vec4(position, 1.0); vWorld = vec2(wp.x + origin.x, -wp.z + origin.y); vNormal = normal;
+      vec4 mv = viewMatrix * wp; vDist = -mv.z; gl_Position = projectionMatrix * mv; }`;
+  const patchMat = map.three.groundMaterial(PATCH_VERT), shadeMat = new THREE.ShadowMaterial({opacity: 0.42, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2});
+  function dropPatch() { if (!patch) return; scene.remove(patch); patch.children[0].geometry.dispose(); patch = null; map.three.cutGround(null); }
   function ground() {
-    const t = controls.target, sx = Math.round(t.x / 64) * 64, sy = Math.round(t.y / 64) * 64;
-    if (!patch || Math.hypot(patch.position.x - t.x, patch.position.y - t.y) > 130) {
-      drop(patch); drop(patch?.blocks);
-      patch = groundMesh(sx, sy, PATCH, maxTex, CELL);
-      scene.add(patch);
-      patch.blocks = blocks(sx, sy);
-      if (patch.blocks) scene.add(patch.blocks);
+    const t = target();
+    if (distance() > WHOLE) { dropPatch(); return; }
+    if (patch && Math.hypot(patch.userData.x - t.x, patch.userData.y - t.y) < 60) return;
+    const cx = Math.round(t.x / 32) * 32, cy = Math.round(t.y / 32) * 32, n = PATCH / CELL, N = n + 1, H = new Float32Array(N * N);
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) H[j * N + i] = floorAt(D, cx - PATCH / 2 + i * CELL, cy + PATCH / 2 - j * CELL);
+    const pos = new Float32Array((N * N + 4 * N) * 3), idx = [];
+    let v = 0;
+    const put = (i, j, z) => { pos[v * 3] = -PATCH / 2 + i * CELL; pos[v * 3 + 1] = z; pos[v * 3 + 2] = -PATCH / 2 + j * CELL; return v++; };
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) put(i, j, H[j * N + i]);
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const a = j * N + i; idx.push(a, a + N, a + 1, a + 1, a + N, a + N + 1); }
+    for (const [at, skirt] of [[k => [k, 0], 1], [k => [k, n], 0], [k => [0, k], 0], [k => [n, k], 1]]) {     // its edges, down past the ground beside it
+      const b0 = v;
+      for (let k = 0; k < N; k++) { const [i, j] = at(k); put(i, j, H[j * N + i] - 14); }
+      for (let k = 0; k < n; k++) { const [i, j] = at(k), [i2, j2] = at(k + 1), a = j * N + i, b = j2 * N + i2; if (skirt) idx.push(a, b, b0 + k, b, b0 + k + 1, b0 + k); else idx.push(a, b0 + k, b, b, b0 + k, b0 + k + 1); }
     }
-    if (!wide || Math.hypot(wide.position.x - t.x, wide.position.y - t.y) > 1500) {
-      drop(wide);
-      wide = groundMesh(sx, sy, FAR, 1024, 0, -2);
-      scene.add(wide);
-    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+    dropPatch();
+    patch = new THREE.Group();
+    const m = new THREE.Mesh(g, patchMat), sh = new THREE.Mesh(g, shadeMat);
+    m.renderOrder = 1; sh.renderOrder = 5; sh.receiveShadow = true;
+    patch.add(m, sh); patch.position.set(cx - ox, 0, oy - cy); patch.userData = {x: cx, y: cy};
+    scene.add(patch);
+    map.three.cutGround([cx - PATCH / 2, cy - PATCH / 2, cx + PATCH / 2, cy + PATCH / 2]);
   }
 
   // ---- the placed things
-  const colourOf = (root, on) => root.traverse(m => {
-    for (const x of Array.isArray(m.material) ? m.material : m.material ? [m.material] : []) x.emissive?.set(on ? 0x5a1c22 : 0);
-  });
+  const models = createModels({assets: o.assets, maxAnisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy())});
+  let loading = 0;
+  const EDGE = new THREE.EdgesGeometry(unit);
+  function sizeEdge(t) {
+    const [x0, y0, z0, x1, y1, z1] = t.box;
+    t.edge.scale.set(x1 - x0 + 0.06, y1 - y0 + 0.06, z1 - z0 + 0.06);
+    t.edge.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+  }
   function make(it) {
-    const root = new THREE.Group(), body = it.start ? personShape() : it.thing.box ? objectShape(it.thing) : vehicleShape(it.thing.kind);
-    body.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; m.userData.id = it.id; } });
-    root.add(body);
-    const [x0, y0, z0, x1, y1, z1] = it.start ? [-0.4, -0.4, 0, 0.4, 0.4, 1.9] : boxOf(it.thing);
-    const e = new THREE.LineSegments(new THREE.EdgesGeometry(unit), new THREE.LineBasicMaterial({color: ACCENT, depthTest: false}));
-    e.scale.set(x1 - x0 + 0.06, y1 - y0 + 0.06, z1 - z0 + 0.06);
-    e.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
-    e.renderOrder = 5; e.visible = false;
-    root.add(e);
+    const root = new THREE.Group(), body = it.start ? personShape() : it.thing.shape ? objectShape(it.thing) : vehicleShape(it.thing.kind, it.thing.box);
+    body.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    const t = {root, body, key: it.key, id: it.id, own: true, box: it.start ? [-0.4, -0.4, 0, 0.4, 0.4, 1.9] : boxOf(it.thing),
+      edge: new THREE.LineSegments(EDGE, new THREE.LineBasicMaterial({color: ACCENT, depthTest: false}))};
+    t.edge.renderOrder = 25; t.edge.visible = false;
+    sizeEdge(t);
     root.rotation.order = 'ZXY';
+    root.add(body, t.edge);
     pieces.add(root);
-    return {root, body, edge: e, key: it.key};
+    if (!it.start) {
+      loading++; o.on.loading?.(loading);
+      models.get(it.key).then(m => {
+        if (!m || gone || things.get(it.id) !== t) return;
+        disposeShape(t.body); root.remove(t.body);
+        t.body = m; t.own = false; root.add(m);
+        request();
+      }).finally(() => { loading--; if (!gone) o.on.loading?.(loading); });
+    }
+    return t;
   }
   function personShape() {
     const g = new THREE.Group(), m = new THREE.MeshLambertMaterial({color: START, emissive: 0x3a2c08});
@@ -298,7 +287,8 @@ export async function createView(host, o) {
     r.position.z = 0.04; g.add(r);
     return g;
   }
-  function erase(t) { pieces.remove(t.root); t.root.traverse(x => { if (x.geometry && x.geometry !== unit) x.geometry.dispose(); for (const m of Array.isArray(x.material) ? x.material : x.material ? [x.material] : []) { if (m.map) m.map.dispose(); m.dispose(); } }); }
+  function disposeShape(b) { b.traverse(x => { if (x.geometry && x.geometry !== unit) x.geometry.dispose(); for (const m of [].concat(x.material || [])) { if (m.map && m.map !== ribs) m.map.dispose(); m.dispose(); } }); }
+  function erase(t) { pieces.remove(t.root); if (t.own) disposeShape(t.body); t.edge.material.dispose(); }
   let selected = new Set();
   const rad = Math.PI / 180;
   function set(list, sel) {
@@ -311,12 +301,16 @@ export async function createView(host, o) {
       if (!t) { t = make(it); things.set(it.id, t); }
       t.root.position.set(...it.p);
       t.root.rotation.set(it.r[0] * rad, it.r[1] * rad, it.r[2] * rad, 'ZXY');
-      const on = selected.has(it.id);
-      if (t.edge.visible !== on) { t.edge.visible = on; colourOf(t.body, on); }
+      t.root.updateMatrixWorld(true);
+      t.edge.visible = selected.has(it.id);
+      t.edge.material.depthTest = t.edge.material.transparent = selected.size > 4;     // a big selection: only the lines in front, fainter
+      t.edge.material.opacity = selected.size > 4 ? 0.5 : 1; t.edge.material.needsUpdate = true;
     }
     placeGizmo();
     request();
   }
+  const local = new THREE.Matrix4(), corner = new THREE.Vector3();
+  function cornersOf(t, fn) { local.compose(t.root.position, t.root.quaternion, t.root.scale); for (let i = 0; i < 8; i++) fn(corner.set(t.box[i & 1 ? 3 : 0], t.box[i & 2 ? 4 : 1], t.box[i & 4 ? 5 : 2]).applyMatrix4(local)); }
 
   // ---- the handles on what is selected: an arrow for the height, a ring to turn it
   const gm = c => new THREE.MeshBasicMaterial({color: c, depthTest: false, transparent: true, opacity: 0.95});
@@ -327,70 +321,96 @@ export async function createView(host, o) {
   const ring = new THREE.Mesh(new THREE.TorusGeometry(1, 0.018, 8, 72), gm(TURN)), ringGrip = new THREE.Mesh(new THREE.TorusGeometry(1, 0.085, 6, 48), new THREE.MeshBasicMaterial({visible: false}));
   const turn = new THREE.Group(); turn.add(ring, ringGrip);
   gizmo.add(arrow, turn);
-  for (const m of [shaft, tip, ring]) m.renderOrder = 8;
+  for (const m of [shaft, tip, ring]) m.renderOrder = 28;
   grip.userData.handle = 'z'; ringGrip.userData.handle = 'turn';
   const centre = new THREE.Vector3(), bounds = new THREE.Box3(), size = new THREE.Vector3();
   let reach = 1;
   function placeGizmo() {
     gizmo.visible = selected.size > 0;
-    marks.clear();
+    for (const c of [...marks.children]) { marks.remove(c); c.geometry.dispose(); c.material.dispose(); }
     if (!gizmo.visible) return;
     bounds.makeEmpty();
-    for (const id of selected) { const t = things.get(id); if (t) { t.root.updateMatrixWorld(true); bounds.expandByObject(t.body); } }
+    for (const id of selected) { const t = things.get(id); if (t) cornersOf(t, p => bounds.expandByPoint(p)); }
     if (bounds.isEmpty()) { gizmo.visible = false; return; }
     bounds.getCenter(centre); bounds.getSize(size);
     reach = Math.max(1.2, Math.hypot(size.x, size.y) / 2 + 0.6);
     const z = floorAt(D, centre.x, centre.y);             // a line down to the ground, to read the height by
     if (bounds.min.z - z > 0.3) {
-      const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(centre.x, centre.y, bounds.min.z), new THREE.Vector3(centre.x, centre.y, z)]);
+      const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, bounds.min.z - z), new THREE.Vector3(0, 0, 0)]);
       const l = new THREE.Line(g, new THREE.LineDashedMaterial({color: ACCENT, dashSize: 1, gapSize: 0.7}));
+      l.position.set(centre.x, centre.y, z);
       l.computeLineDistances(); marks.add(l);
     }
   }
+  // on the whole map: a dot on the build, in place of handles as big as a district
+  const dot = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), gm(ACCENT));
+  dot.renderOrder = 28; dot.visible = false; world.add(dot);
   function sizeGizmo() {
+    const far = distance() > WHOLE, first = [...things.values()][0];
+    dot.visible = far && !!first;
+    if (dot.visible) { dot.position.copy(gizmo.visible ? centre : first.root.position); dot.scale.setScalar(distance() * 0.007); dot.updateMatrixWorld(true); }
+    gizmo.traverse(m => { m.layers.set(far ? 31 : 0); });
     if (!gizmo.visible) return;
-    const k = camera.position.distanceTo(centre) * 0.11;
-    arrow.position.set(centre.x, centre.y, bounds.max.z); arrow.scale.setScalar(k);
+    const k = toGame(camera.position).distanceTo(centre) * 0.09;
+    arrow.position.set(centre.x, centre.y, bounds.max.z + k * 0.3); arrow.scale.setScalar(k);
     turn.position.set(centre.x, centre.y, bounds.min.z + size.z / 2);
     turn.scale.set(Math.max(reach, k), Math.max(reach, k), k);
     turn.visible = ![...selected].every(id => id === 'start');
+    gizmo.updateMatrixWorld(true);
   }
 
   // ---- pointing at things
-  const ray = new THREE.Raycaster(), at = new THREE.Vector2(), plane = new THREE.Plane(), hitP = new THREE.Vector3();
+  const ray = new THREE.Raycaster(), at = new THREE.Vector2(), plane = new THREE.Plane(), hitP = new THREE.Vector3(), game = new THREE.Ray();
   function aim(e) {
     const r = canvas.getBoundingClientRect();
     at.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
     ray.setFromCamera(at, camera);
+    game.origin.copy(toGame(ray.ray.origin)); game.direction.set(ray.ray.direction.x, -ray.ray.direction.z, ray.ray.direction.y);
   }
-  const hitThing = () => ray.intersectObjects(pieces.children, true).find(x => x.object.isMesh && x.object.userData.id !== undefined) || null;
-  const hitHandle = () => gizmo.visible ? ray.intersectObjects([...(turn.visible ? [ringGrip] : []), grip], false)[0] || null : null;
+  const boxes = new THREE.Box3(), inv = new THREE.Matrix4(), lr = new THREE.Ray(), lp = new THREE.Vector3();
+  // the thing under the pointer: by its box, then by its own shape (an arch is only hit on its legs). quick: the box alone
+  function hitThing(quick) {
+    const c = [];
+    for (const t of things.values()) {
+      local.compose(t.root.position, t.root.quaternion, t.root.scale);
+      lr.copy(game).applyMatrix4(inv.copy(local).invert());
+      boxes.min.set(t.box[0], t.box[1], t.box[2]); boxes.max.set(t.box[3], t.box[4], t.box[5]); boxes.expandByScalar(0.05);
+      if (lr.intersectBox(boxes, lp)) { const p = lp.clone().applyMatrix4(local); c.push({id: t.id, t, point: p, d: p.distanceTo(game.origin)}); }
+    }
+    c.sort((a, b) => a.d - b.d);
+    if (quick) return c[0] || null;
+    let best = null;
+    for (const x of c) { const h = ray.intersectObject(x.t.body, true).find(y => y.object.isMesh); if (h && (!best || h.distance < best.d)) best = {id: x.id, point: toGame(h.point), d: h.distance}; }
+    return best || (c[0] && c[0].t.key.startsWith('v:') ? c[0] : null);
+  }
+  const hitHandle = () => gizmo.visible && distance() <= WHOLE ? ray.intersectObjects([...(turn.visible ? [ringGrip] : []), grip], false)[0] || null : null;
   let down = null;
   const pointers = new Set();
   canvas.addEventListener('pointerdown', e => {
+    fly = null;
     pointers.add(e.pointerId);
     if (pointers.size > 1) { if (down?.moved) o.on.drag(down.kind, down.last, 'end'); down = null; controls.enabled = true; return; }
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     canvas.focus({preventScroll: true});
     aim(e);
     const hd = hitHandle(), t = hd ? null : hitThing();
-    down = {x: e.clientX, y: e.clientY, id: t?.object.userData.id ?? null, add: e.shiftKey || e.ctrlKey || e.metaKey, kind: null, moved: false};
-    if (hd) { down.kind = hd.object.userData.handle; down.from = hd.point.clone(); }
+    down = {x: e.clientX, y: e.clientY, id: t?.id ?? null, add: e.shiftKey || e.ctrlKey || e.metaKey, kind: null, moved: false};
+    if (hd) { down.kind = hd.object.userData.handle; down.from = toGame(hd.point); }
     else if (t && selected.has(down.id)) { down.kind = 'xy'; down.from = t.point.clone(); }
     if (down.kind) {
       controls.enabled = false;
       canvas.setPointerCapture?.(e.pointerId);
       down.mid = centre.clone();
-      if (down.kind === 'z') plane.setFromNormalAndCoplanarPoint(new THREE.Vector3(camera.position.x - centre.x, camera.position.y - centre.y, 0).normalize(), down.from);
+      if (down.kind === 'z') plane.setFromNormalAndCoplanarPoint(new THREE.Vector3(game.origin.x - centre.x, game.origin.y - centre.y, 0).normalize(), down.from);
       else plane.setFromNormalAndCoplanarPoint(new THREE.Vector3(0, 0, 1), down.kind === 'turn' ? turn.position : down.from);
-      if (ray.ray.intersectPlane(plane, hitP)) down.from = hitP.clone();
+      if (game.intersectPlane(plane, hitP)) down.from = hitP.clone();
     }
   }, true);
   canvas.addEventListener('pointermove', e => {
-    if (!down?.kind) { if (!down && e.pointerType === 'mouse') { aim(e); canvas.style.cursor = hitHandle() ? 'grab' : hitThing() ? 'pointer' : ''; } return; }
+    if (!down?.kind) { if (!down && e.pointerType === 'mouse') { aim(e); canvas.style.cursor = hitHandle() ? 'grab' : hitThing(true) ? 'pointer' : ''; } return; }
     if (!down.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 4) return;
     aim(e);
-    if (!ray.ray.intersectPlane(plane, hitP) || hitP.distanceTo(camera.position) > 3000) return;
+    if (!game.intersectPlane(plane, hitP) || hitP.distanceTo(game.origin) > 5000) return;
     if (!down.moved) { down.moved = true; o.on.drag(down.kind, null, 'start'); }
     let v;
     if (down.kind === 'xy') v = [hitP.x - down.from.x, hitP.y - down.from.y];
@@ -408,56 +428,75 @@ export async function createView(host, o) {
     if (!d) return;
     down = null; controls.enabled = true;
     if (d.moved) { o.on.drag(d.kind, d.last, 'end'); return; }
-    if (e.type === 'pointerup' && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 5 && !(d.kind && d.kind !== 'xy')) o.on.pick(d.id, d.add);
+    if (e.type !== 'pointerup' || Math.hypot(e.clientX - d.x, e.clientY - d.y) >= 5 || (d.kind && d.kind !== 'xy')) return;
+    if (d.id === null && distance() > WHOLE) { const p = api.at(e.clientX, e.clientY); if (p) o.on.ground?.(p.x, p.y); return; }
+    o.on.pick(d.id, d.add);
   };
   canvas.addEventListener('pointerup', up);
   canvas.addEventListener('pointercancel', up);
-  canvas.tabIndex = 0;
+  canvas.addEventListener('dblclick', e => { aim(e); if (hitThing(true)) return; const p = api.at(e.clientX, e.clientY); if (p) o.on.ground?.(p.x, p.y); });
+  canvas.addEventListener('wheel', () => { fly = null; }, {passive: true});
 
-  controls.addEventListener('change', () => { request(); o.on.moved?.(); });
-  let settle = 0;
-  controls.addEventListener('end', () => { clearTimeout(settle); settle = setTimeout(() => { ground(); request(); }, 60); });
+  // ---- the camera: OrbitControls moves it, the map is told where it looks
+  let settle = 0, fly = null, told = '';
+  function follow() {
+    const t = target(), c = toGame(camera.position), g = map.heightAt(c.x, c.y);
+    if (c.z < g + 0.7) camera.position.y = g + 0.7;       // never under the ground
+    map.setView({x: t.x, y: t.y, dist: distance()});
+    const far = distance() > WHOLE ? 'far' : 'near';
+    if (far !== told) { told = far; if (!fly) ground(); }
+    o.on.moved?.(far === 'far');
+  }
+  controls.addEventListener('change', follow);
+  controls.addEventListener('end', () => { clearTimeout(settle); settle = setTimeout(() => { if (!gone) { ground(); request(); } }, 60); });
+  // to a new target and place, straight or in a short flight
+  function go(t1, p1, quick) {
+    const t0 = controls.target.clone(), p0 = camera.position.clone();
+    if (quick || calm()) { fly = null; controls.target.copy(t1); camera.position.copy(p1); controls.update(); follow(); ground(); request(); return; }
+    const me = fly = {}, began = performance.now(), ms = 700, d0 = Math.log(Math.max(1, p0.distanceTo(t0))), d1 = Math.log(Math.max(1, p1.distanceTo(t1)));
+    const v0 = p0.clone().sub(t0).normalize(), v1 = p1.clone().sub(t1).normalize();
+    const step = now => {
+      if (fly !== me || gone) return;
+      const q = Math.min(1, (now - began) / ms), k = q < 0.5 ? 4 * q * q * q : 1 - (-2 * q + 2) ** 3 / 2;
+      controls.target.lerpVectors(t0, t1, k);
+      camera.position.copy(controls.target).addScaledVector(v0.clone().lerp(v1, k).normalize(), Math.exp(d0 + (d1 - d0) * k));
+      controls.update(); follow();
+      if (q < 1) requestAnimationFrame(step); else { fly = null; ground(); request(); }
+    };
+    requestAnimationFrame(step);
+  }
 
-  function draw() {
-    frame = 0;
-    if (gone) return;
-    const t = controls.target;
-    sun.target.position.copy(t); sun.position.set(t.x - 130, t.y - 170, t.z + 400);
+  frameHook = () => {
+    const t = controls.target, r = Math.min(170, Math.max(22, distance() * 0.9)), c = sun.shadow.camera;
+    sun.castShadow = distance() < 700;
+    if (c.right !== r) { Object.assign(c, {left: -r, right: r, top: r, bottom: -r, near: 1, far: 900}); c.updateProjectionMatrix(); }
+    sun.target.position.copy(t); sun.position.set(t.x - 190, t.y + 330, t.z + 200);
+    sun.target.updateMatrixWorld(); sun.updateMatrixWorld();
     sizeGizmo();
-    renderer.render(scene, camera);
-  }
-  function resize() {
-    const r = host.getBoundingClientRect();
-    w = Math.max(2, Math.round(r.width)); h = Math.max(2, Math.round(r.height));
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h; camera.updateProjectionMatrix();
-    request();
-  }
-  const ro = new ResizeObserver(resize);
-  ro.observe(host);
-  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); o.on.lost?.(); });
+  };
 
   const api = {
-    canvas, set, resize,
-    look(x, y, z, d = 45) {
-      controls.target.set(x, y, z);
-      camera.position.set(x + d * 0.42, y - d * 0.78, z + d * 0.48);
-      controls.update(); ground(); request();
+    canvas, set, floor: (x, y) => floorAt(D, x, y),
+    resize() { map.resize(); follow(); },
+    look(x, y, z, d = 45, quick = false) { go(toScene(x, y, z), toScene(x + d * 0.42, y - d * 0.78, z + d * 0.48), quick); },
+    where() { const t = target(); return {x: t.x, y: t.y, z: t.z}; },
+    top(d = Math.max(30, distance())) { const t = controls.target; go(t.clone(), new THREE.Vector3(t.x, t.y + d, t.z + 0.01)); },     // straight down, north up
+    whole() { go(toScene(-3200, -900, 0), toScene(-3200, -901, 15500)); },
+    zoom(f) { const t = controls.target; go(t.clone(), new THREE.Vector3().lerpVectors(t, camera.position, 1 / f).sub(t).clampLength(controls.minDistance, controls.maxDistance).add(t)); },
+    pan(dx, dy) { fly = null; for (const v of [controls.target, camera.position]) { v.x += dx; v.z -= dy; } controls.update(); follow(); ground(); request(); },
+    setLook(style) { map.setLook({style}); },
+    at(cx, cy) {                                           // the ground under a point of the window
+      const r = canvas.getBoundingClientRect();
+      if (cx < r.left || cy < r.top || cx > r.right || cy > r.bottom) return null;
+      return map.pickGround(cx - r.left, cy - r.top);
     },
-    where: () => ({x: controls.target.x, y: controls.target.y, z: controls.target.z}),
-    top() {                                                // straight down, north up
-      const t = controls.target, d = Math.max(30, camera.position.distanceTo(t));
-      camera.position.set(t.x, t.y - 0.01, t.z + d); controls.update(); request();
-    },
-    zoom(f) { const t = controls.target; camera.position.lerpVectors(t, camera.position, 1 / f); controls.update(); request(); },
-    pan(dx, dy) { for (const v of [controls.target, camera.position]) { v.x += dx; v.y += dy; } controls.update(); ground(); request(); },
-    distance: () => camera.position.distanceTo(controls.target),
-    heading: () => Math.atan2(controls.target.y - camera.position.y, controls.target.x - camera.position.x) / rad - 90,   // the way the camera looks, 0 is north
-    frameNow() { draw(); return canvas; },
-    screen(x, y, z) { const v = new THREE.Vector3(x, y, z).project(camera), r = canvas.getBoundingClientRect(); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; },
-    handles() { sizeGizmo(); return {z: api.screen(centre.x, centre.y, bounds.max.z + arrow.scale.z * 0.8), turn: api.screen(centre.x + turn.scale.x, centre.y, turn.position.z)}; },
-    dispose() { gone = true; ro.disconnect(); cancelAnimationFrame(frame); clearTimeout(settle); controls.dispose(); for (const t of things.values()) erase(t); drop(patch?.blocks); drop(patch); drop(wide); renderer.dispose(); canvas.remove(); },
+    distance, far: () => distance() > WHOLE,
+    heading() { const c = toGame(camera.position), t = target(); return Math.atan2(t.y - c.y, t.x - c.x) / rad - 90; },   // the way the camera looks, 0 is north
+    frameNow() { return map.frame(); }, stats: () => ({...map.stats(), loading, things: things.size, plain: [...things.values()].filter(t => t.own && t.id !== 'start').length}),
+    models,
+    screen(x, y, z) { const v = toScene(x, y, z).project(camera), r = canvas.getBoundingClientRect(); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; },
+    handles() { sizeGizmo(); return {z: api.screen(centre.x, centre.y, arrow.position.z + arrow.scale.z * 0.8), turn: api.screen(centre.x + turn.scale.x, centre.y, turn.position.z)}; },
+    dispose() { gone = true; fly = null; clearTimeout(settle); controls.dispose(); for (const t of things.values()) erase(t); dropPatch(); shadeMat.dispose(); models.dispose(); env.dispose(); map.dispose(); },
   };
-  resize();
   return api;
 }
