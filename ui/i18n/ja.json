@@ -11125,5 +11125,7 @@
 "The weather is picked from it, and the light and colours should follow.": "天気はこの季節をもとに選ばれ、光や色合いも変わるはずです。",
 "This only changes the season: the clock, the date, the story and the weather of the moment stay the same.": "変わるのは季節だけです。時刻、日付、ストーリー、現在の天気はそのままです。",
 "Experimental: not tested on a console yet, and the game may set the story’s own season again.": "実験的機能: ゲーム機ではまだテストしていません。ゲームがストーリーの季節に戻す場合があります。",
-"not known": "不明"
+"not known": "不明",
+"{0} in this save": "このセーブでは{0}",
+"${0} in this save": "このセーブでは${0}"
 }

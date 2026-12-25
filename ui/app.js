@@ -27573,7 +27573,7 @@
     else if (!lineReady(s.file, l.key)) prob = cp3Problem(esc('This part of the save can’t be read yet.'), esc(CP3_EARLY));
     else if (lineHeld(s.file, l.key)) prob = heldProblem(s.file, l.key);
     else act = `<button class="btn small pick${picked ? ' on' : ''}" data-act="line-pick" data-line="${esc(l.key)}" aria-pressed="${picked}">${picked ? 'Picked' : exp ? 'Try it' : 'Complete'}</button>${tag}`;
-    const moved = a && a.value !== l.value;
+    const moved = a && a.value !== l.value && !(l.of != null && l.value >= l.of);
     // 1.52.0 (#124): the races', drones' and ranges' own records only go into pools the game has made, which it does
     // when that series or range is first opened; say how many aren't there yet, so a line doesn't read complete in the
     // game's Activities while Save Garage could write nothing for those
@@ -27586,11 +27586,12 @@
       : l.key === 'shootingranges' && !full ? `<p class="cp3-hint">${sign('caution')}<span>This sets the gold-medal count on the checklist. The in-game rewards tied to it, the exclusive guns and the silver and gold finishes, unlock in the game when you finish the challenge or range there, not from this edit.</span></p>`
       : '';
     const pctNow = Math.max(0, Math.min(100, l.percent ?? 0)), pctAfter = moved ? Math.max(0, Math.min(100, a.percent ?? 0)) : pctNow;
+    const over = l.of != null && l.value > l.of;    // 1.70.0 (#808): more than the 100% needs reads "5 of 5" and the count beside it, not "6 of 5"
     const name = sentence(l.label), state = full ? 'done' : 'left';
     return `<li class="cp3-line${picked ? ' is-picked' : ''}${full ? ' is-done' : ''}" data-cp3-name="${esc(name.toLowerCase())}" data-cp3-state="${state}"${v && !cp3Shown(v, name.toLowerCase(), state) ? ' hidden' : ''}>
         <div class="cp3-line-main"><span class="cp3-line-name">${esc(name)}</span>${l.grade === 'partial' ? `<small>${esc(linePartial(s.file, l.key))}</small>` : ''}
           <span class="mini" aria-hidden="true"><span style="width:${pctNow}%"></span>${pctAfter > pctNow ? `<span class="add" style="inset-inline-start:${pctNow}%;width:${pctAfter - pctNow}%"></span>` : ''}</span>
-          <span class="cp3-line-meta"><span class="num">${fmt(l.value, l.of)}</span>${moved ? `<small class="after">${fmt(a.value, a.of)} after</small>` : ''}<small class="cp3-worth">Worth ${l.weight}%</small>${itemsChip(l)}</span></div>
+          <span class="cp3-line-meta"><span class="num">${fmt(over ? l.of : l.value, l.of)}</span>${over ? `<small>${esc(`${money ? '$' : ''}${nf.format(l.value)} in this save`)}</small>` : ''}${moved ? `<small class="after">${fmt(a.of == null ? a.value : Math.min(a.value, a.of), a.of)} after</small>` : ''}<small class="cp3-worth">Worth ${l.weight}%</small>${itemsChip(l)}</span></div>
         <div class="cp3-line-act">${act}${notYet}</div>${hint}${prob}</li>`;
   }
 
@@ -28732,9 +28733,9 @@
   const RT_MEDAL = {bronze: 'Bronze', silver: 'Silver', gold: 'Gold'};
   // the medal a result earns by the guides' targets (a time at most, a score at least), and one that just earns a medal
   const rtEarned = (x, v) => ['gold', 'silver', 'bronze'].find(m => x.score != null ? v >= x.targets[m] : v <= x.targets[m]) || null;
-  const rtFit = (x, m) => { const T = x.targets, r = Math.random();
-    if (x.score != null) return T[m] + 3 + Math.floor(r * T[m] * 0.05);
-    return T[m] - Math.max(20, Math.round(T[m] * (0.003 + r * 0.022))); };
+  const rtFit = (x, m) => { const goal = x.targets, r = Math.random();
+    if (x.score != null) return goal[m] + 3 + Math.floor(r * goal[m] * 0.05);
+    return goal[m] - Math.max(20, Math.round(goal[m] * (0.003 + r * 0.022))); };
   function rtMedal(file, x, m) {
     const p = {...(draftOf(file).completion.raceTrials?.trials?.[x.id] || {})}, k = x.score != null ? 'score' : 'time';
     p.medal = m; if (p.medal === x.medal) delete p.medal;
@@ -28749,19 +28750,19 @@
     S.mainKey = ''; renderMain(); renderPending(); renderCounts();
   }
   function raceTrials(s) {
-    const C = S.comp[s.file].raceTrials, T = draftOf(s.file).completion.raceTrials?.trials || {};
+    const C = S.comp[s.file].raceTrials, picks = draftOf(s.file).completion.raceTrials?.trials || {};
     if (!C?.trials?.length) return '';
     const on = C.trials.filter(x => x.available), off = C.trials.filter(x => !x.available);
-    const row = x => { const p = T[x.id] || {}, medal = p.medal || x.medal, k = x.score != null ? 'score' : 'time', say = v => k === 'score' ? String(v) : rtMs(v), now = p[k] ?? x[k], fits = rtEarned(x, now);
+    const row = x => { const p = picks[x.id] || {}, medal = p.medal || x.medal, k = x.score != null ? 'score' : 'time', say = v => k === 'score' ? String(v) : rtMs(v), now = p[k] ?? x[k], fits = rtEarned(x, now);
       return `<li><b data-no-i18n>${esc(x.label)}</b><br>
         <label>Medal <select data-rt="${esc(x.id)}" data-rt-field="medal">${Object.entries(RT_MEDAL).map(([k, l]) => `<option value="${k}" ${k === medal ? 'selected' : ''}>${esc(T(l))}</option>`).join('')}</select></label>
         ${x.time ? `<label>Best time <input type="text" class="ip" size="9" data-rt="${esc(x.id)}" data-rt-field="time" value="${rtMs(p.time ?? x.time)}"></label>` : x.score ? `<label>Best score <input type="text" class="ip" inputmode="numeric" size="6" data-rt="${esc(x.id)}" data-rt-field="score" value="${p.score ?? x.score}"></label>` : ''}
         ${medal === 'gold' ? '' : `<button class="btn small" data-act="rt-gold" data-value="${esc(x.id)}">Set to gold</button>`}
-        <br><span>Gold ${k === 'score' ? 'from' : 'under'} <span data-no-i18n>${say(x.targets.gold)}</span>.${T[x.id] && now != null && fits !== medal ? ' <b>This result doesn’t match the medal.</b>' : ''}</span>
-        ${T[x.id] ? `<br><span>Before:</span> <span>${esc(RT_MEDAL[x.medal])}</span>${x[k] ? `, <span data-no-i18n>${say(x[k])}</span>` : ''} <button class="btn small" data-act="rt-undo" data-value="${esc(x.id)}">Undo</button>` : ''}</li>`; };
+        <br><span>Gold ${k === 'score' ? 'from' : 'under'} <span data-no-i18n>${say(x.targets.gold)}</span>.${picks[x.id] && now != null && fits !== medal ? ' <b>This result doesn’t match the medal.</b>' : ''}</span>
+        ${picks[x.id] ? `<br><span>Before:</span> <span>${esc(RT_MEDAL[x.medal])}</span>${x[k] ? `, <span data-no-i18n>${say(x[k])}</span>` : ''} <button class="btn small" data-act="rt-undo" data-value="${esc(x.id)}">Undo</button>` : ''}</li>`; };
     return `<div class="field" id="race-trials"><div class="name">Trials one at a time ${riskTag('experimental')}<span class="help">Set the medal and best time of a race trial you’ve finished at least once. Picking a medal also fills in a time that just earns it, which you can change. The gold times come from players’ guides, not from the game. Tested on one Xbox, not on a PS5. Keep a spare save.</span>
-        ${on.some(x => (T[x.id]?.medal || x.medal) !== 'gold') ? '<button class="btn small" data-act="rt-gold" data-value="all">Set all to gold</button>' : ''}
-        ${on.length ? cp3Fold('compTrials', S.keep.compTrials ?? on.some(x => T[x.id]), 'Show the trials', `${nf.format(on.filter(x => x.medal === 'gold').length)} of ${nf.format(on.length)} at gold`, ['Gellhorn Raceway', 'Boone Speedway', 'Mud Club', ''].map(g => { const q = on.filter(x => g ? x.label.startsWith(g) : !/^(Gellhorn Raceway|Boone Speedway|Mud Club)/.test(x.label)); return q.length ? `<div>${g ? `<b class="rt-group">${g}</b>` : '<b class="rt-group">Cycling and stunts</b>'}<ul class="rt-list">${q.map(row).join('')}</ul></div>` : ''; }).join(''), on.some(x => T[x.id])) : '<span class="help">No trial has been finished in this save yet.</span>'}
+        ${on.some(x => (picks[x.id]?.medal || x.medal) !== 'gold') ? '<button class="btn small" data-act="rt-gold" data-value="all">Set all to gold</button>' : ''}
+        ${on.length ? cp3Fold('compTrials', S.keep.compTrials ?? on.some(x => picks[x.id]), 'Show the trials', `${nf.format(on.filter(x => x.medal === 'gold').length)} of ${nf.format(on.length)} at gold`, ['Gellhorn Raceway', 'Boone Speedway', 'Mud Club', ''].map(g => { const q = on.filter(x => g ? x.label.startsWith(g) : !/^(Gellhorn Raceway|Boone Speedway|Mud Club)/.test(x.label)); return q.length ? `<div>${g ? `<b class="rt-group">${g}</b>` : '<b class="rt-group">Cycling and stunts</b>'}<ul class="rt-list">${q.map(row).join('')}</ul></div>` : ''; }).join(''), on.some(x => picks[x.id])) : '<span class="help">No trial has been finished in this save yet.</span>'}
         ${off.length ? `<span class="help">Finish these once in the game first, with any medal: <span data-no-i18n>${off.map(x => esc(x.label)).join(', ')}</span>.</span>` : ''}</div></div>`;
   }
   function onRaceTrial(el) {
@@ -28793,10 +28794,10 @@
     S.mainKey = ''; renderMain(); renderPending(); renderCounts();
   }
   function onTrackTime(el) {
-    const file = S.slot, id = el.dataset.trTime, C = S.comp[file].trackRaces, x = C.tracks.find(t => t.id === id), T = draftOf(file).completion.trackRaces, ms = trRead(el.value), times = {...(T?.times || {})};
+    const file = S.slot, id = el.dataset.trTime, C = S.comp[file].trackRaces, x = C.tracks.find(t => t.id === id), cur = draftOf(file).completion.trackRaces, ms = trRead(el.value), times = {...(cur?.times || {})};
     if (ms === null || ms < C.min || ms > C.max) { toast('Type the time as minutes:seconds, like 3:14.500.', 'bad'); el.value = trMs(times[id] ?? x.time); return; }
     if (ms === x.time) delete times[id]; else times[id] = ms;
-    trSet(file, T?.tracks, times);
+    trSet(file, cur?.tracks, times);
     $(`[data-tr-time="${CSS.escape(id)}"]`)?.focus({preventScroll: true});
   }
   // one card per place: [heading, id, the engine's sets shown there]. A set is written whole, and 'gellhornboone' is on two cards

@@ -11125,5 +11125,7 @@
 "The weather is picked from it, and the light and colours should follow.": "По нему выбирается погода, и свет с цветами должны меняться вслед за ним.",
 "This only changes the season: the clock, the date, the story and the weather of the moment stay the same.": "Меняется только время года: часы, дата, сюжет и текущая погода остаются прежними.",
 "Experimental: not tested on a console yet, and the game may set the story’s own season again.": "Экспериментально: на консоли ещё не проверено, и игра может вернуть время года из сюжета.",
-"not known": "неизвестно"
+"not known": "неизвестно",
+"{0} in this save": "{0} в этом сохранении",
+"${0} in this save": "${0} в этом сохранении"
 }

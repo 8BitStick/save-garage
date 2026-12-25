@@ -11125,5 +11125,7 @@
 "The weather is picked from it, and the light and colours should follow.": "날씨는 이 계절에 따라 정해지고, 빛과 색감도 함께 바뀔 것으로 보입니다.",
 "This only changes the season: the clock, the date, the story and the weather of the moment stay the same.": "계절만 바뀝니다. 시각, 날짜, 스토리, 현재 날씨는 그대로입니다.",
 "Experimental: not tested on a console yet, and the game may set the story’s own season again.": "실험적: 아직 콘솔에서 테스트하지 않았으며, 게임이 스토리의 계절로 되돌릴 수 있습니다.",
-"not known": "알 수 없음"
+"not known": "알 수 없음",
+"{0} in this save": "이 세이브에서는 {0}",
+"${0} in this save": "이 세이브에서는 ${0}"
 }

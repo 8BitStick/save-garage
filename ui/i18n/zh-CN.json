@@ -11128,5 +11128,7 @@
 "The weather is picked from it, and the light and colours should follow.": "天气会根据季节选取，光线和色调应该也会随之变化。",
 "This only changes the season: the clock, the date, the story and the weather of the moment stay the same.": "这里只改变季节：时间、日期、剧情和当前天气都保持不变。",
 "Experimental: not tested on a console yet, and the game may set the story’s own season again.": "实验性功能：尚未在主机上测试，游戏可能会恢复剧情本身的季节。",
-"not known": "未知"
+"not known": "未知",
+"{0} in this save": "此存档中为 {0}",
+"${0} in this save": "此存档中为 ${0}"
 }

@@ -11125,5 +11125,7 @@
 "The weather is picked from it, and the light and colours should follow.": "Danach wird das Wetter ausgewählt, und Licht und Farben sollten sich danach richten.",
 "This only changes the season: the clock, the date, the story and the weather of the moment stay the same.": "Das ändert nur die Jahreszeit: Uhrzeit, Datum, Story und das aktuelle Wetter bleiben gleich.",
 "Experimental: not tested on a console yet, and the game may set the story’s own season again.": "Experimentell: noch nicht auf einer Konsole getestet, und das Spiel stellt vielleicht wieder die Jahreszeit der Story ein.",
-"not known": "nicht bekannt"
+"not known": "nicht bekannt",
+"{0} in this save": "{0} in diesem Spielstand",
+"${0} in this save": "${0} in diesem Spielstand"
 }

@@ -11125,5 +11125,7 @@
 "The weather is picked from it, and the light and colours should follow.": "Thời tiết được chọn theo mùa, và ánh sáng cùng màu sắc hẳn sẽ thay đổi theo.",
 "This only changes the season: the clock, the date, the story and the weather of the moment stay the same.": "Chỉ mùa thay đổi: giờ, ngày, cốt truyện và thời tiết hiện tại vẫn giữ nguyên.",
 "Experimental: not tested on a console yet, and the game may set the story’s own season again.": "Thử nghiệm: chưa được kiểm tra trên máy chơi game, và trò chơi có thể đặt lại mùa của cốt truyện.",
-"not known": "chưa rõ"
+"not known": "chưa rõ",
+"{0} in this save": "{0} trong bản lưu này",
+"${0} in this save": "${0} trong bản lưu này"
 }

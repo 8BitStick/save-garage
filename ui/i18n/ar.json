@@ -11125,5 +11125,7 @@
 "The weather is picked from it, and the light and colours should follow.": "يُختار الطقس منه، ومن المفترض أن يتبعه الضوء والألوان.",
 "This only changes the season: the clock, the date, the story and the weather of the moment stay the same.": "يغيّر هذا الموسم فقط: تبقى الساعة والتاريخ والقصة والطقس الحالي كما هي.",
 "Experimental: not tested on a console yet, and the game may set the story’s own season again.": "تجريبي: لم يُختبر على جهاز ألعاب بعد، وقد تعيد اللعبة ضبط موسم القصة.",
-"not known": "غير معروف"
+"not known": "غير معروف",
+"{0} in this save": "{0} في هذا الحفظ",
+"${0} in this save": "${0} في هذا الحفظ"
 }

@@ -11125,5 +11125,7 @@
 "The weather is picked from it, and the light and colours should follow.": "Het weer wordt daaruit gekozen, en het licht en de kleuren zouden moeten volgen.",
 "This only changes the season: the clock, the date, the story and the weather of the moment stay the same.": "Dit verandert alleen het seizoen: de tijd, de datum, het verhaal en het weer van dit moment blijven gelijk.",
 "Experimental: not tested on a console yet, and the game may set the story’s own season again.": "Experimenteel: nog niet getest op een console, en de game kan het seizoen van het verhaal weer terugzetten.",
-"not known": "niet bekend"
+"not known": "niet bekend",
+"{0} in this save": "{0} in deze savegame",
+"${0} in this save": "${0} in deze savegame"
 }

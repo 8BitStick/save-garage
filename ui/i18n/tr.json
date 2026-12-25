@@ -11125,5 +11125,7 @@
 "The weather is picked from it, and the light and colours should follow.": "Hava durumu buna göre seçilir; ışık ve renklerin de buna uyması beklenir.",
 "This only changes the season: the clock, the date, the story and the weather of the moment stay the same.": "Bu yalnızca mevsimi değiştirir: saat, tarih, hikâye ve o anki hava aynı kalır.",
 "Experimental: not tested on a console yet, and the game may set the story’s own season again.": "Deneysel: henüz bir konsolda test edilmedi ve oyun hikâyenin kendi mevsimini geri getirebilir.",
-"not known": "bilinmiyor"
+"not known": "bilinmiyor",
+"{0} in this save": "Bu kayıtta {0}",
+"${0} in this save": "Bu kayıtta ${0}"
 }

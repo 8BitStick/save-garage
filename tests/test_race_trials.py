@@ -110,5 +110,16 @@ class Trials(unittest.TestCase):
         self.assertEqual(dict(ints(out))[0x7cb93563], 3)
 
 
+class Translator(unittest.TestCase):
+    def test_nothing_takes_the_name_of_the_translator(self):
+        """T() puts a text in the page's language. The trials list kept its picks in a T of its own and called T() for
+        the medal names, so the whole Completion tab stayed on "Reading this save" (found before 1.70.0 came out)."""
+        import pathlib
+        import re
+        js = (pathlib.Path(__file__).resolve().parents[1] / 'ui' / 'app.js').read_text(encoding='utf-8')
+        own = [x.strip()[:90] for x in js.split('\n') if re.search(r'(?:const|let|var|,)\s*T\s*=[^=>]', x)]
+        self.assertEqual(len(own), 1, own)
+
+
 if __name__ == '__main__':
     unittest.main()
