@@ -138,7 +138,8 @@ def apply(b, choice):
         t = t[:vs] + b'%d' % n + t[ve:]
         want[keys[vs]] = n
     if golds:
-        n = max(0, ed.get('numgoldmedals', 'racechallenges') + golds)
+        # Completing the race challenges too can have raised the counter already, so it stops at the number there are.
+        n = min(max(0, ed.get('numgoldmedals', 'racechallenges') + golds), len(A.RACE_CHALLENGES))
         ed.put('numgoldmedals', 'racechallenges', A.ST, n, 'Race challenge gold medals')
         A._percent(ed, 'racechallenges', n)
     if not changed and not ed.moved:
