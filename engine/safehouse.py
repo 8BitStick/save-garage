@@ -76,7 +76,10 @@ HONESTY (what players still saw after it)
   the radio at the motel don't work, and an own car can't be called from the homes (the Y Hotel's car service works);
   sinks, make-up, fridges and food cabinets do. ouhoud_: Lucia can't be called from inside Jason's house (just outside
   she can), and Jason was once stuck on the couch after a switch, which a reload fixed. One player met an empty room
-  after switching to Lucia, and one lost money left in the bedroom stash when switching characters. konigtomi (his own
+  after switching to Lucia, and one lost money left in the bedroom stash when switching characters. DylanWPeters (PS5,
+  #660, 25 Dec): from Jason in this house to Lucia in the Penthouse she stood on the couch and couldn't be controlled or
+  switched back, once, and a reload fixed it; many other switches between the homes went well; Lucia showers standing
+  next to the bathtub, Jason in it; everything is still there after closing the game. konigtomi (his own
   tool, the same changes): Lucia no longer does things on her own around the homes, and the Workout Wear and Swimwear
   outfits can't be changed in the wardrobe; he suspects the tag 98175b29 or the step b1392fe7. Finishing the
   chapter 5 step may keep story content a later game update adds from starting: nobody knows. The way back is the
