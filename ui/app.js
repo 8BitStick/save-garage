@@ -32799,6 +32799,8 @@
           // the PS5 closed before any file (NO_FILES): what it means and what to do come first, before the steps; it stays
           // when the PS5 connects again (sendRefusal), until a file moves
           const refusal = sendRefusal(job), noFiles = !!refusal;
+          // 1.70.0 (Discord, ueeff, NW-102264-5): why this send can't work (uploadNetworkHelp) comes before the two notes
+          // every send has; it was the third box, half below his screen, and nobody read it
           html = `<div class="job pl-job">${pipeHead(job, stage)}
             ${noFiles ? uploadNoFilesHelp(refusal.hint, refusal) : ''}
             ${JOB_TIME[job.kind] && !noFiles && !jobWaitsInLine(job) ? st3Time(JOB_TIME[job.kind]) : ''}
@@ -32817,11 +32819,11 @@
               <div><strong>Press the power button on the PS5 for about one second</strong>Use the button on the console itself, not the PS button on the controller. Then let go: the PS5 beeps after you let go and restarts into transfer mode by itself. Holding it longer turns the PS5 off. You have about 5 minutes.</div></div>
               ${powerStuckHint(job)}` : ''}
             ${job.stage === 'choose_account' && job.accounts ? accountPicker(job.accounts) : ''}
+            ${uploadNetworkHelp(job.hint)}
             ${job.kind === 'upload' && ['waiting_console', 'console_connected'].includes(job.stage) && !noFiles ? `<div class="callout danger user-data-only" role="note"><strong>${USER_DATA_ONLY}</strong>
               <div>${USER_DATA_WHY}</div><div class="row">${helpLink('send', 'user-data', 'More help')}</div></div>
               <div class="callout"><strong>${NO_POWER}</strong>
               <div>${NO_POWER_WHY}</div><div class="row">${helpLink('send', 'no-power', 'More help')}</div></div>` : ''}
-            ${uploadNetworkHelp(job.hint)}
             ${uploadWaitHelp(job)}
             ${backupNote(job)}${workerNote(job)}
             ${sendKeyNotes(job, refusal)}
