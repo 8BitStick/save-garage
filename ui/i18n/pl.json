@@ -11170,5 +11170,6 @@
 "That is a preset code: it holds the parts of a car, not a whole car. Open your car in the Car Editor Studio, click Presets and paste it there.": "To kod zestawu: zawiera części samochodu, a nie cały samochód. Otwórz swój samochód w Car Editor Studio, kliknij „Gotowe zestawy” i wklej go tam.",
 "That is the code of a whole car. Paste it in the Garage tab, under Import a shared car.": "To kod całego samochodu. Wklej go na karcie „Garaż”, w sekcji „Importuj udostępniony samochód”.",
 "This car’s own parts are greyed out until you turn on Experimental.": "Własne części tego samochodu są wyszarzone, dopóki nie włączysz Eksperymentalne.",
-"Turn on Experimental here to change this car’s own parts too.": "Włącz tutaj Eksperymentalne, aby zmienić także własne części tego samochodu."
+"Turn on Experimental here to change this car’s own parts too.": "Włącz tutaj Eksperymentalne, aby zmienić także własne części tego samochodu.",
+"GarlicSaves’ limit holds this up. It isn’t your PS5 or your network. Keep this page open. Save Garage keeps your place and carries on by itself.": "Wstrzymuje to limit GarlicSaves. To nie wina twojego PS5 ani sieci. Nie zamykaj tej strony. Save Garage zachowuje twoje miejsce i sam kontynuuje."
 }

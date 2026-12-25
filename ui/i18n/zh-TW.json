@@ -11170,5 +11170,6 @@
 "That is a preset code: it holds the parts of a car, not a whole car. Open your car in the Car Editor Studio, click Presets and paste it there.": "這是預設集代碼：裡面是一輛車的零件，不是整輛車。在 Car Editor Studio 中開啟你的車，點擊「預設集」，然後貼到那裡。",
 "That is the code of a whole car. Paste it in the Garage tab, under Import a shared car.": "這是整輛車的代碼。請貼到「車庫」分頁的「匯入分享車輛」中。",
 "This car’s own parts are greyed out until you turn on Experimental.": "開啟「實驗性」之前，這輛車本身的零件都是灰色的，無法選擇。",
-"Turn on Experimental here to change this car’s own parts too.": "在這裡開啟「實驗性」，也能更改這輛車本身的零件。"
+"Turn on Experimental here to change this car’s own parts too.": "在這裡開啟「實驗性」，也能更改這輛車本身的零件。",
+"GarlicSaves’ limit holds this up. It isn’t your PS5 or your network. Keep this page open. Save Garage keeps your place and carries on by itself.": "是 GarlicSaves 的限制造成了等待。不是你的 PS5 或網路的問題。請保持此頁面開啟。Save Garage 會保留你的順位並自動繼續。"
 }
