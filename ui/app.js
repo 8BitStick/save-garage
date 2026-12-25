@@ -1487,7 +1487,7 @@
   const GS_STUCK_RE = /timed out sending data/;
   const GS_STUCK = {title: 'The save couldn’t get out of this computer',
     why: 'This computer reached GarlicSaves, but sending the save got stuck here and gave up. A VPN, an antivirus, a firewall or the network can cause this. It isn’t your PS5 or your GarlicSaves account. Your saves are safe on this computer.',
-    steps: ['Turn off a VPN or proxy if you use one.', 'Turn off HTTPS scanning in your antivirus, if it has it.', 'Or try another network, such as your phone’s hotspot.', 'Try again.']};
+    steps: ['Turn off a VPN or proxy if you use one. If you don’t use one, try with a VPN on: that solved it for one player.', 'Turn off HTTPS scanning in your antivirus, if it has it.', 'Or try another network, such as your phone’s hotspot.', 'Try again.']};
   const GS_UP = {
     garlic_unavailable: {title: 'GarlicSaves is up, but this request failed',
       why: 'GarlicSaves answered this request with a server error, but it is up and its workers are online, so this was most likely a short problem on its side. Your PS5, your network and Save Garage are fine. Your saves are safe on this computer.',
@@ -3176,8 +3176,16 @@
       <span>This is Save Garage’s own folder, not your browser’s Downloads folder, so a downloaded save does not appear in Downloads. Click Open the folder below to see it.</span></p><div class="row">${folderButton('')}</div></div>` : '';
   // the Connect and Download steps with no save open: the downloads already on this computer are safe and one click away
   // (1.57.0: after a restart, players saw an empty step and thought their saves were gone)
+  // 1.70.0 (sematary_graveman3: "nothing to send" with edits made the day before): a restart opens no download, so the one
+  // to carry on with is named here (state.keptSend: the last one, or the one whose edits weren't sent yet)
+  const carryOn = k => `<div class="callout info saves-safe carry-on" role="note"><strong>${k.edited ? 'Your edits from last time are still here.' : 'Carry on with your last download?'}</strong>
+        <span>${k.edited ? 'They aren’t on your PS5 yet. Open them to keep editing or to send them, without downloading again.' : 'It’s still on this computer. You only need a new download if you played on your PS5 since then.'}</span>
+        <span>Download date: ${when(k.date)}</span>
+        <div class="row"><button class="btn small primary" type="button" data-act="open-kept" data-to="edit" data-id="${esc(k.id)}" ${running() ? 'disabled' : ''}>${ic('pencil')}Open it to edit</button>
+          ${k.edited ? `<button class="btn small" type="button" data-act="open-kept" data-id="${esc(k.id)}" ${running() ? 'disabled' : ''}>${ic('send', 1)}Open it to send</button>` : ''}
+          <button class="btn small quiet" type="button" data-act="open-local-pick">${ic('pc')}Show my downloads</button></div></div>`;
   const savesSafe = st => onThisComputer() && st?.savesHere && !st.hasSession && !returnFile
-    ? `<div class="callout info saves-safe" role="note"><strong>Your downloads are safe on this computer.</strong>
+    ? st.keptSend && !st.localEdit ? carryOn(st.keptSend) : `<div class="callout info saves-safe" role="note"><strong>Your downloads are safe on this computer.</strong>
         <span>Save Garage keeps every download, from every PS5, even after a restart. You don’t need to find your PS5 to open one.</span>
         <div class="row"><button class="btn small" type="button" data-act="open-local-pick">${ic('pc')}Show my downloads</button>${folderButton('')}</div></div>` : '';
 
@@ -4791,7 +4799,7 @@
     // a download that just found nothing on the PS5, or no download open with edits in one kept here: where they are
     const unsent = again && st.readyToUpload && !st.localEdit;
     const nothing = job.kind === 'download' && job.status === 'error' && NOTHING_ON_PS5.includes(job.error?.code);
-    const kept = !unsent && (nothing || returnFile || (!again && st.keptSend?.edited)) ? keptCard(st) : '';
+    const kept = !unsent && (nothing || returnFile || (!again && st.keptSend?.edited && !onThisComputer())) ? keptCard(st) : '';
     return `
       <section class="title-card st3-head">${stepChip('download', S.state)}<h1>Download your save</h1>
         <p>Save Garage copies your GTA VI saves from the PS5 to this computer, so you can edit them.</p>
@@ -4800,7 +4808,7 @@
       <div class="stack st3-body">
         ${returnFile && (!S.state.hasSession || !S.state.paired) ? returnNote() : ''}
         ${signinFirst('download')}
-        ${savesSafe(S.state)}
+        ${nothing && kept ? '' : savesSafe(S.state)}
         <div data-pending-decrypt></div>
         ${unsent ? `<div class="callout danger unsent-edits" role="alert"><strong>Your saved edits haven’t been sent to the PS5 yet.</strong>
           <p>Already deleted the GTA VI save on your PS5? Don’t download: the PS5 has no save left to give. Send your edits from Send back.</p>
@@ -30302,7 +30310,8 @@
   }
   // #319, Experimental and off by default (state.freshRevision, encsave.fresh_revision): two players' PS5 tests so far
   const freshSwitch = st => `<div class="opt"><label class="toggle small exp-switch"><input type="checkbox" role="switch" data-act="fresh-revision" aria-describedby="fresh-help" ${st.freshRevision?.on ? 'checked' : ''} ${running() || st.freshRevision?.forced ? 'disabled' : ''}><span class="track" aria-hidden="true"></span> <span>Renew the PS5’s save details when I edit a save</span></label> ${riskTag('ps5Player')}
-          <p class="help" id="fresh-help">A save you edit from now on gets a new save date, save count and revision, as when the game saves. It may stop CE-107174-0 with a PS Plus cloud copy. Only two players have tested it on a PS5 so far, so keep a backup. While this is on, the check above also finds saves that were edited without it.</p></div>`;
+          <p class="help" id="fresh-help">A save you edit from now on gets a new save date, save count and revision, as when the game saves. It may stop CE-107174-0 with a PS Plus cloud copy, but not for everyone: one player still got the error. Keep a backup. While this is on, the check above also finds saves that were edited without it.</p>
+          <p class="help">Turning it on doesn’t change saves you edited before. Edit or re-pack those and send them back first. The PS5 uploads all your GTA VI saves together, so one older save can still cause the error.</p></div>`;
   const CLOUD_HOST = '<div data-cloud-check></div>';
   // Earlier clothing edits that aren't on the PS5 (wardrobecheck.py, 1.52.0; scaryie: "wardrobe not loading in any
   // saves", Unlock all clothing done, then a save without it loaded). Asked once a download; said only when no save of
@@ -30570,7 +30579,8 @@
         </div>`;
     }
     if (!st.readyToUpload && !target) {
-      return `<section class="title-card st3-head">${stepChip('send', st)}<h1>Nothing to send yet</h1><p>Save some edits first. They’ll wait here until you send them.</p></section>
+      return `<section class="title-card st3-head">${stepChip('send', st)}<h1>Nothing to send yet</h1><p>Save some edits first. They’ll wait here until you send them.</p>
+        <p class="note">Did you edit already? Picking something in a list isn’t saved yet: press Save edits to this save on the Edit step. Edits in another download show up once you open that download.</p></section>
         <div class="stack st3-body"><div class="row st3-go"><button class="btn primary" data-act="go" data-view="edit">Edit a save</button></div>${sendUnchangedCard(st)}${st.keptSend?.edited || !(st.slots || []).length ? keptCard(st) : ''}${accountChoice(st)}${jobBox('restore upload')}${stallSlot}${CLOUD_HOST}</div>`;
     }
     return `
@@ -30616,7 +30626,9 @@
           ${st.console?.sendIpv4 ? '<p class="help">On for this PS5: Save Garage switched to IPv4 by itself when a send over IPv6 got no data connection. Turn it off to try IPv6 again.</p>' : ''}
           ${running() ? '<p class="help">To change this now, choose Cancel on the send first.</p>' : ''}</div>
         <div class="opt"><label class="toggle small"><input type="checkbox" role="switch" data-global-ipv6 aria-describedby="global-ipv6-help" ${S.globalIpv6 ? 'checked' : ''} ${running() ? 'disabled' : ''}><span class="track" aria-hidden="true"></span> Send over your main IPv6 address</label> ${riskTag('experimental')}
-          <p class="help" id="global-ipv6-help">For a PS5 Pro that never opens the save connection (it reaches the native transfer screen but the send-back stalls). It points the PS5 at this computer’s main IPv6 address instead of its link-local one. Save Garage already switches to this on its own if the first tries don’t connect; this just forces it from the start.</p></div>
+          <p class="help" id="global-ipv6-help">For a PS5 Pro that never opens the save connection (it reaches the native transfer screen but the send-back stalls). It points the PS5 at this computer’s main IPv6 address instead of its link-local one. Save Garage already switches to this on its own if the first tries don’t connect; this just forces it from the start.</p>
+          <p class="help">It needs a main IPv6 address on this computer. If your internet provider or router doesn’t give one, this switch does nothing.</p>
+          ${st.console?.ipv6Path ? '<p class="help"><strong>This computer has none right now.</strong> Turn on IPv6 in your router first.</p>' : ''}</div>
         <div class="opt"><label class="toggle small exp-switch"><input type="checkbox" role="switch" data-overwrite-send aria-describedby="overwrite-help" ${S.overwrite ? 'checked' : ''} ${running() ? 'disabled' : ''}><span class="track" aria-hidden="true"></span> <span>Try replacing without deleting the save on the PS5</span></label> ${riskTag('experimental')}
           <p class="help" id="overwrite-help">Stamps the current time on the outgoing save list and file headers, clears cloud auto-sync flags, and uses a fresh source console ID so the PS5 may replace the existing GTA VI save without deleting it first. Keep a backup first. If the PS5 still says there’s nothing to transfer, turn this off and delete the GTA VI save on the PS5 as usual.</p></div>`, 'If sending fails')}
         ${uploading ? '' : CLOUD_HOST}
@@ -33573,7 +33585,7 @@
       if (running()) return;
       if (dirtySlots(S.state).length && !confirm(T('Open another save? Edits you haven’t saved here are lost.'))) return;
       api('/api/open-history', {session: b.dataset.id}).then(next => { returnTarget = null; S.returnSession = null;
-        S.manualView = returnFile ? 'edit' : 'send'; S.mainKey = ''; onState(next); window.scrollTo({top: 0});
+        S.manualView = returnFile || b.dataset.to === 'edit' ? 'edit' : 'send'; S.mainKey = ''; onState(next); window.scrollTo({top: 0});
         if (returnFile) autoPackReturn(next); })        // sendloop-162: the file into the same save, as after a download
         .catch(e => problemNear(b, {code: e.code || 'internal', detail: e.detail || ''}));
       return;

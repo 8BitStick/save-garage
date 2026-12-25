@@ -201,7 +201,7 @@ class Page(unittest.TestCase):
         self.assertIn('folderButton(k.id)', card)
         handler = body("if (a === 'open-kept')", 'return;\n    }')
         self.assertIn("api('/api/open-history', {session: b.dataset.id})", handler)
-        self.assertIn("S.manualView = returnFile ? 'edit' : 'send'", handler)
+        self.assertIn("S.manualView = returnFile || b.dataset.to === 'edit' ? 'edit' : 'send'", handler)
         unchanged = body("if (a === 'send-unchanged')", 'return;\n    }')
         self.assertIn("act('/api/restore', {selectionId: S.state.selectionId})", unchanged)
 
