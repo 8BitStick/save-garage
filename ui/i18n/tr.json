@@ -11218,5 +11218,13 @@
 "Your downloaded saves and backups are in another folder and stay, unless you tick “Also delete my Save Garage data”. Keep them as long as a save is missing on your PS5.": "İndirdiğin kayıtlar ve yedekler başka bir klasördedir ve “Also delete my Save Garage data” kutusunu işaretlemediğin sürece kalır. PS5’inde bir kayıt eksik olduğu sürece onları sakla.",
 "Uninstalling doesn’t undo edits in the game, because they are in the save itself. To undo them, send your original save back first.": "Kaldırmak oyundaki düzenlemeleri geri almaz, çünkü onlar kaydın kendisindedir. Geri almak için önce orijinal kaydını geri gönder.",
 "Uninstall Save Garage": "Save Garage’ı kaldır",
-"Includes the 15 pets in costume, which the game most likely lists under Others.": "Oyunun büyük olasılıkla Diğerleri altında listelediği 15 kostümlü evcil hayvanı da içerir."
+"Includes the 15 pets in costume, which the game most likely lists under Others.": "Oyunun büyük olasılıkla Diğerleri altında listelediği 15 kostümlü evcil hayvanı da içerir.",
+"The game says not all clothes are owned, so an outfit can’t be saved": "Oyun tüm kıyafetlere sahip olunmadığını söylüyor ve kombini kaydetmiyor",
+"The game’s own wardrobe only saves an outfit when the character owns every piece of it. Clothes of an NPC, or pieces another save editor put on, often aren’t wardrobe items, so the game refuses.": "Oyunun gardırobu bir kombini yalnızca karakter tüm parçalara sahipse kaydeder. Bir NPC’nin kıyafetleri ya da başka bir kayıt düzenleyicinin giydirdiği parçalar çoğu zaman gardırop eşyası değildir, bu yüzden oyun reddeder.",
+"Save in the game while the character wears the outfit, then download that save.": "Karakter kombini giyerken oyunda kaydet, sonra o kaydı indir.",
+"In the Outfit editor, pick Wearing now and choose Copy into a new outfit.": "Kombin düzenleyicide şu an giyileni seç ve yeni bir kombine kopyala.",
+"Save Garage adds the pieces it can to the wardrobe when you save.": "Save Garage, kaydederken ekleyebildiği parçaları gardıroba ekler.",
+"If a piece is refused, turn on “Allow pieces the game hasn’t given” under Advanced options, or take it off.": "Bir parça reddedilirse gelişmiş seçeneklerde oyunun vermediği parçalara izin ver ya da parçayı çıkar.",
+"It’s experimental: the game may still hide the outfit or drop a piece. If it does, take off the pieces the editor marks.": "Bu deneyseldir: oyun yine de kombini gizleyebilir veya bir parçayı kaldırabilir. Öyle olursa düzenleyicinin işaretlediği parçaları çıkar.",
+"The game won’t save my outfit: not all clothes are owned": "Oyun kombinimi kaydetmiyor: tüm kıyafetlere sahip değilsin"
 }

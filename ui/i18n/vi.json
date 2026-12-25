@@ -11218,5 +11218,13 @@
 "Your downloaded saves and backups are in another folder and stay, unless you tick “Also delete my Save Garage data”. Keep them as long as a save is missing on your PS5.": "Các bản lưu đã tải và bản sao lưu nằm ở thư mục khác và vẫn được giữ, trừ khi bạn đánh dấu “Also delete my Save Garage data”. Hãy giữ chúng khi PS5 của bạn còn thiếu bản lưu.",
 "Uninstalling doesn’t undo edits in the game, because they are in the save itself. To undo them, send your original save back first.": "Gỡ cài đặt không hoàn tác các chỉnh sửa trong game, vì chúng nằm trong chính bản lưu. Muốn hoàn tác, trước tiên hãy gửi lại bản lưu gốc.",
 "Uninstall Save Garage": "Gỡ cài đặt Save Garage",
-"Includes the 15 pets in costume, which the game most likely lists under Others.": "Bao gồm 15 thú cưng mặc trang phục, rất có thể được trò chơi xếp vào mục Khác."
+"Includes the 15 pets in costume, which the game most likely lists under Others.": "Bao gồm 15 thú cưng mặc trang phục, rất có thể được trò chơi xếp vào mục Khác.",
+"The game says not all clothes are owned, so an outfit can’t be saved": "Trò chơi báo chưa sở hữu hết quần áo nên không lưu được bộ đồ",
+"The game’s own wardrobe only saves an outfit when the character owns every piece of it. Clothes of an NPC, or pieces another save editor put on, often aren’t wardrobe items, so the game refuses.": "Tủ đồ trong trò chơi chỉ lưu một bộ đồ khi nhân vật sở hữu mọi món trong đó. Quần áo của NPC, hoặc món do trình chỉnh sửa bản lưu khác mặc vào, thường không phải đồ trong tủ nên trò chơi từ chối.",
+"Save in the game while the character wears the outfit, then download that save.": "Lưu trong trò chơi khi nhân vật đang mặc bộ đồ, rồi tải bản lưu đó xuống.",
+"In the Outfit editor, pick Wearing now and choose Copy into a new outfit.": "Trong trình chỉnh trang phục, chọn đồ đang mặc rồi sao chép sang một bộ đồ mới.",
+"Save Garage adds the pieces it can to the wardrobe when you save.": "Khi lưu, Save Garage thêm vào tủ đồ những món có thể thêm.",
+"If a piece is refused, turn on “Allow pieces the game hasn’t given” under Advanced options, or take it off.": "Nếu một món bị từ chối, hãy cho phép các món trò chơi chưa trao trong phần tùy chọn nâng cao, hoặc cởi món đó ra.",
+"It’s experimental: the game may still hide the outfit or drop a piece. If it does, take off the pieces the editor marks.": "Đây là tính năng thử nghiệm: trò chơi vẫn có thể ẩn bộ đồ hoặc bỏ mất một món. Khi đó hãy cởi những món trình chỉnh sửa đánh dấu.",
+"The game won’t save my outfit: not all clothes are owned": "Trò chơi không lưu bộ đồ của tôi: chưa sở hữu hết quần áo"
 }

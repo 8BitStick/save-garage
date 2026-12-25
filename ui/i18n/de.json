@@ -11218,5 +11218,13 @@
 "Your downloaded saves and backups are in another folder and stay, unless you tick “Also delete my Save Garage data”. Keep them as long as a save is missing on your PS5.": "Deine heruntergeladenen Spielstände und Sicherungen liegen in einem anderen Ordner und bleiben, außer du setzt das Häkchen bei „Also delete my Save Garage data“. Behalte sie, solange auf deiner PS5 ein Spielstand fehlt.",
 "Uninstalling doesn’t undo edits in the game, because they are in the save itself. To undo them, send your original save back first.": "Das Deinstallieren macht Änderungen im Spiel nicht rückgängig, denn sie stecken im Spielstand selbst. Um sie rückgängig zu machen, sende vorher deinen Original-Spielstand zurück.",
 "Uninstall Save Garage": "Save Garage deinstallieren",
-"Includes the 15 pets in costume, which the game most likely lists under Others.": "Enthält die 15 verkleideten Haustiere, die das Spiel höchstwahrscheinlich unter „Andere“ führt."
+"Includes the 15 pets in costume, which the game most likely lists under Others.": "Enthält die 15 verkleideten Haustiere, die das Spiel höchstwahrscheinlich unter „Andere“ führt.",
+"The game says not all clothes are owned, so an outfit can’t be saved": "Das Spiel sagt, dass nicht alle Kleidungsstücke im Besitz sind, und speichert das Outfit nicht",
+"The game’s own wardrobe only saves an outfit when the character owns every piece of it. Clothes of an NPC, or pieces another save editor put on, often aren’t wardrobe items, so the game refuses.": "Die Garderobe im Spiel speichert ein Outfit nur, wenn der Figur jedes Teil davon gehört. Kleidung eines NPCs oder Teile aus einem anderen Save-Editor sind oft keine Garderobenteile, deshalb lehnt das Spiel ab.",
+"Save in the game while the character wears the outfit, then download that save.": "Speichere im Spiel, während die Figur das Outfit trägt, und lade diesen Spielstand herunter.",
+"In the Outfit editor, pick Wearing now and choose Copy into a new outfit.": "Wähle im Outfit-Editor das aktuell Getragene aus und kopiere es in ein neues Outfit.",
+"Save Garage adds the pieces it can to the wardrobe when you save.": "Save Garage legt die Teile, bei denen das geht, beim Speichern in die Garderobe.",
+"If a piece is refused, turn on “Allow pieces the game hasn’t given” under Advanced options, or take it off.": "Wird ein Teil abgelehnt, erlaube unter den erweiterten Optionen Teile, die das Spiel nicht vergeben hat, oder zieh es aus.",
+"It’s experimental: the game may still hide the outfit or drop a piece. If it does, take off the pieces the editor marks.": "Das ist experimentell: Das Spiel kann das Outfit trotzdem ausblenden oder ein Teil weglassen. Zieh dann die Teile aus, die der Editor markiert.",
+"The game won’t save my outfit: not all clothes are owned": "Das Spiel speichert mein Outfit nicht: nicht alle Kleidungsstücke im Besitz"
 }

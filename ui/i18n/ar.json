@@ -11218,5 +11218,13 @@
 "Your downloaded saves and backups are in another folder and stay, unless you tick “Also delete my Save Garage data”. Keep them as long as a save is missing on your PS5.": "ملفات الحفظ التي نزّلتها ونسخك الاحتياطية موجودة في مجلد آخر وتبقى، إلا إذا حددت “Also delete my Save Garage data”. احتفظ بها ما دام هناك حفظ ناقص على جهاز PS5.",
 "Uninstalling doesn’t undo edits in the game, because they are in the save itself. To undo them, send your original save back first.": "إلغاء التثبيت لا يلغي التعديلات في اللعبة، لأنها داخل ملف الحفظ نفسه. لإلغائها، أعد إرسال حفظك الأصلي أولًا.",
 "Uninstall Save Garage": "إلغاء تثبيت Save Garage",
-"Includes the 15 pets in costume, which the game most likely lists under Others.": "يشمل الحيوانات الأليفة الـ15 المتنكّرة، والتي تضعها اللعبة على الأرجح ضمن «أخرى»."
+"Includes the 15 pets in costume, which the game most likely lists under Others.": "يشمل الحيوانات الأليفة الـ15 المتنكّرة، والتي تضعها اللعبة على الأرجح ضمن «أخرى».",
+"The game says not all clothes are owned, so an outfit can’t be saved": "تقول اللعبة إن بعض الملابس غير مملوكة، فلا يمكن حفظ الزي",
+"The game’s own wardrobe only saves an outfit when the character owns every piece of it. Clothes of an NPC, or pieces another save editor put on, often aren’t wardrobe items, so the game refuses.": "لا تحفظ خزانة اللعبة زيًا إلا إذا كانت الشخصية تملك كل قطعة فيه. ملابس شخصيات NPC، أو القطع التي وضعها محرر حفظ آخر، غالبًا ليست عناصر خزانة، لذلك ترفضها اللعبة.",
+"Save in the game while the character wears the outfit, then download that save.": "احفظ في اللعبة والشخصية ترتدي الزي، ثم نزّل ذلك الحفظ.",
+"In the Outfit editor, pick Wearing now and choose Copy into a new outfit.": "في محرر الأزياء، اختر «ما يُرتدى الآن» ثم اختر النسخ إلى زي جديد.",
+"Save Garage adds the pieces it can to the wardrobe when you save.": "يضيف Save Garage القطع الممكنة إلى الخزانة عند الحفظ.",
+"If a piece is refused, turn on “Allow pieces the game hasn’t given” under Advanced options, or take it off.": "إذا رُفضت قطعة، فشغّل خيار السماح بالقطع التي لم تمنحها اللعبة ضمن الخيارات المتقدمة، أو انزعها.",
+"It’s experimental: the game may still hide the outfit or drop a piece. If it does, take off the pieces the editor marks.": "هذا تجريبي: قد تخفي اللعبة الزي أو تسقط قطعة منه. إن حدث ذلك، فانزع القطع التي يعلّمها المحرر.",
+"The game won’t save my outfit: not all clothes are owned": "اللعبة لا تحفظ زيّي: بعض الملابس غير مملوكة"
 }

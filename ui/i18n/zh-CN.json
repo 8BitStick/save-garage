@@ -11221,5 +11221,13 @@
 "Your downloaded saves and backups are in another folder and stay, unless you tick “Also delete my Save Garage data”. Keep them as long as a save is missing on your PS5.": "你下载的存档和备份在另一个文件夹里，除非勾选“Also delete my Save Garage data”，否则会保留。只要 PS5 上还缺存档，就不要删除它们。",
 "Uninstalling doesn’t undo edits in the game, because they are in the save itself. To undo them, send your original save back first.": "卸载不会撤销游戏里的修改，因为修改就在存档里。要撤销，请先把原始存档发送回去。",
 "Uninstall Save Garage": "卸载 Save Garage",
-"Includes the 15 pets in costume, which the game most likely lists under Others.": "包括 15 只穿着服装的宠物，游戏很可能把它们归在“其他”中。"
+"Includes the 15 pets in costume, which the game most likely lists under Others.": "包括 15 只穿着服装的宠物，游戏很可能把它们归在“其他”中。",
+"The game says not all clothes are owned, so an outfit can’t be saved": "游戏提示有衣物未拥有，无法保存服装",
+"The game’s own wardrobe only saves an outfit when the character owns every piece of it. Clothes of an NPC, or pieces another save editor put on, often aren’t wardrobe items, so the game refuses.": "游戏自带的衣柜只有在角色拥有每一件衣物时才会保存服装。NPC 的衣物，或其他存档编辑器穿上的衣物，往往不是衣柜物品，所以游戏会拒绝。",
+"Save in the game while the character wears the outfit, then download that save.": "让角色穿着这套服装在游戏里存档，然后下载这个存档。",
+"In the Outfit editor, pick Wearing now and choose Copy into a new outfit.": "在服装编辑器中选择当前穿着，再复制到一套新服装。",
+"Save Garage adds the pieces it can to the wardrobe when you save.": "保存时，Save Garage 会把能添加的衣物加入衣柜。",
+"If a piece is refused, turn on “Allow pieces the game hasn’t given” under Advanced options, or take it off.": "如果某件衣物被拒绝，请在高级选项中允许游戏未给予的衣物，或把它脱下。",
+"It’s experimental: the game may still hide the outfit or drop a piece. If it does, take off the pieces the editor marks.": "这是实验性功能：游戏仍可能隐藏这套服装或丢掉某件衣物。遇到这种情况，请脱下编辑器标记的衣物。",
+"The game won’t save my outfit: not all clothes are owned": "游戏不保存我的服装：有衣物未拥有"
 }

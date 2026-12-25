@@ -11218,5 +11218,13 @@
 "Your downloaded saves and backups are in another folder and stay, unless you tick “Also delete my Save Garage data”. Keep them as long as a save is missing on your PS5.": "다운로드한 세이브와 백업은 다른 폴더에 있으며, “Also delete my Save Garage data”에 체크하지 않는 한 그대로 남습니다. PS5에 세이브가 없는 동안에는 지우지 마세요.",
 "Uninstalling doesn’t undo edits in the game, because they are in the save itself. To undo them, send your original save back first.": "제거해도 게임 속 편집은 되돌아가지 않습니다. 편집 내용은 세이브 자체에 들어 있기 때문입니다. 되돌리려면 먼저 원본 세이브를 다시 보내세요.",
 "Uninstall Save Garage": "Save Garage 제거",
-"Includes the 15 pets in costume, which the game most likely lists under Others.": "의상을 입은 반려동물 15마리가 포함됩니다. 게임에서는 '기타'로 분류되는 것으로 보입니다."
+"Includes the 15 pets in costume, which the game most likely lists under Others.": "의상을 입은 반려동물 15마리가 포함됩니다. 게임에서는 '기타'로 분류되는 것으로 보입니다.",
+"The game says not all clothes are owned, so an outfit can’t be saved": "게임에서 소유하지 않은 옷이 있다며 의상을 저장하지 못할 때",
+"The game’s own wardrobe only saves an outfit when the character owns every piece of it. Clothes of an NPC, or pieces another save editor put on, often aren’t wardrobe items, so the game refuses.": "게임의 옷장은 캐릭터가 모든 옷을 소유한 의상만 저장합니다. NPC의 옷이나 다른 세이브 편집기로 입힌 옷은 옷장 아이템이 아닌 경우가 많아 게임이 거부합니다.",
+"Save in the game while the character wears the outfit, then download that save.": "캐릭터가 그 의상을 입은 상태로 게임에서 저장한 뒤 그 세이브를 다운로드하세요.",
+"In the Outfit editor, pick Wearing now and choose Copy into a new outfit.": "의상 편집기에서 지금 입고 있는 의상을 고른 뒤 새 의상으로 복사하세요.",
+"Save Garage adds the pieces it can to the wardrobe when you save.": "저장할 때 Save Garage가 추가할 수 있는 옷을 옷장에 넣습니다.",
+"If a piece is refused, turn on “Allow pieces the game hasn’t given” under Advanced options, or take it off.": "거부되는 옷이 있으면 고급 옵션에서 게임이 주지 않은 옷을 허용하거나 그 옷을 벗기세요.",
+"It’s experimental: the game may still hide the outfit or drop a piece. If it does, take off the pieces the editor marks.": "실험적 기능입니다. 게임이 의상을 숨기거나 옷을 없앨 수 있습니다. 그럴 때는 편집기가 표시한 옷을 벗기세요.",
+"The game won’t save my outfit: not all clothes are owned": "게임에서 의상이 저장되지 않음: 소유하지 않은 옷"
 }

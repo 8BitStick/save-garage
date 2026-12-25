@@ -11218,5 +11218,13 @@
 "Your downloaded saves and backups are in another folder and stay, unless you tick “Also delete my Save Garage data”. Keep them as long as a save is missing on your PS5.": "Скачанные сохранения и резервные копии лежат в другой папке и остаются, если не отметить «Also delete my Save Garage data». Не удаляйте их, пока на PS5 не хватает сохранения.",
 "Uninstalling doesn’t undo edits in the game, because they are in the save itself. To undo them, send your original save back first.": "Удаление программы не отменяет изменения в игре: они находятся в самом сохранении. Чтобы отменить их, сначала отправьте обратно исходное сохранение.",
 "Uninstall Save Garage": "Удалить Save Garage",
-"Includes the 15 pets in costume, which the game most likely lists under Others.": "Включает 15 питомцев в костюмах, которых игра, скорее всего, относит к группе «Другие»."
+"Includes the 15 pets in costume, which the game most likely lists under Others.": "Включает 15 питомцев в костюмах, которых игра, скорее всего, относит к группе «Другие».",
+"The game says not all clothes are owned, so an outfit can’t be saved": "Игра пишет, что не вся одежда есть в наличии, и не сохраняет наряд",
+"The game’s own wardrobe only saves an outfit when the character owns every piece of it. Clothes of an NPC, or pieces another save editor put on, often aren’t wardrobe items, so the game refuses.": "Гардероб в игре сохраняет наряд, только если персонаж владеет каждой его вещью. Одежда NPC или вещи, надетые другим редактором сохранений, часто не являются предметами гардероба, поэтому игра отказывает.",
+"Save in the game while the character wears the outfit, then download that save.": "Сохранитесь в игре, пока персонаж одет в этот наряд, и скачайте это сохранение.",
+"In the Outfit editor, pick Wearing now and choose Copy into a new outfit.": "В редакторе нарядов выберите то, что надето сейчас, и скопируйте в новый наряд.",
+"Save Garage adds the pieces it can to the wardrobe when you save.": "При сохранении Save Garage добавляет в гардероб те вещи, которые может.",
+"If a piece is refused, turn on “Allow pieces the game hasn’t given” under Advanced options, or take it off.": "Если вещь отклонена, разрешите в расширенных параметрах вещи, которые игра не выдавала, или снимите её.",
+"It’s experimental: the game may still hide the outfit or drop a piece. If it does, take off the pieces the editor marks.": "Это экспериментально: игра всё равно может скрыть наряд или убрать вещь. Тогда снимите вещи, отмеченные редактором.",
+"The game won’t save my outfit: not all clothes are owned": "Игра не сохраняет мой наряд: не вся одежда в наличии"
 }

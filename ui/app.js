@@ -31214,6 +31214,12 @@
           'Load the save you edited in the game, or copy your edits to the Autosave:')
         + howList([['Click Copy to other saves in the bar at the bottom of the page.'], ['Tick the saves you want, or click Pick all, then click Copy edits.'], ['Save them all in one go.']])
         + para('Each edit goes to the same thing in each save, up to what that save allows.')],
+      // 1.70.0 (thatsowny, lawrence_michael, deathgraps, lastguy2077 and others on Discord): the wardrobe's own message
+      ['not-owned', 'The game says not all clothes are owned, so an outfit can’t be saved',
+        para('The game’s own wardrobe only saves an outfit when the character owns every piece of it. Clothes of an NPC, or pieces another save editor put on, often aren’t wardrobe items, so the game refuses.')
+        + howList([['Save in the game while the character wears the outfit, then download that save.'], ['In the Outfit editor, pick Wearing now and choose Copy into a new outfit.', 'Save Garage adds the pieces it can to the wardrobe when you save.'],
+          ['If a piece is refused, turn on “Allow pieces the game hasn’t given” under Advanced options, or take it off.']])
+        + para('It’s experimental: the game may still hide the outfit or drop a piece. If it does, take off the pieces the editor marks.')],
       ['cheats', 'How do I use the cheats?',
         para('On the Completion tab, open Cheats and click Unlock all 62 cheats. Then save your edits and send the save back. The list there shows each cheat’s buttons, and an option lets you use them before the story ends.',
           'To use a cheat, press up on the D-pad to take out the phone, then hold L1 and R1 and press its buttons.',
@@ -31477,6 +31483,7 @@
     ['Check my saves for cloud problems', ['Send back'], 'ps plus cloud ce-100028-1 re-pack repack storage', {view: 'send', find: 'Check my saves for cloud problems'}],
     ['Put the originals back', ['Send back'], 'undo restore original revert backup', {view: 'send'}],
     ['Help', [], 'faq troubleshooting problems questions', {view: 'help'}],
+    ['The game won’t save my outfit: not all clothes are owned', ['Help'], 'not all clothes are owned cant save this outfit in game wardrobe i dont own the items locked greyed out xeno npc clothes', {help: ['edit', 'not-owned']}],
     ['Uninstall Save Garage', ['Help'], 'uninstall delete remove deinstall get rid of the app error launching installer uninstaller', {help: ['safety', 'uninstall']}],
     ['Where my saves and data folder are', ['Help'], 'where are my saves data files folder file location downloads backups kept on this computer open the folder path appdata download directory downloads folder find my save files save location where does save garage keep', {help: ['send', 'where']}],
     ['Does VIP or paying make transfers faster?', ['Help'], 'vip priority faster speed up queue skip pay paid donate buy worth it supporter role discord garlicsaves transfer slow waiting line 5 dollars', {help: ['signin', 'vip-priority']}],

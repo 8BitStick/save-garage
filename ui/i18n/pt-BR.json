@@ -11218,5 +11218,13 @@
 "Your downloaded saves and backups are in another folder and stay, unless you tick “Also delete my Save Garage data”. Keep them as long as a save is missing on your PS5.": "Seus saves baixados e backups ficam em outra pasta e permanecem, a não ser que você marque “Also delete my Save Garage data”. Guarde-os enquanto faltar um save no seu PS5.",
 "Uninstalling doesn’t undo edits in the game, because they are in the save itself. To undo them, send your original save back first.": "Desinstalar não desfaz as edições no jogo, porque elas estão no próprio save. Para desfazê-las, envie antes o seu save original de volta.",
 "Uninstall Save Garage": "Desinstalar o Save Garage",
-"Includes the 15 pets in costume, which the game most likely lists under Others.": "Inclui os 15 bichos fantasiados, que o jogo muito provavelmente lista em Outros."
+"Includes the 15 pets in costume, which the game most likely lists under Others.": "Inclui os 15 bichos fantasiados, que o jogo muito provavelmente lista em Outros.",
+"The game says not all clothes are owned, so an outfit can’t be saved": "O jogo diz que nem todas as roupas são suas e não salva o traje",
+"The game’s own wardrobe only saves an outfit when the character owns every piece of it. Clothes of an NPC, or pieces another save editor put on, often aren’t wardrobe items, so the game refuses.": "O guarda-roupa do jogo só salva um traje quando o personagem tem todas as peças dele. Roupas de um NPC, ou peças colocadas por outro editor de saves, muitas vezes não são itens de guarda-roupa, então o jogo recusa.",
+"Save in the game while the character wears the outfit, then download that save.": "Salve no jogo com o personagem usando o traje e baixe esse save.",
+"In the Outfit editor, pick Wearing now and choose Copy into a new outfit.": "No editor de trajes, escolha o que está sendo usado agora e copie para um novo traje.",
+"Save Garage adds the pieces it can to the wardrobe when you save.": "Ao salvar, o Save Garage adiciona ao guarda-roupa as peças que consegue.",
+"If a piece is refused, turn on “Allow pieces the game hasn’t given” under Advanced options, or take it off.": "Se uma peça for recusada, permita nas opções avançadas peças que o jogo não deu, ou tire a peça.",
+"It’s experimental: the game may still hide the outfit or drop a piece. If it does, take off the pieces the editor marks.": "É experimental: o jogo ainda pode esconder o traje ou remover uma peça. Se isso acontecer, tire as peças que o editor marca.",
+"The game won’t save my outfit: not all clothes are owned": "O jogo não salva meu traje: nem todas as roupas são suas"
 }

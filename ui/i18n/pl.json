@@ -11218,5 +11218,13 @@
 "Your downloaded saves and backups are in another folder and stay, unless you tick “Also delete my Save Garage data”. Keep them as long as a save is missing on your PS5.": "Pobrane zapisy i kopie zapasowe są w innym folderze i zostają, chyba że zaznaczysz „Also delete my Save Garage data”. Zachowaj je, dopóki na twojej PS5 brakuje zapisu.",
 "Uninstalling doesn’t undo edits in the game, because they are in the save itself. To undo them, send your original save back first.": "Odinstalowanie nie cofa zmian w grze, bo są one w samym zapisie. Żeby je cofnąć, najpierw odeślij oryginalny zapis.",
 "Uninstall Save Garage": "Odinstaluj Save Garage",
-"Includes the 15 pets in costume, which the game most likely lists under Others.": "Obejmuje 15 przebranych zwierzaków, które gra najprawdopodobniej umieszcza w grupie Inne."
+"Includes the 15 pets in costume, which the game most likely lists under Others.": "Obejmuje 15 przebranych zwierzaków, które gra najprawdopodobniej umieszcza w grupie Inne.",
+"The game says not all clothes are owned, so an outfit can’t be saved": "Gra pisze, że nie wszystkie ubrania są posiadane, i nie zapisuje stroju",
+"The game’s own wardrobe only saves an outfit when the character owns every piece of it. Clothes of an NPC, or pieces another save editor put on, often aren’t wardrobe items, so the game refuses.": "Szafa w grze zapisuje strój tylko wtedy, gdy postać posiada każdy jego element. Ubrania NPC albo elementy założone innym edytorem zapisów często nie są przedmiotami z szafy, więc gra odmawia.",
+"Save in the game while the character wears the outfit, then download that save.": "Zapisz grę, gdy postać ma na sobie ten strój, a potem pobierz ten zapis.",
+"In the Outfit editor, pick Wearing now and choose Copy into a new outfit.": "W edytorze strojów wybierz to, co postać nosi teraz, i skopiuj do nowego stroju.",
+"Save Garage adds the pieces it can to the wardrobe when you save.": "Przy zapisie Save Garage dodaje do szafy te elementy, które może.",
+"If a piece is refused, turn on “Allow pieces the game hasn’t given” under Advanced options, or take it off.": "Jeśli jakiś element zostanie odrzucony, zezwól w opcjach zaawansowanych na elementy, których gra nie dała, albo go zdejmij.",
+"It’s experimental: the game may still hide the outfit or drop a piece. If it does, take off the pieces the editor marks.": "To funkcja eksperymentalna: gra może nadal ukryć strój albo usunąć element. Wtedy zdejmij elementy oznaczone przez edytor.",
+"The game won’t save my outfit: not all clothes are owned": "Gra nie zapisuje mojego stroju: nie wszystkie ubrania posiadane"
 }

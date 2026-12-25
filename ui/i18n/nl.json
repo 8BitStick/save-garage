@@ -11218,5 +11218,13 @@
 "Your downloaded saves and backups are in another folder and stay, unless you tick “Also delete my Save Garage data”. Keep them as long as a save is missing on your PS5.": "Je gedownloade saves en back-ups staan in een andere map en blijven, tenzij je “Also delete my Save Garage data” aanvinkt. Bewaar ze zolang er een save op je PS5 ontbreekt.",
 "Uninstalling doesn’t undo edits in the game, because they are in the save itself. To undo them, send your original save back first.": "Verwijderen maakt bewerkingen in het spel niet ongedaan, want die zitten in de save zelf. Wil je ze ongedaan maken, stuur dan eerst je originele save terug.",
 "Uninstall Save Garage": "Save Garage verwijderen",
-"Includes the 15 pets in costume, which the game most likely lists under Others.": "Inclusief de 15 verklede huisdieren, die het spel hoogstwaarschijnlijk onder Overig zet."
+"Includes the 15 pets in costume, which the game most likely lists under Others.": "Inclusief de 15 verklede huisdieren, die het spel hoogstwaarschijnlijk onder Overig zet.",
+"The game says not all clothes are owned, so an outfit can’t be saved": "Het spel zegt dat niet alle kleding in bezit is en slaat de outfit niet op",
+"The game’s own wardrobe only saves an outfit when the character owns every piece of it. Clothes of an NPC, or pieces another save editor put on, often aren’t wardrobe items, so the game refuses.": "De kledingkast in het spel slaat een outfit alleen op als het personage elk stuk ervan bezit. Kleding van een NPC, of stukken die een andere save-editor heeft aangetrokken, zijn vaak geen kledingkastitems, dus weigert het spel.",
+"Save in the game while the character wears the outfit, then download that save.": "Sla op in het spel terwijl het personage de outfit draagt en download die save.",
+"In the Outfit editor, pick Wearing now and choose Copy into a new outfit.": "Kies in de outfit-editor wat nu gedragen wordt en kopieer het naar een nieuwe outfit.",
+"Save Garage adds the pieces it can to the wardrobe when you save.": "Save Garage voegt bij het opslaan de stukken die kunnen toe aan de kledingkast.",
+"If a piece is refused, turn on “Allow pieces the game hasn’t given” under Advanced options, or take it off.": "Wordt een stuk geweigerd, sta dan bij de geavanceerde opties stukken toe die het spel niet heeft gegeven, of trek het uit.",
+"It’s experimental: the game may still hide the outfit or drop a piece. If it does, take off the pieces the editor marks.": "Dit is experimenteel: het spel kan de outfit nog steeds verbergen of een stuk weglaten. Trek dan de stukken uit die de editor markeert.",
+"The game won’t save my outfit: not all clothes are owned": "Het spel slaat mijn outfit niet op: niet alle kleding in bezit"
 }
