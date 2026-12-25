@@ -28746,7 +28746,7 @@
     const on = C.trials.filter(x => x.available), off = C.trials.filter(x => !x.available);
     const row = x => { const p = T[x.id] || {}, medal = p.medal || x.medal, k = x.score != null ? 'score' : 'time', say = v => k === 'score' ? String(v) : rtMs(v), now = p[k] ?? x[k], fits = rtEarned(x, now);
       return `<li><b data-no-i18n>${esc(x.label)}</b><br>
-        <label>Medal <select data-rt="${esc(x.id)}" data-rt-field="medal">${Object.entries(RT_MEDAL).map(([k, l]) => `<option value="${k}" ${k === medal ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+        <label>Medal <select data-rt="${esc(x.id)}" data-rt-field="medal">${Object.entries(RT_MEDAL).map(([k, l]) => `<option value="${k}" ${k === medal ? 'selected' : ''}>${esc(T(l))}</option>`).join('')}</select></label>
         ${x.time ? `<label>Best time <input type="text" class="ip" size="9" data-rt="${esc(x.id)}" data-rt-field="time" value="${rtMs(p.time ?? x.time)}"></label>` : x.score ? `<label>Best score <input type="text" class="ip" inputmode="numeric" size="6" data-rt="${esc(x.id)}" data-rt-field="score" value="${p.score ?? x.score}"></label>` : ''}
         ${medal === 'gold' ? '' : `<button class="btn small" data-act="rt-gold" data-value="${esc(x.id)}">Set to gold</button>`}
         <br><span>Gold ${k === 'score' ? 'from' : 'under'} <span data-no-i18n>${say(x.targets.gold)}</span>.${T[x.id] && now != null && fits !== medal ? ' <b>This result doesn’t match the medal.</b>' : ''}</span>
