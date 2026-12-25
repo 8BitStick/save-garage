@@ -32930,12 +32930,17 @@
     busy: 'GarlicSaves is very busy right now, so a key request would only wait in its queue.',
     down: 'GarlicSaves has no workers online right now.',
     unreachable: 'Save Garage can’t reach GarlicSaves right now.'};
+  // 1.70.0 (Discord, 25 Dec, five VIP buyers in one night): at GarlicSaves' limit on an account without Priority, how the
+  // month that comes with VIP reaches the account. Only for a player who has VIP already; it offers and links nothing
+  const vipLinkHint = limited => !limited || gsPrio() || !S.state?.garlic?.stored ? '' : `<div class="detail vip-link-hint">
+      <strong>Do you have VIP on the Save Garage Discord?</strong>
+      <span>Your month of GarlicSaves Priority starts once your Discord is linked there. Sign in on garlicsaves.com with the account you use here, and click “Link with Discord”. Then press Check my account again on the Sign in step.</span></div>`;
   const keyGateBox = job => {
     const g = job.keyGate;
     if (job.stage !== 'key_gate' || !g) return '';
     return `<div class="callout queue-wait key-gate" data-key-gate><strong>Waiting for GarlicSaves before we start the PS5 step</strong>
       <div class="detail"><span class="m">Waited ${esc(ago(g.waited || 0))}</span></div>
-      <div>${esc(KEY_GATE_WHY[g.why] || KEY_GATE_WHY.busy)}</div>${g.seconds ? `<div>Save Garage asks GarlicSaves again in ${esc(ago(g.seconds))}.</div>` : ''}${gsLine(undefined, g.why === 'limited')}
+      <div>${esc(KEY_GATE_WHY[g.why] || KEY_GATE_WHY.busy)}</div>${g.seconds ? `<div>Save Garage asks GarlicSaves again in ${esc(ago(g.seconds))}.</div>` : ''}${gsLine(undefined, g.why === 'limited')}${vipLinkHint(g.why === 'limited')}
       <div><strong>Don’t start Data Transfer on your PS5 yet.</strong></div>
       <div>Your PS5 waits only about ${PS5_KEY_MINUTES} minutes for its transfer keys, so Save Garage starts the PS5 step once GarlicSaves can send them right away. It tells you when.</div>
       <div>Your saves are safe on this computer. Don’t delete anything more on your PS5 while you wait.</div>
@@ -32960,7 +32965,8 @@
     return `<div class="callout queue-wait">${job.stage === 'key_queue_wait' ? '' : `<strong>${q.status === 'limited' ? 'Waiting for GarlicSaves’ limit to pass' : 'Waiting in the GarlicSaves queue'}</strong>`}
       <div class="detail"><span class="m">Waited ${esc(ago(q.waited || 0))}</span>${where ? ` · <span>${esc(where)}</span>` : ''}</div>
       ${who ? `<div>${esc(who)}</div>` : ''}${again ? `<div>${esc(again)}</div>` : ''}${gsLine(undefined, q.status === 'limited')}
-      <div>GarlicSaves is very busy right now. That is on its side: your PS5 and your network are fine, and your saves are safe on this computer.</div>
+      <div>${q.status === 'limited' ? 'GarlicSaves sets this limit. Your PS5 and your network are fine, and your saves are safe on this computer.'
+        : 'GarlicSaves is very busy right now. That is on its side: your PS5 and your network are fine, and your saves are safe on this computer.'}</div>${vipLinkHint(q.status === 'limited')}
       ${job.kind === 'upload' ? `<div class="detail">Your PS5 waits only about ${PS5_KEY_MINUTES} minutes on its Data Transfer screen. If GarlicSaves can’t send the keys by then, the PS5 stops, and Save Garage then tells you what to do next.</div>${awakeNote()}</div>`
         : `<div>You can leave this open and do something else. Save Garage keeps your place and carries on by itself.</div>
       <div class="detail">${q.limit == null ? 'Save Garage keeps waiting until you cancel.' : `Save Garage stops waiting after ${q.limit} minutes.`} You can change this on the Sign in step, under Advanced options.</div>${awakeNote()}</div>`}`;
@@ -33005,7 +33011,9 @@
     // GitHub #253: a save that has waited a while in GarlicSaves' queue: whose wait it is, and that it keeps its place
     const long = list.some(([, c]) => (c.wait || ['queued', 'pending', 'limited'].includes(c.status) && c.service !== 'backup' && c.service !== 'worker')
       && (c.elapsed || 0) >= CRYPTO_QUEUE_NOTE);
-    const note = long ? `<div class="detail queue-note">GarlicSaves is overloaded right now. This isn’t your PS5 or your network. Keep this page open. Save Garage keeps your place and carries on by itself.</div>${gsLine(undefined, list.some(([, c]) => c.status === 'limited' || c.wait?.why === 'limited'))}` : '';
+    const limited = list.some(([, c]) => c.status === 'limited' || c.wait?.why === 'limited');
+    const note = long ? `<div class="detail queue-note">${limited ? 'GarlicSaves’ limit holds this up. It isn’t your PS5 or your network. Keep this page open. Save Garage keeps your place and carries on by itself.'
+      : 'GarlicSaves is overloaded right now. This isn’t your PS5 or your network. Keep this page open. Save Garage keeps your place and carries on by itself.'}</div>${gsLine(undefined, limited)}${vipLinkHint(limited)}` : '';
     const waits = long || list.some(([, c]) => c.wait);       // awake-161: a long wait says the computer is kept awake
     return `${rows}${note}${waits ? awakeNote() : ''}<div class="row"><button class="link" data-act="cancel">Cancel</button></div>`;
   }
