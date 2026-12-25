@@ -11463,6 +11463,7 @@
   // caution marker on its toggle, so it is the obvious one to untick. Nothing is auto-unticked: the parts still default
   // to all on, and the player chooses. Only face, hair and body have coverage; the clothes part never gets a marker.
   const CL_PART_COV_NONE = 'Loads the game’s default';
+  const CL_PART_COV_BALD = 'May be bald in the game';   // 1.70.0 (ciprian20773: bald after "Only the hair"): 63 looks
   const CL_PART_COV_PART = 'May load the game’s default';
   const CL_PART_NONE = 'Not in this look';
   const CL_NOBODY = {
@@ -11486,7 +11487,7 @@
     const covMark = g => {
       if (lacks(g)) return `<span class="cl-part-cov">${esc(CL_PART_NONE)}</span>`;
       const st = cov && g !== 'outfit' ? cov[g] : null;
-      return !st || st === 'full' ? '' : `<span class="cl-part-cov is-miss">${sign('caution')}<span>${esc(st === 'none' ? CL_PART_COV_NONE : CL_PART_COV_PART)}</span></span>`;
+      return !st || st === 'full' ? '' : `<span class="cl-part-cov is-miss">${sign('caution')}<span>${esc(st === 'none' ? (g === 'hair' ? CL_PART_COV_BALD : CL_PART_COV_NONE) : CL_PART_COV_PART)}</span></span>`;
     };
     const plain = pick?.preset && !clCw(picked) && !clPieces(picked);   // a pick that isn't one: no clothes part
     const whole = clWhole(picked);                // 1.60.0 (nikolook): a look written whole, every part with it
@@ -12253,6 +12254,8 @@
     const add = can ? `<div class="row"><button type="button" class="btn small primary" data-act="ns-ah-add" data-who="${who}" ${on ? '' : 'disabled'}>${ic('plus')}<span>${esc('Add this hash')}</span></button></div>` : '';
     return `<div class="ah-res" role="status">${head}${say}${add}</div>`;
   }
+  // 1.70.0 (120_anxiety: new clothes didn't show with several special outfits saved; measured: dev notes, batch 773)
+  const NS_ROOM = 'The game keeps only so much drawing data for each character. About four saved outfits with special pieces fit, fewer while another character’s look is on. If new clothes don’t show, take a special outfit out or put the own look back, then try again.';
   function nsHashHtml(s, who, c, pick, on) {
     const A = S.wd.ah ||= {}, part = ahParts(who).includes(A.part) ? A.part : 'head';
     const list = pick?.custom || [], saved = clEdit(s.applied?.charLooks)[who]?.custom || [];
@@ -12273,7 +12276,7 @@
         <div class="ns-fold-body"><p class="note">${esc(who === 'jason' ? 'Put any hash on a part of Jason’s look: his face, hair, brows, beard, make-up, skin tone, a tattoo, or a piece of the outfit he wears.' : 'Put any hash on a part of Lucia’s look: her face, hair, brows, make-up, skin tone, a tattoo, or a piece of the outfit she wears.')}</p>
         <div class="callout danger ah-warn" role="note"><p><strong>${esc(AH_WARN_H)}</strong></p><p>${esc(AH_WARN)}</p><p>${esc(AH_BACKUP[who])}</p></div>
         ${on ? '' : `<p class="note">${esc('Turn on Experimental options at the top of this page to add a custom hash.')}</p>`}
-        ${form}${ahResult(who, A, on)}${picked}${inSave}${after}</div></details>`;
+        ${form}<p class="note">${esc(NS_ROOM)}</p>${ahResult(who, A, on)}${picked}${inSave}${after}</div></details>`;
   }
   // 1.69.0 (GitHub #788: "Can't find how to add body piercing"): Lucia's body piercings by name, without looking up
   // their hash. They are one custom hash with a version (AH_STATE_NAMES), added and taken off as Custom hash does.
@@ -12807,7 +12810,7 @@
   // row. The own look never reaches here (filtered out of the list).
   const CL_COV_MISS = {
     face: {none: 'The face loads the game’s default.', partial: 'Part of the face loads the game’s default.'},
-    hair: {none: 'The hair loads the game’s default.', partial: 'The hair colour may load the game’s default.'},
+    hair: {none: 'Save Garage has no drawing data for this hair, so the head may be bald in the game.', partial: 'The hair colour may load the game’s default.'},
     body: {none: 'The body loads the game’s default.', partial: 'Part of the body loads the game’s default.'}};
   const CL_COV_FULL = 'The whole look will show in the game.';
   function nsCov(p) {
@@ -12822,7 +12825,7 @@
   function nsCard(p, who, pick, nowId, on) {
     const picked = pick?.preset === p.id, st = clStatus(p), gives = Object.keys(CL_FROM).filter(g => pick?.[CL_FROM[g]] === p.id);
     // 1.69.0: with another look picked, this one can give its face or its hair alone (clCombine)
-    const can = !picked && pick?.preset && pick.preset !== 'own' && !clWhole(p) && !p.rawworn ? Object.keys(CL_FROM).filter(g => !gives.includes(g) && clHasPart(p, g)) : [];
+    const can = !picked && pick?.preset && pick.preset !== 'own' && !clWhole(p) && !p.rawworn ? Object.keys(CL_FROM).filter(g => !gives.includes(g) && clHasPart(p, g) && p.coverage?.parts?.[g] !== 'none') : [];   // 1.70.0: nor a part the game can’t draw
     const ones = can.map(g => { const l = g === 'face' ? 'Only the face' : 'Only the hair'; return `<button type="button" class="btn small quiet" data-act="ns-use" data-one="${g}" data-who="${who}" data-id="${esc(p.id)}" aria-label="${esc(T(l))}: ${esc(p.name)}" ${on ? '' : 'disabled'}>${esc(l)}</button>`; }).join('');
     const pc = st === 'players' && (p.playerConfirmed.platform || p.playerConfirmed.note)
       ? `<span class="ns-card-pc" data-no-i18n>${esc([p.playerConfirmed.platform, p.playerConfirmed.note && T(p.playerConfirmed.note)].filter(Boolean).join(': '))}</span>` : '';

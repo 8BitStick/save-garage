@@ -27,7 +27,7 @@ EN = [
     'The whole look will show in the game.',
     'The face loads the game’s default.',
     'Part of the face loads the game’s default.',
-    'The hair loads the game’s default.',
+    'Save Garage has no drawing data for this hair, so the head may be bald in the game.',
     'The hair colour may load the game’s default.',
     'The body loads the game’s default.',
     'Part of the body loads the game’s default.',
