@@ -11261,5 +11261,9 @@
 "Experimental: on an Xbox Series X the game went back to autumn in a finished save.": "تجريبي: على Xbox Series X أعادت اللعبة الخريف في حفظ مكتمل القصة.",
 "It may stay if you restore Jason’s house too, but nobody has tried that yet.": "قد يبقى إذا استعدت منزل Jason أيضًا، لكن لم يجرّب أحد ذلك بعد.",
 "Added.": "تمت الإضافة.",
-"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "تحتاج اللعبة إلى بيانات رسم لهذه القطعة، ومحرر الأزياء لا يضيفها، لذا قد لا تظهر القطعة. أضفها بدلًا من ذلك من تبديل NPC، قيمة تجزئة مخصّصة."
+"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "تحتاج اللعبة إلى بيانات رسم لهذه القطعة، ومحرر الأزياء لا يضيفها، لذا قد لا تظهر القطعة. أضفها بدلًا من ذلك من تبديل NPC، قيمة تجزئة مخصّصة.",
+"This save needs its old name back": "هذا الحفظ يحتاج إلى اسمه القديم",
+"In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "في قائمة الملفات على جهاز الكمبيوتر، أعد تسمية الملف باسم الحفظ الذي صُنع منه، مثل SARC0001. الحفظ التلقائي هو memory.dat.",
+"Not sure which one? Look at the name of the file you opened in the other tool.": "لست متأكدًا أيها؟ انظر إلى اسم الملف الذي فتحته في الأداة الأخرى.",
+"Then choose the file here again.": "ثم اختر الملف هنا مرة أخرى."
 }

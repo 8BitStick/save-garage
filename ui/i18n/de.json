@@ -11261,5 +11261,9 @@
 "Experimental: on an Xbox Series X the game went back to autumn in a finished save.": "Experimentell: Auf einer Xbox Series X stellte das Spiel in einem fertig gespielten Spielstand wieder Herbst ein.",
 "It may stay if you restore Jason’s house too, but nobody has tried that yet.": "Sie bleibt vielleicht, wenn du auch Jasons Haus wiederherstellst, aber das hat noch niemand ausprobiert.",
 "Added.": "Hinzugefügt.",
-"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "Das Spiel braucht Zeichendaten für dieses Teil, und der Outfit-Editor fügt sie nicht hinzu, also ist das Teil vielleicht nicht zu sehen. Füge es stattdessen über NPC-Tausch, Eigener Hash hinzu."
+"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "Das Spiel braucht Zeichendaten für dieses Teil, und der Outfit-Editor fügt sie nicht hinzu, also ist das Teil vielleicht nicht zu sehen. Füge es stattdessen über NPC-Tausch, Eigener Hash hinzu.",
+"This save needs its old name back": "Dieser Spielstand braucht seinen alten Namen zurück",
+"In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "Benenne die Datei auf deinem Computer in den Spielstand um, aus dem sie entstanden ist, zum Beispiel SARC0001. Der Autosave heißt memory.dat.",
+"Not sure which one? Look at the name of the file you opened in the other tool.": "Nicht sicher, welcher? Schau nach, wie die Datei hieß, die du im anderen Tool geöffnet hast.",
+"Then choose the file here again.": "Wähle die Datei dann hier noch einmal."
 }

@@ -11261,5 +11261,9 @@
 "Experimental: on an Xbox Series X the game went back to autumn in a finished save.": "實驗性：在 Xbox Series X 上，遊戲在已破關的存檔裡又改回了秋季。",
 "It may stay if you restore Jason’s house too, but nobody has tried that yet.": "如果同時恢復 Jason 的家，季節也許會保留，但還沒有人試過。",
 "Added.": "已新增。",
-"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "遊戲需要這件物品的繪製資料，而服裝編輯器不會新增，因此它可能不會顯示。請改用 NPC 換裝的自訂雜湊來新增。"
+"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "遊戲需要這件物品的繪製資料，而服裝編輯器不會新增，因此它可能不會顯示。請改用 NPC 換裝的自訂雜湊來新增。",
+"This save needs its old name back": "這個存檔需要改回原來的名字",
+"In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "在電腦的檔案清單中，把檔案改名為它原來的存檔名，例如 SARC0001。自動存檔是 memory.dat。",
+"Not sure which one? Look at the name of the file you opened in the other tool.": "不確定是哪個？看看你在另一個工具裡開啟的檔案叫什麼名字。",
+"Then choose the file here again.": "然後在這裡重新選擇該檔案。"
 }

@@ -11261,5 +11261,9 @@
 "Experimental: on an Xbox Series X the game went back to autumn in a finished save.": "Thử nghiệm: trên Xbox Series X, trò chơi đã trở lại mùa thu trong một bản lưu đã hoàn thành.",
 "It may stay if you restore Jason’s house too, but nobody has tried that yet.": "Mùa có thể giữ nguyên nếu bạn cũng khôi phục nhà của Jason, nhưng chưa ai thử điều đó.",
 "Added.": "Đã thêm.",
-"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "Trò chơi cần dữ liệu vẽ cho món này, mà Trình chỉnh sửa trang phục không thêm dữ liệu đó, nên món này có thể không hiện. Hãy thêm nó trong Đổi nhân vật NPC, Băm tùy chỉnh."
+"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "Trò chơi cần dữ liệu vẽ cho món này, mà Trình chỉnh sửa trang phục không thêm dữ liệu đó, nên món này có thể không hiện. Hãy thêm nó trong Đổi nhân vật NPC, Băm tùy chỉnh.",
+"This save needs its old name back": "Bản lưu này cần lấy lại tên cũ",
+"In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "Trong danh sách tệp trên máy tính, hãy đổi tên tệp thành tên bản lưu gốc, ví dụ SARC0001. Bản tự động lưu là memory.dat.",
+"Not sure which one? Look at the name of the file you opened in the other tool.": "Không chắc là bản nào? Hãy xem tên tệp bạn đã mở trong công cụ kia.",
+"Then choose the file here again.": "Sau đó chọn lại tệp ở đây."
 }

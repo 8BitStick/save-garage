@@ -11261,5 +11261,9 @@
 "Experimental: on an Xbox Series X the game went back to autumn in a finished save.": "Экспериментально: на Xbox Series X игра вернула осень в пройденном сохранении.",
 "It may stay if you restore Jason’s house too, but nobody has tried that yet.": "Возможно, время года останется, если восстановить и дом Jason, но этого ещё никто не пробовал.",
 "Added.": "Добавлено.",
-"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "Игре нужны данные отрисовки для этой вещи, а Редактор нарядов их не добавляет, поэтому вещь может не показаться. Добавь её через «Замену на NPC», раздел «Пользовательский хеш»."
+"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "Игре нужны данные отрисовки для этой вещи, а Редактор нарядов их не добавляет, поэтому вещь может не показаться. Добавь её через «Замену на NPC», раздел «Пользовательский хеш».",
+"This save needs its old name back": "Этому сохранению нужно прежнее имя",
+"In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "В файлах на компьютере переименуй файл в то сохранение, из которого он сделан, например SARC0001. Автосохранение: memory.dat.",
+"Not sure which one? Look at the name of the file you opened in the other tool.": "Не знаешь, какое? Посмотри имя файла, который был открыт в другом инструменте.",
+"Then choose the file here again.": "Затем выбери файл здесь ещё раз."
 }

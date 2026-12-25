@@ -11261,5 +11261,9 @@
 "Experimental: on an Xbox Series X the game went back to autumn in a finished save.": "試験的：Xbox Series Xでは、クリア済みのセーブでゲームが秋に戻しました。",
 "It may stay if you restore Jason’s house too, but nobody has tried that yet.": "Jasonの家も復元すると残るかもしれませんが、まだ誰も試していません。",
 "Added.": "追加しました。",
-"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "このパーツにはゲームの描画データが必要ですが、衣装エディターでは追加されないため、表示されないことがあります。代わりにNPCスワップのカスタムハッシュで追加してください。"
+"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "このパーツにはゲームの描画データが必要ですが、衣装エディターでは追加されないため、表示されないことがあります。代わりにNPCスワップのカスタムハッシュで追加してください。",
+"This save needs its old name back": "このセーブは元の名前に戻す必要があります",
+"In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "パソコンのファイル一覧で、ファイル名を元になったセーブの名前（SARC0001など）に変更してください。オートセーブはmemory.datです。",
+"Not sure which one? Look at the name of the file you opened in the other tool.": "どれかわからない場合は、ほかのツールで開いたファイルの名前を確認してください。",
+"Then choose the file here again.": "そのあと、ここでもう一度ファイルを選んでください。"
 }

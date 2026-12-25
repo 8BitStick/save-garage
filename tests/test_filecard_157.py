@@ -147,7 +147,11 @@ class Inspect(unittest.TestCase):
             with self.subTest(name):
                 self.assertEqual(P.inspect(name, self.jsav)['saves'][0]['slot'], 'SARC0015')
         # a name that says no save stays refused (the page asks to rename it); only copy marks are let through
-        for name in ('extracted.jsav', 'SARC0000 copy', 'SARC00001', 'my SARC0000'):
+        # 1.70.0: one save's name inside a longer one counts too
+        for name in ('SARC0000 copy', 'my SARC0000', 'vicki_sarc0000_edited.jsav', 'SARC0000 SARC0000.bin'):
+            with self.subTest(name):
+                self.assertEqual(P.inspect(name, self.jsav)['saves'][0]['name'], 'SARC0000')
+        for name in ('extracted.jsav', 'SARC00001', 'SARC0000 SARC0001', 'xSARC0000x'):
             with self.subTest(name):
                 self.assertEqual(P.inspect(name, self.jsav)['why'], 'platform_jsav_name')
 

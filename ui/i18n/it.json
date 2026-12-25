@@ -11261,5 +11261,9 @@
 "Experimental: on an Xbox Series X the game went back to autumn in a finished save.": "Sperimentale: su una Xbox Series X il gioco è tornato all’autunno in un salvataggio completato.",
 "It may stay if you restore Jason’s house too, but nobody has tried that yet.": "Potrebbe restare se ripristini anche la casa di Jason, ma nessuno l’ha ancora provato.",
 "Added.": "Aggiunto.",
-"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "Il gioco ha bisogno dei dati di disegno per questo pezzo e l’Editor degli outfit non li aggiunge, quindi il pezzo potrebbe non vedersi. Aggiungilo invece in Scambio NPC, Hash personalizzato."
+"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "Il gioco ha bisogno dei dati di disegno per questo pezzo e l’Editor degli outfit non li aggiunge, quindi il pezzo potrebbe non vedersi. Aggiungilo invece in Scambio NPC, Hash personalizzato.",
+"This save needs its old name back": "Questo salvataggio deve riavere il suo vecchio nome",
+"In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "Tra i file del tuo computer, rinomina il file con il nome del salvataggio da cui è stato creato, per esempio SARC0001. Il salvataggio automatico è memory.dat.",
+"Not sure which one? Look at the name of the file you opened in the other tool.": "Non sai quale? Guarda il nome del file che hai aperto nell’altro strumento.",
+"Then choose the file here again.": "Poi scegli di nuovo il file qui."
 }

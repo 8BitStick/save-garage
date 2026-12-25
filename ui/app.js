@@ -1297,7 +1297,9 @@
     [/^save_/, {tone: 'warn', title: 'Save Garage didn’t save this edit', steps: [PB_SAFE, 'Change or undo the edit.', 'Save again.']}],
     [/^(xbox_bad_|xbox_truncated|xbox_size_mismatch|xbox_not_jsav|xbox_container_mismatch|platform_bad_manifest|platform_missing_blob|platform_slot_mismatch|platform_header_mismatch)/,
       {tone: 'warn', title: 'This save is damaged', steps: ['Choose another copy of the save.', PB_SUPPORT]}],
-    [/^(platform_no_saves|xbox_not_a_save|enc_none|platform_not_a_profile|xbox_not_story|xbox_header_blob_only|platform_json_only|platform_jsav_name|enc_not_image|enc_bad_name|enc_decrypted|platform_bad_zip|platform_bad_slot|platform_need_profile|platform_encrypted)$/,
+    // 1.70.0 (upfundsss on Discord): "Choose the file again" doesn't help here, the file needs another name first
+    [/^platform_jsav_name$/, {tone: 'warn', title: 'This save needs its old name back', steps: ['In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.', 'Not sure which one? Look at the name of the file you opened in the other tool.', 'Then choose the file here again.']}],
+    [/^(platform_no_saves|xbox_not_a_save|enc_none|platform_not_a_profile|xbox_not_story|xbox_header_blob_only|platform_json_only|enc_not_image|enc_bad_name|enc_decrypted|platform_bad_zip|platform_bad_slot|platform_need_profile|platform_encrypted)$/,
       {tone: 'warn', title: 'That file can’t be opened here', steps: PB_FILE_STEPS}],
     [/^(platform_too_big|xbox_too_big|xbox_bad_upload|enc_too_big|enc_two_copies)$/, {tone: 'warn', title: 'That file is too big to open', steps: ['Choose just the save, or a zip of one save folder.']}],
     [/^(platform_no_such_save|platform_no_upload|platform_no_export|xbox_no_import|enc_no_upload)$/, {tone: 'warn', title: 'That file isn’t here any more', steps: ['Choose the file again.']}],
