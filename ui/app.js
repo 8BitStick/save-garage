@@ -27567,7 +27567,8 @@
     const notYet = absent && (full || picked) ? `<small class="tested">${absent === 1 ? `1 of ${al.records.length} of its record lists isn’t in this save yet.` : `${nf.format(absent)} of ${al.records.length} of its record lists aren’t in this save yet.`} The game makes each one when you first open that race series or range. Open them in the game, save, download again and use Apply again.</small>` : '';
     // the card sets line fills the checklist only (collectibles2: no card items), which the trophy doesn't count
     const hint = l.key === 'cardsets' && !full ? `<p class="cp3-hint">${sign('caution')}<span>This fills the checklist line only. You don’t get the cards, and the Don’t Touch My Deck trophy won’t count them. For that trophy, collect the cards in the game.</span></p>`
-      : (l.key === 'racechallenges' || l.key === 'shootingranges') && !full ? `<p class="cp3-hint">${sign('caution')}<span>This sets the gold-medal count on the checklist. The in-game rewards tied to it, the exclusive guns and the silver and gold finishes, unlock in the game when you finish the challenge or range there, not from this edit.</span></p>`
+      : l.key === 'racechallenges' && !full ? `<p class="cp3-hint">${sign('caution')}<span>This sets the gold-medal count on the checklist and unlocks the red LED headlights. The challenges themselves don’t show as won in the game: for that, finish them there.</span></p>`
+      : l.key === 'shootingranges' && !full ? `<p class="cp3-hint">${sign('caution')}<span>This sets the gold-medal count on the checklist. The in-game rewards tied to it, the exclusive guns and the silver and gold finishes, unlock in the game when you finish the challenge or range there, not from this edit.</span></p>`
       : '';
     const pctNow = Math.max(0, Math.min(100, l.percent ?? 0)), pctAfter = moved ? Math.max(0, Math.min(100, a.percent ?? 0)) : pctNow;
     const name = sentence(l.label), state = full ? 'done' : 'left';

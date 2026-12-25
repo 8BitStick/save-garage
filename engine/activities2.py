@@ -632,8 +632,10 @@ UNLOCKS = tuple([('unlock_arcade_%s_unlocked' % x, 'videogames') for x in ARCADE
 UNLOCK_NAME = {fl.h(n): n for n, _ in UNLOCKS}
 # GitHub #278 (1.69.0, Ischke): the race challenges' reward, the red LED headlights, is an entry of the same lists whose
 # name isn't known. Every save here has it locked, golds or not, so the gold edit alone never gave it. state | 2 unlocked
-# them on an Xbox and the game kept the bit through its own saves. Raised only with the race challenges' 'full' write
-# (all at gold), never by the extra 'unlocks'.
+# them on an Xbox and the game kept the bit through its own saves. Raised with the race challenges' line, never by the
+# extra 'unlocks'. 1.69.0 raised it at 'full' only, but the page's Complete sends 'counter', so a save completed that way
+# read Done and never got the headlights (stonerscootfinale_64720, Discord, 25 Dec 2026); since 1.70.0 either level
+# raises it, and reapply.py offers Apply again on such a save.
 RED_HEADLIGHTS = 0xcbb3299d
 REWARD_NAME = {RED_HEADLIGHTS: 'red_led_headlights'}
 
@@ -1633,7 +1635,7 @@ def apply(b, choice=None):
     if records:
         _verify_records(out, expect, pools)
     ids = [fl.h(n) for n, line in UNLOCKS if 'unlocks' in extras or (line in keys and levels.get(line) == 'full')]
-    if 'racechallenges' in keys and levels.get('racechallenges') == 'full':
+    if 'racechallenges' in keys:        # at either level (1.70.0): the page's Complete is the counter one
         ids.append(RED_HEADLIGHTS)
     if ids:
         try:
