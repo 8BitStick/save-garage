@@ -59,8 +59,8 @@ WORKING = {
         # 1.63.0 (vicki1to1): the full-body Vicki save holds NO c4a50ff5 (Lucia's own upper-body skin); the look writes
         # Vicki's own skin 0e906361 instead, so her tattoos carry. Her strand colours and overlays she keeps as before.
         'kept': '''9df06b83 1058a252 49400ca6 446b58a5 70dae552 57a44e85 6b138f66 568c336a 311dcee0 20b0fcc8
-                   117d2b10 09ee558b 3556a951 c59b1098 776b20b8 adb206b7 9a20772d 72c83830''',
-        'gone': 'c4a50ff5',                         # 1.63.0 (vicki1to1): not kept for Vicki, unlike the Mandy-body looks
+                   117d2b10 09ee558b 3556a951 c59b1098 adb206b7 9a20772d 72c83830''',
+        'gone': 'c4a50ff5 776b20b8',                         # 1.63.0 (vicki1to1): not kept for Vicki, unlike the Mandy-body looks
         'worn': '''0a4780c5 c16b785b 535c3858 4a8df156 3845e72b c05b9e31 ce4dee0e 85de0416 9349b1d7 56c8472f c679fde8
                    2bef8f94 0505c0fb e76ee9cc d8e95667 0e906361 322b75c7 4d156356 49ac91c5 614a8cef d7ecebfc a18db6f1''',
         'zone': 'e76ee9cc d8e95667 49ac91c5 0e906361 322b75c7 c679fde8 2bef8f94 0505c0fb 4d156356 614a8cef',
@@ -76,6 +76,13 @@ def ids(text):
 def entry_json(kit):
     """A cache entry of the game's shape for a made-up kit (the game's empty entry with a kit id in it)."""
     return json.loads(L.EMPTY_ENTRY.replace(b'"0x00000000"', b'"0x%08x"' % kit, 1))
+
+
+def unfitted(b, who='lucia'):
+    """The cache's kits without the look's pieces the first zone's empty entries took (1.70.0, charlooks._fit: the game
+    keeps 23 entries, so what a look needs one for goes inside them; tests/test_vicki23_170.py)."""
+    got = L.worn_state(fl.Save(b).text(L.LOOKS), who)['cache'][1]
+    return [L._kitid(e) for e in L._fit_clear(got, L.ALL_CACHE)]
 
 
 def cache(zone_b=(HAT,)):
@@ -223,7 +230,7 @@ class Write(unittest.TestCase):
             e = ent(out)
             self.assertEqual((e[L.K_ACTIVE]['$data'], e[L.K_LAST]['$data']), ('0x9d26590d', '0x9d26590d'))
             c = cache_ids(out)
-            self.assertEqual(c[:L.CACHE_A], cache_ids(b)[:L.CACHE_A])               # the first zone: as it was
+            self.assertEqual(unfitted(out)[:L.CACHE_A], cache_ids(b)[:L.CACHE_A])   # the first zone: its own as it was
             self.assertEqual(c[L.CACHE_A:L.CACHE_A + L.CACHE_B], ids(WORKING[pid]['zone']))
             self.assertEqual(c[L.CACHE_A + L.CACHE_B], '00000000')
             looked = CW.LOOKS[pid]['looked']                    # look kits the working save has an entry for (1.58.0)

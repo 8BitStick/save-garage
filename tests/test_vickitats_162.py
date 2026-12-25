@@ -87,7 +87,7 @@ class Written(unittest.TestCase):
         self.assertIsNone(L.look_group('lucia', own_dec, p))
         self.assertEqual(L.look_group('lucia', UPPER_BODY_SKIN, p), 'body')   # dropped for Vicki, not kept as her own
         self.assertIn(UPPER_BODY_SKIN, L.KEEP_KITS)                           # still a keep kit for every other look
-        self.assertEqual(L.DROP_OWN_KEEP[('lucia', 'vicki')], frozenset({UPPER_BODY_SKIN}))
+        self.assertEqual(L.DROP_OWN_KEEP[('lucia', 'vicki')], frozenset({UPPER_BODY_SKIN, '776b20b8'}))   # 1.70.0: + her strand colour
         # Vicki's own kits still go in
         self.assertEqual(L.look_group('lucia', VICKI_TATTOO, p), 'body')
         for k in MAKEUP + VICKI_OWN_DECALS:

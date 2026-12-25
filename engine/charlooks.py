@@ -598,7 +598,9 @@ OWN_BARBER = {'lucia': (), 'jason': ('colour', 'beardColour', 'shade')}
 # alone does NOT keep c4a50ff5: her own skin and its tattoos carry, as the working save holds them. Her strand colours
 # (776b20b8, 72c83830) are still kept, and every other look (Mandy, Sexyy Red, Valentina, the generated looks) is
 # unchanged. {(who, id): kits of the player's own this look does not keep though KEEP_KITS/KEEP_ROLES would}.
-DROP_OWN_KEEP = {('lucia', 'vicki'): frozenset({'c4a50ff5'})}
+# 1.70.0 (vicki23, GitHub #488): nor Lucia's own strand colour 776b20b8, beside Vicki's 103632d5. No working Vicki save
+# holds both, and the game took Lucia's out of the outfit she wears when it saved.
+DROP_OWN_KEEP = {('lucia', 'vicki'): frozenset({'c4a50ff5', '776b20b8'})}
 # 1.63.1 (vickibody; Discord thread 1581871338828603516, dari.anis and "a lot of us", GitHub #400/#424): dari reported
 # the Vicki look still loads with the wrong body shape (the previous, fuller body) and a stray arm mark. The confirmed
 # full-body save (saves/SARC0007) holds three body kits in Lucia's base look record that charlooksworn lacks, because
@@ -2437,6 +2439,7 @@ def _cache_seq(entries, zone, after, src, gone=(), cache=None):
 
 
 # ---------------------------------------------------------------- EXPERIMENTAL first-zone redraw (vickiredraw2-164)
+# 1.70.0: no longer offered on the page. What the game drops is known now, and _fit below gives it a place.
 # THE FIRST-ZONE REDRAW (OFF BY DEFAULT; module docstring, EXPERIMENTAL FIRST-ZONE REDRAW)
 # The game reads a look's hair colour and body shape from the FIRST render-cache zone (entries 0..11). Save Garage's
 # normal write never touches that zone: entries 0..11 are save-specific and partly game-owned (the leading entries a
@@ -2514,6 +2517,75 @@ def _redraw_zone1(got, who, look):
                 new_fz = cleared
                 break
     return new_fz + got[CACHE_A:] if new_fz != fz else got
+
+
+# ---------------------------------------------------------------- the game keeps 23 entries (1.70.0, vicki23; GitHub #488)
+# A player's two saves of one game (GitHub #488, XAgarthaX: Lucia as she is, and with the Vicki look written by Save
+# Garage, loaded and saved again on a PS5) show what the game does with the cache. Save Garage had written 40 entries;
+# the game kept entries 0-22 as they were, byte for byte, and dropped the 17 past them. Out of the look records it then
+# took every kit it had no entry for and doesn't know from the player's own wardrobe: Vicki's tattoo, body decals, skin
+# overlays, make-up and face decals, ten of her 42 kits. It kept the ones it knows (the body shape controls, the hair
+# colour, the complexion), entry or not. The other game-written saves with a look agree: each has 23 entries (hulk.jsav
+# holds just the two Vicki face decals whose entries it has, 9349b1d7 and 56c8472f), and some hold look entries in the
+# first zone too (0-11), so the game reads them there. What a look needs an entry for therefore goes inside the 23:
+#   1. into the empty entries of the first zone, which the game leaves empty after its own;
+#   2. when those run out, in place of a body shape control in the second zone, which the game knows without an entry.
+# The entries past 22 stay as they were as well: nothing reads them, and the way back doesn't depend on them.
+# No entry of the game's own is moved or overwritten. The way back clears what this placed: entries from ALL_CACHE,
+# byte for byte, that stand together after the game's own in the order FIT_ROLES gives. A first zone the game drew has
+# its look entries behind another look entry (SARC0007, the Hulk & Andy save) and is left alone; none of the 206 other
+# saves on hand holds a first zone this would take for its own.
+FIT_SHAPES = ('shape', 'build')                                             # the game knows these without an entry
+FIT_ROLES = ('tattoo', None, 'bodydecal', 'overlay', 'decal', 'haircolour', 'complexion')     # None: a body mark
+
+
+def _fit_key(kit):
+    role = ROLES.get(kit)
+    return (FIT_ROLES.index(role) if role in FIT_ROLES and kit in ALL_CACHE else -1, kit)      # a custom hash's first
+
+
+def _fit_clear(got, cache):
+    """The cache without the entries _fit placed in its first zone (the list itself when there are none). cache: the
+    built set the write uses (ALL_CACHE, or custom_cache)."""
+    fz = got[:CACHE_A]
+    ids = [_kitid(e) for e in fz]
+    n = len(fz)
+    while n and fz[n - 1] == EMPTY_ENTRY:
+        n -= 1
+    a = n
+    while a and ids[a - 1] in cache and fz[a - 1] == cache[ids[a - 1]] and ROLES.get(ids[a - 1]) not in FIT_SHAPES \
+            and (a == n or _fit_key(ids[a - 1]) < _fit_key(ids[a])):
+        a -= 1
+    if a == n or (a and ids[a - 1] in cache):          # none, or a look the game drew there itself
+        return got
+    return fz[:a] + [EMPTY_ENTRY] * (len(fz) - a) + got[CACHE_A:]
+
+
+def _fit(got, look, was, cache):
+    """The cache with what the look needs an entry for inside the 23 entries the game keeps (see above). look: the
+    preset being written, None for any other write; a hairstyle or Put back places the entries again only when an
+    earlier write had placed some (was), custom hashes always. A community save's look keeps that save's own order."""
+    if len(got) < CACHE_N or (not was if not look else look.get('community') or look.get('id') == 'own'):
+        return got
+    got = list(got)
+    ids = [_kitid(e) for e in got]
+    inside = set(ids[:CACHE_N])
+    late = sorted((k for k in dict.fromkeys(ids[CACHE_N:])
+                   if k in cache and k not in inside and ROLES.get(k) not in FIT_SHAPES), key=_fit_key)
+    if not late:
+        return got
+    free = 0                                                   # the empty entries after the game's own last one
+    while free < CACHE_A and got[CACHE_A - 1 - free] == EMPTY_ENTRY:
+        free += 1
+    swap = [i for i in range(CACHE_A + CACHE_B - 1, CACHE_A - 1, -1) if ids[i] in ALL_CACHE and ROLES.get(ids[i]) == 'shape']
+    zone2 = [i for i in range(CACHE_A, CACHE_A + CACHE_B) if got[i] == EMPTY_ENTRY] + swap
+    first, rest = late[:free], late[free:]
+    for n, k in enumerate(first):
+        got[CACHE_A - free + n] = cache[k]
+    for i, k in zip(zone2, rest):
+        j = ids.index(k, CACHE_N)
+        got[i], got[j] = got[j], got[i]
+    return got
 
 
 def look_pieces(p, parts):
@@ -2761,7 +2833,7 @@ def extras(t, who, choice):
     return out, info
 
 
-def _cache_extras(t, who, st, new, drawn, looked, look, whole, out, info, gone=(), cache=None):
+def _cache_extras(t, who, st, new, drawn, looked, look, whole, out, info, gone=(), cache=None, custom=False):
     """The render cache's part of extras() (and of worn_hair()): its new text into out and info, or why it is left as
     the game wrote it (info 'cacheSkipped'). new: the worn record's kits after the write; drawn: those of them that take
     an entry; looked: a working save's look kits it has an entry for but doesn't wear; look: the preset (a community
@@ -2779,8 +2851,12 @@ def _cache_extras(t, who, st, new, drawn, looked, look, whole, out, info, gone=(
     elif st['cache'] is not None:
         cspan, entries = st['cache']
         blank = [EMPTY_ENTRY if e in NK_ENTRIES else e for e in entries]
+        fitted = False
         try:
             ours = [_kitid(e) for e in entries]
+            if len(blank) >= CACHE_N:                                # 1.70.0 (vicki23): planned without what _fit placed
+                bare = _fit_clear(blank, cache)
+                fitted, blank = bare is not blank, bare
         except fl.FeatureError:
             ours = None
         if ours is None:
@@ -2810,7 +2886,7 @@ def _cache_extras(t, who, st, new, drawn, looked, look, whole, out, info, gone=(
                 # entries into the first zone's holes (flag on), or take back the ones a redraw placed (any other write).
                 # Only the first zone changes, and only its EMPTY_ENTRY holes; the way back above (checked on the normal
                 # layout) is unaffected. Off / nothing to reverse: a no-op, so the cache stays byte-identical.
-                got = _redraw_zone1(got, who, look)
+                got = _fit(_redraw_zone1(got, who, look), look, fitted or custom, cache)
                 if got != entries:
                     out.append((cspan[0], cspan[1], b'[' + b','.join(got) + b']'))
                     info['cache'] = got
@@ -2831,7 +2907,7 @@ def unworn(t, who, st, drawn, gone=(), cache=None, choice=None):
     if st['cache'] is None:
         return []
     try:
-        have = [_kitid(e) for e in st['cache'][1]]
+        have = [_kitid(e) for e in _fit_clear(st['cache'][1], cache)]        # (1.70.0) in the order they were planned
     except fl.FeatureError:
         return []
     recs = {slot: kits for slot, _, kits in records(t, who)}
@@ -2943,7 +3019,7 @@ def custom_extras(t, who, choice, st):
     # the game draws (a body piercing in the picked version, an NPC tattoo) gets its render-cache entry. Scoped to this
     # write only (like a community look's look['cache']); presets, looks, recipes and restore stay on ALL_CACHE.
     _cache_extras(t, who, st, new, drawn, unworn(t, who, st, drawn, gone, cache, choice), None, None, out, info, gone,
-                  cache=cache)
+                  cache=cache, custom=True)
     if any(k in cache for k, _ in drawn):
         _ptr_extras(st, {K_ACTIVE: '%08x' % WORN, K_LAST: '%08x' % WORN}, out, info)
     return out, info
@@ -3258,7 +3334,9 @@ def read(b, lazy=False):
                                     'faceOnly': bool(p.get('faceOnly')), 'coverage': coverage_brief(p),
                                     **({'skinUnsure': True} if skin_unsure(p) else {}),
                                     **({'ownSkin': True} if own_skin_strips(p) else {}),    # 1.63.0 (lucskintoggle)
-                                    **({'redraw': True} if (who, pid) in REDRAW_ZONE1 else {}),   # vickiredraw2-164
+                                    # 1.70.0 (vicki23): the first-zone redraw (vickiredraw2-164) is no longer offered;
+                                    # _fit puts what the game drops there, and the redraw's body controls would take
+                                    # its room. A pick saved with it still goes through.
                                     **({'rawworn': True} if p.get('rawworn') else {}),     # 1.69.0: not with another's hair
                                     **({'fromSave': True} if p.get('community') else {}), **pieces_entry(p),
                                     **add_pieces_entry(p), **look_note(p)}, p))

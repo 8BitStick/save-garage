@@ -178,7 +178,7 @@ class Skin(unittest.TestCase):
     Vicki look now matches the save: it drops the c4a50ff5 keep so Vicki's skin and its tattoos carry. The Mandy save
     keeps c4a50ff5, so Mandy and every other look are unchanged."""
     def test_dropped_keep_is_vicki_only(self):
-        self.assertEqual(L.dropped_keep('lucia', {'id': 'vicki'}), frozenset({'c4a50ff5'}))
+        self.assertEqual(L.dropped_keep('lucia', {'id': 'vicki'}), frozenset({'c4a50ff5', '776b20b8'}))
         self.assertEqual(L.dropped_keep('lucia', {'id': 'mandy'}), frozenset())
         self.assertEqual(L.dropped_keep('lucia', {'id': 'andrea'}), frozenset())
         self.assertIn('c4a50ff5', L.KEEP_KITS)                       # Lucia's own upper-body skin, kept by other looks
@@ -188,8 +188,9 @@ class Skin(unittest.TestCase):
         self.assertTrue(pv['confirmed'] and pm['confirmed'])
         self.assertEqual(L.look_group('lucia', 'c4a50ff5', pv), 'body')   # Vicki: written over by her own 0e906361
         self.assertIsNone(L.look_group('lucia', 'c4a50ff5', pm))          # Mandy: kept, as its working save keeps it
-        for p in (pv, pm):                                                # the two strand colours stay for both
-            self.assertIsNone(L.look_group('lucia', '776b20b8', p))
+        self.assertEqual(L.look_group('lucia', '776b20b8', pv), 'hair')   # 1.70.0 (GitHub #488): her strand colour goes,
+        self.assertIsNone(L.look_group('lucia', '776b20b8', pm))          # Vicki's 103632d5 is there instead
+        for p in (pv, pm):
             self.assertIsNone(L.look_group('lucia', '72c83830', p))
 
     def test_vicki_write_carries_her_skin_and_tattoo(self):
