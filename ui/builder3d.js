@@ -324,7 +324,7 @@ export async function createView(host, o) {
   for (const m of [shaft, tip, ring]) m.renderOrder = 28;
   grip.userData.handle = 'z'; ringGrip.userData.handle = 'turn';
   const centre = new THREE.Vector3(), bounds = new THREE.Box3(), size = new THREE.Vector3();
-  let reach = 1;
+  let reach = 1, ringThin = 1;
   function placeGizmo() {
     gizmo.visible = selected.size > 0;
     for (const c of [...marks.children]) { marks.remove(c); c.geometry.dispose(); c.material.dispose(); }
@@ -355,6 +355,11 @@ export async function createView(host, o) {
     arrow.position.set(centre.x, centre.y, bounds.max.z + k * 0.3); arrow.scale.setScalar(k);
     turn.position.set(centre.x, centre.y, bounds.min.z + size.z / 2);
     turn.scale.set(Math.max(reach, k), Math.max(reach, k), k);
+    const thin = Math.min(1, k / reach);                  // round a big thing the ring stays as thin as round a small one
+    if (Math.abs(thin / ringThin - 1) > 0.2) {
+      ringThin = thin;
+      for (const [m, r, n] of [[ring, 0.018, 8], [ringGrip, 0.085, 6]]) { m.geometry.dispose(); m.geometry = new THREE.TorusGeometry(1, r * thin, n, 96); }
+    }
     turn.visible = ![...selected].every(id => id === 'start');
     gizmo.updateMatrixWorld(true);
   }

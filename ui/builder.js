@@ -201,7 +201,7 @@ export function createBuilder(o) {
   function surface(x, y, below = Infinity, skip = new Set()) {
     let z = floor(x, y);
     for (const it of S.items) {
-      if (skip.has(it.id)) continue;
+      if (skip.has(it.id) || isCar(it.k)) continue;       // nothing is stood on a car by itself: it goes beside it
       const b = boxOf(it.k), m = matrix(it.r);
       if (m[2][2] < 0.5) continue;                        // on its side or upside down: not a floor
       // the top face's height straight above x, y
