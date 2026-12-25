@@ -11166,5 +11166,7 @@
 "GarlicSaves sets this limit.": "這個限制由 GarlicSaves 設定。",
 "Your PS5 and your network are fine, and your saves are safe on this computer.": "你的 PS5 和網路都沒有問題，你的存檔安全地保存在這台電腦上。",
 "GarlicSaves’ limit holds this up.": "是 GarlicSaves 的限制造成了等待。",
-"It isn’t your PS5 or your network.": "不是你的 PS5 或網路的問題。"
+"It isn’t your PS5 or your network.": "不是你的 PS5 或網路的問題。",
+"That is a preset code: it holds the parts of a car, not a whole car. Open your car in the Car Editor Studio, click Presets and paste it there.": "這是預設集代碼：裡面是一輛車的零件，不是整輛車。在 Car Editor Studio 中開啟你的車，點擊「預設集」，然後貼到那裡。",
+"That is the code of a whole car. Paste it in the Garage tab, under Import a shared car.": "這是整輛車的代碼。請貼到「車庫」分頁的「匯入分享車輛」中。"
 }

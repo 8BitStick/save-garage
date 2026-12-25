@@ -11166,5 +11166,7 @@
 "GarlicSaves sets this limit.": "GarlicSaves pone este límite.",
 "Your PS5 and your network are fine, and your saves are safe on this computer.": "Tu PS5 y tu red están bien, y tus partidas están a salvo en este ordenador.",
 "GarlicSaves’ limit holds this up.": "El límite de GarlicSaves retrasa esto.",
-"It isn’t your PS5 or your network.": "No es tu PS5 ni tu red."
+"It isn’t your PS5 or your network.": "No es tu PS5 ni tu red.",
+"That is a preset code: it holds the parts of a car, not a whole car. Open your car in the Car Editor Studio, click Presets and paste it there.": "Eso es un código de preajuste: contiene las piezas de un coche, no un coche entero. Abre tu coche en Car Editor Studio, haz clic en «Preajustes» y pégalo ahí.",
+"That is the code of a whole car. Paste it in the Garage tab, under Import a shared car.": "Ese es el código de un coche entero. Pégalo en la pestaña «Garaje», en «Importar un coche compartido»."
 }

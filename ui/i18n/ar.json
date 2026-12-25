@@ -11166,5 +11166,7 @@
 "GarlicSaves sets this limit.": "GarlicSaves هي من تضع هذا الحد.",
 "Your PS5 and your network are fine, and your saves are safe on this computer.": "جهاز PS5 وشبكتك سليمان، وملفات الحفظ بأمان على هذا الكمبيوتر.",
 "GarlicSaves’ limit holds this up.": "حدّ GarlicSaves هو سبب التأخير.",
-"It isn’t your PS5 or your network.": "السبب ليس جهاز PS5 ولا شبكتك."
+"It isn’t your PS5 or your network.": "السبب ليس جهاز PS5 ولا شبكتك.",
+"That is a preset code: it holds the parts of a car, not a whole car. Open your car in the Car Editor Studio, click Presets and paste it there.": "هذا رمز إعداد جاهز: يحتوي على قطع سيارة، وليس سيارة كاملة. افتح سيارتك في Car Editor Studio، وانقر على «إعدادات جاهزة» والصقه هناك.",
+"That is the code of a whole car. Paste it in the Garage tab, under Import a shared car.": "هذا رمز سيارة كاملة. الصقه في علامة التبويب «المرآب»، ضمن «استيراد سيارة مُشارَكة»."
 }

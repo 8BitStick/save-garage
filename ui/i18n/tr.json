@@ -11166,5 +11166,7 @@
 "GarlicSaves sets this limit.": "Bu sınırı GarlicSaves belirliyor.",
 "Your PS5 and your network are fine, and your saves are safe on this computer.": "PS5’inde ve ağında sorun yok, kayıtların da bu bilgisayarda güvende.",
 "GarlicSaves’ limit holds this up.": "Bunu GarlicSaves’in sınırı bekletiyor.",
-"It isn’t your PS5 or your network.": "Sorun PS5’inde ya da ağında değil."
+"It isn’t your PS5 or your network.": "Sorun PS5’inde ya da ağında değil.",
+"That is a preset code: it holds the parts of a car, not a whole car. Open your car in the Car Editor Studio, click Presets and paste it there.": "Bu bir hazır ayar kodu: içinde bir arabanın parçaları var, arabanın tamamı değil. Arabanı Car Editor Studio içinde aç, “Hazır ayarlar” düğmesine tıkla ve oraya yapıştır.",
+"That is the code of a whole car. Paste it in the Garage tab, under Import a shared car.": "Bu, bir arabanın tamamının kodu. “Garaj” sekmesinde, “Paylaşılan bir arabayı içe aktar” altına yapıştır."
 }

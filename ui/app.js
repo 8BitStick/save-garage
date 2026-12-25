@@ -16601,6 +16601,8 @@
     share_too_long: 'That is too long to be a vehicle code.',
     share_not_code: 'That isn’t a vehicle code. Vehicle codes start with SGV2- or SGV1-.',
     share_outfit_code: 'That is an outfit code. Import it in the Outfit editor, under Wardrobe.',
+    // 1.70.0 (Discord, 25 Dec: an SGT3 code tried here): the Car Editor Studio's own preset codes, parts and no car
+    share_preset_code: 'That is a preset code: it holds the parts of a car, not a whole car. Open your car in the Car Editor Studio, click Presets and paste it there.',
     share_version: 'This code or file was made by a newer version of Save Garage. Update Save Garage, then try again.',
     share_checksum: 'This code doesn’t add up: a character is wrong or missing. Copy the whole code again and paste it.',
     share_bad_code: 'This code adds up, but what is in it isn’t a valid car, so it wasn’t read.',
@@ -16760,7 +16762,7 @@
     Object.assign(VSH, {err: null, detail: '', cars: null, pick: 0, target: '', plate: '', name: null, trial: null, checking: false, added: {}});
     let r;
     try { r = await api('/api/garage/import', kind === 'code' ? {file, code: text} : {file, text}); } catch (e) { r = {refused: e.code || 'request_failed'}; }
-    if (r.refused || !Array.isArray(r.cars) || !r.cars.length) { VSH.err = r.refused || 'share_bad_file'; VSH.detail = r.detail || ''; }
+    if (r.refused || !Array.isArray(r.cars) || !r.cars.length) { VSH.err = r.refused === 'share_not_code' && /^SG[PT]\d{1,3}[-.]/i.test(stPreClean(text)) ? 'share_preset_code' : r.refused || 'share_bad_file'; VSH.detail = r.detail || ''; }
     else { VSH.cars = r.cars; vshChoose(file, 0); }
     gaRender();
     $('#vsh-msg')?.focus({preventScroll: true});
@@ -21601,8 +21603,8 @@
     const crc = stCrc(Uint8Array.from([...ST_PRE_PREFIX2].map(c => c.charCodeAt(0)).concat(body)));
     return `${ST_PRE_PREFIX2}-${stB64(Uint8Array.from([...body, ...stU32(crc)]))}`;
   }
-  const ST_PRE_ERR = {empty: 'Paste a preset code first.', vehicle: 'That is a vehicle code. Preset codes start with SGP.',
-    outfit: 'That is an outfit code. Preset codes start with SGP.', not: 'That isn’t a preset code. Preset codes start with SGP.',
+  const ST_PRE_ERR = {empty: 'Paste a preset code first.', vehicle: 'That is the code of a whole car. Paste it in the Garage tab, under Import a shared car.',
+    outfit: 'That is an outfit code. Import it in the Outfit editor, under Wardrobe.', not: 'That isn’t a preset code. Preset codes start with SGP.',
     version: 'This preset code is from another version of Save Garage. Update Save Garage to read it.', bad: 'This preset code is incomplete or was changed. Copy it again in full.',
     // presetcode-160 (Discord thread 1581183661271678986): a high-quality studio code pasted here, and any other code
     // pasted in the high-quality studio (stPreReadHq)

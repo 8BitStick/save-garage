@@ -256,7 +256,7 @@ eval(take("  // ---- EXPCODES' FORK: CAR EDITOR STUDIO", '  function geEditor(s,
   assert.deepEqual(stPreRead(code.slice(0, -3)), {err: 'bad'});
   INPUTS.code = vehicle; stAct({dataset: {act: 'st-pre-import'}});
   assert.equal(ST.preErr, 'vehicle'); assert.equal(stPreAll().length, 1);
-  h = stEditor(s, {}); assert.match(h, /role="alert">That is a vehicle code. Preset codes start with SGP./);
+  h = stEditor(s, {}); assert.match(h, /role="alert">That is the code of a whole car. Paste it in the Garage tab, under Import a shared car./);
   INPUTS.code = code; stAct({dataset: {act: 'st-pre-import'}});
   assert.equal(ST.preErr, ''); assert.equal(stPreAll().length, 2); assert.equal(stPreAll()[0].shared, true);
   // applied to the Elegy: its bumper list has the part, it has no mirror finish (left out); one Undo step

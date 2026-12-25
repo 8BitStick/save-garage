@@ -11166,5 +11166,7 @@
 "GarlicSaves sets this limit.": "この上限はGarlicSavesが決めています。",
 "Your PS5 and your network are fine, and your saves are safe on this computer.": "PS5とネットワークに問題はなく、セーブデータはこのパソコンに安全に保管されています。",
 "GarlicSaves’ limit holds this up.": "GarlicSavesの上限のために待っています。",
-"It isn’t your PS5 or your network.": "PS5やネットワークの問題ではありません。"
+"It isn’t your PS5 or your network.": "PS5やネットワークの問題ではありません。",
+"That is a preset code: it holds the parts of a car, not a whole car. Open your car in the Car Editor Studio, click Presets and paste it there.": "これはプリセットコードです。車のパーツだけで、車そのものは入っていません。Car Editor Studioで車を開き、「プリセット」をクリックして、そこに貼り付けてください。",
+"That is the code of a whole car. Paste it in the Garage tab, under Import a shared car.": "これは車1台分のコードです。「ガレージ」タブの「共有された車をインポート」に貼り付けてください。"
 }

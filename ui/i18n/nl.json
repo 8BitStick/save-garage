@@ -11166,5 +11166,7 @@
 "GarlicSaves sets this limit.": "GarlicSaves bepaalt deze limiet.",
 "Your PS5 and your network are fine, and your saves are safe on this computer.": "Met je PS5 en je netwerk is niets mis, en je saves staan veilig op deze computer.",
 "GarlicSaves’ limit holds this up.": "De limiet van GarlicSaves houdt dit op.",
-"It isn’t your PS5 or your network.": "Het ligt niet aan je PS5 of je netwerk."
+"It isn’t your PS5 or your network.": "Het ligt niet aan je PS5 of je netwerk.",
+"That is a preset code: it holds the parts of a car, not a whole car. Open your car in the Car Editor Studio, click Presets and paste it there.": "Dat is een presetcode: er zitten onderdelen van een auto in, geen hele auto. Open je auto in Car Editor Studio, klik op ‘Presets’ en plak hem daar.",
+"That is the code of a whole car. Paste it in the Garage tab, under Import a shared car.": "Dat is de code van een hele auto. Plak hem op het tabblad ‘Garage’, onder ‘Gedeelde auto importeren’."
 }
