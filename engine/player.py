@@ -46,6 +46,13 @@ WHAT IT CHANGES (each value is replaced in place after its old token is checked;
     and bCachedArmourValues true: the armour the game keeps for the vest. The vest isn't put on (its EquippedFlags and
     the outfit stay as they are), and the game shows armour only while the vest is worn, so the player puts it on at a
     wardrobe in the game. A vest with armour already, worn or not, is left as is (Fill armour tops it up).
+  * A stronger vest ('strongVest', 1.70.0, experimental; theofficialrhett, GitHub #818): the armour kept for the vest, part
+    1's fArmour and fMaxArmour, to a figure above the game's 150, with bCachedArmourValues true. He found no maximum in
+    the game's scripts or in the vest's data, and tested it on a PS5 with his own editor: 10,000 stayed through a game
+    save and lasted over 45 minutes of fighting, and the bar goes down slowly. The values are 32-bit floats, exact up to
+    16,777,216, so STRONG_VESTS stops at 10,000,000. 150 takes it back. A new vest bought in the game most likely has
+    150 again. Works for a worn, a stored and a bare vest ('can_add', which gets its armour with it), and together with
+    'vest' or 'wear the vest'; not with 'removeVest'.
   * Wear the vest: puts the vest on in the save, so a 'can_add' or 'stored' vest reads 'worn'. It writes the two marks the
     game sets for a worn vest - EquippedFlags true on the vest's wardrobe row (slotid_wardrobe_armor_torso), and the vest
     appended to the IncludedKits of the outfit the character has on, {KitName: the vest, StateName: BASE 0x44e21c90}, the
@@ -194,8 +201,9 @@ PROFILES = (('professional', 'Professional', 4.0, 0, (4.0, PROFILE_MAX), True),
 REL_FORCE_LEVEL = 3
 REL_LEVELS = ((90, REL_FORCE_LEVEL), (69, 2))
 N_PARTS, VEST_PART, VEST_ARMOUR = 6, 1, 150.0
+STRONG_VESTS = (10000, 10000000)                     # 'strongVest' (1.70.0); 150 puts the game's own armour back
 KEYS = ('lucia', 'jason', 'relationship', 'relationshipForce')  # the World tab's edits handled here
-CHAR_KEYS = ('meter', 'skills', 'profile', 'profileLevel', 'profileForce', 'vest', 'wearVest', 'removeVest')
+CHAR_KEYS = ('meter', 'skills', 'profile', 'profileLevel', 'profileForce', 'vest', 'wearVest', 'strongVest', 'removeVest')
 # why the Save data browser keeps the relationship's own fields read-only (see raw_rules)
 STORY_LIMIT = 'set by the story to limit the relationship'
 PROFILE_LEVEL_UNKNOWN = 'the criminal profile\'s breaking points (3: Irredeemable): use the World tab'
@@ -707,7 +715,7 @@ def read(b):
     return {'feature': FEATURE, 'characters': chars, 'relationship': rel,
             'meterSlot': METER_SLOT, 'meterFull': METER_FULL, 'skillSlots': list(SKILL_SLOTS), 'skillMin': SKILL_MIN,
             'skillMax': SKILL_MAX, 'skillChoices': list(SKILL_CHOICES), 'profileMin': PROFILE_MIN,
-            'profileMax': PROFILE_MAX, 'profileNewGame': PROFILE_NEW_GAME, 'vestArmour': VEST_ARMOUR,
+            'profileMax': PROFILE_MAX, 'profileNewGame': PROFILE_NEW_GAME, 'vestArmour': VEST_ARMOUR, 'strongVests': list(STRONG_VESTS),
             'profiles': [{'key': k, 'name': n, 'value': v, 'level': lv, 'seen': list(r) if r else [], 'tested': tested}
                          for k, n, v, lv, r, tested in PROFILES],
             'profileLevelMin': PROFILE_LEVEL_MIN, 'profileLevelMax': PROFILE_LEVEL_MAX,
@@ -715,7 +723,7 @@ def read(b):
             'risk': {'profileForce': 'experimental', 'profileLevel': 'experimental', 'meter': 'caution',
                      'skills': 'experimental', 'profile': {'jason': 'tested', 'lucia': 'experimental'},
                      'relationship': 'tested',
-                     'vest': 'tested', 'wearVest': 'experimental', 'removeVest': 'tested'}}
+                     'vest': 'tested', 'wearVest': 'experimental', 'strongVest': 'experimental', 'removeVest': 'tested'}}
 
 
 # ---------------------------------------------------------------- apply
@@ -771,8 +779,12 @@ def _checked(edit):
             if c['wearVest'] is not True:
                 raise fl.FeatureError('bad_request')
             cc['wearVest'] = True
+        if c.get('strongVest') is not None:
+            cc['strongVest'] = _number(c['strongVest'], True)
+            if cc['strongVest'] not in STRONG_VESTS + (int(VEST_ARMOUR),):
+                raise fl.FeatureError('out_of_range')
         if c.get('removeVest') is not None:
-            if c['removeVest'] is not True or cc.get('vest') or cc.get('wearVest'):
+            if c['removeVest'] is not True or cc.get('vest') or cc.get('wearVest') or cc.get('strongVest'):
                 raise fl.FeatureError('bad_request')        # removing the vest and giving it armour or putting it on contradict
             cc['removeVest'] = True
         out[who] = cc
@@ -897,22 +909,34 @@ def apply(b, edit):
         s.set_text(CHAR, t)
     vest_want = {who for who, _ in CHARACTERS if (edit.get(who) or {}).get('vest')}
     wear_want = {who for who, _ in CHARACTERS if (edit.get(who) or {}).get('wearVest')}
-    if vest_want or wear_want:
+    strong = {who: float(edit[who]['strongVest']) for who, _ in CHARACTERS if (edit.get(who) or {}).get('strongVest')}
+    if vest_want or wear_want or strong:
         lt, inv_txt = s.text(LOOKS), s.text(money.SEC_INV)
         outfits, vests, rows = _outfits(lt), _vests(inv_txt), _vest_rows(inv_txt)
         swaps, flags = [], []                                                # LOOKS edits, then EquippedFlags in Inventory
         for who, _ in CHARACTERS:
-            if who not in vest_want and who not in wear_want:
+            if who not in vest_want and who not in wear_want and who not in strong:
                 continue
             wear = who in wear_want
-            state, _, _ = _vest_state(lt, outfits.get(who), *vests[who])
+            state, armour, _ = _vest_state(lt, outfits.get(who), *vests[who])
+            full = strong.get(who, VEST_ARMOUR)
             if state == 'can_add':                                           # give the vest the armour the game keeps for it
                 part = outfits[who]['parts'][VEST_PART]
-                swaps += [(part[K_ARMOUR], _zero, b'%.6f' % VEST_ARMOUR), (part[K_MAX], _zero, b'%.6f' % VEST_ARMOUR),
+                swaps += [(part[K_ARMOUR], _zero, b'%.6f' % full), (part[K_MAX], _zero, b'%.6f' % full),
                           (outfits[who]['cached'], lambda tok: tok == b'false', b'true')]
-                log.append({'what': 'world', 'label': 'Vest (%s)' % NAME[who], 'from': 0.0, 'to': VEST_ARMOUR})
+                log.append({'what': 'world', 'label': 'Vest (%s)' % NAME[who], 'from': 0.0, 'to': full})
             elif state not in ('worn', 'stored'):    # worn/stored already have the kept armour (a second run, too)
                 raise fl.FeatureError('no_vest' if state == 'no_vest' else 'layout_changed')
+            elif who in strong:                      # the kept armour, all of it on part 1 as in every game save
+                parts, new = outfits[who]['parts'], b'%.6f' % full
+                for i, pm in enumerate(parts):
+                    if (i == VEST_PART) == _zero(lt[slice(*pm[K_MAX])]) or i != VEST_PART and not _zero(lt[slice(*pm[K_ARMOUR])]):
+                        raise fl.FeatureError('layout_changed')
+                todo = [(parts[VEST_PART][k], new) for k in (K_ARMOUR, K_MAX)] + [(outfits[who]['cached'], b'true')]
+                todo = [(sp, v) for sp, v in todo if lt[slice(*sp)] != v]
+                swaps += [(sp, lambda tok, o=lt[slice(*sp)]: tok == o, v) for sp, v in todo]
+                if todo:
+                    log.append({'what': 'world', 'label': 'Stronger vest (%s)' % NAME[who], 'from': armour, 'to': full})
             if wear and state != 'worn':             # put the vest on: the two marks the game sets for a worn vest
                 if rows.get(who) is None:            # no vest row in the wardrobe to equip (kept only in the locker)
                     raise fl.FeatureError('no_vest')
@@ -991,4 +1015,4 @@ def raw_rules():
     return {(CHAR, K_PROFILE): (PROFILE_MIN, PROFILE_MAX), (CHAR, K_PROFILE_LEVEL): PROFILE_LEVEL_UNKNOWN,
             (CHAR, K_REL): relationship_rule, (CHAR, K_ATTRS): attribute_rule,
             (CHAR, K_REL_CAP): STORY_LIMIT, (CHAR, K_REL_LOW): STORY_LIMIT, (CHAR, K_REL_LOCKED): STORY_LIMIT,
-            (CHAR, K_REL_OFF): STORY_LIMIT, (LOOKS, K_ARMOUR): armour_rule, (LOOKS, K_MAX): (0.0, VEST_ARMOUR)}
+            (CHAR, K_REL_OFF): STORY_LIMIT, (LOOKS, K_ARMOUR): armour_rule, (LOOKS, K_MAX): (0.0, float(STRONG_VESTS[-1]))}

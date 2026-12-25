@@ -11196,5 +11196,19 @@
 "Partly on: a meal, a sleep or a workout started some of it again.": "Activé en partie : un repas, un sommeil ou un entraînement en a relancé une partie.",
 "Over time the game no longer makes this character hungry, tired or weaker.": "Avec le temps, le jeu ne rend plus ce personnage affamé, fatigué ou plus faible.",
 "hungry hunger food eat eating meal tired sleepy sleep freeze stop decay lose losing muscle strength cardio fitness gym workout": "faim manger repas nourriture fatigué fatigue sommeil dormir geler arrêter perdre muscle force cardio forme salle entraînement",
-"Turn on": "Activer"
+"Turn on": "Activer",
+"Stronger vest": "Gilet plus solide",
+"Stronger vest (Lucia)": "Gilet plus solide (Lucia)",
+"Stronger vest (Jason)": "Gilet plus solide (Jason)",
+"The game gives a vest {0} armour.": "Le jeu donne {0} d’armure à un gilet.",
+"Here the vest can hold much more: with {0} the armour bar goes down very slowly, and with {1} it hardly moves.": "Ici, le gilet peut en contenir beaucoup plus : avec {0}, la barre d’armure descend très lentement, et avec {1}, elle bouge à peine.",
+"The vest has to be on to protect you.": "Le gilet doit être porté pour te protéger.",
+"A new vest from the shop most likely has {0} again.": "Un gilet neuf du magasin en a très probablement de nouveau {0}.",
+"A player tested this on a PS5 with his own editor.": "Un joueur a testé cela sur une PS5 avec son propre éditeur.",
+"Will be back to normal.": "Reviendra à la normale.",
+"Will hold {0} armour.": "Contiendra {0} d’armure.",
+"Back to normal": "Revenir à la normale",
+"A vest that holds far more armour than the game’s own.": "Un gilet qui contient bien plus d’armure que celui du jeu.",
+"This vest holds {0} armour.": "Ce gilet contient {0} d’armure.",
+"armour armor vest god mode invincible invincibility infinite armour bulletproof plate more health protection": "armure gilet pare-balles mode dieu invincible infini protection"
 }

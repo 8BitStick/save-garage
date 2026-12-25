@@ -11196,5 +11196,19 @@
 "Partly on: a meal, a sleep or a workout started some of it again.": "Kısmen açık: bir öğün, uyku veya antrenman bir kısmını yeniden başlattı.",
 "Over time the game no longer makes this character hungry, tired or weaker.": "Zamanla oyun bu karakteri artık aç, yorgun veya daha zayıf yapmaz.",
 "hungry hunger food eat eating meal tired sleepy sleep freeze stop decay lose losing muscle strength cardio fitness gym workout": "açlık aç yemek öğün yorgun yorgunluk uyku uyumak dondur durdur kayıp kas güç kardiyo form spor salonu antrenman",
-"Turn on": "Aç"
+"Turn on": "Aç",
+"Stronger vest": "Daha güçlü yelek",
+"Stronger vest (Lucia)": "Daha güçlü yelek (Lucia)",
+"Stronger vest (Jason)": "Daha güçlü yelek (Jason)",
+"The game gives a vest {0} armour.": "Oyun bir yeleğe {0} zırh verir.",
+"Here the vest can hold much more: with {0} the armour bar goes down very slowly, and with {1} it hardly moves.": "Burada yelek çok daha fazlasını taşıyabilir: {0} ile zırh çubuğu çok yavaş iner, {1} ile neredeyse hiç kımıldamaz.",
+"The vest has to be on to protect you.": "Seni koruması için yeleğin giyili olması gerekir.",
+"A new vest from the shop most likely has {0} again.": "Mağazadan alınan yeni bir yelekte büyük olasılıkla yine {0} olur.",
+"A player tested this on a PS5 with his own editor.": "Bir oyuncu bunu kendi düzenleyicisiyle bir PS5’te denedi.",
+"Will be back to normal.": "Normale dönecek.",
+"Will hold {0} armour.": "{0} zırh taşıyacak.",
+"Back to normal": "Normale döndür",
+"A vest that holds far more armour than the game’s own.": "Oyunun kendi yeleğinden çok daha fazla zırh taşıyan bir yelek.",
+"This vest holds {0} armour.": "Bu yelek {0} zırh taşıyor.",
+"armour armor vest god mode invincible invincibility infinite armour bulletproof plate more health protection": "zırh yelek kurşun geçirmez ölümsüzlük tanrı modu yenilmez sonsuz koruma"
 }

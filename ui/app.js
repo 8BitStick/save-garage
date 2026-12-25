@@ -29718,6 +29718,14 @@
       || 'The armour in this save doesn’t look the way Save Garage expects, so it is left alone.';
     rows += worldField('Vest', 'tested', vhelp, V.state !== 'can_add' ? '' : dc.vest ? pending('vest', 'Will be added.')
       : `<button class="btn small" data-act="world-fill" data-what="vest" data-who="${c.key}">Add a vest</button>`);
+    // 1.70.0 (#818): the armour kept for the vest above the game's 150 (player.py strongVest)
+    if (['can_add', 'worn', 'stored'].includes(V.state) && P.strongVests) {
+      const over = V.max > P.vestArmour, pick = dc.strongVest, sBtn = (v, text) => `<button class="btn small" data-act="world-fill" data-what="strongVest" data-who="${c.key}" data-to="${v}">${text}</button>`;
+      rows += worldField('Stronger vest', 'experimental', 'The game gives a vest 150 armour. Here the vest can hold much more: with 10,000 the armour bar goes down very slowly, and with 10,000,000 it hardly moves. The vest has to be on to protect you. A new vest from the shop most likely has 150 again. A player tested this on a PS5 with his own editor. Save Garage’s own version isn’t tested yet, so keep a backup.',
+        pick ? pending('strongVest', pick > P.vestArmour ? `Will hold ${nf.format(pick)} armour.` : 'Will be back to normal.')
+          : P.strongVests.filter(v => v !== V.max || V.armour < V.max).map(v => sBtn(v, nf.format(v))).join(' ') + (over ? ` ${sBtn(P.vestArmour, 'Back to normal')}` : ''),
+        over ? `This vest holds ${nf.format(V.max)} armour.` : 'A vest that holds far more armour than the game’s own.');
+    }
     // put the vest on in the save: writes the two marks a worn vest has (EquippedFlags and the vest in the outfit worn now)
     // so the armour shows without a wardrobe visit. Experimental, and offered only when the vest is off and has a wardrobe
     // row to equip (player.canWear); equipping in the save rather than at a wardrobe is the part the owner must PS5-test.
@@ -31587,6 +31595,7 @@
     ['Season and colours', [W_EDIT, W_WORLD], 'season weather filter green yellow tint colour color grading light winter spring summer autumn fall chapter 4', {tab: 'world', find: 'Season and colours'}],
     ['News articles', [W_EDIT, W_WORLD], 'news app articles unread read phone notifications', {tab: 'world', find: 'News articles'}],
     ['Phone contacts', [W_EDIT, W_WORLD], 'phone contacts call cellphone restore add wyman', {tab: 'world', find: 'Phone contacts'}],
+    ['Stronger vest', [W_EDIT, W_WORLD], 'armour armor vest god mode invincible invincibility infinite armour bulletproof plate more health protection', {tab: 'world', find: 'Stronger vest'}],
     ['No hunger, tiredness or fitness loss', [W_EDIT, W_WORLD], 'hungry hunger food eat eating meal tired sleepy sleep freeze stop decay lose losing muscle strength cardio fitness gym workout', {tab: 'world', find: 'No hunger, tiredness or fitness loss'}],
     ['Weight', [W_EDIT, W_WORLD], 'body weight fat thin muscle bodybuilder shape', {tab: 'world', find: 'Weight'}],
     ['Criminal profile', [W_EDIT, W_WORLD], 'criminal profile professional hardened irredeemable', {tab: 'world', find: 'Criminal profile'}],
@@ -33373,6 +33382,7 @@
           // the override alone sets the score to Professional (+4); a score there already isn't changed (player.py logs only the level)
           e.profileForce && e.profile == null && Math.fround(c?.profile) !== Math.fround(4) && {label: `Criminal profile (${name})`, value: c?.profile ?? '', newValue: 4},
           e.vest && {label: `Vest (${name})`, value: c?.vest?.armour ?? '', newValue: P?.vestArmour ?? 150},
+          e.strongVest && {label: `Stronger vest (${name})`, value: c?.vest?.max ?? '', newValue: e.strongVest},
           e.wearVest && {label: `Wear the vest (${name})`, value: '', newValue: 'on'},
           e.removeVest && {label: `Remove body armour (${name})`, value: c?.vest?.vests ?? '', newValue: 'removed'}];
       }),
@@ -34987,11 +34997,14 @@
         const ch = d[who] || {}, c = w.player.characters.find(x => x.key === who);
         if (a === 'world-undo') delete ch[what];
         else if (what === 'skills') { const to = Number(b.dataset.to); if (to > Math.min(...c.skills)) ch.skills = to; else delete ch.skills; }
-        else {
+        else if (what === 'strongVest') {
+          const to = Number(b.dataset.to);
+          if ([...(w.player.strongVests || []), w.player.vestArmour].includes(to)) { ch.strongVest = to; delete ch.removeVest; }
+        } else {
           ch[what] = what === 'meter' ? 'full' : true;
           if (what === 'profileForce') delete ch.profileLevel;   // the override resets the level to 0; a hand-set level would fight it
           if (what === 'wearVest') delete ch.vest; else if (what === 'vest') delete ch.wearVest;   // wear includes the armour the plain vest edit adds, so the two are one choice
-          if (what === 'removeVest') { delete ch.vest; delete ch.wearVest; }                     // removing the vest and adding or wearing it contradict
+          if (what === 'removeVest') { delete ch.vest; delete ch.wearVest; delete ch.strongVest; }                     // removing the vest and adding or wearing it contradict
           else if (what === 'vest' || what === 'wearVest') delete ch.removeVest;
         }
         if (Object.keys(ch).length) d[who] = ch; else delete d[who];

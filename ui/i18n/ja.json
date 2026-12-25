@@ -11196,5 +11196,19 @@
 "Partly on: a meal, a sleep or a workout started some of it again.": "一部オン：食事、睡眠、またはトレーニングで一部が再び始まりました。",
 "Over time the game no longer makes this character hungry, tired or weaker.": "時間がたっても、このキャラクターが空腹になったり、疲れたり、弱くなったりしなくなります。",
 "hungry hunger food eat eating meal tired sleepy sleep freeze stop decay lose losing muscle strength cardio fitness gym workout": "空腹 お腹 食事 食べる 疲労 疲れ 睡眠 眠る 停止 固定 低下 筋肉 筋力 心肺 フィットネス ジム トレーニング",
-"Turn on": "オンにする"
+"Turn on": "オンにする",
+"Stronger vest": "強化ベスト",
+"Stronger vest (Lucia)": "強化ベスト (Lucia)",
+"Stronger vest (Jason)": "強化ベスト (Jason)",
+"The game gives a vest {0} armour.": "ゲームのベストのアーマーは{0}です。",
+"Here the vest can hold much more: with {0} the armour bar goes down very slowly, and with {1} it hardly moves.": "ここではずっと多くできます。{0}ではアーマーバーの減りがとても遅く、{1}ではほとんど動きません。",
+"The vest has to be on to protect you.": "身を守るにはベストを着ている必要があります。",
+"A new vest from the shop most likely has {0} again.": "ショップで買う新しいベストは、おそらくまた{0}になります。",
+"A player tested this on a PS5 with his own editor.": "あるプレイヤーが自作のエディターでこれをPS5でテストしました。",
+"Will be back to normal.": "通常に戻ります。",
+"Will hold {0} armour.": "アーマーが{0}になります。",
+"Back to normal": "通常に戻す",
+"A vest that holds far more armour than the game’s own.": "ゲーム本来よりはるかに多くのアーマーを持つベストです。",
+"This vest holds {0} armour.": "このベストのアーマーは{0}です。",
+"armour armor vest god mode invincible invincibility infinite armour bulletproof plate more health protection": "アーマー 防弾ベスト ベスト 無敵 ゴッドモード 無限 防御"
 }
