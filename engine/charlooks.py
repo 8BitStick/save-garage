@@ -3380,8 +3380,14 @@ def _apply_from(b, choice):
                 q = _preset(w, x)
                 if q.get('whole') or q.get('rawworn'):     # a look written whole keeps the parts it was confirmed with
                     raise fl.FeatureError('bad_request', w)
-            more[g][w] = {'preset': pid, 'parts': [g], **({'hashes': c['hashes']} if 'hashes' in c else {})}
+            # 1.70.0 (GitHub #771: a line at the neck): with the player's own skin kept, the other look's face leaves its
+            # skin tone out too. Before, it still came with the face, over the body the box had kept the own skin on.
+            skin = {'ownSkin': True} if c.get('ownSkin') is True and own_skin_strips(q) else {}
+            more[g][w] = {'preset': pid, 'parts': [g], **skin, **({'hashes': c['hashes']} if 'hashes' in c else {})}
         first[w] = {k: v for k, v in c.items() if k not in (*FROM.values(), 'custom', 'bare')}
+        # the box for the second look's skin alone: the first look has none to leave out, so nothing is asked of it
+        if any('ownSkin' in more[g].get(w, {}) for g in FROM) and not own_skin_strips(_preset(w, preset)):
+            first[w].pop('ownSkin')
         if 'custom' in c:
             last[w] = {k: v for k, v in c.items() if k in ('custom', 'hashes', 'bare')}
     log = []

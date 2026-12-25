@@ -11547,13 +11547,23 @@
     jason: 'Not needed for this look: it brings no other character’s skin tone, arms or legs, so Jason keeps his own.'};
   const clOwnSkinOn = (who, pick) => !!(S.wd.clOwnSkin?.[who] ?? pick?.ownSkin);
   const clOwnSkinAvail = p => p?.ownSkin === true;   // 1.63.0: the engine offers the box for this look (own_skin_strips)
+  // 1.70.0 (GitHub #771, shura1_2, vonnysinatra, asapd4, Discord: "head and body have different skin tones"): the skin tone
+  // comes with a look's face, the hands and feet with its body. With the two from different people (or one of them the
+  // player's own) they can differ, which shows at the neck: said under What to change, with the box that evens it out
+  // (a player's Karim head took Jason's tone with it). The box counts for the look the face comes from too.
+  const clSkinLooks = (list, pick) => [pick?.preset, pick?.faceFrom].map(id => id && list.find(p => p.id === id)).filter(Boolean);
+  const clSkinCan = (list, pick) => clSkinLooks(list, pick).some(clOwnSkinAvail);
+  const clSkinMixed = (list, pick) => !!pick?.preset && pick.preset !== 'own' && clSkinCan(list, pick) && !pick.ownSkin
+    && (!!pick.faceFrom || (pick.parts.includes('face') !== pick.parts.includes('body') && clSkinLooks(list, pick).every(p => !clWhole(p))));
+  const CL_SKIN_MIX = {lucia: 'The face and the body come from different people here, so the skin can have another shade at the neck. Tick Keep Lucia’s own skin to give both the same one.',
+    jason: 'The face and the body come from different people here, so the skin can have another shade at the neck. Tick Keep Jason’s own skin to give both the same one.'};
   function clOwnSkinHtml(who, list, pick, on) {
     if (!list.some(clOwnSkinAvail)) return '';
-    const picked = pick?.preset ? list.find(p => p.id === pick.preset) : null, off = !!picked && !clOwnSkinAvail(picked);
+    const picked = pick?.preset ? list.find(p => p.id === pick.preset) : null, off = !!picked && !clSkinCan(list, pick);
     // the note: the greyed reason when a look brings no other skin; the experimental caveat for a confirmed look (its
     // skin is from a save, so ticking the box changes a confirmed look); the plain hint for an unsure look or no pick
     const note = off ? CL_OWNSKIN_NONE[who] : picked && !clSkinU(picked) ? CL_OWNSKIN_SAVE : CL_OWNSKIN_NOTE[who];
-    return `<label class="check cl-ownskin"><input type="checkbox" data-cl-ownskin data-who="${who}" ${clOwnSkinOn(who, pick) && !off ? 'checked' : ''} ${on && !off ? '' : 'disabled'} aria-describedby="cl-ownskin-n-${who}"><span>${esc(CL_OWNSKIN[who])}</span></label>
+    return `${clSkinMixed(list, pick) ? `<p class="note warn cl-skinmix">${esc(CL_SKIN_MIX[who])}</p>` : ''}<label class="check cl-ownskin"><input type="checkbox" data-cl-ownskin data-who="${who}" ${clOwnSkinOn(who, pick) && !off ? 'checked' : ''} ${on && !off ? '' : 'disabled'} aria-describedby="cl-ownskin-n-${who}"><span>${esc(CL_OWNSKIN[who])}</span></label>
       <p class="note cl-ownskin-note${off ? ' cl-ownskin-why' : ''}" id="cl-ownskin-n-${who}">${esc(note)}</p>`;
   }
   // EXPERIMENTAL first-zone redraw (vickiredraw2-164; engine charlooks.REDRAW_ZONE1): off by default. For a look the
@@ -11910,8 +11920,7 @@
     if (!s || !['lucia', 'jason'].includes(who)) return;
     const d = draftOf(s.file), pick = clEdit(d.charLooks)[who];
     (S.wd.clOwnSkin ||= {})[who] = el.checked;
-    const p = pick?.preset ? (S.items[s.file]?.charLooks?.presets?.[who] || []).find(x => x.id === pick.preset) : null;
-    if (pick?.preset && clOwnSkinAvail(p)) {      // the pick as it is (its parts and body sliders), with or without it
+    if (pick?.preset && clSkinCan(S.items[s.file]?.charLooks?.presets?.[who] || [], pick)) {      // the pick as it is (its parts and body sliders), with or without it
       const next = {...pick};
       delete next.ownSkin;
       if (el.checked) next.ownSkin = true;
@@ -12059,7 +12068,9 @@
       if (S.wd.clHad) delete S.wd.clHad[who];
       if (both) {                                // 1.69.0: this look's hair or face with the rest of the other pick, or the other way round
         (S.wd.clParts ||= {})[who] = both.parts;
-        set(both);
+        const skin = clOwnSkinOn(who, clEdit(d.charLooks)[who]) && clSkinCan(R.presets?.[who] || [], both);   // 1.70.0: the box as it is ticked
+        delete both.ownSkin;
+        set(skin ? {...both, ownSkin: true} : both);
         toast(T('The looks are combined: the card at the top shows what comes from whom. They are written when you save.'), 'ok');
       } else {
       const parts = CL_FROM[b.dataset.one] && clHasPart(p, b.dataset.one) ? [b.dataset.one] : wanted;   // Only the hair, Only the face: never more than that
