@@ -869,9 +869,12 @@ POLICE SPEC (GitHub #155, ALT-F4-sudo; 1.54.0)
   spot whose record names its model and the model's base or police spec (read() policeSpec, specEdit, specWhy),
   switched in place (_apply_specs: the spec word and the CRC-32, read back). The Bison 1800 is PS5-tested
   (POLICE_SPEC_PS5) and needs no "experimental"; every other model's police spec does (switching back to the base spec
-  never does). On the police spec a record is layout to the plate, upgrade, mod and siren edits, which all expect the
-  base spec, so the switch goes last in an edit (apply), after those on the same car (1.54.0 switched first and refused
-  a plate or an upgrade with it as read_only, Discord, 7 Dec 2026). Refused: no_police_spec (a model without one),
+  never does). Up to 1.69.1 a record on the police spec was layout to the plate, upgrade, mod and siren edits, which
+  all expected the base spec, so the page greyed out every part of a police car (Discord, 3xdarker, LEO Vehicles), and
+  players took the spec off, sent the save, changed the parts and put the spec back on. Since 1.70.0 those edits take
+  the car on its police spec as it is: they write the same bytes as spec off, edit, spec on (test_policeparts_170). The
+  switch still goes last in an edit (apply), after those on the same car (1.54.0 switched first and refused a plate or
+  an upgrade with it as read_only, Discord, 7 Dec 2026). Refused: no_police_spec (a model without one),
   police_spec_conflict (an edition car, a standout, a car called as another, "record": "none"), experimental_only.
   1.57.0 (skeletonpelican, Discord, 1.56.0, PS5): a '92 Patriot added on police spec with Experimental on was also
   called with ScooterBrothers by the page, and every save of that edit failed as a bare bad_request ("the edit for
@@ -2441,7 +2444,8 @@ def _plates(v, recs):
         raw = _record_raw(recs[i])
         m = next((m for m in MODELS.values() if m['item'] == r['item']), None)
         p = record_plate(raw) if raw is not None else None
-        if p is None or m is None or not m['name'] or struct.unpack_from('<I', raw, 16)[0] != J(m['name'] + '_base_spec'):
+        if p is None or m is None or not m['name'] or struct.unpack_from('<I', raw, 16)[0] not in (
+                J(m['name'] + '_base_spec'), POLICE_SPEC.get(m['hash'])):       # 1.70.0: on its police spec too (POLICE SPEC)
             car['why'] = 'layout'
             continue
         form, car['offset'], car['old'] = p
