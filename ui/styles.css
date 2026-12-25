@@ -5708,8 +5708,8 @@ button.gg3-sw.gg3-hit, li.gg3-sw.gg3-hit .gg3-chip { outline: 2px dotted var(--s
 .vsh .osh-prev { margin-top: var(--sg-space-3); }
 .vsh-name-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .4rem; }
 .vsh-ok { display: flex; gap: .45rem; align-items: center; margin: 0; color: var(--sg-sign-green-text); }
-.vsh-pending { display: grid; gap: .5rem; margin-top: var(--sg-space-3); }
-.vsh-pending h5 { margin: 0; }
+.vsh-pending, .vsh-ready { display: grid; gap: .5rem; margin-top: var(--sg-space-3); }
+.vsh-pending h5, .vsh-ready h4 { margin: 0; }
 .vsh-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
 .vsh-list > li { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem; padding: .45rem .7rem; border-radius: var(--sg-radius-md); border: 1px solid var(--sg-line-1); }
 .vsh-list > li .nm { font-weight: 600; }

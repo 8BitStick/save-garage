@@ -16801,6 +16801,13 @@
       <div class="row"><button type="button" class="btn primary" data-act="vsh-add" ${ok ? '' : 'disabled'}>${ic('plus')}<span>Add to my changes</span></button></div>
       <p class="w3e-fine">Nothing is saved yet: it joins your other changes, and Save writes it with them. Experimental: two shared cars have loaded on a PS5 so far. Back up your save first.</p></div>`;
   }
+  // READY-MADE CARS (1.70.0, GitHub #756): a whole build a player worked out and drove on a console, as the code he shared.
+  // Picking one puts its code in the box and reads it, the same way as a pasted one: its parts, its livery and its plate
+  const VSH_READY = [{name: '’97 Benson fire truck', what: 'With the water tank and the fire department’s livery. VexxdOne built it and drove it on a PS5.',
+    code: 'SGV2-UpY6gXh9QlzjyD1stOc4WAJuuNCBPZLNJqysqpJ3ckreF9hgjSZrguynL8d91VfTSq3BiSyjpHkq8JIsU64aTSGhjci1i6uSvtOC7QuQe2DdgroZySV1GltG2q82HjkPDg4098z48JQhqlJFLxLxGIUMzaQ5XnRlx6kvsqT2wfm2LL6lGAXE3oFn26AyNPCgchMMSgbjkphBtP3XBcuTq0dEBipG5eooQiZqFEp8E4RdaYvMumH3txYGfA0Dp6b3wk4UOLazOJwc8rjcXEFpIDnRgtlaLf3vGE57BYdm2nystxlmBHkKa2Fo0JVlcubnKEi4KqpCENsLVHGEX20tbf1Gto41ix8V22XwQh8gp83LcWkHBAEAsn6DRVwOfz2VPl9B9S8kfiBlceAwY1gDg9AGPbQXVg9goTozXahiOpRVufNcWEFQ'}];
+  const vshReadyHTML = () => `<div class="vsh-ready"><h4>Ready-made cars</h4><ul class="vsh-list">${VSH_READY.map((x, i) => `<li><span class="nm">${esc(x.name)}</span>
+      <span class="w3e-fine">${esc(x.what)}</span>
+      <button type="button" class="btn small" data-act="vsh-ready" data-i="${i}">${ic('search')}<span>Show this car</span></button></li>`).join('')}</ul></div>`;
   // the Share & import tab: import a code or file, the shared cars picked so far, and Share for every car of this save
   function vshTab(s, plan) {
     const G = S.garage[s.file], X = gaIndex(G), g = gaDraft(s.file);
@@ -16835,7 +16842,7 @@
     }).join('');
     return `<div class="group vsh"><div class="section-head"><h3>Import a shared car</h3>${riskTag('share')}
         <p>Paste a code someone shared (it starts with SGV2- or SGV1-), or open a vehicle file (.sgvehicle.json). You see the car and what Save Garage’s checks say about it in this save before anything changes. It goes in with its parts, upgrades, plate and phone-app name, under new identities of this save.</p></div>
-      ${input}${err}${prev}${pending}</div>
+      ${input}${err}${prev}${pending}${vshReadyHTML()}</div>
       <div class="group vsh"><div class="section-head"><h3>Share your cars</h3>${riskTag(ok.some(v => v.where === 'storage') ? 'experimental' : 'share')}
         <p>Share a parked, personal or phone-list vehicle with its own parts record. The code includes its saved build, plate and phone name. It leaves out identifiers, trackers and cargo.</p></div>
       ${ok.length > 1 ? `<div class="row"><button type="button" class="btn small" data-act="vsh-all">${ic('download')}<span>${esc(`Download all ${nf.format(ok.length)} as one file`)}</span></button></div>` : ''}
@@ -16873,6 +16880,7 @@
       return;
     }
     if (a === 'vsh-read') { VSH.text = $('#vsh-code')?.value || VSH.text; await vshRead(s.file, 'code', VSH.text); return; }
+    if (a === 'vsh-ready') { const x = VSH_READY[Number(b.dataset.i)]; if (x) { VSH.text = x.code; await vshRead(s.file, 'code', x.code); } return; }
     if (a === 'vsh-clear') { vshReset(s.file); gaRender(); $('#vsh-code')?.focus({preventScroll: true}); return; }
     if (a === 'vsh-undo') {
       delete g.shared?.[b.dataset.uid]; gaTidy(s.file); gaRender();
@@ -31249,6 +31257,7 @@
     ['Paint finish', [W_EDIT, W_GA, 'Car Editor Studio'], 'paint finish type holographic hologram rainbow chameleon colour color shift flip flop pearlescent iridescent glitter giorgio zorrusso', {tab: 'garage', ga: 'studio', stcat: 'paint', find: 'Paint finish'}],
     ['Add a car', [W_EDIT, W_GA], 'add car vehicle new spawn bike pulsebike rocket bike', {tab: 'garage', ga: 'add'}],
     ['Import a shared car', [W_EDIT, W_GA, 'Share & import'], 'share code paste sgv sgv2 sgv1 car vehicle friend import file sgvehicle', {tab: 'garage', ga: 'share', find: 'Import a shared car'}],
+    ['Fire truck', [W_EDIT, W_GA, 'Share & import'], 'fire truck firetruck tanker benson fire department ready made car', {tab: 'garage', ga: 'share', find: 'Ready-made cars'}],
     ['Police & emergency', [W_EDIT, W_GA], 'police cop vcpd sheriff fire ems ambulance lights siren unmarked police spec montagne riot', {tab: 'garage', ga: 'police'}],
     ['Edition & Special', [W_EDIT, W_GA], 'edition standout special planes helicopters tank rhino lazer caracara pulsebike rocket bike jet fuel refuel', {tab: 'garage', ga: 'special'}],
     ['Standout vehicles', [W_EDIT, W_GA, 'Edition & Special'], 'standout unique', {tab: 'garage', ga: 'special', find: 'Standout vehicles'}],
@@ -31496,7 +31505,8 @@
   // the heading, fold or label the entry names, once the section has read its part of the save (up to 10 s)
   function findLocate(text, open, at) {
     const want = text ? [fold(T(text)), fold(text)] : [];
-    let tries = 0;
+    let tries = 0, again = 2;
+    const view = S.view, tab = S.tab;
     const look = () => {
       let el = null;
       if (want.length) {
@@ -31514,6 +31524,9 @@
       if (!el.matches('button, summary, a, input, select, textarea, [tabindex]')) el.setAttribute('tabindex', '-1');
       el.focus({preventScroll: true});
       findFlash(el);
+      // 1.70.0: a section still reading its part of the save draws itself again, which takes the place just found out of
+      // the page and stops the scroll halfway: go there again
+      if (again-- > 0) setTimeout(() => { if (!el.isConnected && S.view === view && S.tab === tab) { tries = 0; look(); } }, 900);
     };
     setTimeout(look, 60);
   }
