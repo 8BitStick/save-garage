@@ -43,6 +43,7 @@ const S = {slot: 'f', garage: {f: {mods: {newNote: ''}}}, ga: {sub: 'mine', ge: 
 const draft = {mods: {}, swaps: {}, mm: {}, add: {}, plates: {}, modsForce: {}, condition: {}};
 const gaDraft = () => draft, slotOf = () => ({file: 'f'}), gaExpOn = () => EXP, gaTidy = () => {};
 let renders = 0;
+const dirty = () => false, toast = () => {};
 const gaRender = () => { renders++; }, geRefresh = () => { renders++; };
 const gaIndex = () => ({byId: new Map([['aabbccdd', {label: 'Banshee', class: 'Sports'}]])});
 const SLOTS = [{slot: 'bumper_f', label: 'Front bumper', options: ['0000000a', '0000000b'], stock: ['0000000a'], nullable: true},

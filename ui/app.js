@@ -21754,7 +21754,10 @@
       S.ga.sub = b.dataset.to === 'merge' ? 'merge' : b.dataset.to === 'trunks' ? 'trunks' : ST_BACK.includes(ST.from) ? ST.from : 'mine';
       if (b.dataset.to === 'trunks' && b.dataset.guid) S.ga.trunkGuid = b.dataset.guid;   // 1.57.1: the Trunks tab on this car
       if (b.dataset.to === 'merge') MMT.tab = 'donor';
-      gaRender(); $(`#ga-tab-${S.ga.sub}`)?.focus({preventScroll: true}); return;
+      gaRender(); $(`#ga-tab-${S.ga.sub}`)?.focus({preventScroll: true});
+      // 1.70.0: Done closes the studio and writes nothing (its.xenox: "when i click done it doesn't save")
+      if (!b.dataset.to && dirty(s)) toast(`${T('Changes not saved yet')}. ${T('Save edits, at the bottom of the page, writes them.')}`, 'info', {act: 'save', label: T('Save')});
+      return;
     }
     if (a === 'st-tips') { ST.tips = !stTipsOn(); geRefresh(); return; }
     if (a === 'st-tips-ok') { ST.tips = false; try { localStorage.setItem(ST_TIPS_KEY, '1'); } catch { /* full or private */ } geRefresh(); main.querySelector('.st .st-help')?.focus({preventScroll: true}); return; }
