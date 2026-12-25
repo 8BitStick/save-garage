@@ -112,15 +112,21 @@ EXTRA = (('g_f_y_pttyoungins_00', 'PTT Youngin$ (F)'), ('g_f_y_pttyoungins_01', 
 # its 40 outfits, San4San (M) 16 over 61). For these models every other hair model their outfits wear is a look too:
 # the same face, that hairstyle with the colour, brows and lashes of the first outfit wearing it, and that outfit.
 # Two hair kits of one hair model (they differ only in a length tag) are one hairstyle: the one more outfits wear.
-# San4San (F), (M), boss, guard, Cooks (M) and the four PTT Youngin$ models.
+# San4San (F), (M), boss, guard, Cooks (M), the four PTT Youngin$ models and the tattoo studios' artists.
 HAIR_VARIANTS = frozenset({'0cc5bc74', '107e164b', 'aca5cb57', '01e08696', 'eb7fb689',
-                           '140e3a05', '2293570f', '9afc7788', 'a40289a0'})
+                           '140e3a05', '2293570f', '9afc7788', 'a40289a0',
+                           # 1.70.0 (#824): the artists of the tattoo studios, women and men of each part of the map;
+                           # a studio has several hairstyles behind the counter
+                           'c7844e1d', '2a0675b5', '7dbf1ca9', '8c2fce63', '7f22a59c', '4f9272ef', '0036febb',
+                           '9f75ab9a', 'e042b5c7', 'f80fe78c', 'd5cd49bd', 'c9124e8b', '08850bb7', 'cef235b2',
+                           '5351367f', '2d087147', 'bbe363bc'})
 # Hairstyle names for a variant look, from the hair model's name (hairafropuff_fr1_000_curly_l07_...): its texture
 # word and its type.
 HAIR_TYPES = {'afro': 'afro', 'afropuff': 'afro puffs', 'bob': 'bob', 'boxbraid': 'box braids', 'bun': 'bun',
               'buzzcut': 'buzz cut', 'cornrows': 'cornrows', 'dreadlocks': 'locs', 'fingerwave': 'finger waves',
               'fohawk': 'faux hawk', 'halfbun': 'half bun', 'knot': 'knot', 'lob': 'lob', 'mullet': 'mullet',
-              'ponytail': 'ponytail', 'quiff': 'quiff'}
+              'ponytail': 'ponytail', 'quiff': 'quiff', 'frenchbraid': 'French braids', 'flattop': 'flat top',
+              'eartuck': 'hair behind the ears'}
 HAIR_MODEL = re.compile(r'hair([a-z]+)_[a-z]{2}\d_\d{3}_([a-z]+)_')
 # 1.63.0 (s4shair): hair_name() reads a hairstyle's name off the game's internal hair-model name (its type and texture
 # word), which for the San4San (gang 's4s') and PTT Youngin$ gangs is misleading, so a community member (Sanfos) went
@@ -299,6 +305,7 @@ def tidy(display):
     """The menu's display name for the page: "Bar Aviator1" -> "Bar Aviator 1", "the Hitman" -> "The Hitman"."""
     s = re.sub(r'(?<=[a-z]{3})(\d+)\b', r' \1', display.strip())
     s = re.sub(r'\s+', ' ', s)
+    s = s.replace('Tattoo Par Lour Casual', 'Tattoo Artist')     # 1.70.0 (#824): the name nobody found
     return s[:1].upper() + s[1:]
 
 

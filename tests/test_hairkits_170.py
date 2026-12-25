@@ -13,7 +13,8 @@ import featurelib as fl          # noqa: E402
 import hairdata                  # noqa: E402
 import hairkits as K             # noqa: E402
 
-PIGTAILS = '213e5121'
+PIGTAILS = '213e5121'                                   # (since the tattoo artists' hairstyles one of a look too)
+OTHER = '09a1cce0'                                      # Pigtails, braided (chin length), style 1 (NPC)
 
 
 class HairKits(unittest.TestCase):
@@ -33,12 +34,12 @@ class HairKits(unittest.TestCase):
         self.assertEqual(AH.check('lucia', 'head', PIGTAILS)['verdict'], 'wrong_part')
 
     def test_the_other_body_asks_and_is_not_refused(self):
-        r = AH.check('jason', 'hair', PIGTAILS)
+        r = AH.check('jason', 'hair', OTHER)
         self.assertEqual((r['verdict'], r['madeFor']), ('unknown', 'lucia'))
         with self.assertRaises(fl.FeatureError) as e:
-            AH.entries('jason', [{'part': 'hair', 'hash': PIGTAILS}])
+            AH.entries('jason', [{'part': 'hair', 'hash': OTHER}])
         self.assertEqual(e.exception.args[0], 'hash_unknown')
-        self.assertTrue(AH.entries('jason', [{'part': 'hair', 'hash': PIGTAILS, 'anyway': True}])[0]['anyway'])
+        self.assertTrue(AH.entries('jason', [{'part': 'hair', 'hash': OTHER, 'anyway': True}])[0]['anyway'])
 
     def test_they_count_as_hair_and_beards(self):
         self.assertEqual({barber._kind('lucia', h) for h in K.STYLES}, {'style'})

@@ -2560,18 +2560,28 @@ def _redraw_zone1(got, who, look):
 # holds just the two Vicki face decals whose entries it has, 9349b1d7 and 56c8472f), and some hold look entries in the
 # first zone too (0-11), so the game reads them there. What a look needs an entry for therefore goes inside the 23:
 #   1. into the empty entries of the first zone, which the game leaves empty after its own;
-#   2. when those run out, in place of a body shape control in the second zone, which the game knows without an entry.
+#   2. when those run out, in place of a body shape control in the second zone, which the game knows without an entry;
+#   3. and then in place of the shape controls at the end of the first zone. A save the game wrote with a look on holds
+#      them there (9 of 212 saves on hand), and Vicki written over it found no room for her tattoos, overlays and
+#      make-up. A player's three saves on Discord (25 Dec, PS5, with pictures) hold no shape control in the cache at
+#      all, have her tattoo entries inside the 23, byte for byte ours, and show her body, tattoos and skin.
 # The entries past 22 stay as they were as well: nothing reads them, and the way back doesn't depend on them.
 # No entry of the game's own is moved or overwritten. The way back clears what this placed: entries from ALL_CACHE,
 # byte for byte, that stand together after the game's own in the order FIT_ROLES gives. A first zone the game drew has
 # its look entries behind another look entry (SARC0007, the Hulk & Andy save) and is left alone; none of the 206 other
 # saves on hand holds a first zone this would take for its own.
 FIT_SHAPES = ('shape', 'build')                                             # the game knows these without an entry
-FIT_ROLES = ('tattoo', None, 'bodydecal', 'overlay', 'decal', 'haircolour', 'complexion')     # None: a body mark
+# What counts most first: the tattoo, overlay and decal entries the working saves on Discord hold (4ddc4266 85de0416
+# c05b9e31 9349b1d7 56c8472f), then the body marks and make-up (None) those saves do without, and the marks of Mandy's
+# that Vicki's look brings along, or players take off (MAKEUP_DECALS, BODY_DECALS). The colours, which the game keeps
+# without an entry, come last.
+FIT_ROLES = ('tattoo', 'overlay', 'decal', None, 'bodydecal', 'haircolour', 'complexion')     # None: a body mark
 
 
 def _fit_key(kit):
     role = ROLES.get(kit)
+    if kit in MAKEUP_DECALS or kit in BODY_DECALS:
+        return FIT_ROLES.index('haircolour') - 0.5, kit
     return (FIT_ROLES.index(role) if role in FIT_ROLES and kit in ALL_CACHE else -1, kit)      # a custom hash's first
 
 
@@ -2626,6 +2636,10 @@ def _fit(got, look, was, cache):
         free += 1
     swap = [i for i in range(CACHE_A + CACHE_B - 1, CACHE_A - 1, -1) if ids[i] in ALL_CACHE and ROLES.get(ids[i]) == 'shape']
     zone2 = [i for i in range(CACHE_A, CACHE_A + CACHE_B) if got[i] == EMPTY_ENTRY] + swap
+    need = len(late) - free - len(zone2)
+    while not (look and look.get('redraw')) and need > 0 and free < CACHE_A and ROLES.get(ids[CACHE_A - 1 - free]) in FIT_SHAPES \
+            and got[CACHE_A - 1 - free] == ALL_CACHE.get(ids[CACHE_A - 1 - free]):        # 3. of the note above (_redraw_zone1 puts such controls there itself)
+        free, need = free + 1, need - 1
     first, rest = sorted(late[:free], key=lambda k: (_clothes(k), _fit_key(k))), late[free:]      # the clothes last
     for n, k in enumerate(first):
         got[CACHE_A - free + n] = cache[k]

@@ -36,7 +36,13 @@ PTT = {'g_f_y_pttyoungins_00': ('140e3a05', 'lucia', 'PTT Youngin$ (F)'),
 # look id -> how many other hairstyles it has (every hair model of its outfits but its own)
 VARIANTS = {'g_f_m_san4san_00': 12, 'g_m_m_san4san_00': 15, 'ped_aca5cb57': 6, 'ped_01e08696': 6,
             'g_m_m_san4san_cooks_00': 1, 'g_f_y_pttyoungins_00': 11, 'g_f_y_pttyoungins_01': 8,
-            'g_m_y_pttyoungins_00': 18, 'g_m_y_pttyoungins_01': 9}
+            'g_m_y_pttyoungins_00': 18, 'g_m_y_pttyoungins_01': 9,
+            # 1.70.0 (#824): the artists of the tattoo studios
+            'ped_c7844e1d': 5, 'ped_2a0675b5': 2, 'ped_7dbf1ca9': 5, 'ped_8c2fce63': 2, 'ped_7f22a59c': 5,
+            'ped_4f9272ef': 4, 'ped_0036febb': 5, 'ped_9f75ab9a': 1, 'ped_e042b5c7': 4, 'ped_f80fe78c': 4,
+            'ped_d5cd49bd': 8, 'ped_c9124e8b': 2, 'ped_08850bb7': 5, 'ped_cef235b2': 5, 'ped_5351367f': 12,
+            'ped_2d087147': 2, 'ped_bbe363bc': 3}
+NO_COLOUR = ('ped_5351367f', '2e3c75eb')                 # the outfit with these locs names no hair colour (San4San has them)
 DASH = chr(0x2014)                                       # no em dash anywhere (the owner's rule)
 GEN = {p['id']: p for p in L.PRESETS.values() if p.get('gen')}
 
@@ -69,7 +75,7 @@ class Data(unittest.TestCase):
         own hair model, named "<look>, <hairstyle>", listed right after its look."""
         got = collections.Counter(NPC.HAIR.values())
         self.assertEqual(dict(got), VARIANTS)
-        self.assertEqual(sum(VARIANTS.values()), 86)
+        self.assertEqual(sum(VARIANTS.values()), 86 + 74)
         for vid, base in NPC.HAIR.items():
             p, b = GEN[vid], GEN[base]
             self.assertEqual((p['model'], p['who'], p['kind']), (b['model'], b['who'], 'people'), vid)
@@ -230,7 +236,7 @@ class GameData(unittest.TestCase):
             kinds = self.G.classify(vs, {})
             styles = N.hair_styles(vs, kinds)
             ids = [base] + [v for v, b in NPC.HAIR.items() if b == base]
-            self.assertEqual(sorted(h for h, _ in styles), sorted(hair(GEN[i])[0] for i in ids), base)
+            self.assertEqual(sorted(h for h, _ in styles if (base, h) != NO_COLOUR), sorted(hair(GEN[i])[0] for i in ids), base)
             have = {it['item'] for v in vs for it in v['items']}
             for i in ids:
                 for g in ('face', 'hair', 'outfit'):

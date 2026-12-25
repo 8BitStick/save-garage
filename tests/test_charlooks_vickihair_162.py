@@ -103,7 +103,8 @@ class Tints(unittest.TestCase):
         self.assertEqual(tints(entries(old)[BUN]), (255, 255, 255))
         out, log = TC.go(old, preset='vicki')
         self.assertEqual(tints(entries(out)[BUN]), (0, 0, 0))
-        self.assertEqual(out, b)                               # corrected back to the confirmed (fresh) write
+        # corrected back to the confirmed (fresh) write; the file keeps the zeros the longer 255s made it grow by
+        self.assertEqual(out.rstrip(b'\0'), b.rstrip(b'\0'))
         self.assertTrue(log[0]['cache'])
         own, _ = TC.go(old, preset='own')
         self.assertNotIn(BUN, entries(own))
