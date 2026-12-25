@@ -11261,7 +11261,6 @@
 "Experimental: on an Xbox Series X the game went back to autumn in a finished save.": "試験的：Xbox Series Xでは、クリア済みのセーブでゲームが秋に戻しました。",
 "It may stay if you restore Jason’s house too, but nobody has tried that yet.": "Jasonの家も復元すると残るかもしれませんが、まだ誰も試していません。",
 "Added.": "追加しました。",
-"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "このパーツにはゲームの描画データが必要ですが、衣装エディターでは追加されないため、表示されないことがあります。代わりにNPCスワップのカスタムハッシュで追加してください。",
 "This save needs its old name back": "このセーブは元の名前に戻す必要があります",
 "In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "パソコンのファイル一覧で、ファイル名を元になったセーブの名前（SARC0001など）に変更してください。オートセーブはmemory.datです。",
 "Not sure which one? Look at the name of the file you opened in the other tool.": "どれかわからない場合は、ほかのツールで開いたファイルの名前を確認してください。",
@@ -11272,5 +11271,8 @@
 "Give Lucia her own face back": "Lucia本人の顔に戻す",
 "Give Jason his own face back": "Jason本人の顔に戻す",
 "Lucia gets her own face back when you save your edits.": "編集を保存すると、Luciaの顔が元に戻ります。",
-"Jason gets his own face back when you save your edits.": "編集を保存すると、Jasonの顔が元に戻ります。"
+"Jason gets his own face back when you save your edits.": "編集を保存すると、Jasonの顔が元に戻ります。",
+"The game needs drawing data for this piece. Save Garage adds it when you save, as long as the game has room for it. Not tested on a console yet.": "このアイテムにはゲームの描画データが必要です。ゲームに空きがあれば、保存時にSave Garageが追加します。本体ではまだテストしていません。",
+"Some clothes in Lucia’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, her look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Luciaの保存済みコーデの一部の服が、初期の服として表示されることがあります。ゲームが保持する描画データは外見も含めて約20個分で、空きがありませんでした。ほかのキャラクターのアイテムの種類を減らすと改善します。",
+"Some clothes in Jason’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, his look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Jasonの保存済みコーデの一部の服が、初期の服として表示されることがあります。ゲームが保持する描画データは外見も含めて約20個分で、空きがありませんでした。ほかのキャラクターのアイテムの種類を減らすと改善します。"
 }

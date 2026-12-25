@@ -11261,7 +11261,6 @@
 "Experimental: on an Xbox Series X the game went back to autumn in a finished save.": "تجريبي: على Xbox Series X أعادت اللعبة الخريف في حفظ مكتمل القصة.",
 "It may stay if you restore Jason’s house too, but nobody has tried that yet.": "قد يبقى إذا استعدت منزل Jason أيضًا، لكن لم يجرّب أحد ذلك بعد.",
 "Added.": "تمت الإضافة.",
-"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "تحتاج اللعبة إلى بيانات رسم لهذه القطعة، ومحرر الأزياء لا يضيفها، لذا قد لا تظهر القطعة. أضفها بدلًا من ذلك من تبديل NPC، قيمة تجزئة مخصّصة.",
 "This save needs its old name back": "هذا الحفظ يحتاج إلى اسمه القديم",
 "In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "في قائمة الملفات على جهاز الكمبيوتر، أعد تسمية الملف باسم الحفظ الذي صُنع منه، مثل SARC0001. الحفظ التلقائي هو memory.dat.",
 "Not sure which one? Look at the name of the file you opened in the other tool.": "لست متأكدًا أيها؟ انظر إلى اسم الملف الذي فتحته في الأداة الأخرى.",
@@ -11272,5 +11271,8 @@
 "Give Lucia her own face back": "أعد إلى Lucia وجهها",
 "Give Jason his own face back": "أعد إلى Jason وجهه",
 "Lucia gets her own face back when you save your edits.": "تستعيد Lucia وجهها عندما تحفظ تعديلاتك.",
-"Jason gets his own face back when you save your edits.": "يستعيد Jason وجهه عندما تحفظ تعديلاتك."
+"Jason gets his own face back when you save your edits.": "يستعيد Jason وجهه عندما تحفظ تعديلاتك.",
+"The game needs drawing data for this piece. Save Garage adds it when you save, as long as the game has room for it. Not tested on a console yet.": "تحتاج اللعبة إلى بيانات رسم لهذه القطعة. يضيفها Save Garage عند الحفظ ما دام في اللعبة متسع لها. لم يُختبر ذلك على جهاز ألعاب بعد.",
+"Some clothes in Lucia’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, her look included, and there was no room left. It helps to use fewer different pieces from other characters.": "قد تظهر بعض الملابس في أزياء Lucia المحفوظة كملابس افتراضية. تحتفظ اللعبة ببيانات الرسم لنحو 20 قطعة، بما فيها مظهرها، ولم يبقَ متسع. يفيد استخدام عدد أقل من القطع المختلفة من شخصيات أخرى.",
+"Some clothes in Jason’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, his look included, and there was no room left. It helps to use fewer different pieces from other characters.": "قد تظهر بعض الملابس في أزياء Jason المحفوظة كملابس افتراضية. تحتفظ اللعبة ببيانات الرسم لنحو 20 قطعة، بما فيها مظهره، ولم يبقَ متسع. يفيد استخدام عدد أقل من القطع المختلفة من شخصيات أخرى."
 }

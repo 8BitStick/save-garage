@@ -7995,7 +7995,7 @@
   // 1.60.0 (npcword, GitHub #312): the gilet showed mixed with Jason's own clothes; outfits of only NPC pieces came out empty
   const NPC_NOTE = 'NPC piece: a player got one to show in the game by mixing it into an outfit with the character’s own clothes. An outfit made only of NPC pieces comes out empty.';
   // 1.70.0 (edgar_44_ and 120_anxiety on Discord: Vicki's shorts put in here show the default trousers, in NPC swap they show)
-  const OE_DRAWN = 'The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.';
+  const OE_DRAWN = 'The game needs drawing data for this piece. Save Garage adds it when you save, as long as the game has room for it. Not tested on a console yet.';
   const NPC_EXP = 'Experimental: only a few NPC pieces are confirmed on a PS5.';
   const NPC_FEW = 'Only a few NPC pieces are confirmed on a PS5.';
   const NPC_OK = 'Confirmed by a player on a {0} ({1}).';
@@ -11200,7 +11200,12 @@
   const CL_SKIP = {lucia: 'Lucia’s look was written, but without the game’s drawing data for it, because this save’s data is laid out in a way Save Garage hasn’t seen. The game may not show it. Keep a backup.',
     jason: 'Jason’s look was written, but without the game’s drawing data for it, because this save’s data is laid out in a way Save Garage hasn’t seen. The game may not show it. Keep a backup.'};
   const clSkipNote = changes => [...new Set((changes || []).filter(c => c?.feature === 'charlooks' && c.cacheSkipped && CL_SKIP[c.character]).map(c => c.character))]
-    .map(w => `<div class="callout warn cl-skip" role="note">${sign('caution')}<span>${esc(CL_SKIP[w])}</span></div>`).join('') + ahAfterNote(changes) + gunFullNote(changes) + trunkSkipNote(changes);
+    .map(w => `<div class="callout warn cl-skip" role="note">${sign('caution')}<span>${esc(CL_SKIP[w])}</span></div>`).join('') + ahAfterNote(changes) + outfitRoomNote(changes) + gunFullNote(changes) + trunkSkipNote(changes);
+  // 1.70.0 (GitHub #822, engine outfitdrawing.py): clothes in the saved outfits the game had no room to keep drawing data for
+  const OD_ROOM = {lucia: 'Some clothes in Lucia’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, her look included, and there was no room left. It helps to use fewer different pieces from other characters.',
+    jason: 'Some clothes in Jason’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, his look included, and there was no room left. It helps to use fewer different pieces from other characters.'};
+  const outfitRoomNote = changes => ['lucia', 'jason'].filter(w => (changes || []).some(c => c?.step === 'drawn' && c.character === w && (c.noRoom || []).length))
+    .map(w => `<div class="callout warn od-room" role="note">${sign('caution')}<span>${esc(OD_ROOM[w])}</span></div>`).join('');
   // 1.62.0 (anyhash-162): the custom hashes' warning again once they are written (engine charlooks 'look' 'custom'),
   // with the ones that went in without the game's drawing data ('noDrawing')
   const ahAfterNote = changes => [...new Set((changes || []).filter(c => c?.feature === 'charlooks' && c.look === 'custom' && ['lucia', 'jason'].includes(c.character)).map(c => c.character))]
@@ -14629,7 +14634,7 @@
       return;
     }
     oeSet(s.file, who, slot, {...t, kits: [...t.kits, [id, state]], ...(force ? {allowUnwritten: true} : {})});
-    let drawn = '';                                            // 1.70.0: a piece only NPC swap writes with its drawing data
+    let drawn = '';                                            // 1.70.0: a piece the save step adds drawing data for (outfitdrawing.py)
     if (force && !tr && !np?.confirmed) { try { if ((await api(`/api/charlooks/hash?who=${who}&part=piece&hash=${id}`))?.cache === true) drawn = T(OE_DRAWN); } catch { /* the usual line */ } }
     const maskTip = oeHeads(s.file).has(id) ? HEAD_TIP : oeMasks(s.file).has(id) ? MASK_TIP : '';   // 1.55.0: the car trunk tip; 1.61.0: HEAD_TIP
     const maskLine = maskTip ? ' ' + T(maskTip) : '';

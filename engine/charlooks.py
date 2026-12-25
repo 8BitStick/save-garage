@@ -2575,6 +2575,15 @@ def _fit_key(kit):
     return (FIT_ROLES.index(role) if role in FIT_ROLES and kit in ALL_CACHE else -1, kit)      # a custom hash's first
 
 
+def _clothes(kit):
+    import outfitdrawing
+    return outfitdrawing.garment(kit)
+
+
+def _placed(fz, ids, a):
+    return bool(a and ids[a - 1] in ALL_CACHE and fz[a - 1] == ALL_CACHE[ids[a - 1]] and ROLES.get(ids[a - 1]) not in FIT_SHAPES)
+
+
 def _fit_clear(got, cache):
     """The cache without the entries _fit placed in its first zone (the list itself when there are none). cache: the
     built set the write uses (ALL_CACHE, or custom_cache)."""
@@ -2584,6 +2593,13 @@ def _fit_clear(got, cache):
     while n and fz[n - 1] == EMPTY_ENTRY:
         n -= 1
     a = n
+    # clothes behind a look's pieces (outfitdrawing.py's, and a custom hash's): out too, that step puts them in again
+    while a and _clothes(ids[a - 1]) and fz[a - 1] == CUSTOM_CACHE.get(ids[a - 1]):
+        a -= 1
+    if a == n or not _placed(fz, ids, a):
+        a = n
+    else:
+        n = a
     while a and ids[a - 1] in cache and fz[a - 1] == cache[ids[a - 1]] and ROLES.get(ids[a - 1]) not in FIT_SHAPES \
             and (a == n or _fit_key(ids[a - 1]) < _fit_key(ids[a])):
         a -= 1
@@ -2610,7 +2626,7 @@ def _fit(got, look, was, cache):
         free += 1
     swap = [i for i in range(CACHE_A + CACHE_B - 1, CACHE_A - 1, -1) if ids[i] in ALL_CACHE and ROLES.get(ids[i]) == 'shape']
     zone2 = [i for i in range(CACHE_A, CACHE_A + CACHE_B) if got[i] == EMPTY_ENTRY] + swap
-    first, rest = late[:free], late[free:]
+    first, rest = sorted(late[:free], key=lambda k: (_clothes(k), _fit_key(k))), late[free:]      # the clothes last
     for n, k in enumerate(first):
         got[CACHE_A - free + n] = cache[k]
     for i, k in zip(zone2, rest):

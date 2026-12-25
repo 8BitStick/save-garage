@@ -446,6 +446,21 @@ def _look_defer(part, fn, b, edit, deferred):
         raise
 
 
+def _draws(edits, who):
+    """None when these edits don't write this character's outfits or look, else the saved-outfit slots the Outfit editor
+    changes (they come first in outfitdrawing.py). Put back counts too: it clears what stands behind the look's entries."""
+    hit, slots = False, []
+    for k in ('outfitEditor', 'outfits', 'equip', 'npcWear', 'npcDress'):
+        v = edits.get(k)
+        mine = v.get(who) if isinstance(v, dict) else v
+        if mine:
+            hit = True
+            if k == 'outfitEditor' and isinstance(mine, dict) and isinstance(mine.get('slots'), dict):
+                slots = [str(x) for x in mine['slots']]
+    looks = edits.get('charLooks')
+    return slots if hit or (isinstance(looks, dict) and looks.get(who)) else None
+
+
 # ---------------------------------------------------------------- whole-file
 def apply(b, edits):
     """edits: {'money': [...], 'ammo': [...], 'stats': [...], 'guns': {...}, 'items': {...}, 'consumables': {...},
@@ -491,7 +506,7 @@ def apply(b, edits):
 
 def _apply(b, edits, items0):
     """apply's parts, in order, under its money.edit_start."""
-    fix_log = []
+    fix_log, before = [], b
     if edits.get('fixInventory'):                    # first: a character's inventory repaired (invrepair.py, experimental), so the
         import invrepair                             # parts below that refuse a damaged inventory can work on the repaired one
         b, fix_log = _step('fixInventory', invrepair.apply, b, edits['fixInventory'])
@@ -639,6 +654,11 @@ def _apply(b, edits, items0):
         import mmchar                                # any look kit in the look records, the player model; after the
         b, clog = _step('mmChar', mmchar.apply, b, edits['mmChar'])   # tattoos, so its picks are the last word
         log += clog
+    drawn = {w: x for w in ('lucia', 'jason') for x in [_draws(edits, w)] if x is not None}
+    if drawn:                                        # 1.70.0 (GitHub #822): the story characters' clothes in the saved
+        import outfitdrawing                         # outfits get their drawing data where the game's list has room; after
+        b, dlog = _step('outfitDrawing', outfitdrawing.apply, b, drawn, before)     # every part that writes an outfit or a look
+        log += dlog
     comp = edits.get('completion') or {}
     if comp:
         import compendium, discovery, challenges, gyms, activities, checklist, robberies, fencing, activities2, hoops, vehicles_compendium, socialposts, storyfixes, tasks, gangs, sidemissions, hideoutwatches, heistprep, shopintros, rangerewards, storyblock, encounters, racetrials, trackraces, stylescans

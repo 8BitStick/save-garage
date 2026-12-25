@@ -11261,7 +11261,6 @@
 "Experimental: on an Xbox Series X the game went back to autumn in a finished save.": "實驗性：在 Xbox Series X 上，遊戲在已破關的存檔裡又改回了秋季。",
 "It may stay if you restore Jason’s house too, but nobody has tried that yet.": "如果同時恢復 Jason 的家，季節也許會保留，但還沒有人試過。",
 "Added.": "已新增。",
-"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "遊戲需要這件物品的繪製資料，而服裝編輯器不會新增，因此它可能不會顯示。請改用 NPC 換裝的自訂雜湊來新增。",
 "This save needs its old name back": "這個存檔需要改回原來的名字",
 "In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "在電腦的檔案清單中，把檔案改名為它原來的存檔名，例如 SARC0001。自動存檔是 memory.dat。",
 "Not sure which one? Look at the name of the file you opened in the other tool.": "不確定是哪個？看看你在另一個工具裡開啟的檔案叫什麼名字。",
@@ -11272,5 +11271,8 @@
 "Give Lucia her own face back": "恢復 Lucia 自己的臉",
 "Give Jason his own face back": "恢復 Jason 自己的臉",
 "Lucia gets her own face back when you save your edits.": "儲存編輯後，Lucia 會恢復自己的臉。",
-"Jason gets his own face back when you save your edits.": "儲存編輯後，Jason 會恢復自己的臉。"
+"Jason gets his own face back when you save your edits.": "儲存編輯後，Jason 會恢復自己的臉。",
+"The game needs drawing data for this piece. Save Garage adds it when you save, as long as the game has room for it. Not tested on a console yet.": "遊戲需要這件服裝的繪製資料。只要遊戲還有空位，Save Garage 會在儲存時加入。尚未在主機上測試。",
+"Some clothes in Lucia’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, her look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Lucia 已儲存服裝中的部分衣物可能會顯示為預設衣物。遊戲只保留約 20 件的繪製資料（包括她的外貌），而空位已用完。減少使用其他角色的不同服裝件會有幫助。",
+"Some clothes in Jason’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, his look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Jason 已儲存服裝中的部分衣物可能會顯示為預設衣物。遊戲只保留約 20 件的繪製資料（包括他的外貌），而空位已用完。減少使用其他角色的不同服裝件會有幫助。"
 }

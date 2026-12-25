@@ -11261,7 +11261,6 @@
 "Experimental: on an Xbox Series X the game went back to autumn in a finished save.": "Thử nghiệm: trên Xbox Series X, trò chơi đã trở lại mùa thu trong một bản lưu đã hoàn thành.",
 "It may stay if you restore Jason’s house too, but nobody has tried that yet.": "Mùa có thể giữ nguyên nếu bạn cũng khôi phục nhà của Jason, nhưng chưa ai thử điều đó.",
 "Added.": "Đã thêm.",
-"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "Trò chơi cần dữ liệu vẽ cho món này, mà Trình chỉnh sửa trang phục không thêm dữ liệu đó, nên món này có thể không hiện. Hãy thêm nó trong Đổi nhân vật NPC, Băm tùy chỉnh.",
 "This save needs its old name back": "Bản lưu này cần lấy lại tên cũ",
 "In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "Trong danh sách tệp trên máy tính, hãy đổi tên tệp thành tên bản lưu gốc, ví dụ SARC0001. Bản tự động lưu là memory.dat.",
 "Not sure which one? Look at the name of the file you opened in the other tool.": "Không chắc là bản nào? Hãy xem tên tệp bạn đã mở trong công cụ kia.",
@@ -11272,5 +11271,8 @@
 "Give Lucia her own face back": "Trả lại khuôn mặt cho Lucia",
 "Give Jason his own face back": "Trả lại khuôn mặt cho Jason",
 "Lucia gets her own face back when you save your edits.": "Lucia lấy lại khuôn mặt của mình khi bạn lưu các chỉnh sửa.",
-"Jason gets his own face back when you save your edits.": "Jason lấy lại khuôn mặt của mình khi bạn lưu các chỉnh sửa."
+"Jason gets his own face back when you save your edits.": "Jason lấy lại khuôn mặt của mình khi bạn lưu các chỉnh sửa.",
+"The game needs drawing data for this piece. Save Garage adds it when you save, as long as the game has room for it. Not tested on a console yet.": "Trò chơi cần dữ liệu hiển thị cho món đồ này. Save Garage thêm dữ liệu đó khi bạn lưu, miễn là trò chơi còn chỗ. Chưa được thử trên máy chơi game.",
+"Some clothes in Lucia’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, her look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Một số quần áo trong các bộ đồ đã lưu của Lucia có thể hiện thành quần áo mặc định. Trò chơi chỉ giữ dữ liệu hiển thị cho khoảng 20 món, tính cả ngoại hình của cô ấy, và đã hết chỗ. Dùng ít món khác nhau của nhân vật khác hơn sẽ giúp ích.",
+"Some clothes in Jason’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, his look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Một số quần áo trong các bộ đồ đã lưu của Jason có thể hiện thành quần áo mặc định. Trò chơi chỉ giữ dữ liệu hiển thị cho khoảng 20 món, tính cả ngoại hình của anh ấy, và đã hết chỗ. Dùng ít món khác nhau của nhân vật khác hơn sẽ giúp ích."
 }

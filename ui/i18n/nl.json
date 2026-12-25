@@ -11261,7 +11261,6 @@
 "Experimental: on an Xbox Series X the game went back to autumn in a finished save.": "Experimenteel: op een Xbox Series X zette de game in een uitgespeelde save de herfst terug.",
 "It may stay if you restore Jason’s house too, but nobody has tried that yet.": "Misschien blijft het als je ook Jasons huis herstelt, maar dat heeft nog niemand geprobeerd.",
 "Added.": "Toegevoegd.",
-"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "De game heeft tekengegevens nodig voor dit stuk en de Outfit-editor voegt die niet toe, dus het stuk is misschien niet te zien. Voeg het in plaats daarvan toe via NPC-wissel, Eigen hash.",
 "This save needs its old name back": "Deze save heeft zijn oude naam nodig",
 "In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "Geef het bestand op je computer de naam van de save waarvan het gemaakt is, zoals SARC0001. De autosave is memory.dat.",
 "Not sure which one? Look at the name of the file you opened in the other tool.": "Weet je niet welke? Kijk naar de naam van het bestand dat je in de andere tool opende.",
@@ -11272,5 +11271,8 @@
 "Give Lucia her own face back": "Geef Lucia haar eigen gezicht terug",
 "Give Jason his own face back": "Geef Jason zijn eigen gezicht terug",
 "Lucia gets her own face back when you save your edits.": "Lucia krijgt haar eigen gezicht terug wanneer je je wijzigingen opslaat.",
-"Jason gets his own face back when you save your edits.": "Jason krijgt zijn eigen gezicht terug wanneer je je wijzigingen opslaat."
+"Jason gets his own face back when you save your edits.": "Jason krijgt zijn eigen gezicht terug wanneer je je wijzigingen opslaat.",
+"The game needs drawing data for this piece. Save Garage adds it when you save, as long as the game has room for it. Not tested on a console yet.": "Het spel heeft tekengegevens nodig voor dit kledingstuk. Save Garage voegt ze toe bij het opslaan, zolang het spel er plaats voor heeft. Nog niet op een console getest.",
+"Some clothes in Lucia’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, her look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Sommige kleding in Lucia’s opgeslagen outfits verschijnt misschien als standaardkleding. Het spel bewaart tekengegevens voor ongeveer 20 stukken, haar uiterlijk meegerekend, en er was geen plaats meer. Het helpt om minder verschillende stukken van andere personages te gebruiken.",
+"Some clothes in Jason’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, his look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Sommige kleding in Jasons opgeslagen outfits verschijnt misschien als standaardkleding. Het spel bewaart tekengegevens voor ongeveer 20 stukken, zijn uiterlijk meegerekend, en er was geen plaats meer. Het helpt om minder verschillende stukken van andere personages te gebruiken."
 }

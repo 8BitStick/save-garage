@@ -34,6 +34,7 @@ import removeclothes as R
 import savedit
 import test_charlooks_157 as CL
 import test_mandybatch_160 as MB
+from undrawn import undrawn
 import nodescript  # noqa: E402  node scripts from a file, not -e (GitHub #280)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -67,8 +68,9 @@ KEYS = [
 
 def look_bytes(b):
     """Each character's look as the save holds it, byte for byte: every record with a head (the look records), the
-    look's pieces in the outfit worn (in order), the render cache and the two outfit pointers."""
-    t = fl.Save(b).text(L.LOOKS)
+    look's pieces in the outfit worn (in order), the render cache (less the entries of saved outfits, outfitdrawing.py) and the two
+    outfit pointers."""
+    t = fl.Save(undrawn(b)).text(L.LOOKS)
     out = {}
     for who in L.WHO:
         st = L.worn_state(t, who)

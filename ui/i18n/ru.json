@@ -11261,7 +11261,6 @@
 "Experimental: on an Xbox Series X the game went back to autumn in a finished save.": "Экспериментально: на Xbox Series X игра вернула осень в пройденном сохранении.",
 "It may stay if you restore Jason’s house too, but nobody has tried that yet.": "Возможно, время года останется, если восстановить и дом Jason, но этого ещё никто не пробовал.",
 "Added.": "Добавлено.",
-"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "Игре нужны данные отрисовки для этой вещи, а Редактор нарядов их не добавляет, поэтому вещь может не показаться. Добавь её через «Замену на NPC», раздел «Пользовательский хеш».",
 "This save needs its old name back": "Этому сохранению нужно прежнее имя",
 "In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "В файлах на компьютере переименуй файл в то сохранение, из которого он сделан, например SARC0001. Автосохранение: memory.dat.",
 "Not sure which one? Look at the name of the file you opened in the other tool.": "Не знаешь, какое? Посмотри имя файла, который был открыт в другом инструменте.",
@@ -11272,5 +11271,8 @@
 "Give Lucia her own face back": "Вернуть Lucia её лицо",
 "Give Jason his own face back": "Вернуть Jason его лицо",
 "Lucia gets her own face back when you save your edits.": "Lucia получит своё лицо обратно, когда ты сохранишь изменения.",
-"Jason gets his own face back when you save your edits.": "Jason получит своё лицо обратно, когда ты сохранишь изменения."
+"Jason gets his own face back when you save your edits.": "Jason получит своё лицо обратно, когда ты сохранишь изменения.",
+"The game needs drawing data for this piece. Save Garage adds it when you save, as long as the game has room for it. Not tested on a console yet.": "Игре нужны данные отрисовки для этой вещи. Save Garage добавит их при сохранении, пока в игре есть место. На консоли ещё не проверено.",
+"Some clothes in Lucia’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, her look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Некоторая одежда в сохранённых образах Lucia может показаться одеждой по умолчанию. Игра хранит данные отрисовки примерно для 20 вещей вместе с её внешностью, и места не осталось. Помогает брать меньше разных вещей других персонажей.",
+"Some clothes in Jason’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, his look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Некоторая одежда в сохранённых образах Jason может показаться одеждой по умолчанию. Игра хранит данные отрисовки примерно для 20 вещей вместе с его внешностью, и места не осталось. Помогает брать меньше разных вещей других персонажей."
 }

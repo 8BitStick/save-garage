@@ -36,6 +36,7 @@ import money
 import player as P
 import test_beardfix_158 as BF
 import test_mandysave_157 as MS
+from undrawn import undrawn
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 APP = (ROOT / 'ui' / 'app.js').read_text(encoding='utf-8')
@@ -427,7 +428,7 @@ class MixedEdit(unittest.TestCase):
         tat = next(x['id'] for x in tattoos.read(b)['offer'] if x['who'] == 'lucia' and not x['retired'])
 
         def state(x):
-            st = L.worn_state(fl.Save(x).text(P.LOOKS), 'lucia')
+            st = L.worn_state(fl.Save(undrawn(x)).text(P.LOOKS), 'lucia')    # less the saved outfits' entries (1.70.0)
             return st['kits'][1], st['cache'][1], {k: v[1] for k, v in st['ptr'].items()}
         alone = state(savedit.apply(b, {'charLooks': look})[0])
         self.assertTrue({'da41b1ae', '9342c964'} <= {k for k, _ in alone[0]})                 # Mandy's head and eyes

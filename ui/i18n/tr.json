@@ -11261,7 +11261,6 @@
 "Experimental: on an Xbox Series X the game went back to autumn in a finished save.": "Deneysel: Xbox Series X’te oyun, bitirilmiş bir kayıtta sonbahara geri döndü.",
 "It may stay if you restore Jason’s house too, but nobody has tried that yet.": "Jason’ın evini de geri getirirsen kalabilir, ama bunu henüz kimse denemedi.",
 "Added.": "Eklendi.",
-"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "Oyunun bu parça için çizim verilerine ihtiyacı var ve Kıyafet düzenleyici bunları eklemiyor, bu yüzden parça görünmeyebilir. Bunun yerine NPC değişimi, Özel hash bölümünden ekleyin.",
 "This save needs its old name back": "Bu kaydın eski adına ihtiyacı var",
 "In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "Bilgisayarınızın dosya listesinde dosyayı, yapıldığı kaydın adıyla yeniden adlandırın, örneğin SARC0001. Otomatik kayıt memory.dat’tır.",
 "Not sure which one? Look at the name of the file you opened in the other tool.": "Hangisi olduğundan emin değil misiniz? Diğer araçta açtığınız dosyanın adına bakın.",
@@ -11272,5 +11271,8 @@
 "Give Lucia her own face back": "Lucia’ya kendi yüzünü geri ver",
 "Give Jason his own face back": "Jason’a kendi yüzünü geri ver",
 "Lucia gets her own face back when you save your edits.": "Düzenlemelerinizi kaydettiğinizde Lucia kendi yüzüne kavuşur.",
-"Jason gets his own face back when you save your edits.": "Düzenlemelerinizi kaydettiğinizde Jason kendi yüzüne kavuşur."
+"Jason gets his own face back when you save your edits.": "Düzenlemelerinizi kaydettiğinizde Jason kendi yüzüne kavuşur.",
+"The game needs drawing data for this piece. Save Garage adds it when you save, as long as the game has room for it. Not tested on a console yet.": "Oyunun bu parça için çizim verisine ihtiyacı var. Oyunda yer olduğu sürece Save Garage bunu kaydederken ekler. Henüz bir konsolda denenmedi.",
+"Some clothes in Lucia’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, her look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Lucia’nın kayıtlı kıyafetlerindeki bazı giysiler varsayılan giysi olarak görünebilir. Oyun, görünümü dahil yaklaşık 20 parçanın çizim verisini tutar ve yer kalmamıştı. Diğer karakterlerden daha az farklı parça kullanmak işe yarar.",
+"Some clothes in Jason’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, his look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Jason’ın kayıtlı kıyafetlerindeki bazı giysiler varsayılan giysi olarak görünebilir. Oyun, görünümü dahil yaklaşık 20 parçanın çizim verisini tutar ve yer kalmamıştı. Diğer karakterlerden daha az farklı parça kullanmak işe yarar."
 }

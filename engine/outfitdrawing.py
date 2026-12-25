@@ -1,0 +1,142 @@
+# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+"""Drawing data for the clothes in saved outfits (1.70.0; GitHub #822 telos77-afk, #439, #636; on Discord villevallu, ohb2503,
+5godlink, sekcmf, spookypulses and more: "the Chrome Hearts jeans load for one outfit, the rest get the default shorts").
+
+A garment the shops don't sell (another character's, or one of the game without a name) is drawn from an entry of the wardrobe's drawing data (charlooks.py, the render
+cache). Save Garage wrote entries for the outfit the character has on and kept earlier ones when it could (1.69.0). A piece
+the Outfit editor put into a saved outfit had none, and another character's look or a second outfit pushed the first one's
+entries past the 23 the game keeps (charlooks.py, THE GAME KEEPS 23 ENTRIES). telos77-afk found that loading an old save with
+the outfit on, twice, before the main one makes it show: the game has the entries in its memory then.
+
+So, as the last step of an edit that touches outfits or looks: each such garment that is worn or in a saved outfit and has no
+entry inside the 23 gets one, where an entry is empty. The clothes worn come first, then the outfits the edit changes, then
+the other saved outfits in their order, as long as there is room. When the empty places run out, the entry of a garment that
+no outfit of the character holds any more makes room, when it is byte for byte one Save Garage writes. Nothing else is
+overwritten and no other byte of the save changes.
+
+THE GAME'S OWN OUTFITS. A record under another name than the plain "Outfit" is one the game made (Dirt Bike, a heist's
+gear). Their pieces have no entry in any of the 206 saves on hand (0 of 71 for the most common) and the game draws them, so
+they get none here and leave the room to the player's, unless the edit changes that very outfit. A piece in there that had
+an entry before the edit gets it back when the edit's look took it out.
+
+Not tested on a console."""
+import functools
+import json
+import re
+
+import charlooks as L
+import charlookshash as H
+import featurelib as fl
+import items
+import npcpiecedata
+import outfits as O
+
+K_LABEL = '$0xce95106e'                                         # the name of an outfit, in its record
+NAME = {'lucia': 'Lucia', 'jason': 'Jason'}
+
+
+@functools.lru_cache(maxsize=None)
+def garment(k):
+    """Whether the game needs an entry for this piece and Save Garage has one: a piece of clothing the shops don't sell."""
+    return k in L.CUSTOM_CACHE and int(k, 16) not in items.ITEMS \
+        and (k in npcpiecedata.PIECES or (H.where_of(k) or {}).get('part') == 'piece')
+
+
+_MODEL = re.compile(rb'"\$0xe7cb9e1b":\{"\$0x41acf8eb":\{"\$data":"0x([0-9a-f]{16})"')
+
+
+@functools.lru_cache(maxsize=None)
+def model(k):
+    """The first resource of the kit's entry: the garment's model, which its colours and textures share."""
+    m = _MODEL.search(L.CUSTOM_CACHE.get(k, b''))
+    return m and m.group(1)
+
+
+def _drawn(t, who):
+    """The kits with an entry inside the 23."""
+    st = L.worn_state(t, who)
+    return {L._kitid(e) for e in st['cache'][1][:L.CACHE_N]} if st['cache'] else set()
+
+
+def _outfits(t, who, first=(), had=()):
+    """(the pieces that need drawing data, in the order they get it; every piece an outfit of the character holds). Of the
+    outfits the edit doesn't change, one piece of each model comes before the others of that model: players on Discord
+    wear one garment in several textures across their outfits and lose it for a garment of another model."""
+    st = L.worn_state(t, who)
+    worn = [k for k, _ in (st['kits'][1] or [])] if st['kits'] else []
+    want = [int(x, 16) for x in first if L.HEX.match(str(x))]
+    front, kept, rest, games, held = [], [], [], set(), set(worn)
+    for r in json.loads(bytes(t[slice(*L._entry(t, who)[L.K_SAVED])])):
+        slot = int(r['$key'], 16)
+        if slot not in L.OUTFIT_SLOTS:
+            continue
+        kits, label = [x[L.K_KIT]['$data'][2:].lower() for x in r[L.K_KITS]], int(r[K_LABEL]['$data'], 16)
+        held |= set(kits)
+        if slot in want:
+            front.append((want.index(slot), kits))
+        elif label == O.OUTFIT_LABEL:
+            rest += kits
+        else:                                       # THE GAME'S OWN OUTFITS
+            games |= set(kits)
+            kept += [k for k in kits if k in had]
+    mine = [k for _, ks in sorted(front) for k in ks]
+    mine = [k for k in worn if k not in games or k in mine + kept + rest] + mine
+    seen, again = {model(k) for k in mine if garment(k)}, []
+    for k in dict.fromkeys(kept + rest):
+        if not garment(k) or (model(k) and model(k) in seen):
+            again.append(k)
+        else:
+            seen.add(model(k))
+            mine.append(k)
+    return list(dict.fromkeys(mine + again)), held
+
+
+def _plan(t, who, first=(), had=()):
+    """((start, end), new entries, pieces placed, pieces without room) or None when every piece has its entry."""
+    st = L.worn_state(t, who)
+    if st['cache'] is None or len(st['cache'][1]) < L.CACHE_N:
+        return None
+    span, entries = st['cache']
+    ids = [L._kitid(e) for e in entries]
+    mine, held = _outfits(t, who, first, had)
+    need = [k for k in mine if garment(k) and k not in ids[:L.CACHE_N]]
+    if not need:
+        return None
+    end = L.CACHE_A
+    while end and entries[end - 1] == L.EMPTY_ENTRY:
+        end -= 1                                             # the first zone's empty places after the last entry there
+    room = [i for i in range(L.CACHE_A, L.CACHE_A + L.CACHE_B) if entries[i] == L.EMPTY_ENTRY] + list(range(end, L.CACHE_A))
+    room += [i for i in range(end) if garment(ids[i]) and ids[i] not in held and entries[i] == L.CUSTOM_CACHE[ids[i]]]
+    got = list(entries)
+    for i, k in zip(room, need):
+        got[i] = L.CUSTOM_CACHE[k]
+    return span, got, need[:len(room)], need[len(room):]
+
+
+def apply(b, who=L.WHO, before=None):
+    """who: the characters, or {character: the saved-outfit slots the edit changes}; before: the save before the edit.
+    The save with the entries in, and the log. A save it can't read or change safely is given back as it is."""
+    log = []
+    for w in who:
+        try:
+            s = fl.Save(b)
+            t = s.text(L.LOOKS)
+            had = _drawn(fl.Save(before).text(L.LOOKS), w) if before else ()
+            plan = _plan(t, w, who[w] if isinstance(who, dict) else (), had)
+        except (fl.FeatureError, KeyError, ValueError, IndexError, TypeError, StopIteration):
+            continue
+        if plan is None:
+            continue
+        span, got, placed, left = plan
+        if placed:
+            t2 = bytes(t[:span[0]]) + b'[' + b','.join(got) + b']' + bytes(t[span[1]:])
+            want, now = json.loads(bytes(t)), json.loads(t2)
+            e = next(x for x in want[fl.CODE][fl.key(L.LOOKS)][L.K_OUTFITS] if x.get('$key') == '0x%08x' % L.P.OUTFIT_KEY[w])
+            e[L.K_CACHE] = [json.loads(x) for x in got]
+            if want != now:
+                raise fl.FeatureError('verify_failed', '%s, outfit drawing data' % w)
+            s.set_text(L.LOOKS, t2)
+            b = s.build()
+        log.append({'what': 'outfits', 'step': 'drawn', 'character': w, 'from': '', 'to': len(placed), 'pieces': placed,
+                    'label': 'Drawing data for clothes in saved outfits (%s)' % NAME[w], 'noRoom': left, 'experimental': True})
+    return b, log

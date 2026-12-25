@@ -4895,6 +4895,8 @@ def summarize(plog):
                                                       # showed as "0 body sliders" and a hash's warning never came
                                                       'sliders', 'reset', 'custom', 'confirmed', 'noDrawing')
                                     if x.get(k) is not None})
+                elif x.get('step') == 'drawn':          # clothes without room for their drawing data (1.70.0, outfitdrawing.py)
+                    out[-1].update({k: x[k] for k in ('step', 'character', 'noRoom') if x.get(k) is not None})
                 elif w == 'items' and x.get('step') == 'gun_full':   # what a full gun left out, for the Save edits
                     out[-1].update({k: x[k] for k in ('step', 'character', 'leftOut', 'kitsFull', 'partsLeft')   # card's
                                     if x.get(k) is not None})                                                    # warning (1.60.0, #364)

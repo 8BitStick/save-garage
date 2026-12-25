@@ -1,4 +1,5 @@
-"""1.70.0: a code whose drawing data only NPC swap writes, put into a saved outfit (Vicki's shorts, Discord)."""
+"""1.70.0: a code that needs drawing data, put into a saved outfit (Vicki's shorts, Discord): the page says it is added on saving
+(outfitdrawing.py, GitHub #822)."""
 import pathlib
 import sys
 import unittest
@@ -16,8 +17,11 @@ class Drawn(unittest.TestCase):
             self.assertIs(H.check('lucia', 'piece', kit)['cache'], True)
         self.assertIs(H.check('lucia', 'piece', 'deadbeef')['cache'], False)
 
-    def test_editor_says_where_to_add_it(self):
+    def test_editor_says_it_adds_it(self):
         self.assertIn('const OE_DRAWN = ', APP)
+        import outfitdrawing
+        for kit in ('02c8d406', '25a82663'):
+            self.assertTrue(outfitdrawing.garment(kit))
         self.assertIn("if (force && !tr && !np?.confirmed)", APP)
         self.assertIn("?.cache === true) drawn = T(OE_DRAWN)", APP)
         self.assertIn("else if (drawn) toast(", APP)

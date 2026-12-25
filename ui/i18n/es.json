@@ -11261,7 +11261,6 @@
 "Experimental: on an Xbox Series X the game went back to autumn in a finished save.": "Experimental: en una Xbox Series X el juego volvió al otoño en una partida terminada.",
 "It may stay if you restore Jason’s house too, but nobody has tried that yet.": "Puede que se mantenga si también restauras la casa de Jason, pero nadie lo ha probado todavía.",
 "Added.": "Añadido.",
-"The game needs drawing data for this piece, and the Outfit editor doesn’t add it, so the piece may not show. Add it with NPC swap, Custom hash, instead.": "El juego necesita datos de dibujo para esta pieza y el Editor de atuendos no los añade, así que puede que no se vea. Añádela mejor en Cambio de NPC, Hash personalizado.",
 "This save needs its old name back": "Esta partida necesita su nombre anterior",
 "In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "En los archivos de tu ordenador, cambia el nombre del archivo por el de la partida de la que salió, por ejemplo SARC0001. El autoguardado es memory.dat.",
 "Not sure which one? Look at the name of the file you opened in the other tool.": "¿No sabes cuál es? Mira el nombre del archivo que abriste en la otra herramienta.",
@@ -11272,5 +11271,8 @@
 "Give Lucia her own face back": "Devolver a Lucia su propia cara",
 "Give Jason his own face back": "Devolver a Jason su propia cara",
 "Lucia gets her own face back when you save your edits.": "Lucia recupera su propia cara cuando guardes tus cambios.",
-"Jason gets his own face back when you save your edits.": "Jason recupera su propia cara cuando guardes tus cambios."
+"Jason gets his own face back when you save your edits.": "Jason recupera su propia cara cuando guardes tus cambios.",
+"The game needs drawing data for this piece. Save Garage adds it when you save, as long as the game has room for it. Not tested on a console yet.": "El juego necesita datos de dibujo para esta prenda. Save Garage los añade al guardar, siempre que el juego tenga sitio. Aún no se ha probado en una consola.",
+"Some clothes in Lucia’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, her look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Puede que alguna ropa de los conjuntos guardados de Lucia se vea como ropa predeterminada. El juego guarda datos de dibujo de unas 20 piezas, incluido su aspecto, y no quedaba sitio. Ayuda usar menos piezas distintas de otros personajes.",
+"Some clothes in Jason’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, his look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Puede que alguna ropa de los conjuntos guardados de Jason se vea como ropa predeterminada. El juego guarda datos de dibujo de unas 20 piezas, incluido su aspecto, y no quedaba sitio. Ayuda usar menos piezas distintas de otros personajes."
 }
