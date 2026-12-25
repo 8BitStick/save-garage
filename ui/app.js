@@ -28063,8 +28063,7 @@
   // the watch out of the wardrobe so the pickup can give it again. GET /api/completion carries 'hideoutWatches'; picks
   // go in draftOf(file).completion.hideoutWatches as {locations: [stats owner]}, and change no 100% line. A hideout is
   // only offered when the save shows the sign: its watch slot not taken and the watch already owned ('canRepair').
-  const HW_WHY = {no_garment: ['A Novak watch is left here, and the game has no Novak watch to wear, so there is nothing to remove for it.', 'Pick the watch up in the game.'],
-                  worn: ['The watch to remove is being worn.', 'Take it off at a wardrobe in the game, save there, then download the save again.'],
+  const HW_WHY = {worn: ['The watch to remove is being worn.', 'Take it off at a wardrobe in the game, save there, then download the save again.'],
                   not_owned: ['The watch this hideout gives isn’t in the wardrobe, so there is nothing to remove.', 'Pick it up in the game.']};
   // gangs.py PALMER: a hideout whose watch Save Garage knows ('expected') and the character doesn't have. Owning it isn't
   // what stops the pickup there, so the card names the watch and points to the gang clear, or to what is left first
