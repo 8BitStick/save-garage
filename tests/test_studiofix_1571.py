@@ -180,9 +180,9 @@ eval(take("  // ---- EXPCODES' FORK: CAR EDITOR STUDIO", '  function geEditor(s,
   h = stEditor(s, {});
   assert.match(h, /data-ga-plate="00000001"[^>]*><p class="st-note">A GTA VI plate has 8 places with the state emblem in the middle\\./);
 
-  // EXPERIMENTAL OFF: every section but Car says where the switch is; Car has the switch itself
+  // EXPERIMENTAL OFF: every section has the switch itself (1.70.0; until then all but Car only said where it is)
   EXP = false; ST.cat = 'body'; h = stEditor(s, {});
-  assert.match(h, /<div class="st-nudge" role="note">[\\s\\S]*?Experimental is off[\\s\\S]*?data-act="st-cat" data-cat="car">Turn it on under Car/);
+  assert.match(h, /<div class="st-nudge" role="note">[\\s\\S]*?greyed out until you turn on Experimental[\\s\\S]*?<input type="checkbox" role="switch" data-ga-exp>/);
   ST.cat = 'car'; assert.doesNotMatch(stEditor(s, {}), /st-nudge/);
   stAct({dataset: {act: 'st-car', car: 'm:aabbccdd'}}); ST.cat = 'body'; assert.doesNotMatch(stEditor(s, {}), /st-nudge/);   // only tried on
   EXP = true; stAct({dataset: {act: 'st-car', car: 'v:00000001'}}); ST.cat = 'body'; assert.doesNotMatch(stEditor(s, {}), /st-nudge/);
@@ -273,7 +273,7 @@ class StudioFixWiring(unittest.TestCase):
         tips = re.findall(r"'([A-Z][^'$<>]{20,})'", self.app[self.app.index('<ul>${[', i):self.app.index('</ul></section>`;', i)])
         return [consts['ST_NO3D'], consts['ST_PLATE_GAP'], 'How the Car Editor Studio works', 'Got it', 'Trunk', 'Shown in 3D',
                 'Plate designs aren’t drawn in 3D: the picture next to each one shows it.',
-                'Experimental is off, so this car’s own parts can only be tried on in 3D.', 'Turn it on under Car',
+                'This car’s own parts are greyed out until you turn on Experimental.',
                 'Add this car to give it a trunk. The Trunks tab edits the trunks of the cars in your save and of the ones being added.',
                 'This car has no trunk Save Garage can edit.', 'Trunk slots used', 'No trunk yet', 'Trunk changes wait for Save edits.',
                 'Edit this car’s trunk', 'Give this car a trunk', 'Opens the Trunks tab',

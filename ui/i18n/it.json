@@ -11168,5 +11168,7 @@
 "GarlicSaves’ limit holds this up.": "Il limite di GarlicSaves rallenta l’operazione.",
 "It isn’t your PS5 or your network.": "Non dipende dalla tua PS5 né dalla tua rete.",
 "That is a preset code: it holds the parts of a car, not a whole car. Open your car in the Car Editor Studio, click Presets and paste it there.": "Questo è un codice di preimpostazione: contiene i pezzi di un’auto, non un’auto intera. Apri la tua auto in Car Editor Studio, fai clic su “Preimpostazioni” e incollalo lì.",
-"That is the code of a whole car. Paste it in the Garage tab, under Import a shared car.": "Questo è il codice di un’auto intera. Incollalo nella scheda “Garage”, in “Importa un’auto condivisa”."
+"That is the code of a whole car. Paste it in the Garage tab, under Import a shared car.": "Questo è il codice di un’auto intera. Incollalo nella scheda “Garage”, in “Importa un’auto condivisa”.",
+"This car’s own parts are greyed out until you turn on Experimental.": "I pezzi propri di quest’auto restano disattivati finché non attivi Sperimentale.",
+"Turn on Experimental here to change this car’s own parts too.": "Attiva Sperimentale qui per modificare anche i pezzi propri di quest’auto."
 }

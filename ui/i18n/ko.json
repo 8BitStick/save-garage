@@ -11168,5 +11168,7 @@
 "GarlicSaves’ limit holds this up.": "GarlicSaves의 한도 때문에 기다리고 있어요.",
 "It isn’t your PS5 or your network.": "PS5나 네트워크 문제가 아니에요.",
 "That is a preset code: it holds the parts of a car, not a whole car. Open your car in the Car Editor Studio, click Presets and paste it there.": "이건 프리셋 코드예요. 자동차의 부품만 들어 있고 자동차 전체는 아니에요. Car Editor Studio에서 차를 열고 ‘프리셋’을 클릭한 뒤 거기에 붙여 넣으세요.",
-"That is the code of a whole car. Paste it in the Garage tab, under Import a shared car.": "이건 자동차 전체의 코드예요. ‘차고’ 탭의 ‘공유받은 차 가져오기’에 붙여 넣으세요."
+"That is the code of a whole car. Paste it in the Garage tab, under Import a shared car.": "이건 자동차 전체의 코드예요. ‘차고’ 탭의 ‘공유받은 차 가져오기’에 붙여 넣으세요.",
+"This car’s own parts are greyed out until you turn on Experimental.": "실험적을 켜기 전까지 이 차 자체 부품은 회색으로 표시되어 고를 수 없어요.",
+"Turn on Experimental here to change this car’s own parts too.": "이 차 자체 부품도 변경하려면 여기서 실험적을 켜세요."
 }

@@ -11168,5 +11168,7 @@
 "GarlicSaves’ limit holds this up.": "Giới hạn của GarlicSaves đang làm chậm việc này.",
 "It isn’t your PS5 or your network.": "Không phải do PS5 hay mạng của bạn.",
 "That is a preset code: it holds the parts of a car, not a whole car. Open your car in the Car Editor Studio, click Presets and paste it there.": "Đó là mã cài đặt trước: nó chứa các bộ phận của một chiếc xe, không phải cả chiếc xe. Mở xe của bạn trong Car Editor Studio, nhấp vào “Cài đặt trước” rồi dán vào đó.",
-"That is the code of a whole car. Paste it in the Garage tab, under Import a shared car.": "Đó là mã của cả một chiếc xe. Dán nó trong thẻ “Gara”, ở mục “Nhập khẩu xe dùng chung”."
+"That is the code of a whole car. Paste it in the Garage tab, under Import a shared car.": "Đó là mã của cả một chiếc xe. Dán nó trong thẻ “Gara”, ở mục “Nhập khẩu xe dùng chung”.",
+"This car’s own parts are greyed out until you turn on Experimental.": "Các bộ phận của chính chiếc xe này bị mờ cho đến khi bạn bật Thử nghiệm.",
+"Turn on Experimental here to change this car’s own parts too.": "Bật Thử nghiệm tại đây để thay đổi cả bộ phận của chiếc xe này."
 }

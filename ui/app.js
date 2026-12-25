@@ -20754,7 +20754,8 @@
     const toast = ST.toast && Date.now() - ST.toast.at < 5000 ? `<div class="st-toast" role="status"><span data-no-i18n>${esc(ST.toast.text)}</span>${ST.toast.plain ? '' : `<button type="button" data-act="st-undo">${esc(T('Undo'))}</button>`}</div>` : '';
     // 1.57.1: with Experimental off a car's own parts are greyed out in every section, while the switch is under Car
     // only: each other section of a car that could be written says so once, with the way to the switch
-    const expNudge = car.kind !== 'model' && canWrite && !expOn && ST.cat !== 'car' && !ST.all ? `<div class="st-nudge" role="note"><span>${esc(T('Experimental is off, so this car’s own parts can only be tried on in 3D.'))}</span><button type="button" class="st-chip" data-act="st-cat" data-cat="car">${esc(T('Turn it on under Car'))}</button></div>` : '';
+    const expNudge = car.kind !== 'model' && canWrite && !expOn && ST.cat !== 'car' && !ST.all ? `<div class="st-nudge" role="note"><span>${esc(T('This car’s own parts are greyed out until you turn on Experimental.'))}</span>
+      <label class="toggle exp-switch"><input type="checkbox" role="switch" data-ga-exp><span class="track" aria-hidden="true"></span> ${sign('caution')}<strong>Experimental</strong></label></div>` : '';
     const pills = `${stCount(s, car) && car.kind !== 'model' ? `<span class="st-pill is-ed">${esc(T('Edited'))}</span>` : ''}${car.kind === 'model' ? `<span class="st-pill">${esc(T('Try it on'))}</span>` : ''}`;
     return `<div class="group ge st" data-st>
       <header class="st-top">
@@ -20798,7 +20799,7 @@
   const stOptName = (label, notes) => { const tg = notes.filter(Boolean);
     return tg.length ? `<span class="st-opt-t"><span class="st-opt-n" data-no-i18n>${esc(label)}</span><span class="st-opt-sub">${esc(tg.join(' · '))}</span></span>` : `<span class="st-opt-n" data-no-i18n>${esc(label)}</span>`; };
   const ST_NO_WRITE = 'This car’s parts can’t be written here. Turn on Experimental at the top of the Garage tab, or pick a car parked in a garage spot.';
-  const ST_EXP_FIX = 'Turn on Experimental here to change this car’s own parts too. You can try them on in 3D without it.';
+  const ST_EXP_FIX = 'Turn on Experimental here to change this car’s own parts too.';
   // 1.60.0 (Discord, _sandyyshores_, 1.59.5: "the Car Editor Studio says turn on Experimental even when it's already on"):
   // a car whose parts can't be written at all says why (stWhy), with Experimental on or off; only a car whose parts can
   // be written, with Experimental off, is told to turn it on

@@ -11168,5 +11168,7 @@
 "GarlicSaves’ limit holds this up.": "Bunu GarlicSaves’in sınırı bekletiyor.",
 "It isn’t your PS5 or your network.": "Sorun PS5’inde ya da ağında değil.",
 "That is a preset code: it holds the parts of a car, not a whole car. Open your car in the Car Editor Studio, click Presets and paste it there.": "Bu bir hazır ayar kodu: içinde bir arabanın parçaları var, arabanın tamamı değil. Arabanı Car Editor Studio içinde aç, “Hazır ayarlar” düğmesine tıkla ve oraya yapıştır.",
-"That is the code of a whole car. Paste it in the Garage tab, under Import a shared car.": "Bu, bir arabanın tamamının kodu. “Garaj” sekmesinde, “Paylaşılan bir arabayı içe aktar” altına yapıştır."
+"That is the code of a whole car. Paste it in the Garage tab, under Import a shared car.": "Bu, bir arabanın tamamının kodu. “Garaj” sekmesinde, “Paylaşılan bir arabayı içe aktar” altına yapıştır.",
+"This car’s own parts are greyed out until you turn on Experimental.": "Deneysel’i açana kadar bu arabanın kendi parçaları gri görünür.",
+"Turn on Experimental here to change this car’s own parts too.": "Bu arabanın kendi parçalarını da değiştirmek için Deneysel’i burada açın."
 }
