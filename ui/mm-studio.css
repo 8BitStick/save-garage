@@ -108,6 +108,10 @@ body.st-open { overflow: hidden; }
   pointer-events: none; text-shadow: 0 1px 8px rgb(3 2 14 / .9); }
 .st-msg:empty { display: none; }
 .st-msg.is-err { color: var(--sg-sign-red-text); }
+/* 1.70.0: why a car's changes are shown only, and the copy that keeps them */
+.st-ronote { position: absolute; inset-inline: var(--sg-space-3); top: var(--sg-space-3); z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; padding: .6rem .8rem; border: 1px solid var(--sg-line-control); border-radius: var(--sg-radius-md); background: var(--sg-surface-2, rgb(14 15 20 / .94)); color: var(--sg-text-1); }
+.st-ronote p { flex: 1 1 100%; margin: 0; font-size: var(--sg-text-small); }
+button.st-pill.is-ro { cursor: pointer; background: transparent; font: inherit; font-size: 11.5px; }
 .st-toast { position: absolute; left: 50%; top: var(--sg-space-3); transform: translateX(-50%); z-index: 3; display: flex; align-items: center; gap: var(--sg-space-2); max-width: min(32rem, 80%);
   min-height: 2.5rem; padding: .3rem .35rem .3rem 1rem; border-radius: var(--sg-radius-md); background: var(--sg-surface-2); border: 1px solid var(--sg-line-2); box-shadow: var(--sg-elev-2);
   font-size: var(--sg-text-small); animation: st-in var(--sg-dur-medium) var(--sg-ease-out); }

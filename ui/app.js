@@ -17983,7 +17983,10 @@
     const cards = [
       gcard('', '<span>All garages</span>', `<span>${esc(`${nf.format((G.vehicles || []).length)} vehicles`)}</span>`, ic('grid'), waitTag(allWait)),
       ...groups.map(grp => {
-        const used = grp.allSpots.filter(o => o.car).length, tot = grp.allSpots.length, free = tot - used;
+        // GitHub #811: the garage and the parking outside it counted apart. Together they read "3 of 8 free" while the
+        // garage itself was full, and the parking takes a car only with Experimental on
+        const spots = grp.main ? grp.mainSpots : grp.allSpots, used = spots.filter(o => o.car).length, tot = spots.length, free = tot - used;
+        const park = grp.main ? grp.parkLists.flatMap(([, sp]) => sp) : [], parkFree = park.filter(o => !o.car).length;
         const first = grp.allSpots.find(o => o.car?.v)?.car.v;
         const wait = grp.allSpots.filter(o => ga3SpotWaiting(s.file, o)).length;
         const sub = grp.head.kind === 'impound' ? `<span>${esc(`${nf.format(used)} cars`)}</span>`
@@ -17992,7 +17995,8 @@
         const kind = GA_KIND[grp.head.kind] && grp.head.kind !== 'impound' ? `<span> · </span><span>${GA_KIND[grp.head.kind]}</span>` : '';
         const pct = tot ? Math.round(100 * used / tot) : 0;
         const meter = tot && grp.head.kind !== 'impound' ? `<span class="ga-bar ga3-gcard-bar" aria-hidden="true"><span class="${free ? 'is-cool' : 'is-warn'}" style="width:${pct}%"></span></span>` : '';
-        return gcard(grp.pid, `${gaPropIn(grp.head.prop)}${!grp.main ? '<span> · </span><span>Parking</span>' : ''}`, sub + kind, thumb(first), meter + waitTag(wait) + (grp.planned ? '<span class="ga3-wait">Will be given</span>' : '')
+        const parkSub = park.length && grp.head.kind !== 'impound' ? `<span> · </span><span>Parking</span><span data-no-i18n>: </span>${parkFree ? `<span>${esc(`${nf.format(parkFree)} of ${nf.format(park.length)} free`)}</span>` : '<span>Full</span>'}` : '';
+        return gcard(grp.pid, `${gaPropIn(grp.head.prop)}${!grp.main ? '<span> · </span><span>Parking</span>' : ''}`, sub + parkSub + kind, thumb(first), meter + waitTag(wait) + (grp.planned ? '<span class="ga3-wait">Will be given</span>' : '')
           + ((grp.head.prop?.inGame === false) ? `<span class="ga3-wait ga-noingame">${GA_NOT_IN_GAME_TAG}</span>` : ''), grp.planned ? ' is-new' : '');
       }),
       looseCount ? gcard('__loose', '<span>Not in a garage</span>', `<span>${esc(`${nf.format(looseCount)} vehicles`)}</span>`, ic('phone'),
@@ -21732,7 +21736,7 @@
     const a = b.dataset.act, s = slotOf(S.slot);
     if (!s) return;
     // EXPCODES' FORK: the high-quality studio's clicks (stActHq), and its buttons on this one
-    if (a !== 'st-enter' && a !== 'st-exit' && (ST.hqWay || ['st-addcar', 'st-carbon-at', 'st-chclose', 'st-chopen', 'st-dec', 'st-fav', 'st-gall', 'st-gcar', 'st-gclose', 'st-gno3d', 'st-gown', 'st-hand', 'st-help', 'st-hsec', 'st-hq-close', 'st-hq-go', 'st-hq-import', 'st-hq-later', 'st-hq-open', 'st-hq-path', 'st-light', 'st-liv-all', 'st-light-pick', 'st-noop', 'st-rz-all', 'st-rz-roll', 'st-swmode'].includes(a)) && typeof stActHq === 'function') { stActHq(b); return; }
+    if (a !== 'st-enter' && a !== 'st-exit' && (ST.hqWay || ['st-addcar', 'st-why', 'st-carbon-at', 'st-chclose', 'st-chopen', 'st-dec', 'st-fav', 'st-gall', 'st-gcar', 'st-gclose', 'st-gno3d', 'st-gown', 'st-hand', 'st-help', 'st-hsec', 'st-hq-close', 'st-hq-go', 'st-hq-import', 'st-hq-later', 'st-hq-open', 'st-hq-path', 'st-light', 'st-liv-all', 'st-light-pick', 'st-noop', 'st-rz-all', 'st-rz-roll', 'st-swmode'].includes(a)) && typeof stActHq === 'function') { stActHq(b); return; }
     const keepY = () => { const l = main.querySelector('.st .st-list'); ST.y = l ? l.scrollTop : 0; };
     if (a === 'st-enter') { stOpen(S.ga.sub, b.dataset.car); gaRender(); return; }
     if (a === 'st-exit') {
@@ -22917,7 +22921,11 @@
         <span class="st-car-t"><span class="st-car-n" data-no-i18n>${esc(c.label)}</span><span class="st-car-s">${esc(c.where)}${c.kind === 'car' && !c.v.modEdit ? ` · ${esc(T('shown only'))}` : ''}</span></span>${n ? '<span class="st-car-dot"></span>' : ''}</button>`; }).join('');
     const cam = (a, label, icon) => `<button type="button" data-act="ge-3d" data-do="${a}" ${loaded && !GE.busy ? '' : 'disabled'} aria-label="${esc(T(label))}" title="${esc(T(label))}">${icon}</button>`;
     const toast = ST.toast && Date.now() - ST.toast.at < 5000 ? `<div class="st-toast" role="status"><span data-no-i18n>${esc(ST.toast.text)}</span>${ST.toast.plain ? '' : `<button type="button" data-act="st-undo">${esc(T('Undo'))}</button>`}</div>` : '';
-    const pills = `${hq && hq !== 'wait' ? `<span class="st-pill">${esc(T('High quality'))}</span>` : ''}${stCountHq(s, car) && car.kind !== 'model' ? `<span class="st-pill is-ed">${esc(T('Edited'))}</span>` : ''}${car.kind === 'model' ? `<span class="st-pill">${esc(T('Try it on'))}</span>` : ''}${car.kind === 'car' && !writes ? `<span class="st-pill is-ro" title="${esc(T('The save doesn’t keep this car’s parts at this spot (a story car, a special garage, or a car that is out in the game), so what you change here is only shown in 3D and nothing is written. A car a character is driving is in the list as Out in the game: edit that one.'))}">${esc(T('Shown only: can’t be saved'))}</span>` : ''}`;
+    // 1.70.0 (kyubey7313 on Discord: 13 changes under "Shown only: can't be saved" and no way out): the reason was only in
+    // the label's title; now it is on the page, with a copy of the car that takes the changes along
+    const roN = car.kind === 'car' && !writes ? stCountHq(s, car) : 0, roOpen = car.kind === 'car' && !writes && (ST.why === car.id || (roN > 0 && ST.why !== '-' + car.id));   // closed with changes on it: stays closed
+    const roNote = roOpen ? `<div class="st-ronote" role="note"><p>${stWhy(car, false).filter(Boolean).map(x => esc(T(x))).join(' ')}</p>${roN ? `<p>${esc(T('To keep your changes, add this car once more: the copy takes them along.'))}</p><button type="button" class="st-chip is-on" data-act="st-addcar">${ic('plus')}${esc(T('Add a copy with my changes'))}</button>` : ''}<button type="button" class="st-chip" data-act="st-why">${esc(T('Close'))}</button></div>` : '';
+    const pills = `${hq && hq !== 'wait' ? `<span class="st-pill">${esc(T('High quality'))}</span>` : ''}${stCountHq(s, car) && car.kind !== 'model' ? `<span class="st-pill is-ed">${esc(T('Edited'))}</span>` : ''}${car.kind === 'model' ? `<span class="st-pill">${esc(T('Try it on'))}</span>` : ''}${car.kind === 'car' && !writes ? `<button type="button" class="st-pill is-ro" data-act="st-why" aria-expanded="${roOpen}" title="${esc(T('The save doesn’t keep this car’s parts at this spot (a story car, a special garage, or a car that is out in the game), so what you change here is only shown in 3D and nothing is written. A car a character is driving is in the list as Out in the game: edit that one.'))}">${esc(T('Shown only: can’t be saved'))}</button>` : ''}`;
     return `<div class="group ge st${ST.help ? ' st-help' : ''}" data-st>
       <header class="st-top">
         <button type="button" class="st-icon" data-act="st-exit" aria-label="${esc(T('Close the studio'))}" title="${esc(T('Close the studio'))}">${ic('x')}</button>
@@ -22936,7 +22944,7 @@
         <div class="st-stage" data-ge3d-host data-no-i18n tabindex="0" role="img" aria-label="${esc(`${T('3D model')}: ${car.label}`)}"></div>
         ${ST.cat === 'discover' && ST.rz && !ST.g && !ST.all ? `<div class="st-rz"><div class="st-rz-host" data-rz-host data-no-i18n></div><span class="st-rz-cap">${esc(T('Randomizer'))} · ${nf.format(ST.rz.rows?.length || 0)} ${esc(T('random parts'))} · ${esc(T('click a part to put it on your car'))}</span></div>` : ''}
         <div class="st-cams" role="group" aria-label="${esc(T('View controls'))}">${cam('left', 'Turn left', '⟲')}${cam('in', 'Zoom in', ic('plus'))}${cam('reset', 'Reset view', ic('refresh'))}${cam('out', 'Zoom out', ic('minus'))}${cam('right', 'Turn right', '⟳')}<button type="button" data-act="ge-spin" aria-pressed="${!!vw?.spin}" ${loaded && !GE.busy ? '' : 'disabled'} aria-label="${esc(T('Turntable'))}" title="${esc(T('Turntable'))}">${ic('refresh')}</button>${vw?.hasSirens ? `<button type="button" data-act="ge-lights" aria-pressed="${!!vw.sirens.on}" ${loaded && !GE.busy ? '' : 'disabled'} aria-label="${esc(T('Light bar'))}" title="${esc(T('Light bar'))}">${ic('sparkles')}</button>` : ''}<button type="button" class="st-solo" data-act="pm-solo" aria-pressed="${!!GE.solo}" ${loaded && !GE.busy ? '' : 'disabled'} title="${esc(T('Hide this car and show only the parts from other cars. Click one to hide or remove it.'))}">${esc(T(GE.solo ? 'Show car' : 'Parts only'))}</button></div>
-        <p class="st-msg${GE.err ? ' is-err' : ''}" role="status" aria-live="polite">${esc(GE.msg)}</p>
+        ${roNote}<p class="st-msg${GE.err ? ' is-err' : ''}" role="status" aria-live="polite">${esc(GE.msg)}</p>
         ${GE.basic && !GE.msg ? `<p class="st-basic">${esc(T('Basic model while wheels from another vehicle are on, so they show'))}</p>` : ''}
         ${toast}
       </section>
@@ -24548,9 +24556,10 @@
     const stSay = t => { ST.toast = {text: t, at: Date.now(), plain: true}; setTimeout(() => { if (ST.toast && Date.now() - ST.toast.at >= 5000) { ST.toast = null; main.querySelector('.st-toast')?.remove(); } }, 5100); };
     if (a === 'st-swmode') { keepY(); ST.swList = !ST.swList; try { localStorage.setItem('sg-st-swlist', ST.swList ? '1' : '0'); } catch { /* private mode */ } geRefresh(); return; }
     if (a === 'st-help') { keepY(); ST.help = !ST.help; try { localStorage.setItem('sg-st-help', ST.help ? '1' : '0'); } catch { /* private mode */ } geRefresh(); return; }
+    if (a === 'st-why') { const car = geCar(); if (!car) return; keepY(); ST.why = b.getAttribute('aria-expanded') !== 'true' && !b.closest('.st-ronote') ? car.id : stCountHq(s, car) ? '-' + car.id : ''; geRefresh(); return; }   // 1.70.0
     if (a === 'st-addcar') {
       const car = geCar();
-      if (!car || car.kind !== 'model') return;
+      if (!car || (car.kind !== 'model' && !(car.kind === 'car' && !pmWrites(s.file, car)))) return;   // 1.70.0: or a car whose parts can't be written, as a copy
       const g = gaDraft(s.file), had = new Set(Object.keys(g.add)), plan = gaPlan(s.file);
       if (!gaCanAdd(s.file, plan) || !gaAdd(s.file, car.model)) { stSay(T('No free spot: give a garage or take a car out under Your garages first.')); geRefresh(); return; }
       const key = Object.keys(g.add).find(k => !had.has(k)), na = key && g.add[key];
