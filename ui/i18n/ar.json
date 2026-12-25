@@ -8258,7 +8258,6 @@
 "Reload": "إعادة التحميل",
 "You can also choose View, then Open in Browser (Shift-Command-O). Keep this window open while you use it.": "يمكنك أيضًا اختيار «View» ثم «Open in Browser» (Shift-Command-O). أبقِ هذه النافذة مفتوحة أثناء استخدامه.",
 "If it stays like this, open Save Garage in another browser, such as Chrome, Firefox or Edge.": "إذا بقي الأمر هكذا، افتح Save Garage في متصفح آخر، مثل Chrome أو Firefox أو Edge.",
-"GarlicSaves lets each sign-in send only so many jobs a minute, and yours reached that limit. It affects only your sign-in and lifts by itself, usually within a minute. Your saves are safe on this computer.": "يسمح GarlicSaves لكل تسجيل دخول بإرسال عدد محدود من المهام في الدقيقة، وقد بلغ تسجيل دخولك هذا الحد. لا يؤثر هذا إلا على تسجيل دخولك ويزول من تلقاء نفسه، عادةً خلال دقيقة. ملفات حفظك في أمان على هذا الحاسوب.",
 "Your saves are safe on this computer.": "ملفات حفظك في أمان على هذا الحاسوب.",
 "Your sign-in reached GarlicSaves’ limit for now, so Save Garage waits a moment before asking again.": "بلغ تسجيل دخولك حد GarlicSaves حاليًا، لذلك ينتظر Save Garage لحظة قبل أن يطلب مرة أخرى.",
 "Save Garage can’t reach GarlicSaves. Either this computer is offline, or GarlicSaves is down. Your saves are safe on this computer.": "لا يستطيع Save Garage الوصول إلى GarlicSaves. إما أن هذا الحاسوب غير متصل بالإنترنت، وإما أن GarlicSaves متوقف. ملفات حفظك في أمان على هذا الحاسوب.",
@@ -11132,5 +11131,6 @@
 "The PS5 stopped waiting for the transfer keys.": "توقف جهاز PS5 عن انتظار مفاتيح النقل.",
 "GarlicSaves makes those keys, and this happens when its key service is slow or busy.": "ينشئ GarlicSaves هذه المفاتيح، ويحدث هذا عندما تكون خدمة المفاتيح لديه بطيئة أو مشغولة.",
 "Nothing has to be edited again.": "لا حاجة إلى إعادة أي تعديل.",
-"If it keeps happening, try again later in the day.": "إذا استمر ذلك، فحاول مرة أخرى في وقت لاحق من اليوم."
+"If it keeps happening, try again later in the day.": "إذا استمر ذلك، فحاول مرة أخرى في وقت لاحق من اليوم.",
+"GarlicSaves limits how much one sign-in can ask for, and yours reached that limit. The limit lifts by itself, but on a very busy day it can come back for hours. Your saves are safe on this computer.": "يضع GarlicSaves حدًا لعدد الطلبات التي يمكن لتسجيل دخول واحد إرسالها، وقد بلغ تسجيل دخولك هذا الحد. يزول الحد من تلقاء نفسه، لكنه قد يعود على مدى ساعات في يوم مزدحم جدًا. ملفات حفظك في أمان على هذا الحاسوب."
 }

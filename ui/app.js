@@ -246,7 +246,7 @@
   // GarlicSaves limits the jobs it takes from each sign-in's key: in a download's key requests (key_rate_limited) or in
   // decrypting and encrypting a save (garlic_rate_limited). It is the player's OWN limit, not GarlicSaves being busy
   // for everyone, so the words say so (03-smart-line.md: DOWN vs BUSY vs RATE-LIMITED, each with what is safe).
-  const RATE_LIMITED = 'GarlicSaves lets each sign-in send only so many jobs a minute, and yours reached that limit. It affects only your sign-in and lifts by itself, usually within a minute. Your saves are safe on this computer.';
+  const RATE_LIMITED = 'GarlicSaves limits how much one sign-in can ask for, and yours reached that limit. The limit lifts by itself, but on a very busy day it can come back for hours. Your saves are safe on this computer.';
   const SAFE_HERE = 'Your saves are safe on this computer.';
   // 1.60.0 (sendkeys-160): about how long a PS5 waits on its Data Transfer screen for its transfer keys (players' reports
   // on 1.59.x, NW-102254-4 after it; not measured). The engine's PS5_KEY_MINUTES

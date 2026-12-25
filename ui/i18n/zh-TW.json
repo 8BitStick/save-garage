@@ -8258,7 +8258,6 @@
 "Reload": "重新載入",
 "You can also choose View, then Open in Browser (Shift-Command-O). Keep this window open while you use it.": "你也可以選擇「View」，然後選「Open in Browser」（Shift-Command-O）。使用期間請保持這個視窗開啟。",
 "If it stays like this, open Save Garage in another browser, such as Chrome, Firefox or Edge.": "如果一直這樣，請在其他瀏覽器（例如 Chrome、Firefox 或 Edge）中開啟 Save Garage。",
-"GarlicSaves lets each sign-in send only so many jobs a minute, and yours reached that limit. It affects only your sign-in and lifts by itself, usually within a minute. Your saves are safe on this computer.": "GarlicSaves 限制每個登入每分鐘只能傳送一定數量的工作，而你的登入已達到這個上限。這只影響你的登入，會自動解除，通常不到一分鐘。你的存檔安全地保存在這台電腦上。",
 "Your saves are safe on this computer.": "你的存檔安全地保存在這台電腦上。",
 "Your sign-in reached GarlicSaves’ limit for now, so Save Garage waits a moment before asking again.": "你的登入暫時達到了 GarlicSaves 的上限，所以 Save Garage 會稍等一下再請求。",
 "Save Garage can’t reach GarlicSaves. Either this computer is offline, or GarlicSaves is down. Your saves are safe on this computer.": "Save Garage 無法連上 GarlicSaves。可能是這台電腦處於離線狀態，或是 GarlicSaves 無法使用。你的存檔安全地保存在這台電腦上。",
@@ -11132,5 +11131,6 @@
 "The PS5 stopped waiting for the transfer keys.": "PS5 不再等待傳輸金鑰。",
 "GarlicSaves makes those keys, and this happens when its key service is slow or busy.": "這些金鑰由 GarlicSaves 產生，當它的金鑰服務緩慢或忙碌時就會這樣。",
 "Nothing has to be edited again.": "不需要重新編輯任何內容。",
-"If it keeps happening, try again later in the day.": "如果一直這樣，請當天稍晚再試。"
+"If it keeps happening, try again later in the day.": "如果一直這樣，請當天稍晚再試。",
+"GarlicSaves limits how much one sign-in can ask for, and yours reached that limit. The limit lifts by itself, but on a very busy day it can come back for hours. Your saves are safe on this computer.": "GarlicSaves 會限制一次登入能發出的請求數量，你的登入已達到上限。限制會自行解除，但在非常忙碌的日子，它可能會在幾個小時內反覆出現。你的存檔安全地保存在這台電腦上。"
 }

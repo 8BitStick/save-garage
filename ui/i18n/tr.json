@@ -8258,7 +8258,6 @@
 "Reload": "Yeniden yükle",
 "You can also choose View, then Open in Browser (Shift-Command-O). Keep this window open while you use it.": "Ayrıca “View” ve ardından “Open in Browser” seçeneğini de seçebilirsiniz (Shift-Command-O). Kullanırken bu pencereyi açık tutun.",
 "If it stays like this, open Save Garage in another browser, such as Chrome, Firefox or Edge.": "Böyle kalırsa Save Garage’ı Chrome, Firefox veya Edge gibi başka bir tarayıcıda açın.",
-"GarlicSaves lets each sign-in send only so many jobs a minute, and yours reached that limit. It affects only your sign-in and lifts by itself, usually within a minute. Your saves are safe on this computer.": "GarlicSaves her oturumun dakikada yalnızca belirli sayıda iş göndermesine izin verir ve sizinki bu sınıra ulaştı. Bu yalnızca sizin oturumunuzu etkiler ve genellikle bir dakika içinde kendiliğinden kalkar. Kayıtlarınız bu bilgisayarda güvende.",
 "Your saves are safe on this computer.": "Kayıtlarınız bu bilgisayarda güvende.",
 "Your sign-in reached GarlicSaves’ limit for now, so Save Garage waits a moment before asking again.": "Oturumunuz şimdilik GarlicSaves’in sınırına ulaştı, bu yüzden Save Garage yeniden sormadan önce biraz bekliyor.",
 "Save Garage can’t reach GarlicSaves. Either this computer is offline, or GarlicSaves is down. Your saves are safe on this computer.": "Save Garage GarlicSaves’e ulaşamıyor. Ya bu bilgisayar çevrimdışı ya da GarlicSaves kapalı. Kayıtlarınız bu bilgisayarda güvende.",
@@ -11132,5 +11131,6 @@
 "The PS5 stopped waiting for the transfer keys.": "PS5 aktarım anahtarlarını beklemeyi bıraktı.",
 "GarlicSaves makes those keys, and this happens when its key service is slow or busy.": "Bu anahtarları GarlicSaves oluşturur; anahtar hizmeti yavaş veya yoğun olduğunda bu olur.",
 "Nothing has to be edited again.": "Hiçbir şeyi yeniden düzenlemeniz gerekmez.",
-"If it keeps happening, try again later in the day.": "Tekrarlanırsa günün ilerleyen saatlerinde yeniden deneyin."
+"If it keeps happening, try again later in the day.": "Tekrarlanırsa günün ilerleyen saatlerinde yeniden deneyin.",
+"GarlicSaves limits how much one sign-in can ask for, and yours reached that limit. The limit lifts by itself, but on a very busy day it can come back for hours. Your saves are safe on this computer.": "GarlicSaves bir oturumun ne kadar istek yapabileceğini sınırlar ve sizin oturumunuz bu sınıra ulaştı. Sınır kendiliğinden kalkar, ancak çok yoğun bir günde saatlerce geri gelebilir. Kayıtlarınız bu bilgisayarda güvende."
 }

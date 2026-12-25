@@ -8284,7 +8284,6 @@
 "Reload": "Tải lại",
 "You can also choose View, then Open in Browser (Shift-Command-O). Keep this window open while you use it.": "Bạn cũng có thể chọn Xem, sau đó chọn Mở trong Trình duyệt (Shift-Command-O). Giữ cửa sổ này mở trong khi bạn sử dụng nó.",
 "If it stays like this, open Save Garage in another browser, such as Chrome, Firefox or Edge.": "Nếu nó vẫn như thế này, hãy mở Save Garage trong một trình duyệt khác, chẳng hạn như Chrome, Firefox hoặc Edge.",
-"GarlicSaves lets each sign-in send only so many jobs a minute, and yours reached that limit. It affects only your sign-in and lifts by itself, usually within a minute. Your saves are safe on this computer.": "GarlicSaves cho phép mỗi lần đăng nhập chỉ gửi tối đa công việc trong một phút và công việc của bạn đã đạt đến giới hạn đó. Nó chỉ ảnh hưởng đến hoạt động đăng nhập của bạn và tự xóa, thường trong vòng một phút. Các tệp lưu của bạn được an toàn trên máy tính này.",
 "Your saves are safe on this computer.": "Các bản lưu vẫn an toàn trên máy tính này.",
 "Your sign-in reached GarlicSaves’ limit for now, so Save Garage waits a moment before asking again.": "Hiện tại, lần đăng nhập của bạn đã đạt đến giới hạn GarlicSaves', vì vậy Save Garage hãy đợi một lát trước khi hỏi lại.",
 "Save Garage can’t reach GarlicSaves. Either this computer is offline, or GarlicSaves is down. Your saves are safe on this computer.": "Save Garage không thể kết nối với GarlicSaves. Máy tính này đang ngoại tuyến hoặc GarlicSaves không hoạt động. Các tệp lưu của bạn được an toàn trên máy tính này.",
@@ -11132,5 +11131,6 @@
 "The PS5 stopped waiting for the transfer keys.": "PS5 đã ngừng chờ khóa chuyển dữ liệu.",
 "GarlicSaves makes those keys, and this happens when its key service is slow or busy.": "GarlicSaves tạo các khóa đó, và điều này xảy ra khi dịch vụ khóa của họ chậm hoặc quá tải.",
 "Nothing has to be edited again.": "Không cần chỉnh sửa lại gì cả.",
-"If it keeps happening, try again later in the day.": "Nếu vẫn tiếp diễn, hãy thử lại vào lúc khác trong ngày."
+"If it keeps happening, try again later in the day.": "Nếu vẫn tiếp diễn, hãy thử lại vào lúc khác trong ngày.",
+"GarlicSaves limits how much one sign-in can ask for, and yours reached that limit. The limit lifts by itself, but on a very busy day it can come back for hours. Your saves are safe on this computer.": "GarlicSaves giới hạn số yêu cầu mà một lần đăng nhập có thể gửi, và đăng nhập của bạn đã chạm giới hạn đó. Giới hạn sẽ tự hết, nhưng vào ngày rất đông, nó có thể quay lại trong nhiều giờ. Các bản lưu vẫn an toàn trên máy tính này."
 }

@@ -8258,7 +8258,6 @@
 "Reload": "再読み込み",
 "You can also choose View, then Open in Browser (Shift-Command-O). Keep this window open while you use it.": "「View」→「Open in Browser」（Shift-Command-O）を選んでも開けます。使っている間はこのウインドウを開いたままにしてください。",
 "If it stays like this, open Save Garage in another browser, such as Chrome, Firefox or Edge.": "このままの場合は、Chrome、Firefox、Edgeなど別のブラウザーでSave Garageを開いてください。",
-"GarlicSaves lets each sign-in send only so many jobs a minute, and yours reached that limit. It affects only your sign-in and lifts by itself, usually within a minute. Your saves are safe on this computer.": "GarlicSavesでは、サインインごとに1分間に送れるジョブの数が決まっていて、あなたのサインインがその上限に達しました。影響するのはあなたのサインインだけで、通常1分以内に自動で解除されます。セーブデータはこのコンピューターに安全に残っています。",
 "Your saves are safe on this computer.": "セーブデータはこのコンピューターに安全に残っています。",
 "Your sign-in reached GarlicSaves’ limit for now, so Save Garage waits a moment before asking again.": "あなたのサインインが一時的にGarlicSavesの上限に達したため、Save Garageは少し待ってからもう一度リクエストします。",
 "Save Garage can’t reach GarlicSaves. Either this computer is offline, or GarlicSaves is down. Your saves are safe on this computer.": "Save GarageがGarlicSavesに接続できません。このコンピューターがオフラインか、GarlicSavesが停止しています。セーブデータはこのコンピューターに安全に残っています。",
@@ -11132,5 +11131,6 @@
 "The PS5 stopped waiting for the transfer keys.": "PS5が転送キーを待つのをやめました。",
 "GarlicSaves makes those keys, and this happens when its key service is slow or busy.": "このキーはGarlicSavesが作るもので、キーサービスが遅いときや混雑しているときに起こります。",
 "Nothing has to be edited again.": "もう一度編集する必要はありません。",
-"If it keeps happening, try again later in the day.": "何度も続く場合は、時間をおいてからもう一度試してください。"
+"If it keeps happening, try again later in the day.": "何度も続く場合は、時間をおいてからもう一度試してください。",
+"GarlicSaves limits how much one sign-in can ask for, and yours reached that limit. The limit lifts by itself, but on a very busy day it can come back for hours. Your saves are safe on this computer.": "GarlicSavesでは、一つのサインインで送れるリクエストの数に上限があり、あなたのサインインはその上限に達しました。この制限は自然に解除されますが、とても混んでいる日には何時間も繰り返しかかることがあります。セーブデータはこのコンピューターに安全に残っています。"
 }

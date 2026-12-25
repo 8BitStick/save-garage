@@ -8258,7 +8258,6 @@
 "Reload": "Recharger",
 "You can also choose View, then Open in Browser (Shift-Command-O). Keep this window open while you use it.": "Tu peux aussi choisir « View », puis « Open in Browser » (Maj-Commande-O). Garde cette fenêtre ouverte pendant que tu l’utilises.",
 "If it stays like this, open Save Garage in another browser, such as Chrome, Firefox or Edge.": "Si ça reste comme ça, ouvre Save Garage dans un autre navigateur, comme Chrome, Firefox ou Edge.",
-"GarlicSaves lets each sign-in send only so many jobs a minute, and yours reached that limit. It affects only your sign-in and lifts by itself, usually within a minute. Your saves are safe on this computer.": "GarlicSaves n’autorise qu’un certain nombre de tâches par minute pour chaque connexion, et la tienne a atteint cette limite. Cela ne concerne que ta connexion et se lève tout seul, en général en moins d’une minute. Tes sauvegardes sont en sécurité sur cet ordinateur.",
 "Your saves are safe on this computer.": "Tes sauvegardes sont en sécurité sur cet ordinateur.",
 "Your sign-in reached GarlicSaves’ limit for now, so Save Garage waits a moment before asking again.": "Ta connexion a atteint la limite de GarlicSaves pour l’instant, donc Save Garage attend un moment avant de redemander.",
 "Save Garage can’t reach GarlicSaves. Either this computer is offline, or GarlicSaves is down. Your saves are safe on this computer.": "Save Garage n’arrive pas à joindre GarlicSaves. Soit cet ordinateur est hors ligne, soit GarlicSaves est en panne. Tes sauvegardes sont en sécurité sur cet ordinateur.",
@@ -11132,5 +11131,6 @@
 "The PS5 stopped waiting for the transfer keys.": "La PS5 a cessé d’attendre les clés de transfert.",
 "GarlicSaves makes those keys, and this happens when its key service is slow or busy.": "C’est GarlicSaves qui crée ces clés, et cela arrive quand son service de clés est lent ou surchargé.",
 "Nothing has to be edited again.": "Rien n’est à modifier de nouveau.",
-"If it keeps happening, try again later in the day.": "Si cela continue, réessaie plus tard dans la journée."
+"If it keeps happening, try again later in the day.": "Si cela continue, réessaie plus tard dans la journée.",
+"GarlicSaves limits how much one sign-in can ask for, and yours reached that limit. The limit lifts by itself, but on a very busy day it can come back for hours. Your saves are safe on this computer.": "GarlicSaves limite ce qu’une connexion peut demander, et la tienne a atteint cette limite. La limite se lève d’elle-même, mais un jour très chargé, elle peut revenir pendant des heures. Tes sauvegardes sont en sécurité sur cet ordinateur."
 }

@@ -448,6 +448,12 @@ class RateLimited(GarlicRefused):
     wait it asked for, in seconds, or None when it gave none."""
     reason, what = 'rate_limited', 'is limiting requests'
 
+    def __init__(self, status, retry_after=None, word=None):
+        super().__init__(status, retry_after)
+        self.word = word
+        if word:                                # its own word for the limit, letters only (limit_word, 1.70.0)
+            self.args = ('%s: %s' % (self.args[0], word),)
+
 
 class KeyDisabled(GarlicRefused):
     """HTTP 401, or a 403 from GarlicSaves' API: the worker key isn't accepted (the sign-in was turned off or has
@@ -861,6 +867,22 @@ def _json_object(body):
         return False
 
 
+def limit_word(body):
+    """1.70.0: what kind of limit a 429 names, for Show details: its answer's "code", else its "error", when that is a
+    short word or phrase of letters only (commercial_quota, "Too many requests"), else None. Players at "the limit"
+    while GarlicSaves' queue was empty couldn't be told which limit it was. Letters only, so nothing that was sent
+    (numbers, IDs, hex) can come back out through it."""
+    try:
+        ans = json.loads(body)
+    except ValueError:
+        return None
+    for k in ('code', 'error'):
+        v = ans.get(k) if isinstance(ans, dict) else None
+        if isinstance(v, str) and re.fullmatch(r"[A-Za-z][A-Za-z _,.'-]{2,79}", v.strip()):
+            return v.strip()
+    return None
+
+
 def _word(ans):
     """A device answer's "error", else its "status", lower-case ('' when it has neither), to compare with the words
     above. Only compared, never shown."""
@@ -1090,6 +1112,7 @@ class Derivation:
         self.by_first = False                   # ... as the user's own worker, asked before GarlicSaves (1.56.0)
         self.local_name = None                  # who that was: 'the Save Garage relay' or 'the local worker' (its SERVICE)
         self.limited_at = None                  # when it did, a time.monotonic() value
+        self.asks = None                        # the Garlic it asks, for the word its latest 429 gave (limit_word)
         self.answered = None                    # True: answered, False: gave up, None: still waiting
         self.seconds = None                     # from the start until it answered or gave up
         self.reported = False                   # a job has already said it got no answer, so its end isn't logged again
@@ -1214,7 +1237,8 @@ class Derivation:
             return 'Key service: %s %.1f s (%s)' % ('answered too late, after' if why == 'late' else 'answered in', secs, n)
         if why == 'rate_limited':
             return 'Key service: rate limited by GarlicSaves (%s)' % (
-                'retry after %d s' % self.retry_after if self.retry_after is not None else 'no retry time given')
+                ('retry after %d s' % self.retry_after if self.retry_after is not None else 'no retry time given')
+                + ('; ' + word if (word := getattr(self.asks, 'limit_word', None)) else ''))
         if why == 'key_disabled':
             return 'Key service: refused (key requests turned off for this key)'
         if why == 'bad_request':
@@ -1414,6 +1438,7 @@ class Garlic:
         self.curl = (os.path.join(os.environ.get('SystemRoot') or r'C:\Windows', 'System32', 'curl.exe') if os.name == 'nt'
                      else shutil.which('curl') or 'curl')
         self.limited_until = 0.0                # time.monotonic() until which GarlicSaves said it is limiting requests
+        self.limit_word = None                  # what kind of limit the latest 429 named (limit_word, 1.70.0)
         self.limit_seen = None                  # time.monotonic() of the latest 429, until keys come in time again (1.70.0)
         self.queue_busy_until = 0.0             # time.monotonic() until which the backup goes first (a job stayed queued)
         self._queue_lock = threading.Lock()     # queue_busy_until is shared by every job that uses this sign-in
@@ -1651,7 +1676,8 @@ class Garlic:
         if status == 429:
             wait = retry_after(headers.get('retry-after'))
             self._note_limit(wait)
-            raise RateLimited(status, wait)
+            self.limit_word = limit_word(body)
+            raise RateLimited(status, wait, self.limit_word)
         if status == 401 or status == 403 and _json_object(body):
             self.refused_key = self.key
             raise KeyDisabled(status)
@@ -3196,6 +3222,7 @@ class OracleRelay:
                     return
                 d += x
             rec = self.derivations.start()
+            rec.asks = getattr(self, 'g', None)
             try:
                 key = self._keys(c, d, rec)
             except Exception:

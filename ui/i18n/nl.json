@@ -8258,7 +8258,6 @@
 "Reload": "Opnieuw laden",
 "You can also choose View, then Open in Browser (Shift-Command-O). Keep this window open while you use it.": "Je kunt ook 'View' en dan 'Open in Browser' kiezen (Shift-Command-O). Houd dit venster open zolang je het gebruikt.",
 "If it stays like this, open Save Garage in another browser, such as Chrome, Firefox or Edge.": "Blijft het zo, open Save Garage dan in een andere browser, zoals Chrome, Firefox of Edge.",
-"GarlicSaves lets each sign-in send only so many jobs a minute, and yours reached that limit. It affects only your sign-in and lifts by itself, usually within a minute. Your saves are safe on this computer.": "GarlicSaves laat elke aanmelding maar een beperkt aantal taken per minuut sturen, en die van jou heeft die grens bereikt. Dit geldt alleen voor jouw aanmelding en verdwijnt vanzelf, meestal binnen een minuut. Je savegames zijn veilig op deze computer.",
 "Your saves are safe on this computer.": "Je savegames zijn veilig op deze computer.",
 "Your sign-in reached GarlicSaves’ limit for now, so Save Garage waits a moment before asking again.": "Je aanmelding heeft voorlopig de grens van GarlicSaves bereikt, dus Save Garage wacht even voordat het opnieuw vraagt.",
 "Save Garage can’t reach GarlicSaves. Either this computer is offline, or GarlicSaves is down. Your saves are safe on this computer.": "Save Garage kan GarlicSaves niet bereiken. Deze computer is offline, of GarlicSaves ligt eruit. Je savegames zijn veilig op deze computer.",
@@ -11132,5 +11131,6 @@
 "The PS5 stopped waiting for the transfer keys.": "De PS5 is gestopt met wachten op de overdrachtssleutels.",
 "GarlicSaves makes those keys, and this happens when its key service is slow or busy.": "GarlicSaves maakt die sleutels, en dit gebeurt als de sleuteldienst traag of druk is.",
 "Nothing has to be edited again.": "Je hoeft niets opnieuw te bewerken.",
-"If it keeps happening, try again later in the day.": "Als het blijft gebeuren, probeer het dan later op de dag opnieuw."
+"If it keeps happening, try again later in the day.": "Als het blijft gebeuren, probeer het dan later op de dag opnieuw.",
+"GarlicSaves limits how much one sign-in can ask for, and yours reached that limit. The limit lifts by itself, but on a very busy day it can come back for hours. Your saves are safe on this computer.": "GarlicSaves beperkt hoeveel één aanmelding mag vragen, en die van jou heeft die limiet bereikt. De limiet verdwijnt vanzelf, maar op een heel drukke dag kan hij urenlang terugkomen. Je savegames zijn veilig op deze computer."
 }
