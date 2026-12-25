@@ -494,7 +494,8 @@ def apply(b, edits):
     the older {'trackers': ...}) among them; 'world' holds world.py's time, health
     and armour, player.py's 'lucia', 'jason' and 'relationship', levels.py's 'levels', growth.py's 'growth', fog.py's
     'fog', radio.py's 'radio', phonecontacts.py's 'contacts', newsapp.py's 'news', season.py's
-    'season' and, while TELEPORT is on, teleport.py's 'teleport' (refused as bad_request otherwise). A bad_request names
+    'season', placed.py's 'builder' (after 'teleport', so a start on the build wins) and, while TELEPORT is on,
+    teleport.py's 'teleport' (refused as bad_request otherwise). A bad_request names
     the part and the field it was about (named).
     An edit may leave a character's inventory with as many Items entries as it had when the edit began, when that is
     more than money.item_cap's cap (money.edit_start), and the parts that take rows out (removeItems, removeClothing,
@@ -693,7 +694,7 @@ def _apply(b, edits, items0):
             b, clog = checklist.apply(b, {'overall': 'recompute'})     # the 100% figure, as the game works it out
             log += [dict(x, what='completion', step=x.get('what'), label='100% completion') for x in clog]
     if edits.get('world'):
-        import world, player, levels, growth, fog, teleport, radio, phonecontacts, newsapp, season
+        import world, player, levels, growth, fog, teleport, radio, phonecontacts, newsapp, season, placed
         w = edits['world']
         if w.get('teleport') is not None and not TELEPORT:     # see TELEPORT
             raise named(SaveError(BAD), 'world.teleport')
@@ -711,7 +712,8 @@ def _apply(b, edits, items0):
                                   ('world.growth', growth, w.get('growth')), ('world.fog', fog, w.get('fog')),
                                   ('world.radio', radio, w.get('radio')), ('world.contacts', phonecontacts, w.get('contacts')),
                                   ('world.news', newsapp, w.get('news')), ('world.season', season, w.get('season')),
-                                  ('world.teleport', teleport, TELEPORT and w.get('teleport'))):
+                                  ('world.teleport', teleport, TELEPORT and w.get('teleport')),
+                                  ('world.builder', placed, w.get('builder'))):
             if choice:
                 b, plog = _step(part, mod.apply, b, choice)
                 log += plog

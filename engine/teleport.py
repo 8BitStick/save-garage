@@ -317,7 +317,12 @@ def apply(b, choice):
     """choice: {'marker': {'x', 'y'[, 'upper']}} (a point on the map, its height from ground()), {'spot': id} (one of
     teleportdata.SPOTS) or {'custom': {'x', 'y', 'z'}} -> (new bytes, log). See WHAT IT CHANGES and REFUSED above.
     A second run finds both positions there already and changes nothing."""
-    target, label = _target(choice)
+    return place(b, *_target(choice))
+
+
+def place(b, target, label):
+    """Both positions set to target (x, y, z), as apply does, with no look at the ground: for a caller that brings its
+    own floor (the Map builder's decks, placed.py)."""
     s = fl.Save(b)
     st = _state(s)
     toks = tuple(je.fmt_float(v + 0.0) for v in target)

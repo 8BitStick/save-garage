@@ -1150,6 +1150,13 @@ and `errors` says why:
   `{"custom": {"x", "y", "z"}}` (x and y on walkable ground, 1.5 m added to z, which may be at most `belowM` m under the
   lowest walkable surface there). Refusals: `teleport_water`, `teleport_no_ground`, `teleport_below_ground`,
   `out_of_range`, `bad_request`.
+- `builder` (the Map builder tab, experimental, engine/placed.py): `items` (what this app placed: `k` a key of the
+  catalogue, `p` `[x, y, z]`, `r` `[tilt, lean, heading]` in degrees, turned round y, then x, then z, `f` fixed in
+  place, `g` the piece it belongs to, 0 for none), `others` (rows placed by the game or another tool), `catalogue`
+  (`groups`, `objects` with their measured `box`, `kinds`, `vehicles`), `maxItems`, `maxVehicles`, `bounds`, `lift` and
+  `problem`. The edit is `{"world": {"builder": …}}` with any of `items` (the whole list, in place of what this app
+  placed before), `start` (`[x, y, z]`, the surface the player is loaded in on, 1.5 m added; it wins over `teleport`) and
+  `removeOthers` (`true`). Refusals: `builder_too_many`, `out_of_range`, `bad_request`, `layout_changed`.
 
 ## GET /api/teleport/ground?x=…&y=…[&level=street|lowest|upper]
 

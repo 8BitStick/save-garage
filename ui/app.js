@@ -49,7 +49,7 @@
     edit: ['texture-night-city-1600.webp', '50% 62%'], send: ['place-port-gellhorn-1600.webp', '30% 40%']};
   // the Edit step's sections, as round buttons: [tab, name, icon]; Overview shows Lucia, Jason and the bank
   const SECTIONS = [['overview', 'Overview', 'gauge'], ['money', 'Money', 'cash'], ['ammo', 'Guns and ammo', 'gun'], ['consumables', 'Consumables', 'health'], ['wardrobe', 'Wardrobe and gear', 'shirt'], ['npcswap', 'NPC swap', 'user'], ['body', 'Body sliders', 'sliders'], ['garage', 'Garage', 'car'], ['stats', 'Stats', 'stats'],
-    ['completion', 'Completion', 'checklist'], ['missions', 'Missions', 'flag'], ['world', 'World', 'world'], ['teleport', 'Teleport', 'pin'], ['all', 'All stats', 'search'], ['data', 'Save data', 'data'], ['trophies', 'Trophies', 'trophy'],
+    ['completion', 'Completion', 'checklist'], ['missions', 'Missions', 'flag'], ['world', 'World', 'world'], ['teleport', 'Teleport', 'pin'], ['builder', 'Map builder', 'cube'], ['all', 'All stats', 'search'], ['data', 'Save data', 'data'], ['trophies', 'Trophies', 'trophy'],
     ['fix', 'Fix a problem', 'wrench']];
   // 1.53.0: the Edit step opens on what people come to do, not on the save's parts (players asked where things live:
   // "where can I change the relationship?", "where are the guns?"). Each task opens a section, with a line on what it
@@ -62,6 +62,7 @@
     ['body', 'Body sliders', 'Weight, muscle, chest, butt and hips for Lucia and Jason, and body codes to share.', 'sliders', 'body', '', ['body']],
     ['guns', 'Guns and ammo', 'Fill ammo, add guns, standout weapons, finishes and parts.', 'gun', 'ammo', '', ['ammo']],
     ['cars', 'Cars and garages', 'Add, remove and customise cars, plates, police cars and garages.', 'car', 'garage', '', ['garage']],
+    ['build', 'Map builder', 'Build ramps, loops and decks in 3D, park cars on them and start the game there.', 'cube', 'builder', '', ['builder']],
     ['complete', '100% and trophies', 'The 100% checklist, collectibles, medals, missed events and trophies.', 'checklist', 'completion', '', ['completion', 'trophies']],
     ['people', 'Lucia and Jason', 'Skill levels, health, armour, criminal profile, relationship and the map.', 'world', 'world', '', ['world']],
     ['fix', 'Fix a problem', 'A stuck shop, a broken wardrobe, a hideout that won’t complete, money you can’t spend.', 'wrench', 'fix', '', []]];
@@ -337,6 +338,7 @@
     save_teleport_character: 'The player in this save isn’t the character the save was made as, so the position is left alone.',
     save_teleport_water: 'That point is water, with no walkable ground, so the position is left alone.',
     save_teleport_no_ground: 'There is no walkable ground at that point, so the position is left alone.',
+    save_builder_too_many: 'That is more than a build can hold, so nothing was placed.',
     save_teleport_below_ground: 'The height asked for is under the walkable ground there, so the position is left alone.',
     save_attributes_layout: 'This character’s attributes don’t have the 37 values Save Garage expects, so they are left alone.',
     save_relationship_locked: 'The game has locked the relationship at this point in the story, so it can’t be changed.',
@@ -2854,6 +2856,8 @@
     if (S.gunQ && main.querySelector('[data-gun-scope]')) gunsFilter();   // the Guns tab's search stays applied (1.57.0)
     if (newView && motionOK()) { main.classList.remove('is-entering'); void main.offsetWidth; main.classList.add('is-entering'); }   // a new screen rises in
     if (view === 'edit' && S.tab === 'teleport' && main.querySelector('[data-tpm-host]')) tpMount();   // the 3D map, moved into this drawing
+    if (S.mb) mbKeep(view);                      // the Map builder: put away while another tab is open
+    if (view === 'edit' && S.tab === 'builder' && main.querySelector('[data-mb-host]')) mbMount();
     w3dMount();                                  // the Wardrobe's 3D outfit view, moved into this drawing (or let go)
     gn3dMount();                                 // Weapon parts' gun in 3D, the same way
     b3dMount();                                  // Body sliders' approximate 3D preview (GitHub #465), the same way
@@ -5225,6 +5229,7 @@
     if (S.tab === 'body') return S.items[s.file]?.failed ? failed(S.items[s.file].failed) : S.items[s.file] ? panelBodySliders(s) : loading('Reading this save…');
     if (S.tab === 'garage') return S.garage[s.file]?.failed ? failed(S.garage[s.file].failed) : S.garage[s.file] ? panelGarage(s) : loading('Reading this save…');
     if (S.tab === 'teleport') return S.world[s.file]?.failed ? failed(S.world[s.file].failed) : S.world[s.file] ? panelTeleport(s) : loading('Reading this save…');
+    if (S.tab === 'builder') return S.world[s.file]?.failed ? failed(S.world[s.file].failed) : S.world[s.file] ? panelBuilder(s) : loading('Reading this save…');
     const d = S.detail[s.file];
     if (!d) return loading('Reading this save…');
     if (d.failed) return failed(d.failed);
@@ -29448,7 +29453,7 @@
     const st = tpx(file), d = draftOf(file).world;
     st.mode = 'marker'; st.m = {x: r1(x), y: r1(y)};
     st.res = tpWork(st);
-    if (st.res) d.teleport = {marker: {x: st.m.x, y: st.m.y, level: tpLevel(st)}};
+    if (st.res) { d.teleport = {marker: {x: st.m.x, y: st.m.y, level: tpLevel(st)}}; mbNoStart(file); }
     else if (d.teleport) delete d.teleport;             // refused: no choice (a spot or a custom position gives way too)
     tpRedraw(file, true);
   }
@@ -29524,7 +29529,7 @@
     const s = slotOf(S.slot), P = s && tpTeleport(s), x = P?.spots.find(q => q.id === id);
     if (!x) return;
     const st = tpx(s.file);
-    draftOf(s.file).world.teleport = {spot: x.id}; tpSpotState(st, x, P);
+    draftOf(s.file).world.teleport = {spot: x.id}; mbNoStart(s.file); tpSpotState(st, x, P);
     S.tpMap?.centre?.(x.x, x.y, 2500);
     tpRedraw(s.file, true);
   }
@@ -29551,10 +29556,64 @@
       else if (v.z < floor - P.belowM) why = tpProblem('teleport_below_ground', P);
       if (why) ok = false;
     }
-    if (ok) { d.teleport = {custom: v}; st.mode = 'custom'; st.m = {x: v.x, y: v.y}; st.problem = null; st.res = {confidence: 'custom', x: v.x, y: v.y, z: v.z + P.lift}; }
+    if (ok) { d.teleport = {custom: v}; mbNoStart(s.file); st.mode = 'custom'; st.m = {x: v.x, y: v.y}; st.problem = null; st.res = {confidence: 'custom', x: v.x, y: v.y, z: v.z + P.lift}; }
     else if (d.teleport?.custom) { delete d.teleport; st.m = null; st.res = null; st.mode = null; }
     const help = box.querySelector('[data-tp-help]'); if (help) help.textContent = why || T(ok ? 'Will load in here. Save edits to apply it.' : 'Fill in all three to use it.');
     tpRedraw(s.file, false);
+  }
+
+  // ---- Map builder (placed.py, 1.70.0, experimental): objects and vehicles placed in the world, on a page of its own
+  // (ui/builder.js, with the 3D view in ui/builder3d.js). It is made once for a save as read and moved into each new
+  // drawing of the tab; the draft (draft.world.builder: {items, start, removeOthers}) travels with the World edits.
+  function panelBuilder(s) {
+    const B = S.world[s.file]?.builder;
+    const head = `<header class="mx-head"><p class="mx-eyebrow">Edit${riskTag('experimental')}</p><h2 class="mx-title">Map builder</h2>
+      <p class="mx-lead">Build ramps, loops and decks, park cars on them, and start the game there if you like.</p></header>`;
+    if (!B || B.problem) return `<div class="mb-page mx-page">${head}<div class="callout">This save has no list of placed objects, so nothing can be built in it. Save once in the game with the newest version and download it again.</div></div>`;
+    return `<div class="mb-page mx-page">${head}
+      ${st3Trap(`<span>This is new and hasn’t been tested on a console yet.</span> <span>Keep a backup, and start with a small build.</span>`)}
+      <div data-mb-host>${S.mb?.read === B ? '' : S.mbFailed ? '<div class="callout danger">The builder couldn’t be loaded. Open the tab again to retry.</div>' : loading('Loading the builder…')}</div></div>`;
+  }
+  function mbNoStart(file) {                               // a place picked on Teleport takes over from a start on the build
+    const d = draftOf(file).world;
+    if (!d.builder?.start) return;
+    delete d.builder.start;
+    if (!Object.keys(d.builder).length) delete d.builder;
+    if (S.mb?.file === file) { S.mb.b.state.start = null; S.mb.b.state.sel.delete('start'); S.mb.staged = !!d.builder; S.mb.b.redraw(); }
+  }
+  function mbKeep(view) {                                  // full screen never stays on over another page
+    if ((view !== 'edit' || S.tab !== 'builder') && S.mb.b.el.classList.contains('is-big')) S.mb.b.acts.big();
+  }
+  async function mbMount() {
+    const file = S.slot, s = slotOf(file), read = S.world[file]?.builder;
+    if (!s || !read || read.problem) return;
+    if (S.mb && S.mb.read !== read) { S.mb.b.dispose(); S.mb = null; }    // another save, or the same one read again
+    if (!S.mb) {
+      if (S.mbMaking) return;
+      S.mbMaking = true;
+      try {
+        const {createBuilder} = await import('./builder.js');
+        const w = draftOf(file).world;
+        S.mb = {file, read, b: createBuilder({read, draft: w.builder || null, position: S.world[file]?.teleport?.position || null, esc, ic, nf: nf2, keepFrame: !!S.keepFrames,
+          onChange(edit) {
+            const d = draftOf(file).world;
+            if (edit) d.builder = edit; else delete d.builder;
+            if (S.mb) S.mb.staged = !!edit;
+            if (edit?.start && d.teleport) { delete d.teleport; const st = tpx(file); st.m = st.res = st.problem = st.mode = st.raw = null; }   // one start: the newer choice
+            renderPending(); renderCounts();
+          }})};
+        S.mb.staged = !!w.builder;
+        S.mbFailed = false;
+      } catch (e) { console.error('Map builder', e); S.mbFailed = true; }
+      finally { S.mbMaking = false; }
+      if (S.tab !== 'builder' || S.slot !== file) return;
+      if (S.mbFailed) { S.mainKey = ''; renderMain(); return; }
+    }
+    const host = $('[data-mb-host]');
+    if (!host) return;
+    if (!draftOf(file).world.builder && S.mb.staged) S.mb.b.reset();      // the edits were discarded
+    if (S.mb.b.el.parentNode !== host) host.replaceChildren(S.mb.b.el);
+    S.mb.b.resize();
   }
 
   // ---- Teleport: places on the map (1.53.0; drawn by ui/map3d/ since 1.57.0). GTAVIMap's places (map data: GTAVIMap
@@ -30597,15 +30656,15 @@
       if (!S.garage[file].failed && !S.garage[file].problem) gaTidy(file);
       S.mainKey = ''; renderMain(); renderPending(); return;
     }
-    if (S.tab === 'teleport' && !S.world[file]) {                 // the position and the map come with World (read once: it takes seconds)
+    if ((S.tab === 'teleport' || S.tab === 'builder') && !S.world[file]) {                 // the position and the map come with World (read once: it takes seconds)
       if (S.worldBusy?.[file]) return;
       (S.worldBusy ??= {})[file] = true;
       try { S.world[file] = await api('/api/world?file=' + encodeURIComponent(file)); } catch (e) { S.world[file] = {failed: e.code || 'request_failed'}; }
       delete S.worldBusy[file];
-      if (S.slot === file && S.tab === 'teleport') { S.mainKey = ''; renderMain(); }
+      if (S.slot === file && (S.tab === 'teleport' || S.tab === 'builder')) { S.mainKey = ''; renderMain(); }
       return;
     }
-    if (S.tab !== 'money' && S.tab !== 'trophies' && S.tab !== 'wardrobe' && S.tab !== 'garage' && S.tab !== 'teleport' && !S.detail[file]) {
+    if (S.tab !== 'money' && S.tab !== 'trophies' && S.tab !== 'wardrobe' && S.tab !== 'garage' && S.tab !== 'teleport' && S.tab !== 'builder' && !S.detail[file]) {
       try { S.detail[file] = await api('/api/slot?file=' + encodeURIComponent(file)); } catch (e) { S.detail[file] = {failed: e.code || 'request_failed', featured: [], ammo: []}; }
       S.mainKey = ''; renderMain(); return;
     }
@@ -30641,7 +30700,7 @@
     const n = {money: Object.keys(d.money).length, ammo: Object.keys(d.ammo).length + gunCount(d.guns) + consCount(d.missingAmmo), consumables: ccCount(d.consumables), stats: 0, all: 0};
     const feat = new Set((S.detail[S.slot]?.featured || []).flatMap(f => f.entries.map(e => `${e.group}:${e.row}`)));
     const stunt = S.stuntKeys[S.slot] || new Set();
-    n.completion = compCount(d.completion, S.slot); n.world = worldCount(d.world) - (d.world?.teleport ? 1 : 0); n.teleport = d.world?.teleport ? 1 : 0; n.data = Object.keys(d.raw || {}).length; n.wardrobe = wdCount(d.items) + rmCount(d.removeItems) + rcCount(d.removeClothes) + scCount(d.slotsCleanup) + ggCount(d.gunGear) + ofCount(d.outfits) + eqCount(d.equip) + oeCount(d.outfitEditor) + (d.fixVariants ? 1 : 0) + fiCount(d.fixInventory); n.garage = gaCount(d.garage) + (d.restoreSafehouse ? gaHouseCount(d.restoreSafehouse, S.slot) : 0);
+    n.completion = compCount(d.completion, S.slot); n.world = worldCount(d.world) - (d.world?.teleport ? 1 : 0) - (d.world?.builder ? 1 : 0); n.teleport = d.world?.teleport ? 1 : 0; n.builder = d.world?.builder ? 1 : 0; n.data = Object.keys(d.raw || {}).length; n.wardrobe = wdCount(d.items) + rmCount(d.removeItems) + rcCount(d.removeClothes) + scCount(d.slotsCleanup) + ggCount(d.gunGear) + ofCount(d.outfits) + eqCount(d.equip) + oeCount(d.outfitEditor) + (d.fixVariants ? 1 : 0) + fiCount(d.fixInventory); n.garage = gaCount(d.garage) + (d.restoreSafehouse ? gaHouseCount(d.restoreSafehouse, S.slot) : 0);
     n.wardrobe += shCount(d.storyHair) + ttCount(d.tattoos) + bbCount(d.barber) + mcCount(d.mmChar) + clCount(d.charLooks) + ndCount(d.npcDress) + nwCount(d.npcWear) + lpCount(d.lookPiercings);   // a story hairstyle (storyhair.py), a tattoo (tattoos.py), the Barber (barber.py), Character looks (charlooks.py), Character glitches (mmchar.py, expcodes' fork), merged NPC render-cache pieces (npcwear.py)
     n.npcswap = nsCount(d);                    // NPC swap (1.59.0): the same Character looks and model swap picks, counted where they are made too
     n.body = bsCount(d);                       // Body sliders (1.62.0): the sliders staged, Lucia's and Jason's
@@ -31484,7 +31543,7 @@
     fixInventory: 'Wardrobe and gear', storyHair: 'Wardrobe and gear', tattoos: 'Wardrobe and gear', barber: 'Barber', charLooks: 'Character looks', lookPiercings: 'Character looks', npcDress: 'Outfit editor', npcWear: 'Wardrobe and gear', mmChar: 'Wardrobe and gear', fixVariants: 'Weapon variants', giveTools: 'Give tools early', consumables: 'Consumables',
     missingAmmo: 'Ammo', ammo: 'Ammo', money: 'Money', stats: 'Stats', raw: 'Save data', outfits: 'Saved outfits',
     outfitEditor: 'Outfit editor', equip: 'Equip item by hash', 'completion.missedEvents': 'Missed events', 'completion.raceTrials': 'Race trials', 'completion.trackRaces': 'Races won at a track', 'completion.styleScans': 'Magazine and poster scans',
-    'completion.storyFixes': 'Story fixes', 'completion.hideoutWatches': 'Hideout watch repair', 'completion.heistPrep': 'Heist prep', 'completion.shopIntros': 'Mod shop intros', 'completion.rangeRewards': 'Shooting range rewards', 'completion.storyBlock': 'Stuck story missions', 'completion.encounters': 'Street encounters', 'world.radio': 'Radio tracks', 'world.contacts': 'Phone contacts', 'world.news': 'News articles', 'world.season': 'Season and colours', 'completion.cheats': 'Cheats', 'completion.sidemissions': 'Record optional tasks', 'world.teleport': 'Teleport', 'world.fog': 'Map',
+    'completion.storyFixes': 'Story fixes', 'completion.hideoutWatches': 'Hideout watch repair', 'completion.heistPrep': 'Heist prep', 'completion.shopIntros': 'Mod shop intros', 'completion.rangeRewards': 'Shooting range rewards', 'completion.storyBlock': 'Stuck story missions', 'completion.encounters': 'Street encounters', 'world.radio': 'Radio tracks', 'world.contacts': 'Phone contacts', 'world.news': 'News articles', 'world.season': 'Season and colours', 'completion.cheats': 'Cheats', 'completion.sidemissions': 'Record optional tasks', 'world.teleport': 'Teleport', 'world.builder': 'Map builder', 'world.fog': 'Map',
     'world.levels': 'Strength, cardio and focus', 'world.growth': 'Health, stamina, melee and focus bars'};
   function badRequestMessage(part, field) {
     const p = String(part);
@@ -31715,6 +31774,7 @@
     ['Lucia', [W_EDIT, W_WORLD], 'strength cardio focus skills levels health stamina special meter', {tab: 'world', find: 'Lucia'}],
     ['Jason', [W_EDIT, W_WORLD], 'strength cardio focus skills levels health stamina special meter', {tab: 'world', find: 'Jason'}],
     ['Teleport', [W_EDIT], 'teleport position location move spawn', {tab: 'teleport'}],
+    ['Map builder', [W_EDIT], 'map builder creator editor ramp ramps loop deck stunt track race container barrier place spawn objects props cars vehicles helicopter in the world sky base start there', {tab: 'builder'}],
     ['What can go wrong with Teleport', [W_EDIT, 'Teleport'], 'teleport risk bridge overpass rooftop building mission backup', {tab: 'teleport', open: 'tpRisk', find: 'What can go wrong with Teleport'}],
     ['More map controls and how to use the map', [W_EDIT, 'Teleport'], 'teleport map view 2d 3d detailed top-down legend keyboard heights', {tab: 'teleport', open: 'tpMore', find: 'More map controls and how to use the map'}],
     ['All stats', [W_EDIT], 'every stat raw stats search', {tab: 'all'}],
@@ -33481,6 +33541,8 @@
       w.fog && {label: 'Map regions uncovered', value: F ? F.regions : '', newValue: F ? F.regions + F.missing - (w.fog.leave && !F.namedRegions?.find(r => r.key === w.fog.leave)?.revealed ? 1 + (F.namedRegions.find(r => r.key === w.fog.leave).keptCovered || 0) : 0) : 'all known'},
       w.fog && F?.visited != null && {label: 'Named regions visited', value: F.visited, newValue: F.visited + F.visitedMissing - (w.fog.leave ? 1 : 0)},
       w.fog?.leave && {label: 'Region left for the game', value: '', newValue: F?.namedRegions?.find(r => r.key === w.fog.leave)?.name || w.fog.leave},
+      w.builder && {label: 'Map builder', value: now?.builder ? `${now.builder.items.length} placed` : '',
+        newValue: [w.builder.items ? `${w.builder.items.length} placed` : '', w.builder.start ? 'start on your build' : '', w.builder.removeOthers ? 'other objects removed' : ''].filter(Boolean).join(', ')},
       w.teleport && {label: 'Load-in position', value: now?.teleport?.position ? xyz(now.teleport.position) : '',
         newValue: w.teleport.custom ? xyz({x: w.teleport.custom.x, y: w.teleport.custom.y, z: w.teleport.custom.z + (now?.teleport?.lift ?? 1)})
           : w.teleport.marker ? (r => r ? xyz(r) : `${nf2.format(w.teleport.marker.x)}, ${nf2.format(w.teleport.marker.y)}`)(S.tpx?.[s.file]?.mode === 'marker' && S.tpx[s.file].res)
