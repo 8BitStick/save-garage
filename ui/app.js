@@ -6198,8 +6198,8 @@
       const gunsTested = itemTested(c.items, G.itemMax), gunsAdd = gunTotalSlots(c, picks);
       if (c.items + gunsAdd > gunsTested && gunsAdd) pb += mg3Problem('guns-exp', `${riskTag('experimental')} <span>${esc(itemExpText(c.key, c.items + gunsAdd, gunsTested))}</span>`,
         'Pick fewer guns to stay within what a PS5 is known to load.');
-      else if (c.items > (G.itemLimit ?? 4095)) pb += mg3Problem('guns-slots', `More than the ${nf.format(G.itemLimit ?? 4095)} slots most saves stay under. The game itself has saved ${nf.format(ITEM_SEEN)} for one character in a save nobody had edited, so this many loads.`,
-        'Nothing has to be done. If the game has trouble loading the save, add fewer guns or finishes.');   // a long Items array: over the usual size, not damaged
+      else if (c.items > (G.itemLimit ?? 4095)) pb += mg3Problem('guns-slots', `This isn’t an error, and nothing has to be fixed. This character carries more than ${nf.format(G.itemLimit ?? 4095)} items, which is more than most saves have. The game itself has saved ${nf.format(ITEM_SEEN)} for one character in a save nobody had edited, so this many loads.`,
+        'Only if the game has trouble loading the save, add fewer guns or finishes.');   // a long Items array: over the usual size, not damaged
       return `<div class="field gunfield"><div class="name">${person(c.key, c.name)}${help ? `<span class="help">${help}</span>` : ''}</div><div class="inputs">${gunMeter(s.file, c, picks, G)}${pb}${ctl}</div></div>`;
     }).join('');
     // Copy guns between Lucia and Jason (experimental)
@@ -12047,7 +12047,9 @@
       if (!clCount(d.charLooks)) delete d.charLooks;
       (S.wd.clSl ||= {})[who] = true;
       S.wd.bsTyped = '';                                     // a code carried in from Find a feature (findPaste): used
-      toast(T(`Body code used: ${nf.format(Object.keys(got).length)} sliders. They are written when you save.`), 'ok');
+      // 1.70.0 (ocean731: pasted his own code, then Save edits had nothing to save)
+      if (!Object.keys(sh).length && !rest) toast(T('This is already the body in your save, so there is nothing to change.'));
+      else toast(T(`Body code used: ${nf.format(Object.keys(got).length)} sliders. They are written when you save.`), 'ok');
     }
     else if (!wdExp() && a !== 'cl-outfit' && a !== 'cl-ah-x' && !(a === 'cl-ah-add' && b.ahEntries && !b.ahEntries.length)) return;   // taking a waiting pick out always works
     else if (a === 'cl-use') {
@@ -27770,7 +27772,7 @@
                     wymanCars: 'After loading the save: drive to Wyman’s scrapyard. A car you still have registered doesn’t show there: sell it, save, and load the save again.'};
   const SF_CREDIT = {raulCall: 'Experimental: reported working on a PS5 by players, not tested on our own PS5 yet. The fix was shared on r/RockstarSupport.',
                      mosesList: 'Experimental: not tested on a console yet. raphal1998 and StackTheFennec worked it out on GitHub.',
-                     wymanCars: 'Experimental: Eryskio found this and has it working on a PS5 with the Kit Car and the Transgressor. The other three cars haven’t been tried yet.'};
+                     wymanCars: 'Experimental: found by Eryskio. VvVitekVvV has all five cars back in the yard on a PS5.'};
   const SF_EXP = ['mosesList', 'wymanCars'];     // only with the tab’s Experimental switch on
   function storyFixes(s) {
     const C = S.comp[s.file].storyFixes;
