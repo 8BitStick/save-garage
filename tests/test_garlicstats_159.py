@@ -409,6 +409,8 @@ class NoPriority(unittest.TestCase):
 TEXTS = ['GarlicSaves right now:', 'free queue closed', 'free queue paused', 'free queue open', '{0} waiting',
          '{0} workers online', '{0} worker online', 'no workers online', 'reopens in under a minute', 'reopens in about {0} min']
 TEXTS += re.findall(r"(?:title|why): '([^']+)'", GS_BLOCK) + re.findall(r"steps: \['([^']+)'", GS_BLOCK)
+# a step of two sentences is looked up one sentence at a time when it has no translation of its own (ui/i18n.js)
+TEXTS = [t for x in TEXTS for t in ([x] if all(x in d for d in LANGS.values()) else re.split(r'(?<=[.!?]) +', x))]
 
 
 class Languages(unittest.TestCase):
