@@ -11143,5 +11143,17 @@
 "On Jason it may not show or may look wrong.": "قد لا تظهر على Jason أو قد تبدو بشكل خاطئ.",
 "On Lucia it may not show or may look wrong.": "قد لا تظهر على Lucia أو قد تبدو بشكل خاطئ.",
 "This piece from the game belongs to another part.": "هذه القطعة من اللعبة تخص جزءًا آخر.",
-"Use the Part and Slot shown here.": "استخدم القطعة والخانة المعروضتين هنا."
+"Use the Part and Slot shown here.": "استخدم القطعة والخانة المعروضتين هنا.",
+"The colour of Lucia’s skin, in the game’s own tones.": "لون بشرة Lucia بدرجات اللعبة نفسها.",
+"The colour of Jason’s skin, in the game’s own tones.": "لون بشرة Jason بدرجات اللعبة نفسها.",
+"The light in the game changes how it looks.": "الإضاءة في اللعبة تغيّر مظهره.",
+"It colours the body.": "يلوّن الجسم.",
+"Players say a face can keep its own shade, so pick a tone close to the face, or you may see a line at the neck.": "يقول اللاعبون إن الوجه قد يحتفظ بدرجته الخاصة، لذا اختر درجة قريبة من الوجه وإلا فقد ترى خطًا عند الرقبة.",
+"If it doesn’t show with another character’s look: pick only the skin tone first, send the save back and load it twice.": "إذا لم يظهر مع مظهر شخصية أخرى: اختر لون البشرة وحده أولًا، وأرسل الحفظ وحمّله مرتين.",
+"Then change the face and hair.": "بعد ذلك غيّر الوجه والشعر.",
+"That order worked for players.": "نجح هذا الترتيب مع اللاعبين.",
+"Skin tone {0} of {1}, lightest first": "لون البشرة {0} من {1}، الأفتح أولًا",
+"Lucia’s own skin tone": "لون بشرة Lucia الأصلي",
+"Jason’s own skin tone": "لون بشرة Jason الأصلي",
+"Skin tone picked.": "تم اختيار لون البشرة."
 }

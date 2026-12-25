@@ -12133,7 +12133,7 @@
       d.charLooks = clEdit(d.charLooks);
       if (v) d.charLooks[who] = v; else delete d.charLooks[who];
       if (!clCount(d.charLooks)) delete d.charLooks;
-      if (a === 'cl-ah-add' && !b.ahEntries) toast(T('Custom hash added. It is written when you save.'), 'ok');
+      if (a === 'cl-ah-add' && !b.ahEntries) toast(T(b.ahTone ? 'Skin tone picked. It is written when you save.' : 'Custom hash added. It is written when you save.'), 'ok');
     }
     else if (a === 'cl-outfit') {                 // the character's outfit, into a free slot through the Outfit editor
       if (!wdExp()) return;
@@ -12312,6 +12312,31 @@
         ${mine ? `<button type="button" class="btn small quiet" data-act="ns-ah-x" data-who="${who}" data-i="${i}" ${on ? '' : 'disabled'}>${esc('Remove')}</button>` : ''}</div>
         ${now ? `<p class="note" role="status"><span>${esc(mine ? 'Picked, written when you save' : 'In the save')}</span>: <b data-no-i18n>${esc(ahStateName(BP_KIT, now.state || AH_BASE))}</b></p>` : ''}</div></details>`;
   }
+  // ---- Skin tone (1.70.0; asked for on Discord again and again: "how do I make her skin lighter"): the game's own skin
+  // tones as colours (engine skintones.py, R.tones), picked with one click. A tone is Custom hash's part 'skin', so it is
+  // staged, listed, written and put back as a typed hash is.
+  const TONE_NOTE = {lucia: 'The colour of Lucia’s skin, in the game’s own tones. The light in the game changes how it looks.',
+    jason: 'The colour of Jason’s skin, in the game’s own tones. The light in the game changes how it looks.'};
+  const TONE_FACE = 'It colours the body. Players say a face can keep its own shade, so pick a tone close to the face, or you may see a line at the neck.';
+  const TONE_ORDER = 'If it doesn’t show with another character’s look: pick only the skin tone first, send the save back and load it twice. Then change the face and hair. That order worked for players.';
+  function nsToneHtml(s, who, R, pick, on) {
+    const tones = (Array.isArray(R?.tones) ? R.tones : []).filter(t => Array.isArray(t) && ahHex(t[0]) && ahHex(t[1] + '00'));
+    if (!tones.length) return '';
+    const of = l => (l || []).find(e => e.part === 'skin'), mine = of(pick?.custom), saved = of(clEdit(s.applied?.charLooks)[who]?.custom);
+    const now = mine || saved, i = (pick?.custom || []).indexOf(mine), own = TONE_OWN[who];
+    const bg = k => tones.find(t => t[0] === k)?.[1];
+    const btn = ([k, rgb], n) => `<button type="button" class="ns-tone${k === own ? ' is-own' : ''}" style="--tone:#${rgb}" data-act="ns-tone" data-who="${who}" data-kit="${k}" aria-pressed="${now?.hash === k}" aria-label="${esc(T(`Skin tone ${n + 1} of ${tones.length}, lightest first`))}${k === own ? ', ' + esc(T(TONE_OWN_SAY[who])) : ''}" ${on ? '' : 'disabled'}></button>`;
+    return `<details class="group ns-hash ns-fold ns-tones" id="ns-tone-box" data-keep="nsToneFold" ${now || S.keep.nsToneFold ? 'open' : ''}><summary class="ns-fold-h"><span class="icon" aria-hidden="true">${ic('chevron-down')}</span><h3 id="ns-tone-h">${esc('Skin tone')}</h3>${riskTag('experimental')}</summary>
+        <div class="ns-fold-body"><p class="note">${esc(TONE_NOTE[who])}</p>
+        ${on ? '' : `<p class="note">${esc('Turn on Experimental options at the top of this page first.')}</p>`}
+        <div class="ns-tone-grid" role="group" aria-labelledby="ns-tone-h">${tones.map(btn).join('')}</div>
+        ${tones.some(t => t[0] === own) ? `<p class="note ns-tone-own"><span class="ns-tone-dot" aria-hidden="true"></span><span>${esc(TONE_OWN_SAY[who])}</span></p>` : ''}
+        ${now ? `<div class="row ns-tone-now" role="status">${bg(now.hash) ? `<span class="ns-tone-chip" style="--tone:#${bg(now.hash)}" aria-hidden="true"></span>` : ''}<span>${esc(mine ? 'Picked, written when you save' : 'In the save')}</span>
+          ${mine ? `<button type="button" class="btn small quiet" data-act="ns-ah-x" data-who="${who}" data-i="${i}" ${on ? '' : 'disabled'}>${esc('Remove')}</button>` : ''}</div>` : ''}
+        <p class="note">${esc(TONE_FACE)}</p><p class="note">${esc(TONE_ORDER)}</p></div></details>`;
+  }
+  const TONE_OWN = {lucia: '6e06857a', jason: '55a08b23'};
+  const TONE_OWN_SAY = {lucia: 'Lucia’s own skin tone', jason: 'Jason’s own skin tone'};
   // ---- Add a character (Kerosene) (1.65.0, kerosene-165; engine charlooksadd.py). The player pastes a ped-appearance
   // JSON dump (a SixNG / mod-menu character export) and it joins the Character looks list above, until the player
   // removes it (1.69.0: kept in the data folder). The paste goes to POST /api/charlooks/custom, which parses
@@ -13031,7 +13056,7 @@
     const pickHtml = `<section class="group ns-pick" aria-labelledby="ns-pick-h"><div class="ns-pick-head"><h3 id="ns-pick-h">${esc(who === 'jason' ? 'Who should Jason look like?' : 'Who should Lucia look like?')}</h3></div>
         ${back}${pierce}${clPartsHtml(who, list, pick, on || !!pick, c)}${nsWearHtml(who, list, pick, cw?.now, on)}
         ${list.length ? nsList(s, who, list, pick, cw?.now, on) : `<p class="note">${esc('No character looks for this body yet.')}</p>`}
-        <div class="note cl-after">${clSteps(clAuto(s))}<p>${esc(CL_STEP_WRONG)}</p><p class="cl-revert">${esc(CL_REVERT_NOTE)}</p><p>${esc(CL_REVERT_FIX)}</p></div></section>${nsPierceHtml(s, who, pick, on)}${nsHashHtml(s, who, c, pick, on)}${nsAddCharHtml(s, who, on)}`;
+        <div class="note cl-after">${clSteps(clAuto(s))}<p>${esc(CL_STEP_WRONG)}</p><p class="cl-revert">${esc(CL_REVERT_NOTE)}</p><p>${esc(CL_REVERT_FIX)}</p></div></section>${nsToneHtml(s, who, R, pick, on)}${nsPierceHtml(s, who, pick, on)}${nsHashHtml(s, who, c, pick, on)}${nsAddCharHtml(s, who, on)}`;
     // 1.59.1: the body sliders (Character looks' own block and actions) in the play-as hub too; 1.62.0: in Body sliders,
     // their own section, with a link here where they were (bsLink)
     return wrap(top + whoHtml + pickHtml + bsLink(who, c, on || !!pick) + nsAdvanced(s, who));
@@ -13142,6 +13167,13 @@
       A.part = b.dataset.part; A.slot = b.dataset.part === 'piece' ? (b.dataset.slot || '') : A.slot;
       A.text = A.r?.hash || A.text;
       await ahCheck(who);
+      return;
+    }
+    if (a === 'ns-tone') {                           // 1.70.0: a skin tone by its colour (nsToneHtml)
+      const kit = b.dataset.kit;
+      if (!wdExp() || !ahHex(kit)) return;
+      await onCharLooks('cl-ah-add', {dataset: {who}, ahEntry: {part: 'skin', hash: kit}, ahTone: true});
+      $(`[data-act="ns-tone"][data-kit="${CSS.escape(kit)}"]`)?.focus({preventScroll: true});
       return;
     }
     if (a === 'ns-pierce-add') {                     // 1.69.0: body piercings by name (nsPierceHtml)
@@ -31421,6 +31453,7 @@
     ['Player model swap', [W_EDIT, 'NPC swap', 'Advanced'], 'model swap player model change model npc character swap', {tab: 'npcswap', find: 'Advanced: Player model swap'}],
     // 1.62.0 (anyhash-162): any hash on a part of the character's look (nsHashHtml)
     ['Clothes made for a character', [W_EDIT, 'NPC swap'], 'npc outfit npc clothes mission outfit mandy pipeworks bikini slippers wear npc outfit character clothes costume swap', {tab: 'npcswap', find: 'Clothes made for a character'}],
+    ['Skin tone', [W_EDIT, 'NPC swap'], 'skin tone skin colour skin color complexion lighter darker pale tan fair white black brown light dark body colour neck line lucia jason', {tab: 'npcswap', open: 'nsToneFold', find: 'Skin tone'}],
     ['Body piercings', [W_EDIT, 'NPC swap'], 'piercing piercings nipple ring bar stud belly navel lucia', {tab: 'npcswap', find: 'Body piercings'}],
     ['Custom hash', [W_EDIT, 'NPC swap'], 'hash custom hash any hash code on character model hash put a hash on lucia jason raw hash kit id 0x head face hair hairstyle hair colour brows beard make-up makeup overlay skin tone tattoo piece npc value underneath', {tab: 'npcswap', find: 'Custom hash'}],
     ['Add a character (Kerosene)', [W_EDIT, 'NPC swap'], 'add a character import npc paste shared npc look code kerosene saved npcs line json dump', {tab: 'npcswap', open: 'nsAddcFold', find: 'Add a character (Kerosene)'}],

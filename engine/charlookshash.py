@@ -81,6 +81,7 @@ import featurelib as fl
 import garmentdata
 import items
 import kitbodies
+import skintones
 import storyhair as SH
 
 M32 = 0xffffffff
@@ -301,7 +302,7 @@ def name_of(who, kit):
         x = hashnames.lookup(h)
     except Exception:
         x = None
-    return x['text'] if x else None
+    return x['text'] if x else 'Skin tone' if kit in skintones.TONES else None
 
 
 def verdict(who, part, kit):
@@ -315,6 +316,8 @@ def verdict(who, part, kit):
     if part not in k['parts']:
         return 'wrong_part', k
     other = 'jason' if who == 'lucia' else 'lucia'
+    if part == 'skin' and kit in skintones.TONES:       # 1.70.0: a tone is a colour, made for no body
+        return 'ok', k
     if k['body'] == [other]:
         return 'other_body', k
     return 'ok', k

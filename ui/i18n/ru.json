@@ -11143,5 +11143,17 @@
 "On Jason it may not show or may look wrong.": "На Jason она может не появиться или выглядеть неправильно.",
 "On Lucia it may not show or may look wrong.": "На Lucia она может не появиться или выглядеть неправильно.",
 "This piece from the game belongs to another part.": "Эта вещь из игры относится к другой детали.",
-"Use the Part and Slot shown here.": "Используй деталь и слот, указанные здесь."
+"Use the Part and Slot shown here.": "Используй деталь и слот, указанные здесь.",
+"The colour of Lucia’s skin, in the game’s own tones.": "Цвет кожи Lucia в оттенках самой игры.",
+"The colour of Jason’s skin, in the game’s own tones.": "Цвет кожи Jason в оттенках самой игры.",
+"The light in the game changes how it looks.": "Освещение в игре меняет то, как он выглядит.",
+"It colours the body.": "Он окрашивает тело.",
+"Players say a face can keep its own shade, so pick a tone close to the face, or you may see a line at the neck.": "Игроки говорят, что лицо может сохранить свой оттенок, поэтому выбирай тон, близкий к лицу, иначе на шее может быть видна линия.",
+"If it doesn’t show with another character’s look: pick only the skin tone first, send the save back and load it twice.": "Если с внешностью другого персонажа он не виден: сначала выбери только тон кожи, отправь сохранение обратно и загрузи его дважды.",
+"Then change the face and hair.": "Потом меняй лицо и волосы.",
+"That order worked for players.": "У игроков такой порядок сработал.",
+"Skin tone {0} of {1}, lightest first": "Тон кожи {0} из {1}, от самого светлого",
+"Lucia’s own skin tone": "Собственный тон кожи Lucia",
+"Jason’s own skin tone": "Собственный тон кожи Jason",
+"Skin tone picked.": "Тон кожи выбран."
 }

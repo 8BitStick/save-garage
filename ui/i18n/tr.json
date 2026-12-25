@@ -11143,5 +11143,17 @@
 "On Jason it may not show or may look wrong.": "Jason üzerinde görünmeyebilir veya yanlış görünebilir.",
 "On Lucia it may not show or may look wrong.": "Lucia üzerinde görünmeyebilir veya yanlış görünebilir.",
 "This piece from the game belongs to another part.": "Oyundaki bu parça başka bir bölüme ait.",
-"Use the Part and Slot shown here.": "Burada gösterilen parça ve yuvayı kullan."
+"Use the Part and Slot shown here.": "Burada gösterilen parça ve yuvayı kullan.",
+"The colour of Lucia’s skin, in the game’s own tones.": "Lucia karakterinin ten rengi, oyunun kendi tonlarında.",
+"The colour of Jason’s skin, in the game’s own tones.": "Jason karakterinin ten rengi, oyunun kendi tonlarında.",
+"The light in the game changes how it looks.": "Oyundaki ışık görünüşünü değiştirir.",
+"It colours the body.": "Vücudu renklendirir.",
+"Players say a face can keep its own shade, so pick a tone close to the face, or you may see a line at the neck.": "Oyuncular yüzün kendi tonunu koruyabildiğini söylüyor. Yüze yakın bir ton seç, yoksa boyunda bir çizgi görebilirsin.",
+"If it doesn’t show with another character’s look: pick only the skin tone first, send the save back and load it twice.": "Başka bir karakterin görünümüyle çıkmıyorsa: önce yalnızca ten rengini seç, kaydı geri gönder ve iki kez yükle.",
+"Then change the face and hair.": "Sonra yüzü ve saçı değiştir.",
+"That order worked for players.": "Bu sıra oyuncularda işe yaradı.",
+"Skin tone {0} of {1}, lightest first": "Ten rengi {0}/{1}, en açıktan başlayarak",
+"Lucia’s own skin tone": "Lucia karakterinin kendi ten rengi",
+"Jason’s own skin tone": "Jason karakterinin kendi ten rengi",
+"Skin tone picked.": "Ten rengi seçildi."
 }

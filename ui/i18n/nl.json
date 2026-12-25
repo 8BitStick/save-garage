@@ -11143,5 +11143,17 @@
 "On Jason it may not show or may look wrong.": "Bij Jason is het misschien niet te zien of ziet het er verkeerd uit.",
 "On Lucia it may not show or may look wrong.": "Bij Lucia is het misschien niet te zien of ziet het er verkeerd uit.",
 "This piece from the game belongs to another part.": "Dit stuk uit het spel hoort bij een ander onderdeel.",
-"Use the Part and Slot shown here.": "Gebruik het onderdeel en de plek die hier staan."
+"Use the Part and Slot shown here.": "Gebruik het onderdeel en de plek die hier staan.",
+"The colour of Lucia’s skin, in the game’s own tones.": "De huidskleur van Lucia, in de tinten van het spel.",
+"The colour of Jason’s skin, in the game’s own tones.": "De huidskleur van Jason, in de tinten van het spel.",
+"The light in the game changes how it looks.": "Het licht in het spel verandert hoe het eruitziet.",
+"It colours the body.": "Dit kleurt het lichaam.",
+"Players say a face can keep its own shade, so pick a tone close to the face, or you may see a line at the neck.": "Spelers zeggen dat een gezicht zijn eigen tint kan houden. Kies dus een tint dicht bij het gezicht, anders zie je misschien een lijn bij de nek.",
+"If it doesn’t show with another character’s look: pick only the skin tone first, send the save back and load it twice.": "Als het niet te zien is met het uiterlijk van een ander personage: kies eerst alleen de huidskleur, stuur de save terug en laad hem twee keer.",
+"Then change the face and hair.": "Verander daarna het gezicht en het haar.",
+"That order worked for players.": "Die volgorde werkte bij spelers.",
+"Skin tone {0} of {1}, lightest first": "Huidskleur {0} van {1}, lichtste eerst",
+"Lucia’s own skin tone": "De eigen huidskleur van Lucia",
+"Jason’s own skin tone": "De eigen huidskleur van Jason",
+"Skin tone picked.": "Huidskleur gekozen."
 }

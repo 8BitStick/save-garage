@@ -11143,5 +11143,17 @@
 "On Jason it may not show or may look wrong.": "Trên Jason, nó có thể không hiện hoặc trông không đúng.",
 "On Lucia it may not show or may look wrong.": "Trên Lucia, nó có thể không hiện hoặc trông không đúng.",
 "This piece from the game belongs to another part.": "Món này của trò chơi thuộc về phần khác.",
-"Use the Part and Slot shown here.": "Hãy dùng phần và khe cắm hiển thị ở đây."
+"Use the Part and Slot shown here.": "Hãy dùng phần và khe cắm hiển thị ở đây.",
+"The colour of Lucia’s skin, in the game’s own tones.": "Màu da của Lucia, theo các tông màu có sẵn của trò chơi.",
+"The colour of Jason’s skin, in the game’s own tones.": "Màu da của Jason, theo các tông màu có sẵn của trò chơi.",
+"The light in the game changes how it looks.": "Ánh sáng trong trò chơi làm thay đổi vẻ ngoài của nó.",
+"It colours the body.": "Nó tô màu cho cơ thể.",
+"Players say a face can keep its own shade, so pick a tone close to the face, or you may see a line at the neck.": "Người chơi cho biết khuôn mặt có thể giữ tông riêng, vì vậy hãy chọn tông gần với khuôn mặt, nếu không bạn có thể thấy một đường ở cổ.",
+"If it doesn’t show with another character’s look: pick only the skin tone first, send the save back and load it twice.": "Nếu không hiện với ngoại hình của nhân vật khác: trước tiên chỉ chọn màu da, gửi bản lưu trở lại và tải nó hai lần.",
+"Then change the face and hair.": "Sau đó hãy đổi khuôn mặt và tóc.",
+"That order worked for players.": "Thứ tự đó đã có hiệu quả với người chơi.",
+"Skin tone {0} of {1}, lightest first": "Màu da {0} trên {1}, sáng nhất trước",
+"Lucia’s own skin tone": "Màu da gốc của Lucia",
+"Jason’s own skin tone": "Màu da gốc của Jason",
+"Skin tone picked.": "Đã chọn màu da."
 }

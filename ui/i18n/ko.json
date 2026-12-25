@@ -11143,5 +11143,17 @@
 "On Jason it may not show or may look wrong.": "Jason에게는 보이지 않거나 이상하게 보일 수 있어요.",
 "On Lucia it may not show or may look wrong.": "Lucia에게는 보이지 않거나 이상하게 보일 수 있어요.",
 "This piece from the game belongs to another part.": "이 게임 아이템은 다른 파츠에 속해요.",
-"Use the Part and Slot shown here.": "여기에 표시된 파츠와 슬롯을 사용하세요."
+"Use the Part and Slot shown here.": "여기에 표시된 파츠와 슬롯을 사용하세요.",
+"The colour of Lucia’s skin, in the game’s own tones.": "Lucia의 피부색을 게임에 있는 색조로 바꿔요.",
+"The colour of Jason’s skin, in the game’s own tones.": "Jason의 피부색을 게임에 있는 색조로 바꿔요.",
+"The light in the game changes how it looks.": "게임 속 빛에 따라 다르게 보여요.",
+"It colours the body.": "몸의 색이 바뀌어요.",
+"Players say a face can keep its own shade, so pick a tone close to the face, or you may see a line at the neck.": "얼굴은 원래 색조를 유지할 수 있다고 해요. 얼굴과 비슷한 색을 고르지 않으면 목에 경계선이 보일 수 있어요.",
+"If it doesn’t show with another character’s look: pick only the skin tone first, send the save back and load it twice.": "다른 캐릭터의 모습에서 보이지 않으면 먼저 피부색만 고르고, 세이브를 다시 보낸 뒤 두 번 불러오세요.",
+"Then change the face and hair.": "그다음에 얼굴과 머리를 바꾸세요.",
+"That order worked for players.": "이 순서로 성공한 플레이어들이 있어요.",
+"Skin tone {0} of {1}, lightest first": "피부색 {0}/{1}, 밝은 순",
+"Lucia’s own skin tone": "Lucia의 원래 피부색",
+"Jason’s own skin tone": "Jason의 원래 피부색",
+"Skin tone picked.": "피부색을 골랐어요."
 }

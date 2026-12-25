@@ -11146,5 +11146,17 @@
 "On Jason it may not show or may look wrong.": "在 Jason 身上可能不显示或显示不正常。",
 "On Lucia it may not show or may look wrong.": "在 Lucia 身上可能不显示或显示不正常。",
 "This piece from the game belongs to another part.": "游戏里的这件配件属于其他部位。",
-"Use the Part and Slot shown here.": "请使用这里显示的配件和槽位。"
+"Use the Part and Slot shown here.": "请使用这里显示的配件和槽位。",
+"The colour of Lucia’s skin, in the game’s own tones.": "Lucia 的肤色，使用游戏自带的色调。",
+"The colour of Jason’s skin, in the game’s own tones.": "Jason 的肤色，使用游戏自带的色调。",
+"The light in the game changes how it looks.": "游戏中的光线会改变它的观感。",
+"It colours the body.": "它会改变身体的颜色。",
+"Players say a face can keep its own shade, so pick a tone close to the face, or you may see a line at the neck.": "有玩家表示脸部可能保留自己的色调，所以请选择接近脸部的肤色，否则脖子上可能会看到一条分界线。",
+"If it doesn’t show with another character’s look: pick only the skin tone first, send the save back and load it twice.": "如果使用其他角色的外观时没有显示：先只选择肤色，发回存档并加载两次。",
+"Then change the face and hair.": "然后再更换脸和头发。",
+"That order worked for players.": "这个顺序对玩家有效。",
+"Skin tone {0} of {1}, lightest first": "肤色 {0}/{1}，从最浅开始",
+"Lucia’s own skin tone": "Lucia 自己的肤色",
+"Jason’s own skin tone": "Jason 自己的肤色",
+"Skin tone picked.": "已选择肤色。"
 }

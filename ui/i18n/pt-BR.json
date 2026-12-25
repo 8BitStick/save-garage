@@ -11143,5 +11143,17 @@
 "On Jason it may not show or may look wrong.": "Em Jason ela pode não aparecer ou ficar errada.",
 "On Lucia it may not show or may look wrong.": "Em Lucia ela pode não aparecer ou ficar errada.",
 "This piece from the game belongs to another part.": "Esta peça do jogo pertence a outra parte.",
-"Use the Part and Slot shown here.": "Use a peça e o espaço mostrados aqui."
+"Use the Part and Slot shown here.": "Use a peça e o espaço mostrados aqui.",
+"The colour of Lucia’s skin, in the game’s own tones.": "A cor da pele de Lucia, nos tons do próprio jogo.",
+"The colour of Jason’s skin, in the game’s own tones.": "A cor da pele de Jason, nos tons do próprio jogo.",
+"The light in the game changes how it looks.": "A luz do jogo muda a aparência dela.",
+"It colours the body.": "Ela colore o corpo.",
+"Players say a face can keep its own shade, so pick a tone close to the face, or you may see a line at the neck.": "Jogadores dizem que um rosto pode manter o próprio tom, então escolha um tom próximo ao do rosto ou talvez apareça uma linha no pescoço.",
+"If it doesn’t show with another character’s look: pick only the skin tone first, send the save back and load it twice.": "Se não aparecer com o visual de outro personagem: escolha primeiro só o tom de pele, envie o save de volta e carregue-o duas vezes.",
+"Then change the face and hair.": "Depois mude o rosto e o cabelo.",
+"That order worked for players.": "Essa ordem funcionou para jogadores.",
+"Skin tone {0} of {1}, lightest first": "Tom de pele {0} de {1}, do mais claro ao mais escuro",
+"Lucia’s own skin tone": "O tom de pele original de Lucia",
+"Jason’s own skin tone": "O tom de pele original de Jason",
+"Skin tone picked.": "Tom de pele escolhido."
 }

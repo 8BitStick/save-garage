@@ -11143,5 +11143,17 @@
 "On Jason it may not show or may look wrong.": "Jasonでは表示されないか、おかしく見えることがあります。",
 "On Lucia it may not show or may look wrong.": "Luciaでは表示されないか、おかしく見えることがあります。",
 "This piece from the game belongs to another part.": "このゲーム内アイテムは別のパーツ用です。",
-"Use the Part and Slot shown here.": "ここに表示されているパーツとスロットを使ってください。"
+"Use the Part and Slot shown here.": "ここに表示されているパーツとスロットを使ってください。",
+"The colour of Lucia’s skin, in the game’s own tones.": "Luciaの肌の色を、ゲーム内の色合いから選べます。",
+"The colour of Jason’s skin, in the game’s own tones.": "Jasonの肌の色を、ゲーム内の色合いから選べます。",
+"The light in the game changes how it looks.": "ゲーム内の光によって見え方が変わります。",
+"It colours the body.": "体の色が変わります。",
+"Players say a face can keep its own shade, so pick a tone close to the face, or you may see a line at the neck.": "顔は元の色合いのままになることがあるとの報告があります。顔に近い色を選ばないと、首に境目が見えることがあります。",
+"If it doesn’t show with another character’s look: pick only the skin tone first, send the save back and load it twice.": "ほかのキャラクターの見た目で反映されない場合は、まず肌の色だけを選び、セーブを送り返して2回ロードしてください。",
+"Then change the face and hair.": "そのあとで顔と髪を変えます。",
+"That order worked for players.": "この順番でうまくいったプレイヤーがいます。",
+"Skin tone {0} of {1}, lightest first": "肌の色 {0}/{1}（明るい順）",
+"Lucia’s own skin tone": "Lucia本来の肌の色",
+"Jason’s own skin tone": "Jason本来の肌の色",
+"Skin tone picked.": "肌の色を選びました。"
 }

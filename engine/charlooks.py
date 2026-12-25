@@ -527,6 +527,7 @@ import money
 import nikolookdata as NK
 import outfitdata as D
 import player as P
+import skintones
 import storyhair as SH
 
 FEATURE = 'charlooks'
@@ -710,7 +711,8 @@ GROUP.update({'bodydecal': 'body', 'skinset': 'body'})
 # 'shape' puts them in the body group so a body apply replaces the record's copy with the look's once, with no
 # duplicate on a reapply (reskin). Vicki's own shape control 4f23a9d1 is already 'shape' (a bodysliders layer kit).
 VICKI_BODY_ROLES = {'dd500b66': 'shape', '1da907af': 'shape'}
-ROLES = {**{k: r for r, ks in NPC.ROLES.items() for k in ks.split()}, **C.ROLES, **SAVE_ROLES, **VICKI_BODY_ROLES}
+ROLES = {**{k: 'complexion' for k in skintones.TONES}, **{k: r for r, ks in NPC.ROLES.items() for k in ks.split()},
+         **C.ROLES, **SAVE_ROLES, **VICKI_BODY_ROLES}
 # 1.58.0 (playaswrite): every look is written the way the working saves hold one (see "EVERY LOOK THE WORKING SAVES'
 # WAY" above): the drawn pieces of the other character, in this order, also go into the outfit the character wears,
 # each with the render-cache entry built from the game's data for it (charlookscache.py, tools/gen_charlookscache.py).
@@ -3226,7 +3228,7 @@ def read(b, lazy=False):
     'lookPiercings': how many piercing kits lookrepair.take_piercings would take out (1.62.0; absent for none)}}}
     A generated look ('gen') is shorter (_short()). lazy (GET /api/items): the generated looks are left out and 'more':
     {who: how many} says to ask generated() for them (they are the same for every save)."""
-    out = {'presets': {w: [] for w in WHO}, 'characters': {}, 'sliders': SLIDERS}
+    out = {'presets': {w: [] for w in WHO}, 'characters': {}, 'sliders': SLIDERS, 'tones': skintones.rows()}
     if lazy:                              # the generated looks come from generated() (GET /api/charlooks/presets), once
         out['more'] = {w: len(g) for w, g in generated().items()}
     for (who, pid), p in PRESETS.items():
