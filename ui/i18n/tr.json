@@ -11109,5 +11109,21 @@
 "Carry on with your last download?": "Son indirmenizle devam edilsin mi?",
 "Do you have Priority, or VIP with your Discord linked on GarlicSaves?": "Priority’niz ya da GarlicSaves’te Discord’unuzu bağladığınız bir VIP’iniz var mı?",
 "Did you edit already?": "Zaten düzenleme yaptınız mı?",
-"On an Xbox, Lucia ended up barefoot in Vicki’s high-heeled combat boots, so Save Garage doesn’t offer them. On a PS5 one player does see them on her. If she is barefoot in your game, pick one of her own shoes instead.": "Bir Xbox’ta Lucia, Vicki’nin yüksek topuklu savaş botlarıyla yalınayak kaldı, bu yüzden Save Garage onları sunmuyor. Bir PS5’te ise bir oyuncu onları Lucia’nın ayağında görüyor. Oyununuzda yalınayaksa bunun yerine kendi ayakkabılarından birini seçin."
+"On an Xbox, Lucia ended up barefoot in Vicki’s high-heeled combat boots, so Save Garage doesn’t offer them. On a PS5 one player does see them on her. If she is barefoot in your game, pick one of her own shoes instead.": "Bir Xbox’ta Lucia, Vicki’nin yüksek topuklu savaş botlarıyla yalınayak kaldı, bu yüzden Save Garage onları sunmuyor. Bir PS5’te ise bir oyuncu onları Lucia’nın ayağında görüyor. Oyununuzda yalınayaksa bunun yerine kendi ayakkabılarından birini seçin.",
+"Season and colours": "Mevsim ve renkler",
+"For the green and yellow look that starts in chapter {0}.": "{0}. bölümde başlayan yeşil ve sarı görünüm için.",
+"Season in this save:": "Bu kayıttaki mevsim:",
+"Season picked:": "Seçilen mevsim:",
+"Season to use": "Kullanılacak mevsim",
+"Use this season": "Bu mevsimi kullan",
+"Chapter {0}, winter": "{0}. bölüm, kış",
+"Chapter {0}, spring": "{0}. bölüm, ilkbahar",
+"Chapter {0}, summer": "{0}. bölüm, yaz",
+"Later in chapter {0}, summer": "{0}. bölümün ilerisi, yaz",
+"Chapter {0} and after the story, autumn": "{0}. bölüm ve hikâye sonrası, sonbahar",
+"The save keeps a season next to the clock, and the game changes it as the story goes on.": "Kayıt, saatin yanında bir mevsim tutar ve hikâye ilerledikçe oyun bunu değiştirir.",
+"The weather is picked from it, and the light and colours should follow.": "Hava durumu buna göre seçilir; ışık ve renklerin de buna uyması beklenir.",
+"This only changes the season: the clock, the date, the story and the weather of the moment stay the same.": "Bu yalnızca mevsimi değiştirir: saat, tarih, hikâye ve o anki hava aynı kalır.",
+"Experimental: not tested on a console yet, and the game may set the story’s own season again.": "Deneysel: henüz bir konsolda test edilmedi ve oyun hikâyenin kendi mevsimini geri getirebilir.",
+"not known": "bilinmiyor"
 }

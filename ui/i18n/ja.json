@@ -11109,5 +11109,21 @@
 "Carry on with your last download?": "前回のダウンロードから続けますか？",
 "Do you have Priority, or VIP with your Discord linked on GarlicSaves?": "Priorityをお持ちですか？または、VIPでGarlicSavesにDiscordを連携済みですか？",
 "Did you edit already?": "もう編集しましたか？",
-"On an Xbox, Lucia ended up barefoot in Vicki’s high-heeled combat boots, so Save Garage doesn’t offer them. On a PS5 one player does see them on her. If she is barefoot in your game, pick one of her own shoes instead.": "XboxではLuciaがVickiのハイヒールのコンバットブーツを履くと裸足になってしまったため、Save Garageでは提供していません。PS5では、履いている姿がきちんと表示されるプレイヤーも一人います。ゲームで彼女が裸足になっている場合は、代わりに彼女自身の靴を選んでください。"
+"On an Xbox, Lucia ended up barefoot in Vicki’s high-heeled combat boots, so Save Garage doesn’t offer them. On a PS5 one player does see them on her. If she is barefoot in your game, pick one of her own shoes instead.": "XboxではLuciaがVickiのハイヒールのコンバットブーツを履くと裸足になってしまったため、Save Garageでは提供していません。PS5では、履いている姿がきちんと表示されるプレイヤーも一人います。ゲームで彼女が裸足になっている場合は、代わりに彼女自身の靴を選んでください。",
+"Season and colours": "季節と色合い",
+"For the green and yellow look that starts in chapter {0}.": "チャプター{0}から始まる緑や黄色がかった見た目を変えたいときに。",
+"Season in this save:": "このセーブの季節:",
+"Season picked:": "選んだ季節:",
+"Season to use": "使う季節",
+"Use this season": "この季節を使う",
+"Chapter {0}, winter": "チャプター{0}、冬",
+"Chapter {0}, spring": "チャプター{0}、春",
+"Chapter {0}, summer": "チャプター{0}、夏",
+"Later in chapter {0}, summer": "チャプター{0}の後半、夏",
+"Chapter {0} and after the story, autumn": "チャプター{0}とストーリー終了後、秋",
+"The save keeps a season next to the clock, and the game changes it as the story goes on.": "セーブには時計と並んで季節が記録されていて、ストーリーが進むとゲームが変更します。",
+"The weather is picked from it, and the light and colours should follow.": "天気はこの季節をもとに選ばれ、光や色合いも変わるはずです。",
+"This only changes the season: the clock, the date, the story and the weather of the moment stay the same.": "変わるのは季節だけです。時刻、日付、ストーリー、現在の天気はそのままです。",
+"Experimental: not tested on a console yet, and the game may set the story’s own season again.": "実験的機能: ゲーム機ではまだテストしていません。ゲームがストーリーの季節に戻す場合があります。",
+"not known": "不明"
 }

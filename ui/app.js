@@ -28929,7 +28929,7 @@
       ${characterGroups(s)}
       <section class="group pp3-group" aria-labelledby="pp3-hp-h"><div class="section-head"><h3 id="pp3-hp-h">Health and armour</h3></div><div class="pp3-cards">${health}${armour}</div></section>
       ${relationshipGroup(w.player, d)}
-      ${mapGroup(s, time)}
+      ${mapGroup(s, time + seasonField(s))}
       ${radioPhoneGroup(s)}</div>`;
   }
 
@@ -28991,6 +28991,20 @@
     return `<div class="cell narrow ${bar != null ? 'pp3-slide' : ''} ${changed ? 'changed' : ''}"><label for="${id}">${esc(label)}</label><span class="with-unit"><input id="${id}" type="number" min="${min}" max="${max}" step="${step}"
       value="${esc(value)}" data-world="${what}" ${who ? `data-who="${who}"` : ''} data-init="${esc(init)}" data-was="${esc(was)}">${extra}</span>
       ${bar != null ? pp3Slider(id, min, max, step, value, label) : ''}${range ? `<span class="pp3-range-note">${esc(`${nf.format(min)} to ${nf.format(max)}`)}</span>` : ''}<span class="was">${changed ? 'was ' + esc(was) : ''}</span></div>`;
+  }
+
+  // 1.70.0 (#695): the season the weather is picked from, and with it the light and colours of the picture (season.py).
+  // The pick goes in draftOf(file).world.season as the id of one of the seasons the game itself writes.
+  function seasonField(s) {
+    const N = S.world[s.file].season, d = draftOf(s.file).world, at = id => N.seasons.find(x => x.id === id)?.label || '';
+    const help = 'The save keeps a season next to the clock, and the game changes it as the story goes on. The weather is picked from it, and the light and colours should follow. This only changes the season: the clock, the date, the story and the weather of the moment stay the same. Experimental: not tested on a console yet, and the game may set the story’s own season again. Keep a copy of your save.';
+    let ctl;
+    if (!N || N.problem) ctl = `<span class="note">${esc(N?.problem ? ERR['save_' + N.problem] || ERR.save_layout_changed : 'This part of the save can’t be read yet.')}</span>`;
+    else if (d.season) ctl = pp3Waiting(`<span>Season picked:</span> <b>${esc(at(d.season))}</b>.`, 'data-act="world-undo" data-what="season"');
+    else ctl = `<label class="vh" for="w-season">Season to use</label><select id="w-season">${N.seasons.filter(x => x.id !== N.now).map(x => `<option value="${esc(x.id)}">${esc(x.label)}</option>`).join('')}</select>
+      <button class="btn small" data-act="world-fill" data-what="season">Use this season</button>`;
+    return worldField('Season and colours', 'experimental', help, ctl, N && !N.problem
+      ? `<span>For the green and yellow look that starts in chapter 4.</span> <span>Season in this save:</span> <b>${esc(N.now ? at(N.now) : 'not known')}</b>` : '');
   }
 
   // the map's fog of war: every region Save Garage knows, with each named region marked visited (fog.py); or all but
@@ -31238,7 +31252,7 @@
     fixInventory: 'Wardrobe and gear', storyHair: 'Wardrobe and gear', tattoos: 'Wardrobe and gear', barber: 'Barber', charLooks: 'Character looks', lookPiercings: 'Character looks', npcDress: 'Outfit editor', npcWear: 'Wardrobe and gear', mmChar: 'Wardrobe and gear', fixVariants: 'Weapon variants', giveTools: 'Give tools early', consumables: 'Consumables',
     missingAmmo: 'Ammo', ammo: 'Ammo', money: 'Money', stats: 'Stats', raw: 'Save data', outfits: 'Saved outfits',
     outfitEditor: 'Outfit editor', equip: 'Equip item by hash', 'completion.missedEvents': 'Missed events', 'completion.raceTrials': 'Race trials', 'completion.trackRaces': 'Races won at a track', 'completion.styleScans': 'Magazine and poster scans',
-    'completion.storyFixes': 'Story fixes', 'completion.hideoutWatches': 'Hideout watch repair', 'completion.heistPrep': 'Heist prep', 'completion.shopIntros': 'Mod shop intros', 'completion.rangeRewards': 'Shooting range rewards', 'completion.storyBlock': 'Stuck story missions', 'completion.encounters': 'Street encounters', 'world.radio': 'Radio tracks', 'world.contacts': 'Phone contacts', 'world.news': 'News articles', 'completion.cheats': 'Cheats', 'completion.sidemissions': 'Record optional tasks', 'world.teleport': 'Teleport', 'world.fog': 'Map',
+    'completion.storyFixes': 'Story fixes', 'completion.hideoutWatches': 'Hideout watch repair', 'completion.heistPrep': 'Heist prep', 'completion.shopIntros': 'Mod shop intros', 'completion.rangeRewards': 'Shooting range rewards', 'completion.storyBlock': 'Stuck story missions', 'completion.encounters': 'Street encounters', 'world.radio': 'Radio tracks', 'world.contacts': 'Phone contacts', 'world.news': 'News articles', 'world.season': 'Season and colours', 'completion.cheats': 'Cheats', 'completion.sidemissions': 'Record optional tasks', 'world.teleport': 'Teleport', 'world.fog': 'Map',
     'world.levels': 'Strength, cardio and focus', 'world.growth': 'Health, stamina, melee and focus bars'};
   function badRequestMessage(part, field) {
     const p = String(part);
@@ -31449,6 +31463,7 @@
     ['Map', [W_EDIT, W_WORLD], 'fog of war reveal map regions unlock whole map', {tab: 'world', find: 'Reveal the map'}],
     ['Radio tracks', [W_EDIT, W_WORLD], 'radio songs tracks stations unlock vcrr music', {tab: 'world', find: 'Radio tracks'}],
     ['The Vault Radio', [W_EDIT, W_WORLD], 'vault radio station unlock playlist poster', {tab: 'world', find: 'The Vault Radio'}],
+    ['Season and colours', [W_EDIT, W_WORLD], 'season weather filter green yellow tint colour color grading light winter spring summer autumn fall chapter 4', {tab: 'world', find: 'Season and colours'}],
     ['News articles', [W_EDIT, W_WORLD], 'news app articles unread read phone notifications', {tab: 'world', find: 'News articles'}],
     ['Phone contacts', [W_EDIT, W_WORLD], 'phone contacts call cellphone restore add wyman', {tab: 'world', find: 'Phone contacts'}],
     ['Weight', [W_EDIT, W_WORLD], 'body weight fat thin muscle bodybuilder shape', {tab: 'world', find: 'Weight'}],
@@ -33206,6 +33221,7 @@
       w.armour && {label: 'Armour', value: now ? now.armour : '', newValue: 'full'},
       w.radio?.vault && {label: 'Radio station: The Vault Radio', value: 'locked', newValue: 'unlocked'},
       w.news && {label: 'Unread news articles', value: now?.news ? now.news.unread : '', newValue: 0},
+      w.season && {label: 'Season and colours', value: now?.season?.seasons?.find(x => x.id === now.season.now)?.label || '', newValue: now?.season?.seasons?.find(x => x.id === w.season)?.label || w.season},
       w.radio?.unlock && {label: 'Locked radio tracks', value: now?.radio ? now.radio.lockedMusic + now.radio.lockedTalk : '', newValue: now?.radio ? (w.radio.unlock === 'all' ? 0 : now.radio.lockedTalk) : 0},
       ...[...(w.contacts?.restore || []), ...(w.contacts?.add || [])].map(id => ({label: 'Phone contact: ' + ([...(now?.contacts?.restore || []), ...(now?.contacts?.add || [])].find(x => x.id === id)?.name || id),
         value: (w.contacts.restore || []).includes(id) ? 'no phone' : 'not in this save', newValue: 'on the phone'})),
@@ -34839,6 +34855,7 @@
         if (Object.keys(r).length) d.radio = r; else delete d.radio;
       }
       else if (what === 'news') { if (a === 'world-fill') d.news = {read: 'all'}; else delete d.news; }   // newsapp.py
+      else if (what === 'season') { const v = $('#w-season')?.value; if (a === 'world-fill' && v) d.season = v; else delete d.season; }   // season.py
       else if (what === 'fogLeave') { const r = $('#w-fog-leave')?.value; if (r) d.fog = {leave: r}; }   // fog.py's leave-one choice
       else if (what === 'teleport') { delete d.teleport; const st = tpx(s.file); st.m = st.res = st.problem = st.mode = st.raw = null; }
       else if (what === 'relationshipForce') {

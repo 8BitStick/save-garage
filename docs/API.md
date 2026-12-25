@@ -1128,6 +1128,8 @@ and `errors` says why:
   `canUnlock`, `problem`) and `problem` (a refusal code).
 - `news` (experimental, 1.57.0, engine/newsapp.py): `articles` (the articles the story has published in this save),
   `unread`, `canMarkRead` and `problem`.
+- `season` (experimental, 1.70.0, engine/season.py): `now` (the id of the save's season, or null for a pair not seen
+  yet), `seasons` (each `id` and `label`) and `problem`.
 - `contacts` (experimental, engine/phonecontacts.py): `contacts` (rows in the phone's contact list), `onPhones`,
   `restore` (contacts the story took off the phones: `id`, `name`, `phones`), `add` (contacts this save has no row for)
   and `problem`.
@@ -1654,6 +1656,7 @@ counts and reasons only: never the worker key, key material, the client or serve
              "meleestaminamax": 100, "specialabilitymax": 100}},
   "radio": {"unlock": "music", "vault": true},   // or "all": VCRR's talk episodes too; vault: The Vault Radio (experimental)
   "news": {"read": "all"},                  // every news article the save has marked read (experimental, 1.57.0)
+  "season": "ch3",                          // ch1, ch2, ch3, ch4, ch4late or ch5 (experimental, 1.70.0)
   "contacts": {"restore": ["d3d89735"], "add": ["0f450ed3"]}   // ids from GET /api/world's contacts (experimental)
 }
 ```
@@ -1666,6 +1669,8 @@ Every key may be left out, and every edit is checked against the save before any
   shapes game-written saves have; any other shape is refused with `layout_changed`.
 - `news` (1.57.0) sets every postFlags 0 in ScriptNewsApp's NewsArticleSaveData to 1 in place, the one-way change the
   game makes when an article is opened. No article is added, removed or moved.
+- `season` (1.70.0) sets WeatherTypeSeason and WeatherTypeCycle in SimpleVariables to one of the six pairs game-written
+  saves have. The clock, the date and the weather of the moment stay as they are.
 - `contacts` gives a contact the story took off the phones the phones game-written saves show it on (`restore`), or
   appends a contact row the save lacks with those phones and, when game-written saves give it one, its sorted row in
   section e576e2f2 (`add`). Refused: `unknown_contact`, `contact_not_offered` (detail: the id).

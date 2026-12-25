@@ -11109,5 +11109,21 @@
 "Carry on with your last download?": "Продолжить с последней загрузкой?",
 "Do you have Priority, or VIP with your Discord linked on GarlicSaves?": "У тебя есть Priority или VIP с привязанным на GarlicSaves Discord?",
 "Did you edit already?": "Уже что-то изменил?",
-"On an Xbox, Lucia ended up barefoot in Vicki’s high-heeled combat boots, so Save Garage doesn’t offer them. On a PS5 one player does see them on her. If she is barefoot in your game, pick one of her own shoes instead.": "На Xbox Lucia оставалась босиком в армейских ботинках Vicki на высоком каблуке, поэтому Save Garage их не предлагает. На PS5 один игрок всё же видит их на ней. Если в твоей игре она босиком, выбери вместо них её собственную обувь."
+"On an Xbox, Lucia ended up barefoot in Vicki’s high-heeled combat boots, so Save Garage doesn’t offer them. On a PS5 one player does see them on her. If she is barefoot in your game, pick one of her own shoes instead.": "На Xbox Lucia оставалась босиком в армейских ботинках Vicki на высоком каблуке, поэтому Save Garage их не предлагает. На PS5 один игрок всё же видит их на ней. Если в твоей игре она босиком, выбери вместо них её собственную обувь.",
+"Season and colours": "Время года и цвета",
+"For the green and yellow look that starts in chapter {0}.": "Для зелёно-жёлтой картинки, которая начинается в главе {0}.",
+"Season in this save:": "Время года в этом сохранении:",
+"Season picked:": "Выбранное время года:",
+"Season to use": "Какое время года использовать",
+"Use this season": "Использовать это время года",
+"Chapter {0}, winter": "Глава {0}, зима",
+"Chapter {0}, spring": "Глава {0}, весна",
+"Chapter {0}, summer": "Глава {0}, лето",
+"Later in chapter {0}, summer": "Позже в главе {0}, лето",
+"Chapter {0} and after the story, autumn": "Глава {0} и после сюжета, осень",
+"The save keeps a season next to the clock, and the game changes it as the story goes on.": "В сохранении рядом с часами хранится время года, и игра меняет его по ходу сюжета.",
+"The weather is picked from it, and the light and colours should follow.": "По нему выбирается погода, и свет с цветами должны меняться вслед за ним.",
+"This only changes the season: the clock, the date, the story and the weather of the moment stay the same.": "Меняется только время года: часы, дата, сюжет и текущая погода остаются прежними.",
+"Experimental: not tested on a console yet, and the game may set the story’s own season again.": "Экспериментально: на консоли ещё не проверено, и игра может вернуть время года из сюжета.",
+"not known": "неизвестно"
 }

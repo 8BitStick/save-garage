@@ -11109,5 +11109,21 @@
 "Carry on with your last download?": "要繼續使用上次的下載嗎？",
 "Do you have Priority, or VIP with your Discord linked on GarlicSaves?": "你有優先資格，或者有 VIP 並已在 GarlicSaves 上連結 Discord 嗎？",
 "Did you edit already?": "已經編輯過了嗎？",
-"On an Xbox, Lucia ended up barefoot in Vicki’s high-heeled combat boots, so Save Garage doesn’t offer them. On a PS5 one player does see them on her. If she is barefoot in your game, pick one of her own shoes instead.": "在 Xbox 上，Lucia 穿 Vicki 的高跟戰鬥靴時會變成赤腳，所以 Save Garage 不提供這雙靴子。在 PS5 上，有一位玩家確實能看到她穿著這雙靴子。如果她在你的遊戲中赤腳，請改選她自己的鞋子。"
+"On an Xbox, Lucia ended up barefoot in Vicki’s high-heeled combat boots, so Save Garage doesn’t offer them. On a PS5 one player does see them on her. If she is barefoot in your game, pick one of her own shoes instead.": "在 Xbox 上，Lucia 穿 Vicki 的高跟戰鬥靴時會變成赤腳，所以 Save Garage 不提供這雙靴子。在 PS5 上，有一位玩家確實能看到她穿著這雙靴子。如果她在你的遊戲中赤腳，請改選她自己的鞋子。",
+"Season and colours": "季節與色調",
+"For the green and yellow look that starts in chapter {0}.": "適用於從第 {0} 章開始出現的偏綠偏黃畫面。",
+"Season in this save:": "此存檔的季節：",
+"Season picked:": "已選季節：",
+"Season to use": "要使用的季節",
+"Use this season": "使用此季節",
+"Chapter {0}, winter": "第 {0} 章，冬季",
+"Chapter {0}, spring": "第 {0} 章，春季",
+"Chapter {0}, summer": "第 {0} 章，夏季",
+"Later in chapter {0}, summer": "第 {0} 章後期，夏季",
+"Chapter {0} and after the story, autumn": "第 {0} 章及劇情結束後，秋季",
+"The save keeps a season next to the clock, and the game changes it as the story goes on.": "存檔在時鐘旁邊記錄了一個季節，遊戲會隨著劇情推進而改變它。",
+"The weather is picked from it, and the light and colours should follow.": "天氣會依季節選取，光線和色調應該也會隨之變化。",
+"This only changes the season: the clock, the date, the story and the weather of the moment stay the same.": "這裡只改變季節：時間、日期、劇情和目前天氣都維持不變。",
+"Experimental: not tested on a console yet, and the game may set the story’s own season again.": "實驗性功能：尚未在主機上測試，遊戲可能會恢復劇情本身的季節。",
+"not known": "未知"
 }

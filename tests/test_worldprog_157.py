@@ -283,7 +283,7 @@ class Page(unittest.TestCase):
                   "if (!b.checked && draftOf(S.slot).completion.shopIntros)"):
             self.assertIn(s, js)
         app = (ROOT / 'engine' / 'app.py').read_text(encoding='utf-8')
-        self.assertIn("'radio', 'contacts', 'news')", app)
+        self.assertIn("'radio', 'contacts', 'news',", app)
         self.assertIn("('shopIntros', lambda: shopintros.read(b))", app)
         self.assertIn("('news', newsapp)", app)
         self.assertIn('shopIntros', savedit.COMPLETION_KEYS)

@@ -11109,5 +11109,21 @@
 "Carry on with your last download?": "Reprendre ton dernier téléchargement ?",
 "Do you have Priority, or VIP with your Discord linked on GarlicSaves?": "Tu as Priority, ou le VIP avec ton Discord lié sur GarlicSaves ?",
 "Did you edit already?": "Tu as déjà fait des modifications ?",
-"On an Xbox, Lucia ended up barefoot in Vicki’s high-heeled combat boots, so Save Garage doesn’t offer them. On a PS5 one player does see them on her. If she is barefoot in your game, pick one of her own shoes instead.": "Sur une Xbox, Lucia s’est retrouvée pieds nus avec les bottes de combat à talons hauts de Vicki, donc Save Garage ne les propose pas. Sur une PS5, un joueur les voit bien sur elle. Si elle est pieds nus dans ton jeu, choisis plutôt une de ses propres paires de chaussures."
+"On an Xbox, Lucia ended up barefoot in Vicki’s high-heeled combat boots, so Save Garage doesn’t offer them. On a PS5 one player does see them on her. If she is barefoot in your game, pick one of her own shoes instead.": "Sur une Xbox, Lucia s’est retrouvée pieds nus avec les bottes de combat à talons hauts de Vicki, donc Save Garage ne les propose pas. Sur une PS5, un joueur les voit bien sur elle. Si elle est pieds nus dans ton jeu, choisis plutôt une de ses propres paires de chaussures.",
+"Season and colours": "Saison et couleurs",
+"For the green and yellow look that starts in chapter {0}.": "Pour l’aspect vert et jaune qui commence au chapitre {0}.",
+"Season in this save:": "Saison dans cette sauvegarde :",
+"Season picked:": "Saison choisie :",
+"Season to use": "Saison à utiliser",
+"Use this season": "Utiliser cette saison",
+"Chapter {0}, winter": "Chapitre {0}, hiver",
+"Chapter {0}, spring": "Chapitre {0}, printemps",
+"Chapter {0}, summer": "Chapitre {0}, été",
+"Later in chapter {0}, summer": "Plus tard dans le chapitre {0}, été",
+"Chapter {0} and after the story, autumn": "Chapitre {0} et après l’histoire, automne",
+"The save keeps a season next to the clock, and the game changes it as the story goes on.": "La sauvegarde garde une saison à côté de l’horloge, et le jeu la change au fil de l’histoire.",
+"The weather is picked from it, and the light and colours should follow.": "La météo est choisie à partir d’elle, et la lumière et les couleurs devraient suivre.",
+"This only changes the season: the clock, the date, the story and the weather of the moment stay the same.": "Seule la saison change : l’heure, la date, l’histoire et la météo du moment restent les mêmes.",
+"Experimental: not tested on a console yet, and the game may set the story’s own season again.": "Expérimental : pas encore testé sur une console, et le jeu peut remettre la saison de l’histoire.",
+"not known": "inconnue"
 }
