@@ -2442,7 +2442,7 @@
       '<span class="pill"><span class="dot ok"></span>Editing a file on this computer</span>'].join('') : [
       down,
       c ? `<span class="pill"><span class="dot ${st.paired ? 'ok' : 'wait'}"></span><b>${esc(c.name)}</b>${st.paired ? 'paired' : 'not paired'}</span>` : '<span class="pill"><span class="dot"></span>No PS5 selected</span>',
-      net?.ok ? '' : `<span class="pill"><span class="dot ${net ? 'bad' : 'wait'}"></span>${net ? 'Decryption service offline' : 'Checking the decryption service'}</span>`,   // said only when it isn't online: a calmer top bar
+      net?.ok ? '' : `<span class="pill"><span class="dot ${net ? 'bad' : 'wait'}"></span>${net ? 'GarlicSaves can’t be reached from here' : 'Checking the decryption service'}</span>`,   // said only when it isn't online: a calmer top bar
       sign ? `<button type="button" class="pill pill-btn" data-act="go" data-view="signin" title="Your GarlicSaves account"><span class="dot ${sign[0]}"></span>${sign[1]}</button>` : ''
     ].join('');
     if (statusEl.dataset.html !== html) { statusEl.innerHTML = html; statusEl.dataset.html = html; }   // a live region: only real changes
@@ -4487,6 +4487,8 @@
       <div class="stack st3-body">
         ${returnFile && (!S.state.hasSession || !S.state.paired) ? returnNote() : ''}
         ${signinFirst('pair')}
+        ${st.paired && !prev && !running() ? `<div class="callout info pair-done"><strong>${esc('This PS5 is paired already.')}</strong> <span>${esc('Pairing doesn’t fetch your saves. To get the newest ones, save in the game, go to Download and press Download save. Pair again only if a step asks for it.')}</span>
+          <div class="row"><button class="btn small primary" type="button" data-act="go" data-view="download">${ic('download', 1)}${esc('Go to Download')}</button></div></div>` : ''}
         ${prev ? '<div class="callout">This PS5 was paired on an earlier system software version. Pair it again for the new version.</div>' : ''}
         ${st3Ready(ready)}
         <div class="st3-steps"><ol class="how">
@@ -31037,7 +31039,7 @@
         para('Click Sign in to GarlicSaves again for a new code, and enter it on GarlicSaves before the time shown runs out.')],
       ['refused', quote('GarlicSaves sign-in refused'),
         para('It may have been turned off, or it may have expired. Click Sign in again and approve Save Garage on GarlicSaves once more, then try again.')],
-      ['offline', quote('Decryption service offline'), para('Check your internet connection, then try again. GarlicSaves may also be down for a while.')],
+      ['offline', quote('GarlicSaves can’t be reached from here'), para('GarlicSaves, the service that encrypts and decrypts saves, didn’t answer this computer. Save Garage asks again every minute, and the note goes away once it answers. Check your internet connection and turn a VPN off. GarlicSaves may also be down for a while.')],
       ['vip-priority', 'Does paying make a transfer faster? Save Garage VIP and GarlicSaves Priority',
         para('VIP on the Save Garage Discord: the VIP role with its own icon, GIFs in chat and an exclusive VIP chat. £15, paid once. While the offer lasts, it comes with 1 month of GarlicSaves Priority.',
           'How fast a transfer goes depends on GarlicSaves, the service that unlocks and locks your save. GarlicSaves has its own Priority, which skips its free queue, so when the free queue is busy a Priority transfer usually goes through right away. Without that month, VIP doesn’t make transfers faster.')
@@ -35585,6 +35587,9 @@
   stLookCss();                                   // EXPCODES' FORK: the studio look kept in this browser
   takeCarry();                                   // after a reload for a new version: the edits, save, tab and PS5 it had
   api('/api/network', {}).catch(() => {});
+  // 1.70.0 (yamahafoxer: one try without an answer at the start, and the page said the service was offline for the whole
+  // evening): asked again every minute until it answers
+  setInterval(() => { const st = S.state; if (st?.network?.ok === false && !st.localEdit && !xboxUI() && !document.hidden && !S.offline) api('/api/network', {}).catch(() => {}); }, 60000);
   poll();
   openHash();
 })();
