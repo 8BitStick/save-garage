@@ -16364,7 +16364,9 @@
     // mods only for a car read() still offers them on, and not on a car going out (garage.py MODS)
     for (const k of Object.keys(g.mm || {})) if (going.has(k) || !Object.keys(g.mm[k] || {}).length || !(S.garage[file]?.vehicles || []).some(v => v.key === k && v.modEdit)) delete g.mm[k];   // EXPCODES' FORK
     for (const k of Object.keys(g.mods || {})) if (going.has(k) || !Object.keys(g.mods[k] || {}).length || !(S.garage[file]?.vehicles || []).some(v => v.key === k && v.modEdit)) delete g.mods[k];   // the save has it, or can't take it yet
-    for (const k of Object.keys(g.modsForce || {})) if (!g.mods[k]) delete g.modsForce[k];   // force has no meaning without mods on that car
+    // 1.70.0 (itsgimmy on Discord: the box can't be ticked): Force stays ticked before a part is picked, for a car still in
+    // the save; without a part picked it does nothing (gaEdit sends it only with the car's mods)
+    for (const k of Object.keys(g.modsForce || {})) if (going.has(k) || !(S.garage[file]?.vehicles || []).some(v => v.key === k && v.modEdit)) delete g.modsForce[k];
     // 1.57.0 PAINT FINISH: only on a car read() offers it on, not on a car going out, and only where it changes the finish
     for (const k of Object.keys(g.finish || {})) { const v = (S.garage[file]?.vehicles || []).find(x => x.key === k); if (going.has(k) || !v?.paintFinish?.edit || v.paintFinish.item === g.finish[k]) delete g.finish[k]; }
     // parts from other cars the same way; a part the record holds already is no change
@@ -20358,6 +20360,7 @@
     return `<section class="ge-sec ge-force"><h4 class="ge-sec-h">${ic('wrench')}Force any part ${riskTag('experimental')}</h4>
       <label class="ge-force-tog"><input type="checkbox" data-act="ge-force" data-key="${esc(car.v.key)}"${on ? ' checked' : ''}${live ? '' : ' disabled'}>
         <span>${esc(T('Write a part even when the game lists no slot or option for it on this model'))}</span></label>
+      ${live ? '' : `<p class="note">${esc(T('Turn on Experimental above to use it.'))}</p>`}
       <p class="callout warn">${esc(T('Off unless you turn it on. With it on, Save Garage writes the part you pick into this car even when this model has no slot or option for it. The game can crash, revert the car, or just not show the part. Offline only. Keep a backup of your save.'))}</p></section>`;
   }
   // EXPCODES' FORK: Merge Cars, the Garage tab beside the Mod shop: the same 3D studio with the Workbench. The Mod shop

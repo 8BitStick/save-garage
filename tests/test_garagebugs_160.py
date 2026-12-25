@@ -204,6 +204,14 @@ Object.values(DRAFT.add)[0].mods = {spoiler: '12345678'};
 out.count1 = gaCount(DRAFT);
 DRAFT.finish.k1 = 'deadbeef';
 out.count2 = gaCount(DRAFT);
+
+// 1.70.0 (itsgimmy): Force any part stays ticked before a part is picked, isn't a change by itself, and goes with its car
+S.garage.f.vehicles = [{key: 'k1', model: 'bbbbbbbb', spotId: '72254fb4:1', where: 'garage', modEdit: true}];
+DRAFT = fresh();
+DRAFT.modsForce = {k1: true, gone: true};
+gaTidy('f');
+out.force = DRAFT.modsForce;
+out.forceCount = gaCount(DRAFT);
 console.log(JSON.stringify(out));
 """
 
@@ -297,6 +305,9 @@ class Page(unittest.TestCase):
         o = self.out
         self.assertEqual((o['count0'], o['count1'], o['count2']), (1, 2, 3))
         self.assertIn("label: `Car Editor Studio: ${gaStandout(X, a)?.name || name(a.model)} (being added)`", APP)
+
+    def test_force_stays_ticked_before_a_part(self):
+        self.assertEqual((self.out['force'], self.out['forceCount']), ({'k1': True}, 0))
 
     # 7
     def test_remove_a_garage_and_tracker_boxes_reach_the_draft(self):
