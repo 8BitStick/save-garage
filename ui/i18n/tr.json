@@ -11171,5 +11171,6 @@
 "That is the code of a whole car. Paste it in the Garage tab, under Import a shared car.": "Bu, bir arabanın tamamının kodu. “Garaj” sekmesinde, “Paylaşılan bir arabayı içe aktar” altına yapıştır.",
 "This car’s own parts are greyed out until you turn on Experimental.": "Deneysel’i açana kadar bu arabanın kendi parçaları gri görünür.",
 "Turn on Experimental here to change this car’s own parts too.": "Bu arabanın kendi parçalarını da değiştirmek için Deneysel’i burada açın.",
-"GarlicSaves’ limit holds this up. It isn’t your PS5 or your network. Keep this page open. Save Garage keeps your place and carries on by itself.": "Bunu GarlicSaves’in sınırı bekletiyor. Sorun PS5’inde ya da ağında değil. Bu sayfayı açık tutun. Save Garage sıranızı korur ve kendiliğinden devam eder."
+"GarlicSaves’ limit holds this up. It isn’t your PS5 or your network. Keep this page open. Save Garage keeps your place and carries on by itself.": "Bunu GarlicSaves’in sınırı bekletiyor. Sorun PS5’inde ya da ağında değil. Bu sayfayı açık tutun. Save Garage sıranızı korur ve kendiliğinden devam eder.",
+"The search covers only the vehicles whose 3D models are on this PC ({0} now). Import more, at the top, to find parts of others.": "Arama yalnızca 3B modelleri bu bilgisayarda olan araçları kapsar (şu an {0}). Diğer araçların parçalarını bulmak için üstten daha fazlasını içe aktar."
 }

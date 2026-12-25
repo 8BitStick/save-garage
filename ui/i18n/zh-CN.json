@@ -11174,5 +11174,6 @@
 "That is the code of a whole car. Paste it in the Garage tab, under Import a shared car.": "这是整辆车的代码。请粘贴到“车库”选项卡的“导入分享的车辆”中。",
 "This car’s own parts are greyed out until you turn on Experimental.": "打开“实验性”之前，这辆车自身的零件都是灰色的，无法选择。",
 "Turn on Experimental here to change this car’s own parts too.": "在这里打开实验性，也可以更改这辆车自身的零件。",
-"GarlicSaves’ limit holds this up. It isn’t your PS5 or your network. Keep this page open. Save Garage keeps your place and carries on by itself.": "是 GarlicSaves 的限制导致了等待。不是你的 PS5 或网络的问题。请保持此页面打开。Save Garage 会保留你的位置并自动继续。"
+"GarlicSaves’ limit holds this up. It isn’t your PS5 or your network. Keep this page open. Save Garage keeps your place and carries on by itself.": "是 GarlicSaves 的限制导致了等待。不是你的 PS5 或网络的问题。请保持此页面打开。Save Garage 会保留你的位置并自动继续。",
+"The search covers only the vehicles whose 3D models are on this PC ({0} now). Import more, at the top, to find parts of others.": "搜索只涵盖 3D 模型在这台电脑上的载具（目前 {0} 辆）。在顶部导入更多模型即可找到其他载具的部件。"
 }

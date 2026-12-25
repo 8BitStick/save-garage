@@ -11171,5 +11171,6 @@
 "That is the code of a whole car. Paste it in the Garage tab, under Import a shared car.": "Ese es el código de un coche entero. Pégalo en la pestaña «Garaje», en «Importar un coche compartido».",
 "This car’s own parts are greyed out until you turn on Experimental.": "Las piezas propias de este coche aparecen en gris hasta que actives Experimental.",
 "Turn on Experimental here to change this car’s own parts too.": "Activa Experimental aquí para cambiar también las piezas propias de este coche.",
-"GarlicSaves’ limit holds this up. It isn’t your PS5 or your network. Keep this page open. Save Garage keeps your place and carries on by itself.": "El límite de GarlicSaves retrasa esto. No es tu PS5 ni tu red. Mantén esta página abierta. Save Garage guarda tu turno y sigue por sí solo."
+"GarlicSaves’ limit holds this up. It isn’t your PS5 or your network. Keep this page open. Save Garage keeps your place and carries on by itself.": "El límite de GarlicSaves retrasa esto. No es tu PS5 ni tu red. Mantén esta página abierta. Save Garage guarda tu turno y sigue por sí solo.",
+"The search covers only the vehicles whose 3D models are on this PC ({0} now). Import more, at the top, to find parts of others.": "La búsqueda solo incluye los vehículos cuyos modelos 3D están en este PC (ahora {0}). Importa más, arriba, para encontrar piezas de otros."
 }

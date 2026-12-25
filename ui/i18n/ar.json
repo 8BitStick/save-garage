@@ -11171,5 +11171,6 @@
 "That is the code of a whole car. Paste it in the Garage tab, under Import a shared car.": "هذا رمز سيارة كاملة. الصقه في علامة التبويب «المرآب»، ضمن «استيراد سيارة مُشارَكة».",
 "This car’s own parts are greyed out until you turn on Experimental.": "تبقى قطع هذه السيارة نفسها غير متاحة حتى تفعّل الوضع التجريبي.",
 "Turn on Experimental here to change this car’s own parts too.": "فعّل الوضع التجريبي هنا لتغيير أجزاء هذه السيارة نفسها أيضًا.",
-"GarlicSaves’ limit holds this up. It isn’t your PS5 or your network. Keep this page open. Save Garage keeps your place and carries on by itself.": "حدّ GarlicSaves هو سبب التأخير. السبب ليس جهاز PS5 ولا شبكتك. أبقِ هذه الصفحة مفتوحة. يحتفظ Save Garage بدورك ويتابع من تلقاء نفسه."
+"GarlicSaves’ limit holds this up. It isn’t your PS5 or your network. Keep this page open. Save Garage keeps your place and carries on by itself.": "حدّ GarlicSaves هو سبب التأخير. السبب ليس جهاز PS5 ولا شبكتك. أبقِ هذه الصفحة مفتوحة. يحتفظ Save Garage بدورك ويتابع من تلقاء نفسه.",
+"The search covers only the vehicles whose 3D models are on this PC ({0} now). Import more, at the top, to find parts of others.": "يشمل البحث فقط المركبات التي نماذجها ثلاثية الأبعاد على هذا الكمبيوتر ({0} الآن). استورد المزيد من الأعلى للعثور على قطع من مركبات أخرى."
 }

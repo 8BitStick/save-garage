@@ -11171,5 +11171,6 @@
 "That is the code of a whole car. Paste it in the Garage tab, under Import a shared car.": "これは車1台分のコードです。「ガレージ」タブの「共有された車をインポート」に貼り付けてください。",
 "This car’s own parts are greyed out until you turn on Experimental.": "「実験的」をオンにするまで、この車自身のパーツは選べません。",
 "Turn on Experimental here to change this car’s own parts too.": "この車自身のパーツも変更するには、ここで実験的をオンにしてください。",
-"GarlicSaves’ limit holds this up. It isn’t your PS5 or your network. Keep this page open. Save Garage keeps your place and carries on by itself.": "GarlicSavesの上限のために待っています。PS5やネットワークの問題ではありません。このページを開いたままにしてください。Save Garageが順番を確保し、自動で続けます。"
+"GarlicSaves’ limit holds this up. It isn’t your PS5 or your network. Keep this page open. Save Garage keeps your place and carries on by itself.": "GarlicSavesの上限のために待っています。PS5やネットワークの問題ではありません。このページを開いたままにしてください。Save Garageが順番を確保し、自動で続けます。",
+"The search covers only the vehicles whose 3D models are on this PC ({0} now). Import more, at the top, to find parts of others.": "検索の対象は、3DモデルがこのPCにある車両だけです（現在{0}台）。ほかの車両のパーツを探すには、上部からさらに読み込んでください。"
 }

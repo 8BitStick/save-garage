@@ -11171,5 +11171,6 @@
 "That is the code of a whole car. Paste it in the Garage tab, under Import a shared car.": "Đó là mã của cả một chiếc xe. Dán nó trong thẻ “Gara”, ở mục “Nhập khẩu xe dùng chung”.",
 "This car’s own parts are greyed out until you turn on Experimental.": "Các bộ phận của chính chiếc xe này bị mờ cho đến khi bạn bật Thử nghiệm.",
 "Turn on Experimental here to change this car’s own parts too.": "Bật Thử nghiệm tại đây để thay đổi cả bộ phận của chiếc xe này.",
-"GarlicSaves’ limit holds this up. It isn’t your PS5 or your network. Keep this page open. Save Garage keeps your place and carries on by itself.": "Giới hạn của GarlicSaves đang làm chậm việc này. Không phải do PS5 hay mạng của bạn. Giữ trang này mở. Save Garage giữ vị trí của bạn và tự tiếp tục."
+"GarlicSaves’ limit holds this up. It isn’t your PS5 or your network. Keep this page open. Save Garage keeps your place and carries on by itself.": "Giới hạn của GarlicSaves đang làm chậm việc này. Không phải do PS5 hay mạng của bạn. Giữ trang này mở. Save Garage giữ vị trí của bạn và tự tiếp tục.",
+"The search covers only the vehicles whose 3D models are on this PC ({0} now). Import more, at the top, to find parts of others.": "Tìm kiếm chỉ bao gồm những chiếc xe có mô hình 3D trên PC này (hiện có {0}). Hãy nhập thêm ở phía trên để tìm bộ phận của xe khác."
 }
