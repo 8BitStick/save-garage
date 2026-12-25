@@ -2908,7 +2908,7 @@
   // what the sign-in step (and the callouts on Pair and Download) show; the countdown is renderSigninLeft's
   const signinKey = st => {
     const g = st.garlic || {}, s = g.signin || {};
-    return [g.signedIn, g.username, g.stored, g.devKey, g.refused, g.priority, g.prioritySource, g.priorityAt, g.inUse, g.here, S.signoutAfter, !!s.retryIn, s.status, s.code, s.link, s.error, s.http, S.signinFor, st.console?.host, st.paired, st.hasSession,
+    return [g.signedIn, g.username, g.stored, g.devKey, g.refused, g.priority, g.prioritySource, g.priorityAt, g.checking, g.inUse, g.here, S.signoutAfter, !!s.retryIn, s.status, s.code, s.link, s.error, s.http, S.signinFor, st.console?.host, st.paired, st.hasSession,
       st.backupService?.available, st.backupService?.on, ownKey(st),
       st.pool?.available, st.pool?.keys, st.pool?.crypt, st.queueWait?.on, st.queueWait?.minutes, st.saveLine?.on, st.saveLine?.available].join(',');
   };
@@ -4378,6 +4378,12 @@
       : g.prioritySource === 'kept' && g.priorityAt ? `Priority status: remembered from ${when(g.priorityAt)}`
       : g.prioritySource === 'unknown' ? 'Priority status: unknown' : '';
   }
+  // 1.70.0 (cryptolaundry: paid, and still the free queue): whether this account has Priority, always said on the Sign in
+  // step, and asked again on a press (a month of it comes with VIP once the Discord account is linked on GarlicSaves)
+  const gsPrioLine = g => !g.stored || g.devKey || g.refused ? '' : `<div class="gs-prio" role="status"><p>${g.priority === true ? 'This account has GarlicSaves Priority, so it skips the free queue.'
+      : g.priority === false ? 'This account has no GarlicSaves Priority, so it uses the free queue.' : 'GarlicSaves hasn’t said yet whether this account has Priority.'}</p>
+      ${g.priority === true ? '' : `<p class="note">Do you have Priority, or VIP with your Discord linked on GarlicSaves? Then check that this is the same GarlicSaves account, and press the button below.</p>
+      <button class="btn small" type="button" data-act="signin-check" ${g.checking ? 'disabled' : ''}>${ic(g.checking ? 'spinner' : 'refresh')}${g.checking ? 'Checking your account…' : 'Check my account again'}</button>`}</div>`;
   function viewSignin() {
     const st = S.state, g = st.garlic || {}, s = g.signin || {};
     const chip = `${stepChip('signin', st)}`;
@@ -4390,6 +4396,7 @@
       return `
       <section class="title-card st3-head">${chip}<h1>Signed in to GarlicSaves</h1>
         ${g.username ? `<p class="gs-account">GarlicSaves account: <strong data-no-i18n>${esc(g.username)}</strong>${g.priority === true ? ' <span class="chip gs-priority">Priority</span>' : ''}</p>` : ''}
+        ${gsPrioLine(g)}
         ${g.accountCheck || gsPrioFrom(g) || g.configNote ? `<details class="sh-details gs-check"><summary>Show details</summary>${gsPrioFrom(g) ? `<p class="detail">${esc(gsPrioFrom(g))}</p>` : ''}${g.accountCheck ? `<pre data-no-i18n>${esc(g.accountCheck)}</pre>` : ''}${g.configNote ? `<pre data-no-i18n>${esc(g.configNote)}</pre>` : ''}</details>` : ''}
         <p>Save Garage needs your sign-in to pair, download, save edits and send saves back.</p></section>
       <div class="stack st3-body">
@@ -33500,6 +33507,10 @@
     }
     if (a === 'pick') { act('/api/console', {host: b.dataset.host}, st => { S.manualView = null; onState(st); autoPackReturn(st); }); return; }
     if (a === 'signin') { goSignIn(b.dataset.back, true); return; }
+    if (a === 'signin-check') {                 // the account's Priority, asked again
+      act('/api/signin/check', {}, g => { if (S.state) S.state.garlic = g; S.mainKey = ''; renderMain(); });
+      return;
+    }
     if (a === 'signin-cancel') {
       act('/api/signin/cancel', {}, g => { if (S.state) S.state.garlic = g; S.mainKey = ''; renderMain(); renderSigninLeft(); });
       return;

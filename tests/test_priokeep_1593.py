@@ -329,7 +329,7 @@ class Page(unittest.TestCase):
     def test_wired(self):
         self.assertIn("const gsPrioUnknown = () => typeof S !== 'undefined' && S.state?.garlic?.prioritySource === 'unknown';", JS)
         self.assertIn("(gsPrio() ? 'prio' : gsPrioUnknown() ? 'up' : 'closed')", JS)       # the decrypting panel: no free queue
-        self.assertIn('g.priority, g.prioritySource, g.priorityAt, g.inUse', JS)           # the Sign in step redraws for it
+        self.assertIn('g.priority, g.prioritySource, g.priorityAt, g.checking, g.inUse', JS)           # the Sign in step redraws for it
 
     @unittest.skipUnless(shutil.which('node'), 'Node.js is not installed')
     def test_the_cards(self):

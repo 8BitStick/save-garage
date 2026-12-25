@@ -127,6 +127,8 @@ body {
 .pill-btn { font: inherit; font-size: var(--sg-text-label); cursor: pointer; }
 @media (hover: hover) and (pointer: fine) { .pill-btn:hover { border-color: var(--sg-line-control); color: var(--sg-text-1); } }
 .gs-account .gs-priority { margin-left: .4rem; vertical-align: middle; }
+.gs-prio { display: grid; gap: var(--sg-space-2); justify-items: start; }
+.gs-prio p { margin: 0; }
 .signout-after { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sg-space-2); justify-content: space-between; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sg-text-3); flex: none; display: inline-block; }
 .dot.ok { background: var(--sg-ok); box-shadow: 0 0 6px rgb(53 194 109 / .8); }

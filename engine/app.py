@@ -3061,6 +3061,7 @@ def sign_out():
 # is asked about every ACCOUNT_RETRY while a task or a decrypt needs the sign-in, not every ACCOUNT_EVERY.
 ACCOUNT_INFO = {'run': 0, 'info': None, 'at': None, 'busy': False, 'live': False, 'ok': False, 'check': None}
 ACCOUNT_EVERY, ACCOUNT_RETRY = 6 * 3600, 15 * 60
+ACCOUNT_ASKED_GAP = 15          # 1.70.0: the Sign in step's Check again asks GarlicSaves at most this often (seconds)
 ACCOUNT_SAYS = {True: 'Priority found', False: 'no Priority', None: 'Priority not known'}
 
 
@@ -3187,6 +3188,17 @@ def account_check(force=True, waiting=False):
     threading.Thread(target=go, daemon=True).start()
 
 
+def account_recheck():
+    """1.70.0: the Sign in step's Check again (POST /api/signin/check), for Priority that came after the last check: a
+    player who has just linked their Discord on GarlicSaves for the month that comes with VIP. A press right after the
+    last answer changes nothing (ACCOUNT_ASKED_GAP)."""
+    with LOCK:
+        at = ACCOUNT_INFO['at']
+        soon = at is not None and time.monotonic() - at < ACCOUNT_ASKED_GAP
+    if not soon:
+        account_check()
+
+
 def garlic_state():
     """state.garlic for the page (docs/API.md): whether Save Garage is signed in to GarlicSaves, and how a sign-in is
     going. Never the key."""
@@ -3207,6 +3219,7 @@ def garlic_state():
             'prioritySource': source, 'priorityAt': int(prio_at) if prio_at else None,
             # 1.60.0: the last account check's line for the Sign in step's Show details (garlic.account_report)
             'accountCheck': ACCOUNT_INFO.get('check') if a and not DEV_KEY else None,
+            'checking': bool(ACCOUNT_INFO['busy']),     # 1.70.0: the account is being asked about now (Check again)
             'inUse': in_use,                    # a task or a background decrypt needs the sign-in: Sign out waits for it
             'here': bool(getattr(REQUEST, 'loopback', False)),   # Sign out works from this computer only
             'signin': {'status': s['status'], 'code': s['code'] if waiting else None, 'link': s['link'] if waiting else None,
@@ -11693,6 +11706,9 @@ class H(BaseHTTPRequestHandler):
                 return
             if path == '/api/signin':                  # sign in to GarlicSaves (or go on with the sign-in under way)
                 signin_start()
+                return self._send(200, garlic_state())
+            if path == '/api/signin/check':            # ask GarlicSaves about the account's Priority again
+                account_recheck()
                 return self._send(200, garlic_state())
             if path == '/api/signin/cancel':
                 signin_cancel()

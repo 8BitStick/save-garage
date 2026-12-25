@@ -342,6 +342,10 @@ class Page(unittest.TestCase):
         for text in re.findall(r"'([^'\n]*Priority[^'\n]*)'", JS):
             self.assertIn(text, (' <span class="chip gs-priority">Priority</span>',
                                  '<p class="note">Priority comes with the GarlicSaves account you sign in with.</p>',
+                                 # 1.70.0 (gsPrioLine): whether the account signed in has Priority, always said
+                                 'This account has GarlicSaves Priority, so it skips the free queue.',
+                                 'This account has no GarlicSaves Priority, so it uses the free queue.',
+                                 'GarlicSaves hasn’t said yet whether this account has Priority.',
                                  # 1.68.0 (feat/help commit): the VIP and Priority FAQ. 1.69.1: VIP comes with a month of
                                  # GarlicSaves Priority while the offer lasts (the owner's agreement with GarlicSaves);
                                  # nothing here sells or links to Priority itself
