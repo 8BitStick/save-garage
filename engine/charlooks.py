@@ -1585,8 +1585,11 @@ def kept(who, kits, drop=()):
     """The kits a look never changes, in their order: a kept copy must still match the save in these (restore). The shop
     face piercings aren't among them since 1.61.0: a look with a face takes them out and the copy puts them back.
     drop: the custom hashes the page wrote (1.62.0, anyhash-162; charlookshash.py THE WAY BACK), which may be kits the
-    repo doesn't know (no group) and are in no copy."""
-    return [(k, s) for k, s in kits if group_of(who, k) is None and not look_piercing(k) and k not in drop]
+    repo doesn't know (no group) and are in no copy. Nails among them went in the place of the character's own (1.70.0,
+    customnails.py), so those don't count on either side: the copy puts them back."""
+    nails = {AH().NA.part_of(k) for k in drop} - {None}
+    return [(k, s) for k, s in kits if group_of(who, k) is None and not look_piercing(k) and k not in drop
+            and not (nails and AH().NA.part_of(k) in nails)]
 
 
 def reskin(who, kits, preset, parts):
@@ -3071,7 +3074,12 @@ def hashes_out(who, kits, p, groups, worn=False):
     for k, (part, _slot) in p['hashes'].items():
         if k in mine:
             continue
-        if part == 'piece':
+        if part in AH().NA.PARTS:                      # 1.70.0: nails come off with the own look, natural ones back
+            if own and k != AH().NA.NATURAL_TOENAIL:
+                out.add(k)
+                if part == 'toenails' and not worn and not any(x[0] == AH().NA.NATURAL_TOENAIL for x in kits):
+                    kits = [(AH().NA.NATURAL_TOENAIL, BASE) if x[0] == k else x for x in kits]
+        elif part == 'piece':
             if worn and own:
                 out.add(k)
         elif AH().PART_GROUP.get(part) in groups:
@@ -3229,7 +3237,7 @@ def read(b, lazy=False):
     'lookPiercings': how many piercing kits lookrepair.take_piercings would take out (1.62.0; absent for none)}}}
     A generated look ('gen') is shorter (_short()). lazy (GET /api/items): the generated looks are left out and 'more':
     {who: how many} says to ask generated() for them (they are the same for every save)."""
-    out = {'presets': {w: [] for w in WHO}, 'characters': {}, 'sliders': SLIDERS, 'tones': skintones.rows()}
+    out = {'presets': {w: [] for w in WHO}, 'characters': {}, 'sliders': SLIDERS, 'tones': skintones.rows(), 'nails': AH().NA.choices()}
     if lazy:                              # the generated looks come from generated() (GET /api/charlooks/presets), once
         out['more'] = {w: len(g) for w, g in generated().items()}
     for (who, pid), p in PRESETS.items():

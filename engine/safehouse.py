@@ -67,6 +67,9 @@ of the story: all four could be entered and slept in, on the same save)
   Chapter 3 save and in every later one, 3ea0bcf4 in every Chapter 3 save and no other; 6438779e in every save but the
   Chapter 4 ones. No game-written save owns two homes at once. 35c1167e, the Chapter 3 tag, shuts the motel and burns
   Jason's house: it is one of TAGS_OUT. The seven Chapter 3 tags that made Bayside messy in his test aren't written.
+  1.70.0: the Y Hotel's valet and cab come back with 4b1e07e7, 620e5937 and ee2e5e91, the Chapter 4 tag 47b03a5c staying
+  out (notsloth0219 on Discord, 25 December 2026, who has them working; Rent a car is sometimes missing after sleeping
+  there). The saves here agree: the three are in the Chapter 4 saves and in no other.
   nkhowell93 has them all working on a PS5 too, and konigtomi and niklasxxl94 report the same (what doesn't work: see
   HONESTY). beads28 couldn't enter them on an Xbox with 1.69.0.
 
@@ -135,7 +138,8 @@ HOMES = {
               'out': (0x4ab0cc3b, 0xbcffdae5), 'in': (0xcea793f5,)},
     'bayside': {'name': 'Bayside Apartment', 'property': 0x3bbf01dd, 'place': 0x33d5374f,
                 'out': (0x623a5515, 0x8f7df0dd, 0xacae497f, 0xbd58c8d0), 'in': (0x3ea0bcf4, 0xa78e2e2a, 0xad3e3f7c)},
-    'yhotel': {'name': 'Y Hotel', 'property': 0x5c9c70e7, 'place': 0x23901020, 'out': (0x6438779e,), 'in': ()},
+    'yhotel': {'name': 'Y Hotel', 'property': 0x5c9c70e7, 'place': 0x23901020, 'out': (0x6438779e,),
+               'in': (0x4b1e07e7, 0x620e5937, 0xee2e5e91)},        # its valet and car service (1.70.0)
 }
 STORY_END = {0x9530ab91, 0x96f9a142, 0x9fd04b65}   # the completion records of The End of the Road
 

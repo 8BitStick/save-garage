@@ -1,7 +1,7 @@
 # Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Season and colours (Save Garage feature module, the World tab, 1.70.0): the season the weather is picked from, which
 also gives the light and the colours of the picture. Asked for in #695: the picture turns green and yellow from chapter
-4 on, and stays that way in free roam after the story. Experimental, not tested on a console.
+4 on, and stays that way in free roam after the story. Experimental.
 
 WHERE IT LIVES (SimpleVariables 765fb4e3 / 7a47cb05, next to the clock)
   WeatherTypeSeason d0186cd3   the season, as the hash of its name (WINTER, SPRING, SUMMER, AUTUMN)
@@ -18,7 +18,9 @@ WHAT IT WRITES ({'season': one of SEASONS})
   the moment stay as they are, and so does every other byte of the section and every other section. Applying the same
   season again changes nothing.
 
-NOT KNOWN: whether the game keeps the pair it loads or sets the story's own again (at load, or at the next mission).
+TESTED: on an Xbox Series X the game went back to autumn in a finished save where only the season was changed (#695).
+The story step b1392fe7, open in such a save (tag 98175b29), sets it; safehouse.py's restore of Jason's house closes that
+step, so the season may stay with both. That pair is NOT TESTED, and neither is a save in the middle of the story.
 """
 import json
 

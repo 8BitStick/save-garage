@@ -115,6 +115,7 @@ and issues.
 | **[zemabinks](https://github.com/zemabinks)** | Headlight and tail light tint rows in the studio for imported 3D models that leave them out, and clearing a tint clearing it in the 3D view too (1.61.0). | [#391](https://github.com/NotHGM/save-garage/pull/391) |
 | **[Zhiuannnn](https://github.com/Zhiuannnn)** | Handing a GarlicSaves save job that stays queued or times out to the backup service, instead of ending with an internal error. | [#122](https://github.com/NotHGM/save-garage/pull/122) |
 | **slaysohard** (on Discord) | The fully unlocked save used to research garages, clothing, properties, the bank tier and the full map. | |
+| **triniboy64** (on Discord) | Nails of other characters on Lucia (1.70.0, experimental; `engine/customnails.py`): fingernails and toenails go in her old ones' place in the look records and into the outfit worn. Based on his unofficial add-on for 1.69.1, with his pictures from a PS5. | |
 | **Vix (The Chud)** | The idea of making the Body sliders easy to find: their own section in Edit, with Paste a body code at the top (1.62.0). | |
 
 ## Translations

@@ -723,6 +723,11 @@ of the other (they may be the same look), then any `custom` hashes, as if they w
 (`bad_request`) with that part among the `parts`, and for the own look, a look that is written whole and one without a
 head of its own.
 
+`charLooks` also lists `nails` (1.70.0, engine/customnails.py): `[kit, part, model, what it looks like or '', who wears
+it]` for the nails other characters wear that fit Lucia. They are written as `custom` hashes with the part `fingernails`
+or `toenails`, which only Lucia takes: one of each, in the place of the nail her look records hold (a record without one
+gets none) and into the outfit worn. A nail sent as a `piece` is written as its own part.
+
 ## GET /api/charlooks/presets
 
 No save needed, nothing written; the same for every save (1.58.0). The generated Character looks

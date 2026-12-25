@@ -11242,7 +11242,7 @@
   // them. Kept from when one is picked; one picked and taken off again before it was saved leaves its entry
   const ahHex = v => typeof v === 'string' && /^[0-9a-f]{8}$/.test(v) && v !== '00000000';
   const AH_BASE = '44e21c90';                  // Boyley1996 (local change): a kit's base state
-  const AH_PARTS = ['head', 'hair', 'haircolour', 'brows', 'beard', 'overlay', 'skin', 'tattoo', 'piece'];
+  const AH_PARTS = ['head', 'hair', 'haircolour', 'brows', 'beard', 'overlay', 'skin', 'tattoo', 'piece', 'fingernails', 'toenails'];
   const ahHashOk = x => (Array.isArray(x) ? x : []).filter(h => Array.isArray(h) && (h.length === 2 || (h.length === 3 && h[1] === 'piece' && ahHex(h[2])))
     && ahHex(h[0]) && AH_PARTS.includes(h[1])).slice(0, 64).map(h => [...h]);
   const ahHashes = (file, who) => ahHashOk(clAll()[`${file}|${who}`]?.custom);
@@ -12172,8 +12172,9 @@
   // 'cl-ah-x'), sent with experimental: true. The own look's copy is kept before the first one (as for a look), and the
   // hashes written are kept with it (ahRemember), so Put back takes them out again.
   const AH_PART_NAME = {head: 'Face (the head)', hair: 'Hairstyle', haircolour: 'Hair colour', brows: 'Brows', beard: 'Beard',
-    overlay: 'Make-up, skin overlays & NPC tattoos', skin: 'Skin tone', tattoo: 'Tattoo', piece: 'A piece of the outfit worn'};   // Boyley1996 (local change): NPC tattoos go here
-  const ahParts = who => AH_PARTS.filter(p => p !== 'beard' || who === 'jason');
+    overlay: 'Make-up, skin overlays & NPC tattoos', skin: 'Skin tone', tattoo: 'Tattoo', piece: 'A piece of the outfit worn', fingernails: 'Fingernails', toenails: 'Toenails'};   // Boyley1996 (local change): NPC tattoos go here
+  const ahParts = who => AH_PARTS.filter(p => p === 'beard' ? who === 'jason' : NAIL_PARTS.includes(p) ? who === 'lucia' : true);
+  const NAIL_PARTS = ['fingernails', 'toenails'];   // 1.70.0 (engine customnails.py): Lucia's only
   // the outfit slots a piece can take (engine charlookshash.SLOTS)
   const AH_SLOTS = [['025dd593', 'Top'], ['f3c4b861', 'Shirt'], ['022bd537', 'Jacket'], ['106d71ba', 'Sweater or hoodie'],
     ['7b3af719', 'Trousers, shorts or skirt'], ['85fc2386', 'Shoes'], ['74b680fb', 'Socks'], ['a037e99f', 'Hat'], ['31ef8d0c', 'Mask'],
@@ -12182,7 +12183,7 @@
   // what the repo knows a hash as (the engine's 'what'), for "Save Garage knows this hash as ..."
   const AH_WHAT = {head: 'A head', eyes: 'Eyes', hair: 'A hairstyle', haircolour: 'A hair colour', brows: 'Brows', beard: 'A beard',
     beardColour: 'A beard colour', lashes: 'Lashes', overlay: 'Make-up or a skin overlay', skin: 'A skin tone', tattoo: 'A tattoo',
-    piece: 'A piece of clothing', hands: 'Hands', feet: 'Feet', body: 'A body shape or build', teeth: 'Teeth or eye caps', item: 'An item that isn’t part of a look'};
+    piece: 'A piece of clothing', fingernails: 'Fingernails', toenails: 'Toenails', hands: 'Hands', feet: 'Feet', body: 'A body shape or build', teeth: 'Teeth or eye caps', item: 'An item that isn’t part of a look'};
   const AH_WARN_H = 'Experimental: a custom hash may not work.';
   const AH_WARN = 'Save Garage writes the hash into the part you pick, the way a look’s own piece of that part is written. A hash the game doesn’t expect for that part may not show, may show wrongly, or may make the game load the character oddly.';
   const AH_BACKUP = {lucia: 'Always keep the backup of your save. To undo it, put Lucia’s own look back above.',
@@ -12269,7 +12270,7 @@
       const same = wp && wp === A.rPart && (wp !== 'piece' || (A.slot || '') === ws);
       say = `<div class="note ah-where" data-no-i18n><p><b>${esc('Where the game puts it:')}</b> ${esc(lbl)} <code>0x${esc(String(w.category || '').toUpperCase())}</code></p>`
         + (wp ? `<p>${esc(same ? '✓ Part and Slot already match: ' + goes : 'Pick: ' + goes)}</p>` + (same ? '' : `<div class="row"><button type="button" class="btn small" data-act="ns-ah-where" data-who="${who}" data-part="${wp}" data-slot="${ws}" ${on ? '' : 'disabled'}>${esc('Use this Part and Slot')}</button></div>`)
-          : `<p>${esc('No part of Custom hash takes this (a body shape, eyes, teeth or nails).')}</p>`) + `</div>` + say;
+          : `<p>${esc('No part of Custom hash takes this (a body shape, eyes, teeth, or nails for another body).')}</p>`) + `</div>` + say;
     }
     const sts = Array.isArray(r.states) ? r.states.filter(ahHex) : [];
     if (can && sts.length > 1) {
@@ -12320,6 +12321,34 @@
         <button type="button" class="btn small primary" data-act="ns-pierce-add" data-who="${who}" ${on ? '' : 'disabled'}>${ic('plus')}<span>${esc('Add these piercings')}</span></button>
         ${mine ? `<button type="button" class="btn small quiet" data-act="ns-ah-x" data-who="${who}" data-i="${i}" ${on ? '' : 'disabled'}>${esc('Remove')}</button>` : ''}</div>
         ${now ? `<p class="note" role="status"><span>${esc(mine ? 'Picked, written when you save' : 'In the save')}</span>: <b data-no-i18n>${esc(ahStateName(BP_KIT, now.state || AH_BASE))}</b></p>` : ''}</div></details>`;
+  }
+  // ---- Nails (1.70.0; triniboy64 on Discord, who had them on Lucia on a PS5 first): fingernails and toenails that other
+  // characters wear (engine customnails.py, R.nails: [kit, part, model, what a player saw or '', who wears it or '']),
+  // as Custom hash's parts of those names: staged, listed, written and put back as a typed hash is.
+  const NAIL_SHAPE = {fingernailsbeauty_fr1_002: 'Long nails', fingernailsbeauty_fr1_001: 'Styled nails, first shape',
+    fingernailsbeauty_fr1_000: 'Styled nails, second shape', fingernailsnatural_fr1_001: 'Natural nails, first shape',
+    fingernailsnatural_fr1_000: 'Natural nails, second shape', toenailsnatural_fr1_000: 'Toenails'};
+  const nailName = ([k, , , seen, name]) => `${seen ? T(seen) + ' · ' : ''}${name ? name + ' · ' : ''}${k.toUpperCase()}`;
+  function nsNailsHtml(s, who, R, pick, on) {
+    const nails = (Array.isArray(R?.nails) ? R.nails : []).filter(x => Array.isArray(x) && ahHex(x[0]) && NAIL_PARTS.includes(x[1]));
+    if (who !== 'lucia' || !nails.length) return '';
+    const of = (l, p) => (l || []).find(e => e.part === p), saved = clEdit(s.applied?.charLooks)[who]?.custom;
+    const box = p => {
+      const mine = of(pick?.custom, p), now = mine || of(saved, p), cur = S.wd.nails?.[p] ?? now?.hash ?? '', i = (pick?.custom || []).indexOf(mine);
+      const list = nails.filter(x => x[1] === p), shapes = [...new Set(list.map(x => x[2]))];
+      const opts = shapes.map(m => `<optgroup label="${esc(T(NAIL_SHAPE[m] || AH_PART_NAME[p]))}">${list.filter(x => x[2] === m).map(x => `<option value="${x[0]}" ${x[0] === cur ? 'selected' : ''}>${esc(nailName(x))}</option>`).join('')}</optgroup>`).join('');
+      const known = now && nails.find(x => x[0] === now.hash);
+      return `<div class="ah-form"><label class="ah-f"><span>${esc(AH_PART_NAME[p])}</span><select id="ns-nails-${p}" data-ns-nails="${p}" data-no-i18n ${on ? '' : 'disabled'}><option value="">${esc(T('No change'))}</option>${opts}</select></label>
+        ${mine ? `<button type="button" class="btn small quiet" data-act="ns-ah-x" data-who="${who}" data-i="${i}" aria-label="${esc(T(p === 'toenails' ? 'Remove the toenails' : 'Remove the fingernails'))}" ${on ? '' : 'disabled'}>${esc('Remove')}</button>` : ''}</div>
+        ${now ? `<p class="note" role="status"><span>${esc(mine ? 'Picked, written when you save' : 'In the save')}</span>: <b data-no-i18n>${esc(known ? nailName(known) : now.hash.toUpperCase())}</b></p>` : ''}`;
+    };
+    const any = NAIL_PARTS.some(p => of(pick?.custom, p) || of(saved, p));
+    return `<details class="group ns-hash ns-fold ns-nails" id="ns-nails-box" data-keep="nsNailsFold" ${any || S.keep.nsNailsFold ? 'open' : ''}><summary class="ns-fold-h"><span class="icon" aria-hidden="true">${ic('chevron-down')}</span><h3 id="ns-nails-h">${esc('Nails')}</h3>${riskTag('ps5Player')}</summary>
+        <div class="ns-fold-body"><p class="note">${esc('Fingernails and toenails of other characters, for Lucia.')} ${esc('Each one is listed by who wears it in the game.')}</p>
+        ${on ? '' : `<p class="note">${esc('Turn on Experimental options at the top of this page first.')}</p>`}
+        ${NAIL_PARTS.map(box).join('')}
+        <div class="row"><button type="button" class="btn small primary" data-act="ns-nails-add" data-who="${who}" ${on ? '' : 'disabled'}>${ic('plus')}<span>${esc('Add these nails')}</span></button></div>
+        <p class="note">${esc('They showed for one player on a PS5.')} ${esc('If you don’t see them, load the save a second time.')} ${esc('Shoes and socks can cover the toenails.')}</p></div></details>`;
   }
   // ---- Skin tone (1.70.0; asked for on Discord again and again: "how do I make her skin lighter"): the game's own skin
   // tones as colours (engine skintones.py, R.tones), picked with one click. A tone is Custom hash's part 'skin', so it is
@@ -12913,7 +12942,9 @@
     if (open) html += '</ul>';
     const empty = f === 'players' && !q.trim() ? 'No player reports yet. Looks players confirm working in the game show here.' : 'No character matches that search.';
     const more = total > lim ? `<div class="row"><button type="button" class="btn small quiet" data-act="ns-more" data-who="${who}">${esc(`Show more (${nf.format(total - lim)} left)`)}</button></div>` : '';
-    return tools + `<p class="note ns-count" role="status">${esc(`${nf.format(total)} characters`)}</p>` + npcfNote(page)
+    return tools + `<p class="note ns-count" role="status">${esc(`${nf.format(total)} characters`)}</p>`
+      + (on || !page.length ? '' : `<p class="note">${sign('caution')} ${esc('Turn on Experimental options at the top of this page first.')}</p>`)   // 1.70.0: why Select is greyed out
+      + npcfNote(page)
       + (page.length ? `<div class="ns-cards" aria-label="${esc(T('Characters you can play as'))}" role="region">${html}</div>` : `<p class="note">${esc(empty)}</p>`) + more;
   }
   // Advanced: the player model swap, Character glitches' own controls, behind the same Experimental gate
@@ -12937,6 +12968,7 @@
   // Custom hash's part and slot pickers, its box and its form (the rest is with Character looks, nsHashHtml)
   document.addEventListener('change', e => {
     const el = e.target;
+    if (el.matches?.('[data-ns-nails]')) { (S.wd.nails ||= {})[el.dataset.nsNails] = el.value; return; }
     if (el.matches?.('[data-ns-pierce]')) { S.wd.bp = el.value; return; }   // kept while the page is drawn again
     if (!el.matches?.('[data-ah-part], [data-ah-slot], [data-ah-anyway], [data-ah-state]')) return;
     const A = S.wd.ah ||= {}, box = $(`#ah-hash-${CSS.escape(el.dataset.who || '')}`);
@@ -13065,7 +13097,7 @@
     const pickHtml = `<section class="group ns-pick" aria-labelledby="ns-pick-h"><div class="ns-pick-head"><h3 id="ns-pick-h">${esc(who === 'jason' ? 'Who should Jason look like?' : 'Who should Lucia look like?')}</h3></div>
         ${back}${pierce}${clPartsHtml(who, list, pick, on || !!pick, c)}${nsWearHtml(who, list, pick, cw?.now, on)}
         ${list.length ? nsList(s, who, list, pick, cw?.now, on) : `<p class="note">${esc('No character looks for this body yet.')}</p>`}
-        <div class="note cl-after">${clSteps(clAuto(s))}<p>${esc(CL_STEP_WRONG)}</p><p class="cl-revert">${esc(CL_REVERT_NOTE)}</p><p>${esc(CL_REVERT_FIX)}</p></div></section>${nsToneHtml(s, who, R, pick, on)}${nsPierceHtml(s, who, pick, on)}${nsHashHtml(s, who, c, pick, on)}${nsAddCharHtml(s, who, on)}`;
+        <div class="note cl-after">${clSteps(clAuto(s))}<p>${esc(CL_STEP_WRONG)}</p><p class="cl-revert">${esc(CL_REVERT_NOTE)}</p><p>${esc(CL_REVERT_FIX)}</p></div></section>${nsToneHtml(s, who, R, pick, on)}${nsPierceHtml(s, who, pick, on)}${nsNailsHtml(s, who, R, pick, on)}${nsHashHtml(s, who, c, pick, on)}${nsAddCharHtml(s, who, on)}`;
     // 1.59.1: the body sliders (Character looks' own block and actions) in the play-as hub too; 1.62.0: in Body sliders,
     // their own section, with a link here where they were (bsLink)
     return wrap(top + whoHtml + pickHtml + bsLink(who, c, on || !!pick) + nsAdvanced(s, who));
@@ -13183,6 +13215,16 @@
       if (!wdExp() || !ahHex(kit)) return;
       await onCharLooks('cl-ah-add', {dataset: {who}, ahEntry: {part: 'skin', hash: kit}, ahTone: true});
       $(`[data-act="ns-tone"][data-kit="${CSS.escape(kit)}"]`)?.focus({preventScroll: true});
+      return;
+    }
+    if (a === 'ns-nails-add') {                      // 1.70.0: another character's nails (nsNailsHtml)
+      const es = NAIL_PARTS.map(p => ({part: p, hash: $(`[data-ns-nails="${p}"]`)?.value || ''})).filter(e => ahHex(e.hash));
+      if (!wdExp() || who !== 'lucia') return;
+      if (!es.length) { toast(T('Pick fingernails or toenails first.')); $('[data-ns-nails]')?.focus(); return; }
+      S.wd.nails = {};
+      await onCharLooks('cl-ah-add', {dataset: {who}, ahEntries: es});
+      if (es.every(e => (clEdit(draftOf(S.slot).charLooks)[who]?.custom || []).some(x => x.hash === e.hash))) toast(T('Nails picked. They are written when you save.'), 'ok');
+      $('[data-act="ns-nails-add"]')?.focus({preventScroll: true});
       return;
     }
     if (a === 'ns-pierce-add') {                     // 1.69.0: body piercings by name (nsPierceHtml)
@@ -26409,7 +26451,7 @@
     };
     return `<div class="ga-homes" id="ga-homes"><h5>Open the other story homes too</h5>
         <p class="note">Once Jason’s house is back, these can be entered and slept in again as well. Players on PS5 and Xbox had all of them open in one save. For one Xbox player they stayed shut.</p>
-        <p class="note">Not everything in them works: the coffee machine at the Y Hotel and the radio at the Starlet Motel do nothing, and you can’t call your own car from the homes. The car service at the Y Hotel works.</p>
+        <p class="note">Not everything in them works: the coffee machine at the Y Hotel and the radio at the Starlet Motel do nothing, and you can’t call your own car from the homes. The car service at the Y Hotel works. After you sleep there, Rent a car can be missing.</p>
         ${exp && !ready ? '<p class="note">Select “Restore Jason’s house” first. The other homes only work together with it.</p>' : ''}
         <ul class="ga-prop-grid">${GA_HOMES.map(card).join('')}</ul></div>`;
   }
@@ -27997,7 +28039,7 @@
                          no_company: ['Company Property isn’t done yet in this save.', 'Play it first: if you keep every crate, the game records the mark itself.'],
                          other_outcome: ['This save records another outcome of Company Property, so it’s left alone.', ''],
                          out_of_step: ['This save’s record of the crates isn’t laid out the way the game writes it, so it’s left alone.', '']};
-  const HP_CRATES_HELP = 'For a save where crates were lost in Company Property. The game then leaves out a mark, and the vault in The Cartel Heist can stay short even after a clean hook. Adds the mark the way the game records it. One player tried it in VODKA: the vault gave 55 seconds instead of 38. Only before the finale. Experimental: not tested on a PS5, so keep a backup of your save.';
+  const HP_CRATES_HELP = 'For a save where crates were lost in Company Property. The game then leaves out a mark, and the vault in The Cartel Heist can stay short even after a clean hook. Adds the mark the way the game records it. One player tried the same save with and without it on a PS5 Pro: with it the vault gave about 55 seconds on the first try, without it ten tries fell short. Only before the finale. Not tested on an Xbox, so keep a backup of your save.';
   function heistCrates(s, C, exp) {
     const I = C.crates;
     if (!I) return '';
@@ -28009,7 +28051,7 @@
     else ctl = `<label class="toggle"><input type="checkbox" role="switch" data-act="hp-crates" ${picked ? 'checked' : ''}><span class="track" aria-hidden="true"></span> ${esc('Add the crates mark')}</label>`
       + `<details class="cp3-details"><summary>Show details</summary><p class="note">${esc('What it changes: one heist unlock, a36b473f, under the bank heist, right after 7835c38e. Nothing else in the save changes.')}</p></details>`
       + (picked ? `<span class="note">${esc('The crates mark will be added. Save edits to apply it.')}</span><span class="note">${esc('After loading the save: start The Cartel Heist. Keep a copy of the save without the fix.')}</span>` : '');
-    return `<div class="field hp-crates" data-state="${esc(I.canAdd ? 'can_add' : I.why || '')}"><div class="name"><span>${esc('Company Property crates (vault time)')}</span>${riskTag('experimental')}<span class="help">${esc(HP_CRATES_HELP)}</span></div>
+    return `<div class="field hp-crates" data-state="${esc(I.canAdd ? 'can_add' : I.why || '')}"><div class="name"><span>${esc('Company Property crates (vault time)')}</span>${riskTag('ps5Player')}<span class="help">${esc(HP_CRATES_HELP)}</span></div>
         <div class="inputs">${ctl}</div></div>`;
   }
   function heistPrep(s) {
@@ -29111,7 +29153,7 @@
   // The pick goes in draftOf(file).world.season as the id of one of the seasons the game itself writes.
   function seasonField(s) {
     const N = S.world[s.file].season, d = draftOf(s.file).world, at = id => N.seasons.find(x => x.id === id)?.label || '';
-    const help = 'The save keeps a season next to the clock, and the game changes it as the story goes on. The weather is picked from it, and the light and colours should follow. This only changes the season: the clock, the date, the story and the weather of the moment stay the same. Experimental: not tested on a console yet, and the game may set the story’s own season again. Keep a copy of your save.';
+    const help = 'The save keeps a season next to the clock, and the game changes it as the story goes on. The weather is picked from it, and the light and colours should follow. This only changes the season: the clock, the date, the story and the weather of the moment stay the same. Experimental: on an Xbox Series X the game went back to autumn in a finished save. It may stay if you restore Jason’s house too, but nobody has tried that yet. Keep a copy of your save.';
     let ctl;
     if (!N || N.problem) ctl = `<span class="note">${esc(N?.problem ? ERR['save_' + N.problem] || ERR.save_layout_changed : 'This part of the save can’t be read yet.')}</span>`;
     else if (d.season) ctl = pp3Waiting(`<span>Season picked:</span> <b>${esc(at(d.season))}</b>.`, 'data-act="world-undo" data-what="season"');
@@ -31024,6 +31066,7 @@
     ['NexusRisen', '', 'fixes for cash stats, edit ordering and GarlicSaves outages, and the plate idea.'],
     ['ShujiJaeger', '', 'the strength, cardio and focus levels and the capacity bars.'],
     ['slaysohard', '(on Discord)', 'the fully unlocked save used to research garages, clothing, properties, the bank tier and the full map.'],
+    ['triniboy64', '(on Discord)', 'nails of other characters on Lucia: how to write them, with proof from a PS5.'],
     ['Vix (The Chud)', '', 'the idea of making the Body sliders easy to find: their own section in Edit, with Paste a body code at the top.']];
   const outLink = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
   // a clear, named way back from a side view (Help, Credits, Join Discord, Service) to the step the flow is on, shown at
@@ -31563,6 +31606,7 @@
     ['Player model swap', [W_EDIT, 'NPC swap', 'Advanced'], 'model swap player model change model npc character swap', {tab: 'npcswap', find: 'Advanced: Player model swap'}],
     // 1.62.0 (anyhash-162): any hash on a part of the character's look (nsHashHtml)
     ['Clothes made for a character', [W_EDIT, 'NPC swap'], 'npc outfit npc clothes mission outfit mandy pipeworks bikini slippers wear npc outfit character clothes costume swap', {tab: 'npcswap', find: 'Clothes made for a character'}],
+    ['Nails', [W_EDIT, 'NPC swap'], 'nails nail fingernails toenails long nails acrylic nails manicure pedicure polish toes zebra white lucia', {tab: 'npcswap', open: 'nsNailsFold', find: 'Nails'}],
     ['Skin tone', [W_EDIT, 'NPC swap'], 'skin tone skin colour skin color complexion lighter darker pale tan fair white black brown light dark body colour neck line lucia jason', {tab: 'npcswap', open: 'nsToneFold', find: 'Skin tone'}],
     ['Body piercings', [W_EDIT, 'NPC swap'], 'piercing piercings nipple ring bar stud belly navel lucia', {tab: 'npcswap', find: 'Body piercings'}],
     ['Custom hash', [W_EDIT, 'NPC swap'], 'hash custom hash any hash code on character model hash put a hash on lucia jason raw hash kit id 0x head face hair hairstyle hair colour brows beard make-up makeup overlay skin tone tattoo piece npc value underneath', {tab: 'npcswap', find: 'Custom hash'}],

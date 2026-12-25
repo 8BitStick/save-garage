@@ -49,7 +49,9 @@ THE COMPANY PROPERTY CRATES (1.69.0, #123: Joori's finding; 'crates')
   {cab3254f, a36b473f} record there.
   Offered while the bank heist is the active one, before its finale, with 7835c38e and 8cafa4ca recorded and neither
   a36b473f nor e16f897c. Otherwise crates_not_now with the reason (has_crates, heist_done, not_active, no_company,
-  other_outcome, out_of_step). NOT TESTED on a PS5 or an Xbox.
+  other_outcome, out_of_step). Tested on a PS5 Pro by a
+  player (Revelowy, #123): the same save with and without it, about 55 s on the first try against ten misses. NOT TESTED
+  on an Xbox.
 
 WHAT IT WRITES: the ScriptHeist section only. The read-back checks that the list is the old one with exactly the new
 pairs inserted, that every byte outside the list is unchanged, and that every other section is unchanged.

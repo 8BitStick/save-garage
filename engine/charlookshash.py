@@ -77,6 +77,7 @@ import re
 import barber as BB
 import charlooks as L
 import charlooksdata as C
+import customnails as NA
 import featurelib as fl
 import garmentdata
 import items
@@ -87,12 +88,12 @@ import storyhair as SH
 
 M32 = 0xffffffff
 MAX = 32                                                   # custom hashes in one edit per character
-PARTS = ('head', 'hair', 'haircolour', 'brows', 'beard', 'overlay', 'skin', 'tattoo', 'piece')
+PARTS = ('head', 'hair', 'haircolour', 'brows', 'beard', 'overlay', 'skin', 'tattoo', 'piece') + NA.PARTS
 LOOK_PARTS = tuple(p for p in PARTS if p != 'piece')
 ADD_PARTS = frozenset({'overlay', 'tattoo'})              # put in beside the part's kits, never in place of one
 PART_GROUP = {'head': 'face', 'hair': 'hair', 'haircolour': 'hair', 'brows': 'face', 'beard': 'face', 'overlay': 'face',
               'skin': 'face', 'tattoo': 'body'}
-WHO_PARTS = {'lucia': tuple(p for p in PARTS if p != 'beard'), 'jason': PARTS}
+WHO_PARTS = {'lucia': tuple(p for p in PARTS if p != 'beard'), 'jason': tuple(p for p in PARTS if p not in NA.PARTS)}
 # the outfit slots a 'piece' can take (items.ITEMS 's' of the catalogue's clothes): {slot: the page's name}
 SLOTS = {'025dd593': 'Top', 'f3c4b861': 'Shirt', '022bd537': 'Jacket', '106d71ba': 'Sweater or hoodie',
          '7b3af719': 'Trousers, shorts or skirt', '85fc2386': 'Shoes', '74b680fb': 'Socks', 'a037e99f': 'Hat',
@@ -177,6 +178,8 @@ def known(who, kit):
     characters whose body it is for (empty: either)}, or None when the repo doesn't know it."""
     if not HEX8.match(kit or ''):
         return None
+    if NA.for_lucia(kit):                      # 1.70.0: nails go in her old ones' place, not beside them as a piece
+        return {'parts': [NA.part_of(kit)], 'what': NA.part_of(kit), 'body': ['lucia']}
     h = int(kit, 16)
     parts, what, body = set(), None, set()
     roles = set()
@@ -303,7 +306,7 @@ def name_of(who, kit):
         x = hashnames.lookup(h)
     except Exception:
         x = None
-    return x['text'] if x else 'Skin tone' if kit in skintones.TONES else None
+    return x['text'] if x else 'Skin tone' if kit in skintones.TONES else NA.model_of(kit)
 
 
 def verdict(who, part, kit):
@@ -328,7 +331,7 @@ def verdict(who, part, kit):
 
 def worn_parts(who):
     """The parts that also go into the worn record (charlooks.worn_roles)."""
-    return ('head', 'hair', 'overlay', 'tattoo', 'piece') + (('brows', 'beard') if who == 'jason' else ())
+    return ('head', 'hair', 'overlay', 'tattoo', 'piece') + (('brows', 'beard') if who == 'jason' else NA.PARTS)
 
 
 def piece_slot(kit, slot):
@@ -385,7 +388,7 @@ _WHERE_SLOT = {'undies': '75eb6957', 'lingerie': '75eb6957', 'bras': '3edc3c10',
 _WHERE_PART = {'heads': 'head', 'hair': 'hair', 'haircolor': 'haircolour', 'brows': 'brows', 'beard': 'beard',
                'skintone': 'skin', 'makeuplipstick': 'overlay', 'makeupeyeshadow': 'overlay',
                'makeupeyeliner': 'overlay'}
-_NOT_CUSTOM = ('eyes', 'teeth', 'eyelashes', 'eyecaps', 'fingernails', 'hairstrands', 'browscolor', 'lashes',
+_NOT_CUSTOM = ('eyes', 'teeth', 'eyelashes', 'eyecaps', 'hairstrands', 'browscolor', 'lashes',
                'lashescolor', 'bodyuppers', 'bodylowers')
 
 
@@ -401,6 +404,8 @@ def where_of(kit):
     cat = v[2:].lower() if isinstance(v, str) and v.lower().startswith('0x') else ''
     if not HEX8.match(cat):
         return None
+    if cat in NA.CATEGORIES:                               # 1.70.0: nails, for Lucia's body
+        return {'category': cat, 'label': NA.CATEGORIES[cat], 'part': NA.CATEGORIES[cat] if NA.for_lucia(kit) else None, 'slot': None}
     label, raw = WHERE_LABELS.get(cat), WHERE_NAMES.get(cat)
     part = slot = None
     if label:
@@ -503,6 +508,8 @@ def entries(who, xs):
         if not got:
             raise fl.FeatureError('hash_bad', str(x.get('hash'))[:40])
         part, kit = x['part'], '%08x' % got[0]
+        if part == 'piece' and who == 'lucia' and NA.for_lucia(kit):       # 1.70.0: a nail picked before it had a part
+            part = NA.part_of(kit)
         v, k = verdict(who, part, kit)
         if v == 'wrong_part':
             raise fl.FeatureError('hash_wrong_part', '%s:%s' % (kit, k['what']))
@@ -549,6 +556,8 @@ def fits(who, kit, part, hashes):
         return r in ('overlay', 'decal')
     if part == 'tattoo':
         return r in ('tattoo', 'bodydecal')
+    if part in NA.PARTS:
+        return NA.part_of(kit) == part
     return False
 
 
@@ -602,6 +611,8 @@ def _put(who, kits, e, hashes, worn=False):
         at = gone[0]
     elif worn:
         at = len(kits)
+    elif part in NA.PARTS:
+        return kits                                # 1.70.0: a look without a nail of this part gets none
     else:
         grp = [i for i, (k, _) in enumerate(kits) if _group(who, k, hashes) == PART_GROUP[part]]
         if not grp:

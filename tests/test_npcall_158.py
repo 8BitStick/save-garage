@@ -290,7 +290,8 @@ class Api(unittest.TestCase):
         # (the confirmed looks too, so the opt-in box is offered), a few hundred bytes more; budget raised to match.
         # 1.65.0 (cachecover): every look now carries a compact 'coverage' summary ({'full', 'parts'}, coverage_brief),
         # a few KB over the hand-made looks here; budget raised to match.
-        self.assertLess(len(json.dumps(lazy)), 52_000)      # 1.69.0: with the outfits of the looks sent here (npcoutfits)
+        # 1.69.0: with the outfits of the looks sent here (npcoutfits); 1.70.0: + Lucia's 82 nails (customnails), 4.5 KB
+        self.assertLess(len(json.dumps(lazy)), 58_000)
         g = L.generated()
         for w in L.WHO:
             self.assertEqual([p for p in full['presets'][w] if p.get('gen')], g[w])
