@@ -19027,8 +19027,12 @@
   const gaArmedBox = (X, key, a) => gaArmedOk(X, a) ? `<label class="ga-sel ga-call ga-armed" for="ga-armed-${a.uid}"><input type="checkbox" id="ga-armed-${a.uid}" data-ga-armed="${esc(key)}" aria-describedby="ga-armed-note-${a.uid}"${a.armed ? ' checked' : ''}><span>Armed (experimental)</span></label>` : '';
   const GA_ARMED_NOTE = 'Armed: the game’s version with its weapons fitted (gun and rocket pods on the Buzzard). On an Xbox a player confirmed the Armed Valkyrie and Armed Buzzard fired their weapons, picked on the weapon wheel, but only briefly while on the ground. Not tested on a PS5 yet.';
   const GA_WHEEL_NOTE = 'Vehicle weapons are picked on the weapon wheel: hold the weapon wheel button while in the vehicle.';
+  // 1.70.0 (13 players asked how to refuel a called jet; garbagepail, mirkitoouwu_ and brapfeil94 say what works): the
+  // game fills a delivered aircraft to about a quarter, and only a car's record out in the world holds a fuel level
+  const GA_CALL_FUEL = 'The game delivers planes and helicopters with only about a quarter of a tank, and gas stations don’t fill them. Players fill the tank with the game’s own Repair Vehicle cheat. You can unlock the cheats under Completion, Cheats.';
+  const gaFuelNote = (X, a) => X.byId.get(a.model)?.class === 'Aircraft' ? `<p class="note ga-call-note ga-fuel-note">${esc(GA_CALL_FUEL)}</p>` : '';
   // the notes under a call: where to call it, what a PS5 showed, the armed build (where the model has one) and the wheel
-  const gaCallNotes = (X, a) => `${gaCallPs5Only()}<p class="note warn ga-call-note">${esc(GA_CALL_NOTE)}</p><p class="note ga-call-note">${esc(GA_CALL_TESTED)}</p>${gaArmedOk(X, a) ? `<p class="note ga-call-note ga-armed-note" id="ga-armed-note-${a.uid}">${esc(GA_ARMED_NOTE)}</p>` : ''}<p class="note ga-call-note ga-wheel-note">${esc(GA_WHEEL_NOTE)}</p>`;
+  const gaCallNotes = (X, a) => `${gaCallPs5Only()}<p class="note warn ga-call-note">${esc(GA_CALL_NOTE)}</p><p class="note ga-call-note">${esc(GA_CALL_TESTED)}</p>${gaFuelNote(X, a)}${gaArmedOk(X, a) ? `<p class="note ga-call-note ga-armed-note" id="ga-armed-note-${a.uid}">${esc(GA_ARMED_NOTE)}</p>` : ''}<p class="note ga-call-note ga-wheel-note">${esc(GA_WHEEL_NOTE)}</p>`;
   // a garage card for a call being added: the road car's name it comes under, and whether it comes armed
   const gaPickCallFlags = (X, a) => a?.slotModel ? `<div class="ga-car-meta"><span class="ga-flag is-called" title="${esc(T('ScooterBrothers lists it under this name.'))}">${esc(`Called as ${X.byId.get(a.slotModel)?.label || a.slotModel}`)}</span>${a.armed ? '<span class="ga-flag is-called is-armed">Will be armed</span>' : ''}</div>` : '';
   // a car whose row holds another model's slot (read() modded, slotModel: that model's label): ScooterBrothers lists it
@@ -19055,7 +19059,7 @@
     const opts = X.models.filter(m => m.slotCar).map(m => `<option value="${esc(m.model)}"${m.model === a.slotModel ? ' selected' : ''}>${esc(m.label || m.name)}</option>`).join('');
     return `<label class="ga-sel" for="ga-calls-${a.uid}"><span>Road car’s slot</span><select id="ga-calls-${a.uid}" data-ga-call-slot="${esc(key)}">${opts}</select></label>`;
   }
-  const gaStandoutNotes = (X, a) => `${gaCallPs5Only()}<p class="note warn ga-call-note">${esc(GA_CALL_NOTE)}</p><p class="note ga-call-note">${esc(GA_CALL_STANDOUT)}</p>`;
+  const gaStandoutNotes = (X, a) => `${gaCallPs5Only()}<p class="note warn ga-call-note">${esc(GA_CALL_NOTE)}</p><p class="note ga-call-note">${esc(GA_CALL_STANDOUT)}</p>${gaFuelNote(X, a)}`;
   // a pick whose spot can't be had any more (another pick, a move or a car the game parked there took it, a garage given
   // in this edit was taken back, or Experimental went off for a parking spot) goes to the first free spot (gaTidy), and
   // says so here until its spot is picked again (1.60.0; Discord, _sandyyshores_, 1.59.5)
@@ -31246,7 +31250,7 @@
     ['Add a car', [W_EDIT, W_GA], 'add car vehicle new spawn bike pulsebike rocket bike', {tab: 'garage', ga: 'add'}],
     ['Import a shared car', [W_EDIT, W_GA, 'Share & import'], 'share code paste sgv sgv2 sgv1 car vehicle friend import file sgvehicle', {tab: 'garage', ga: 'share', find: 'Import a shared car'}],
     ['Police & emergency', [W_EDIT, W_GA], 'police cop vcpd sheriff fire ems ambulance lights siren unmarked police spec montagne riot', {tab: 'garage', ga: 'police'}],
-    ['Edition & Special', [W_EDIT, W_GA], 'edition standout special planes helicopters tank rhino lazer caracara pulsebike rocket bike', {tab: 'garage', ga: 'special'}],
+    ['Edition & Special', [W_EDIT, W_GA], 'edition standout special planes helicopters tank rhino lazer caracara pulsebike rocket bike jet fuel refuel', {tab: 'garage', ga: 'special'}],
     ['Standout vehicles', [W_EDIT, W_GA, 'Edition & Special'], 'standout unique', {tab: 'garage', ga: 'special', find: 'Standout vehicles'}],
     ['Game configuration looks', [W_EDIT, W_GA, 'Edition & Special'], 'widebody comet config hardtop elegy dubsta impaler pig police anime akane wrap itasha', {tab: 'garage', ga: 'special', find: 'Game configuration looks'}],
     ['More standouts from the game’s data', [W_EDIT, W_GA, 'Edition & Special'], 'standout game data bret rebel', {tab: 'garage', ga: 'special', find: 'More standouts from the game’s data'}],
