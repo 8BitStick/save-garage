@@ -11220,5 +11220,6 @@
 "If Windows says “Error launching installer”, restart the computer and try again from Settings. If that doesn’t help, close Save Garage and delete the program yourself: type %LOCALAPPDATA%\\Programs into the address bar of File Explorer and delete the Save Garage folder there, or the folder you picked when you installed it.": "如果 Windows 提示“Error launching installer”，请重启电脑，再从“设置”里试一次。如果还是不行，关闭 Save Garage，自己删除程序：在文件资源管理器的地址栏输入 %LOCALAPPDATA%\\Programs，删除其中的 Save Garage 文件夹，或你安装时选择的文件夹。",
 "Your downloaded saves and backups are in another folder and stay, unless you tick “Also delete my Save Garage data”. Keep them as long as a save is missing on your PS5.": "你下载的存档和备份在另一个文件夹里，除非勾选“Also delete my Save Garage data”，否则会保留。只要 PS5 上还缺存档，就不要删除它们。",
 "Uninstalling doesn’t undo edits in the game, because they are in the save itself. To undo them, send your original save back first.": "卸载不会撤销游戏里的修改，因为修改就在存档里。要撤销，请先把原始存档发送回去。",
-"Uninstall Save Garage": "卸载 Save Garage"
+"Uninstall Save Garage": "卸载 Save Garage",
+"Includes the 15 pets in costume, which the game most likely lists under Others.": "包括 15 只穿着服装的宠物，游戏很可能把它们归在“其他”中。"
 }

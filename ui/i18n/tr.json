@@ -11217,5 +11217,6 @@
 "If Windows says “Error launching installer”, restart the computer and try again from Settings. If that doesn’t help, close Save Garage and delete the program yourself: type %LOCALAPPDATA%\\Programs into the address bar of File Explorer and delete the Save Garage folder there, or the folder you picked when you installed it.": "Windows “Error launching installer” derse bilgisayarı yeniden başlat ve Ayarlar’dan tekrar dene. İşe yaramazsa Save Garage’ı kapat ve programı kendin sil: Dosya Gezgini’nin adres çubuğuna %LOCALAPPDATA%\\Programs yaz ve oradaki Save Garage klasörünü ya da kurarken seçtiğin klasörü sil.",
 "Your downloaded saves and backups are in another folder and stay, unless you tick “Also delete my Save Garage data”. Keep them as long as a save is missing on your PS5.": "İndirdiğin kayıtlar ve yedekler başka bir klasördedir ve “Also delete my Save Garage data” kutusunu işaretlemediğin sürece kalır. PS5’inde bir kayıt eksik olduğu sürece onları sakla.",
 "Uninstalling doesn’t undo edits in the game, because they are in the save itself. To undo them, send your original save back first.": "Kaldırmak oyundaki düzenlemeleri geri almaz, çünkü onlar kaydın kendisindedir. Geri almak için önce orijinal kaydını geri gönder.",
-"Uninstall Save Garage": "Save Garage’ı kaldır"
+"Uninstall Save Garage": "Save Garage’ı kaldır",
+"Includes the 15 pets in costume, which the game most likely lists under Others.": "Oyunun büyük olasılıkla Diğerleri altında listelediği 15 kostümlü evcil hayvanı da içerir."
 }

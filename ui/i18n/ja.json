@@ -11217,5 +11217,6 @@
 "If Windows says “Error launching installer”, restart the computer and try again from Settings. If that doesn’t help, close Save Garage and delete the program yourself: type %LOCALAPPDATA%\\Programs into the address bar of File Explorer and delete the Save Garage folder there, or the folder you picked when you installed it.": "Windowsに「Error launching installer」と表示されたら、パソコンを再起動して、もう一度「設定」から試してください。それでもだめなら、Save Garageを閉じて自分でプログラムを削除します。エクスプローラーのアドレスバーに %LOCALAPPDATA%\\Programs と入力し、そこにあるSave Garageフォルダー、またはインストール時に選んだフォルダーを削除してください。",
 "Your downloaded saves and backups are in another folder and stay, unless you tick “Also delete my Save Garage data”. Keep them as long as a save is missing on your PS5.": "ダウンロードしたセーブとバックアップは別のフォルダーにあり、「Also delete my Save Garage data」にチェックを入れないかぎり残ります。PS5にセーブがない間は消さないでください。",
 "Uninstalling doesn’t undo edits in the game, because they are in the save itself. To undo them, send your original save back first.": "アンインストールしても、ゲーム内の編集は元に戻りません。編集はセーブそのものに入っているからです。元に戻すには、先に元のセーブを送り返してください。",
-"Uninstall Save Garage": "Save Garageをアンインストールする"
+"Uninstall Save Garage": "Save Garageをアンインストールする",
+"Includes the 15 pets in costume, which the game most likely lists under Others.": "仮装したペット15匹も含まれます。ゲームではおそらく「その他」に分類されています。"
 }

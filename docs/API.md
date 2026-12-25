@@ -960,7 +960,8 @@ category can be completed. In `collectibles`, the experimental `extras` category
 `compendium.counters.animals` and `.weapons` have `listedCounting` (listed entries known to count), `listed` and
 `consistent` (the counter is between the two: a complete save counts a few entries no table names). The two animal
 counters aren't always equal: a complete save has 255 and 232, and 232 (`animals.tabs`) is the total of the
-compendium's tabs, so adding animals stops the second counter there. In `vehicles`, `pageSumConsistent` is gone: the
+compendium's tabs, so adding animals stops the second counter there. The 15 pets in costume (`discoverable_name_*_poi_*`)
+count in the first only. In `vehicles`, `pageSumConsistent` is gone: the
 page counters' sum is studied.vehicles plus the tools only in older saves, so `pageSum` reports `pages`, `vehicles`,
 `tools` and `excess`, and `pagesConsistent` says whether every page counter equals its listed vehicles. In `gangs`, a
 location cleared in all three places with no successful hit counted is in step (`inSync`). In `fencing`, Tyrone is

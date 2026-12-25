@@ -11217,5 +11217,6 @@
 "If Windows says “Error launching installer”, restart the computer and try again from Settings. If that doesn’t help, close Save Garage and delete the program yourself: type %LOCALAPPDATA%\\Programs into the address bar of File Explorer and delete the Save Garage folder there, or the folder you picked when you installed it.": "Nếu Windows báo “Error launching installer”, hãy khởi động lại máy tính và thử lại từ Cài đặt. Nếu vẫn không được, đóng Save Garage và tự xóa chương trình: gõ %LOCALAPPDATA%\\Programs vào thanh địa chỉ của File Explorer rồi xóa thư mục Save Garage ở đó, hoặc thư mục bạn đã chọn khi cài đặt.",
 "Your downloaded saves and backups are in another folder and stay, unless you tick “Also delete my Save Garage data”. Keep them as long as a save is missing on your PS5.": "Các bản lưu đã tải và bản sao lưu nằm ở thư mục khác và vẫn được giữ, trừ khi bạn đánh dấu “Also delete my Save Garage data”. Hãy giữ chúng khi PS5 của bạn còn thiếu bản lưu.",
 "Uninstalling doesn’t undo edits in the game, because they are in the save itself. To undo them, send your original save back first.": "Gỡ cài đặt không hoàn tác các chỉnh sửa trong game, vì chúng nằm trong chính bản lưu. Muốn hoàn tác, trước tiên hãy gửi lại bản lưu gốc.",
-"Uninstall Save Garage": "Gỡ cài đặt Save Garage"
+"Uninstall Save Garage": "Gỡ cài đặt Save Garage",
+"Includes the 15 pets in costume, which the game most likely lists under Others.": "Bao gồm 15 thú cưng mặc trang phục, rất có thể được trò chơi xếp vào mục Khác."
 }
