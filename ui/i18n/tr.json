@@ -11211,5 +11211,11 @@
 "A vest that holds far more armour than the game’s own.": "Oyunun kendi yeleğinden çok daha fazla zırh taşıyan bir yelek.",
 "This vest holds {0} armour.": "Bu yelek {0} zırh taşıyor.",
 "armour armor vest god mode invincible invincibility infinite armour bulletproof plate more health protection": "zırh yelek kurşun geçirmez ölümsüzlük tanrı modu yenilmez sonsuz koruma",
-"This only deletes the saves of the user you’re signed in as. Other users on this PS5 keep theirs.": "Bu yalnızca oturum açtığın kullanıcının kayıtlarını siler. Bu PS5’teki diğer kullanıcıların kayıtları kalır."
+"This only deletes the saves of the user you’re signed in as. Other users on this PS5 keep theirs.": "Bu yalnızca oturum açtığın kullanıcının kayıtlarını siler. Bu PS5’teki diğer kullanıcıların kayıtları kalır.",
+"How do I uninstall Save Garage?": "Save Garage’ı nasıl kaldırırım?",
+"On Windows, open Settings, then Apps, then Installed apps. Find Save Garage there and choose Uninstall. On a Mac, quit Save Garage and move it from Applications to the Bin.": "Windows’ta Ayarlar’ı, sonra Uygulamalar’ı, sonra Yüklü uygulamalar’ı aç. Save Garage’ı bul ve Kaldır’ı seç. Mac’te Save Garage’dan çık ve onu Uygulamalar’dan Çöp Sepeti’ne taşı.",
+"If Windows says “Error launching installer”, restart the computer and try again from Settings. If that doesn’t help, close Save Garage and delete the program yourself: type %LOCALAPPDATA%\\Programs into the address bar of File Explorer and delete the Save Garage folder there, or the folder you picked when you installed it.": "Windows “Error launching installer” derse bilgisayarı yeniden başlat ve Ayarlar’dan tekrar dene. İşe yaramazsa Save Garage’ı kapat ve programı kendin sil: Dosya Gezgini’nin adres çubuğuna %LOCALAPPDATA%\\Programs yaz ve oradaki Save Garage klasörünü ya da kurarken seçtiğin klasörü sil.",
+"Your downloaded saves and backups are in another folder and stay, unless you tick “Also delete my Save Garage data”. Keep them as long as a save is missing on your PS5.": "İndirdiğin kayıtlar ve yedekler başka bir klasördedir ve “Also delete my Save Garage data” kutusunu işaretlemediğin sürece kalır. PS5’inde bir kayıt eksik olduğu sürece onları sakla.",
+"Uninstalling doesn’t undo edits in the game, because they are in the save itself. To undo them, send your original save back first.": "Kaldırmak oyundaki düzenlemeleri geri almaz, çünkü onlar kaydın kendisindedir. Geri almak için önce orijinal kaydını geri gönder.",
+"Uninstall Save Garage": "Save Garage’ı kaldır"
 }

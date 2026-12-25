@@ -11211,5 +11211,11 @@
 "A vest that holds far more armour than the game’s own.": "護甲遠多於遊戲原版的防彈衣。",
 "This vest holds {0} armour.": "這件防彈衣有 {0} 點護甲。",
 "armour armor vest god mode invincible invincibility infinite armour bulletproof plate more health protection": "護甲 防彈衣 無敵 上帝模式 無限 保護",
-"This only deletes the saves of the user you’re signed in as. Other users on this PS5 keep theirs.": "這只會刪除目前登入使用者的存檔。這台 PS5 上其他使用者的存檔會保留。"
+"This only deletes the saves of the user you’re signed in as. Other users on this PS5 keep theirs.": "這只會刪除目前登入使用者的存檔。這台 PS5 上其他使用者的存檔會保留。",
+"How do I uninstall Save Garage?": "如何解除安裝 Save Garage？",
+"On Windows, open Settings, then Apps, then Installed apps. Find Save Garage there and choose Uninstall. On a Mac, quit Save Garage and move it from Applications to the Bin.": "在 Windows 上，依序開啟「設定」「應用程式」「已安裝的應用程式」，找到 Save Garage 並選擇「解除安裝」。在 Mac 上，結束 Save Garage，然後把它從「應用程式」移到垃圾桶。",
+"If Windows says “Error launching installer”, restart the computer and try again from Settings. If that doesn’t help, close Save Garage and delete the program yourself: type %LOCALAPPDATA%\\Programs into the address bar of File Explorer and delete the Save Garage folder there, or the folder you picked when you installed it.": "如果 Windows 顯示「Error launching installer」，請重新啟動電腦，再從「設定」試一次。如果還是不行，關閉 Save Garage，自己刪除程式：在檔案總管的網址列輸入 %LOCALAPPDATA%\\Programs，刪除其中的 Save Garage 資料夾，或你安裝時選擇的資料夾。",
+"Your downloaded saves and backups are in another folder and stay, unless you tick “Also delete my Save Garage data”. Keep them as long as a save is missing on your PS5.": "你下載的存檔和備份在另一個資料夾裡，除非勾選「Also delete my Save Garage data」，否則會保留。只要 PS5 上還缺存檔，就不要刪除它們。",
+"Uninstalling doesn’t undo edits in the game, because they are in the save itself. To undo them, send your original save back first.": "解除安裝不會復原遊戲裡的修改，因為修改就在存檔裡。要復原，請先把原始存檔傳送回去。",
+"Uninstall Save Garage": "解除安裝 Save Garage"
 }

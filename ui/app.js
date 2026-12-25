@@ -31282,7 +31282,14 @@
         para('Only download Save Garage from savegarage.dev or its official GitHub releases. Those are the only official downloads. If you got Save Garage from anywhere else, delete it and get it again from one of these.',
           'The Windows build is not code signed, so Windows Defender or SmartScreen may warn you the first time you open it. This is expected for a small open source tool, and it does not mean the file is harmful. Save Garage is open source, so you can read all of the code on GitHub.',
           'Save Garage will never ask you to paste or run a command to make it work or to clear a security warning. If a comment, a video or a message tells you to do that, it is a scam. Do not do it.',
-          'A scam going round posts fake PowerShell fixes and asks people to copy them in. No real fix for Save Garage works that way, so if you see one, ignore it.')]]],
+          'A scam going round posts fake PowerShell fixes and asks people to copy them in. No real fix for Save Garage works that way, so if you see one, ignore it.')],
+      // 1.70.0 (keoma0851 on Discord: the uninstaller said "Error launching installer"; NSIS says so when its copy in the
+      // temp folder can't start). desktop/windows/installer/SaveGarage.nsi: where the program and the data are
+      ['uninstall', 'How do I uninstall Save Garage?',
+        para('On Windows, open Settings, then Apps, then Installed apps. Find Save Garage there and choose Uninstall. On a Mac, quit Save Garage and move it from Applications to the Bin.',
+          'If Windows says “Error launching installer”, restart the computer and try again from Settings. If that doesn’t help, close Save Garage and delete the program yourself: type %LOCALAPPDATA%\\Programs into the address bar of File Explorer and delete the Save Garage folder there, or the folder you picked when you installed it.',
+          'Your downloaded saves and backups are in another folder and stay, unless you tick “Also delete my Save Garage data”. Keep them as long as a save is missing on your PS5.',
+          'Uninstalling doesn’t undo edits in the game, because they are in the save itself. To undo them, send your original save back first.')]]],
     ['updates', 'Updates', 'refresh', 0, [
       ['update', 'How do I update Save Garage?',
         para('With Update automatically on, Save Garage checks for a new version when it starts and every 6 hours, and downloads it in the background. When one is out, it shows what’s new, and Update and restart installs it straight away. Later asks again the next time you start Save Garage, and Skip this version waits for the one after.',
@@ -31470,6 +31477,7 @@
     ['Check my saves for cloud problems', ['Send back'], 'ps plus cloud ce-100028-1 re-pack repack storage', {view: 'send', find: 'Check my saves for cloud problems'}],
     ['Put the originals back', ['Send back'], 'undo restore original revert backup', {view: 'send'}],
     ['Help', [], 'faq troubleshooting problems questions', {view: 'help'}],
+    ['Uninstall Save Garage', ['Help'], 'uninstall delete remove deinstall get rid of the app error launching installer uninstaller', {help: ['safety', 'uninstall']}],
     ['Where my saves and data folder are', ['Help'], 'where are my saves data files folder file location downloads backups kept on this computer open the folder path appdata download directory downloads folder find my save files save location where does save garage keep', {help: ['send', 'where']}],
     ['Does VIP or paying make transfers faster?', ['Help'], 'vip priority faster speed up queue skip pay paid donate buy worth it supporter role discord garlicsaves transfer slow waiting line 5 dollars', {help: ['signin', 'vip-priority']}],
     ['No game sound after sending the save back', ['Help'], 'no sound audio missing sounds silent party chat headset headphones all audio after transfer console settings', {help: ['send', 'no-sound']}],

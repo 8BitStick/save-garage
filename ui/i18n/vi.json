@@ -11211,5 +11211,11 @@
 "A vest that holds far more armour than the game’s own.": "Áo giáp giữ được nhiều giáp hơn hẳn áo của game.",
 "This vest holds {0} armour.": "Áo giáp này giữ {0} điểm giáp.",
 "armour armor vest god mode invincible invincibility infinite armour bulletproof plate more health protection": "giáp áo giáp chống đạn bất tử chế độ thần vô hạn bảo vệ",
-"This only deletes the saves of the user you’re signed in as. Other users on this PS5 keep theirs.": "Thao tác này chỉ xóa bản lưu của người dùng bạn đang đăng nhập. Những người dùng khác trên PS5 này vẫn giữ bản lưu của họ."
+"This only deletes the saves of the user you’re signed in as. Other users on this PS5 keep theirs.": "Thao tác này chỉ xóa bản lưu của người dùng bạn đang đăng nhập. Những người dùng khác trên PS5 này vẫn giữ bản lưu của họ.",
+"How do I uninstall Save Garage?": "Làm sao để gỡ cài đặt Save Garage?",
+"On Windows, open Settings, then Apps, then Installed apps. Find Save Garage there and choose Uninstall. On a Mac, quit Save Garage and move it from Applications to the Bin.": "Trên Windows, mở Cài đặt, rồi Ứng dụng, rồi Ứng dụng đã cài đặt. Tìm Save Garage và chọn Gỡ cài đặt. Trên máy Mac, thoát Save Garage rồi chuyển nó từ Ứng dụng vào Thùng rác.",
+"If Windows says “Error launching installer”, restart the computer and try again from Settings. If that doesn’t help, close Save Garage and delete the program yourself: type %LOCALAPPDATA%\\Programs into the address bar of File Explorer and delete the Save Garage folder there, or the folder you picked when you installed it.": "Nếu Windows báo “Error launching installer”, hãy khởi động lại máy tính và thử lại từ Cài đặt. Nếu vẫn không được, đóng Save Garage và tự xóa chương trình: gõ %LOCALAPPDATA%\\Programs vào thanh địa chỉ của File Explorer rồi xóa thư mục Save Garage ở đó, hoặc thư mục bạn đã chọn khi cài đặt.",
+"Your downloaded saves and backups are in another folder and stay, unless you tick “Also delete my Save Garage data”. Keep them as long as a save is missing on your PS5.": "Các bản lưu đã tải và bản sao lưu nằm ở thư mục khác và vẫn được giữ, trừ khi bạn đánh dấu “Also delete my Save Garage data”. Hãy giữ chúng khi PS5 của bạn còn thiếu bản lưu.",
+"Uninstalling doesn’t undo edits in the game, because they are in the save itself. To undo them, send your original save back first.": "Gỡ cài đặt không hoàn tác các chỉnh sửa trong game, vì chúng nằm trong chính bản lưu. Muốn hoàn tác, trước tiên hãy gửi lại bản lưu gốc.",
+"Uninstall Save Garage": "Gỡ cài đặt Save Garage"
 }

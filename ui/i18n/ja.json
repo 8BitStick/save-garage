@@ -11211,5 +11211,11 @@
 "A vest that holds far more armour than the game’s own.": "ゲーム本来よりはるかに多くのアーマーを持つベストです。",
 "This vest holds {0} armour.": "このベストのアーマーは{0}です。",
 "armour armor vest god mode invincible invincibility infinite armour bulletproof plate more health protection": "アーマー 防弾ベスト ベスト 無敵 ゴッドモード 無限 防御",
-"This only deletes the saves of the user you’re signed in as. Other users on this PS5 keep theirs.": "削除されるのは、サインインしているユーザーのセーブだけです。このPS5のほかのユーザーのセーブは残ります。"
+"This only deletes the saves of the user you’re signed in as. Other users on this PS5 keep theirs.": "削除されるのは、サインインしているユーザーのセーブだけです。このPS5のほかのユーザーのセーブは残ります。",
+"How do I uninstall Save Garage?": "Save Garageをアンインストールするには？",
+"On Windows, open Settings, then Apps, then Installed apps. Find Save Garage there and choose Uninstall. On a Mac, quit Save Garage and move it from Applications to the Bin.": "Windowsでは、「設定」「アプリ」「インストールされているアプリ」の順に開きます。Save Garageを探して「アンインストール」を選びます。Macでは、Save Garageを終了し、「アプリケーション」からゴミ箱に移します。",
+"If Windows says “Error launching installer”, restart the computer and try again from Settings. If that doesn’t help, close Save Garage and delete the program yourself: type %LOCALAPPDATA%\\Programs into the address bar of File Explorer and delete the Save Garage folder there, or the folder you picked when you installed it.": "Windowsに「Error launching installer」と表示されたら、パソコンを再起動して、もう一度「設定」から試してください。それでもだめなら、Save Garageを閉じて自分でプログラムを削除します。エクスプローラーのアドレスバーに %LOCALAPPDATA%\\Programs と入力し、そこにあるSave Garageフォルダー、またはインストール時に選んだフォルダーを削除してください。",
+"Your downloaded saves and backups are in another folder and stay, unless you tick “Also delete my Save Garage data”. Keep them as long as a save is missing on your PS5.": "ダウンロードしたセーブとバックアップは別のフォルダーにあり、「Also delete my Save Garage data」にチェックを入れないかぎり残ります。PS5にセーブがない間は消さないでください。",
+"Uninstalling doesn’t undo edits in the game, because they are in the save itself. To undo them, send your original save back first.": "アンインストールしても、ゲーム内の編集は元に戻りません。編集はセーブそのものに入っているからです。元に戻すには、先に元のセーブを送り返してください。",
+"Uninstall Save Garage": "Save Garageをアンインストールする"
 }

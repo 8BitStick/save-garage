@@ -11211,5 +11211,11 @@
 "A vest that holds far more armour than the game’s own.": "Kamizelka z dużo większym pancerzem niż ta z gry.",
 "This vest holds {0} armour.": "Ta kamizelka ma {0} pancerza.",
 "armour armor vest god mode invincible invincibility infinite armour bulletproof plate more health protection": "pancerz kamizelka kuloodporna nieśmiertelność tryb boga niezniszczalny nieskończony ochrona",
-"This only deletes the saves of the user you’re signed in as. Other users on this PS5 keep theirs.": "To usuwa tylko zapisy użytkownika, na którego jesteś zalogowany. Inni użytkownicy tej PS5 zachowują swoje."
+"This only deletes the saves of the user you’re signed in as. Other users on this PS5 keep theirs.": "To usuwa tylko zapisy użytkownika, na którego jesteś zalogowany. Inni użytkownicy tej PS5 zachowują swoje.",
+"How do I uninstall Save Garage?": "Jak odinstalować Save Garage?",
+"On Windows, open Settings, then Apps, then Installed apps. Find Save Garage there and choose Uninstall. On a Mac, quit Save Garage and move it from Applications to the Bin.": "W systemie Windows otwórz Ustawienia, potem Aplikacje, potem Zainstalowane aplikacje. Znajdź Save Garage i wybierz Odinstaluj. Na Macu zamknij Save Garage i przenieś go z Aplikacji do Kosza.",
+"If Windows says “Error launching installer”, restart the computer and try again from Settings. If that doesn’t help, close Save Garage and delete the program yourself: type %LOCALAPPDATA%\\Programs into the address bar of File Explorer and delete the Save Garage folder there, or the folder you picked when you installed it.": "Jeśli Windows pokazuje „Error launching installer”, uruchom komputer ponownie i spróbuj jeszcze raz z Ustawień. Jeśli to nie pomoże, zamknij Save Garage i usuń program samodzielnie: wpisz %LOCALAPPDATA%\\Programs w pasku adresu Eksploratora plików i usuń tam folder Save Garage albo folder wybrany podczas instalacji.",
+"Your downloaded saves and backups are in another folder and stay, unless you tick “Also delete my Save Garage data”. Keep them as long as a save is missing on your PS5.": "Pobrane zapisy i kopie zapasowe są w innym folderze i zostają, chyba że zaznaczysz „Also delete my Save Garage data”. Zachowaj je, dopóki na twojej PS5 brakuje zapisu.",
+"Uninstalling doesn’t undo edits in the game, because they are in the save itself. To undo them, send your original save back first.": "Odinstalowanie nie cofa zmian w grze, bo są one w samym zapisie. Żeby je cofnąć, najpierw odeślij oryginalny zapis.",
+"Uninstall Save Garage": "Odinstaluj Save Garage"
 }
