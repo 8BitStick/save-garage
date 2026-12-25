@@ -31569,6 +31569,7 @@
     ['Gym memberships', [W_EDIT, W_COMP], 'gym', {tab: 'completion', find: 'Gym memberships'}],
     ['Robberies', [W_EDIT, W_COMP], 'robbery heist', {tab: 'completion', find: 'Robberies'}],
     ['Activities', [W_EDIT, W_COMP], 'races shooting range drone golds medals hit n run', {tab: 'completion', find: 'Activities'}],
+    ['Shooting range rewards', [W_EDIT, W_COMP], 'gold camo gold plating gold gun skin gold design range rewards medals tmr pocketblast nightmare', {tab: 'completion', find: 'Shooting range rewards'}],
     ['Race trials', [W_EDIT, W_COMP], 'race trials time trial drag strip hill climb bmx downhill medal gold silver bronze best time score', {tab: 'completion', find: 'Trials one at a time'}],
     ['Races won at a track', [W_EDIT, W_COMP], 'race track gellhorn raceway boone speedway mud club ambrosia animal crackers won first place superbikes supercars lap time', {tab: 'completion', find: 'Gellhorn Raceway'}],
     ['Magazine and poster scans', [W_EDIT, W_COMP], 'magazines tattoo magazine playlist poster scan hairstyles beards make-up vault sniper la perle', {tab: 'completion', find: 'Magazine and poster scans'}],
