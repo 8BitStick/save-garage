@@ -1707,6 +1707,7 @@
       <div class="pb-say" role="alert"><div class="pb-head"><span class="pb-sign" aria-hidden="true">${sign(p.tone === 'warn' ? 'caution' : 'danger')}</span>
         <h${lvl} class="pb-title" id="${id}"><span class="vh">${p.tone === 'warn' ? 'Needs your attention:' : 'Problem:'} </span><span>${esc(title)}</span></h${lvl}></div>
         ${why ? `<div class="pb-why"><span class="pb-label">Why this happened</span><p>${why}</p>${pbWhere(p)}</div>` : ''}</div>
+      ${['key_rate_limited', 'send_keys_late', 'key_gate_cap'].includes(p.code) ? vipLinkHint(true) : ''}
       ${steps.length ? `<div class="pb-fix"><span class="pb-label">How to fix it</span><ol class="pb-steps">${steps.map(li).join('')}</ol></div>` : ''}
       ${acts ? `<div class="pb-acts">${acts}</div>` : ''}
       ${raw ? `<details class="log pb-details"><summary>${ic('chevron-down')}<span>Show details</span></summary><div class="pb-raw"><pre tabindex="0" data-no-i18n>${esc(raw)}</pre>
