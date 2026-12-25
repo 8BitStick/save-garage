@@ -518,7 +518,7 @@ with a phone layout, for every car parked in your garages, every car you are add
   is nothing to download first. An edited car stays in high detail. On by default on a computer, off on phones and
   slow connections; the **HD models** switch is under Car and in the 3D viewer settings.
 - **High-quality 3D models** (experimental): **Import 3D models** brings high-quality car files from a folder or a
-  zip on the PC that runs Save Garage into the studio. They stay on that PC (`ui/mm-hq`) and are not part of Save
+  zip on the PC that runs Save Garage into the studio. They stay on that PC (`mm-hq` in Save Garage's data folder, kept over updates) and are not part of Save
   Garage's download. A car with those files is drawn from them, and **Use high-quality models** switches back to Save
   Garage's model. With them come a search over every part of every vehicle, Discover, favourites, a randomizer, hover
   preview, and adding a car together with its studio edits. **Studio look**, in the studio's 3D viewer section,

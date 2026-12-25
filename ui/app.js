@@ -21863,7 +21863,7 @@
     return `<div class="group ge">${head}<div class="row"><button type="button" class="btn primary st-enter-b" data-act="st-enter">${ic('sparkles')}Open Car Editor Studio</button></div></div>`;
   }
   const ST_LEAD = 'Your cars in 3D, with every part, livery, plate, wheel and finish the game has for them, and parts from other cars. Parts and liveries are written into the car when you save; paint and tint are shown only.';
-  // ---- EXPCODES' FORK: HIGH-QUALITY CARS. The high-quality car files on this computer (ui/mm-hq, brought in by Import 3D
+  // ---- EXPCODES' FORK: HIGH-QUALITY CARS. The high-quality car files on this computer (mm-hq in the data folder, brought in by Import 3D
   // models: engine/mmhq.py): a car with a model there is
   // drawn from it (viewer3d.js loadHQ), with each part the save or a pick fits put on the body's own mount points.
   // Read only: nothing here writes a save. The names (labels) fill in where Save Garage has none.
@@ -22897,7 +22897,7 @@
     </div>`;
   }
   // EXPCODES' FORK: IMPORT 3D MODELS. A folder of high-quality 3D car files on this computer, picked here and brought into
-  // ui/mm-hq by the engine (mmhq.py: linked or copied, then indexed). The studio draws from it at once: every option
+  // the data folder's mm-hq by the engine (mmhq.py: linked or copied, then indexed). The studio draws from it at once: every option
   // list, the rims, fitment and handling from other cars, presets, share codes and Merge.
   const ST_IMP_ERR = {no_cars: 'No car with a 3D model in there. Each car needs its .glb and its two .opts.json lists.', no_folder: 'That folder or zip file isn’t there.',
     cant_read: 'That folder can’t be read.', bad_zip: 'That zip file can’t be read. It may be damaged, still downloading, or password-protected.', busy: 'An import is already running.', forbidden: 'Importing only works on the computer Save Garage runs on.',

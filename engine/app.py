@@ -11188,9 +11188,9 @@ class H(BaseHTTPRequestHandler):
             except Exception as e:
                 code = str(e) if type(e).__name__ == 'FeatureError' else 'internal'
                 return self._send(400 if code != 'internal' else 500, {'error': code, 'detail': self._why(e) if code == 'internal' else scrub(repr(e))[:300]})
-        if path == '/api/mymods/hq':                   # EXPCODES' FORK: Import 3D models (mmhq.py): the import now, and what ui/mm-hq holds
+        if path == '/api/mymods/hq':                   # EXPCODES' FORK: Import 3D models (mmhq.py): the import now, and what mm-hq holds
             import mmhq
-            return self._send(200, mmhq.status(UI))
+            return self._send(200, mmhq.status(UI, DATA))
         if path == '/api/mymods/char':                # EXPCODES' FORK: Character glitches, the kits and model now, with ?cat=1 what can be put on (mmchar.py)
             q = parse_qs(url.query)
             slot = slot_by_file((q.get('file') or [''])[0]) if STATE['session'] else None
@@ -11332,6 +11332,12 @@ class H(BaseHTTPRequestHandler):
                 return self._send(404, {'error': 'not_found'})
             return self._send(200, raw=f.read_bytes(), ctype=MAP_ART_TYPES[f.suffix.lower()], headers={'X-Content-Type-Options': 'nosniff'})
         base, rel = UI, path.lstrip('/')
+        if rel.startswith('mm-hq/'):                       # 1.70.0: Import 3D models keeps its files in the data folder
+            import mmhq
+            name = rel[len('mm-hq/'):]
+            if not mmhq.NAME.fullmatch(name):
+                return self._send(404, {'error': 'not_found'})
+            base, rel = Path(mmhq.where(UI, DATA)), name
         f = (base / (rel or 'index.html')).resolve()
         if base.resolve() not in f.parents or not f.is_file():
             return self._send(404, {'error': 'not_found'})
@@ -11458,7 +11464,7 @@ class H(BaseHTTPRequestHandler):
             self._no_form()                     # every route from here on takes JSON, or no body at all
             body = json.loads(self.rfile.read(n) or b'{}') if n else {}
             path = self.path.split('?')[0]
-            if path in ('/api/mymods/hq/ls', '/api/mymods/hq/import'):   # EXPCODES' FORK: Import 3D models (mmhq.py): one step of its folder picker; bring a folder into ui/mm-hq
+            if path in ('/api/mymods/hq/ls', '/api/mymods/hq/import'):   # EXPCODES' FORK: Import 3D models (mmhq.py): one step of its folder picker; bring a folder into the data folder's mm-hq
                 import mmhq
                 if not ipaddress.ip_address(self.client_address[0]).is_loopback:      # this computer's folders: only from this computer
                     raise Fail('forbidden')
@@ -12251,6 +12257,8 @@ def main():
         pass
     print('Save Garage running: ' + url, flush=True)
     pagecheck.problems(UI, fresh=True, say=say_log)     # the page's own files missing: said in the log at once
+    import mmhq
+    threading.Thread(target=mmhq.adopt, args=(UI, DATA), name='mmhq-adopt', daemon=True).start()   # 3D car files of an earlier version
     if DEV_KEY:
         print('Using the worker key in %s (development and tests only).' % garlic.DEV_KEY_ENV, flush=True)
     if os.environ.get('SAVEGARAGE_LIFELINE') == 'stdin':   # a desktop app owns this service: it ends with the app
