@@ -26277,7 +26277,8 @@
         <span class="txt"><b>${name}</b></span><span class="tags">${on ? '<span class="wd-tag ga-tag--picked">Will be opened</span>' : open ? '<span class="wd-tag">Open already</span>' : ''}</span></label></li>`;
     };
     return `<div class="ga-homes" id="ga-homes"><h5>Open the other story homes too</h5>
-        <p class="note">Once Jason’s house is back, these can be entered and slept in again as well. One player worked it out and had all four homes on one Xbox save. Nobody has reported it from a PS5 yet. The valet at the Y Hotel is missing with it.</p>
+        <p class="note">Once Jason’s house is back, these can be entered and slept in again as well. Players on PS5 and Xbox had all of them open in one save. For one Xbox player they stayed shut.</p>
+        <p class="note">Not everything in them works: the coffee machine at the Y Hotel and the radio at the Starlet Motel do nothing, and you can’t call your own car from the homes. The car service at the Y Hotel works.</p>
         ${exp && !ready ? '<p class="note">Select “Restore Jason’s house” first. The other homes only work together with it.</p>' : ''}
         <ul class="ga-prop-grid">${GA_HOMES.map(card).join('')}</ul></div>`;
   }
@@ -26287,11 +26288,13 @@
     const state = !offer && h.house === 'standing' ? '<p class="note">Jason’s house is back in this save already.</p>'
       : !offer ? '<p class="note">The story isn’t finished in this save. Play to the end of The End of the Road and download the save again, then the house can come back.</p>'
       : !exp ? '<p class="note">Turn on Experimental at the top of the Garage tab to restore the house.</p>'
+      : h.enclosureMissing && !on ? '<p class="note">The house is back in this save already, but without Dolores’ enclosure, and with holes in the roof for some players. Restore it once more to fix both. Two players confirmed that it works.</p>'
       : on ? '<p class="note">The house comes back when you save your edits and load the save on your console.</p>' : '';
     return `<div class="ga-unown ga-house" id="ga-house"><div class="section-head"><h4>Restore Jason’s house</h4>${riskTag('experimental')}
         <p>Brings Jason’s Key Lento house back after the story burnt it down: standing again and yours, with its parking and its icon on the map. Players worked this out and had it running on their own consoles. Save Garage hasn’t tested it on a console yet.</p></div>
       ${offer ? `<ul class="note ga-house-notes">
-        <li>Some things stay wrong: the roof can show holes from above, Dolores’ enclosure is missing, and Lucia can’t sleep in the bed.</li>
+        <li>Lucia can’t sleep or shower there, and Jason can’t call her from inside the house. Just outside the door it works.</li>
+        <li>If a character is stuck after you switch, load the save again. That fixed it for the player who had it.</li>
         <li>Don’t leave money in the bedroom stash there. One player lost it when switching characters.</li>
         <li>It closes a step of Chapter 5 that the game keeps open. If a game update adds more story, it may not start on this save.</li>
         <li>Only the save from before this edit brings the old state back, so keep that download.</li></ul>` : ''}

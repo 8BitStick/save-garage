@@ -2198,13 +2198,16 @@ or `bad_spot` (an add, move or replace into that garage in the same edit). `GET 
 own beside `garage`, `engine/safehouse.py`) brings the Key Lento house back once the story is finished: it gives property
 `85e736e9`, switches the estate entry `4fdf20e8` on, takes the chapter 5 and "after the fire" content tags out and the tags
 of the house before the fire in, finishes the flow step `b1392fe7` that would put the chapter tag back, and unblocks
-Dolores. `GET /api/garage` has the state as `house`: `{owned, estateOn, house, restorable, alreadyRestored}`, with `house`
+Dolores. `GET /api/garage` has the state as `house`: `{owned, estateOn, house, restorable, alreadyRestored,
+enclosureMissing}`, with `house`
 `burnt` (it can come back), `standing`, `chapter1` (not burnt yet), `story` (the story isn't finished) or `unknown`.
 Refused with `experimental_only`, `safehouse_story_not_finished`, `safehouse_not_restorable` or `safehouse_layout`; the
 same edit twice changes nothing. Not tested on a console by us. There is no undo but the save from before it.
+Since 1.70.0 the tag `fa118c2a` comes out too, which brings Dolores' enclosure back; a house restored with 1.69 reads
+`burnt` with `enclosureMissing` true, and the same edit adds what is missing.
 `"homes": ["motel", "bayside", "yhotel"]` in the same object opens the Starlet Motel, the Bayside Apartment and the Y Hotel
 too: each one's property, estate entry, place in Discovery and content tags (`HOMES`). `house.homes` of `GET /api/garage`
-says `open`, `shut` or `unknown` for each. Reported working by one player on an Xbox, with Jason's house back.
+says `open`, `shut` or `unknown` for each. Reported working by players on a PS5 and an Xbox, with Jason's house back.
 
 **Models.** `model` is the 8-digit model hash (joaat of the model name) of one of the 334 models in
 `garagedata.MODELS` (the research catalogue). Each has a tag: `garage_seen` (172: its class, cars, SUVs, pickups, vans,

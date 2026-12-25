@@ -33,7 +33,12 @@ WHAT THIS RESTORES (and how it was worked out)
      tags, not from the property. The recipe is theofficialrhett's and FrvrRoyals' (#673), worked out on their own
      consoles; a second player, ouhoud_, followed it and reported the house back. On a finished chapter 5 save:
        * ContentTags 8496351d / ActiveContentTags 87fcfc4b: the chapter in progress and the "after the fire" tags come out
-         (TAGS_OUT), the tags of the house before the fire and of its yard go in (TAGS_IN). 292a4d8a and d93496ca stay.
+         (TAGS_OUT), the tags of the house before the fire and of its yard go in (TAGS_IN). 292a4d8a, d93496ca and
+         cea793f5 stay (every save from Chapter 2 on has them).
+         fa118c2a comes out since 1.70.0: with it in the save the game leaves Dolores' enclosure out. ouhoud_ found it
+         on his console; konigtomi and niklasxxl94 confirmed the enclosure and a roof without holes. It is in none of the
+         game-written Chapter 1 saves here and in every one of the 78 later ones. A house brought back with 1.69 is
+         offered once more for it ('enclosureMissing').
        * ScriptFlow d9851844: the step b1392fe7 goes from the active list to the finished one. While it is active the
          game puts the chapter 5 tag back on the next load, which burns the house again.
        * ScriptEntityInteraction d7bab5ff: the entity 56c6f22d (Dolores) comes off the blocked list 8bd0696d.
@@ -62,13 +67,18 @@ of the story: all four could be entered and slept in, on the same save)
   Chapter 3 save and in every later one, 3ea0bcf4 in every Chapter 3 save and no other; 6438779e in every save but the
   Chapter 4 ones. No game-written save owns two homes at once. 35c1167e, the Chapter 3 tag, shuts the motel and burns
   Jason's house: it is one of TAGS_OUT. The seven Chapter 3 tags that made Bayside messy in his test aren't written.
-  Known: the valet of the Y Hotel is missing with these.
+  nkhowell93 has them all working on a PS5 too, and konigtomi and niklasxxl94 report the same (what doesn't work: see
+  HONESTY). beads28 couldn't enter them on an Xbox with 1.69.0.
 
 HONESTY (what players still saw after it)
-  Holes in the roof seen from above, Dolores' enclosure missing, and Lucia can't sleep in the bed. One player met an empty
-  room after switching to Lucia, and one lost money left in the bedroom stash when switching characters. Finishing the
+  Holes in the roof seen from above and Dolores' enclosure missing (1.69; both gone without fa118c2a, see 3). nkhowell93
+  went through all five homes on a PS5: Lucia can't sleep or shower at Key Lento, the coffee machine at the Y Hotel and
+  the radio at the motel don't work, and an own car can't be called from the homes (the Y Hotel's car service works);
+  sinks, make-up, fridges and food cabinets do. ouhoud_: Lucia can't be called from inside Jason's house (just outside
+  she can), and Jason was once stuck on the couch after a switch, which a reload fixed. One player met an empty room
+  after switching to Lucia, and one lost money left in the bedroom stash when switching characters. Finishing the
   chapter 5 step may keep story content a later game update adds from starting: nobody knows. The way back is the
-  download from before the edit. Not verified on a PS5 or Xbox here.
+  download from before the edit. Players' reports from PS5 and Xbox, not verified on a console here.
 
 EDIT SHAPE (savedit 'restoreSafehouse'): {'experimental': True, 'homes': ['motel', 'bayside', 'yhotel']} ('homes' only when
   one is picked). -> (new bytes, log).
@@ -102,7 +112,9 @@ ESTATE = 0x4fdf20e8                                # "Jason's Keys House" (textl
 # part 3, the house standing (module docstring)
 TAG_CH1 = 0x01612dbb
 TAGS_OUT = (0x98175b29, TAG_CH1, 0x63f7f2eb, 0x35c1167e, 0x47b03a5c,   # the chapter in progress, 5 and 1 to 4
-            0xb09393b7, 0xf09324e6)                # Chapter 1 complete, and the tag that comes with it
+            0xb09393b7, 0xf09324e6,                # Chapter 1 complete, and the tag that comes with it
+            0xfa118c2a)                            # the yard without Dolores' enclosure (1.70.0)
+TAG_NO_ENCLOSURE = 0xfa118c2a
 TAG_HOUSE = 0xb580be59                             # the house as it was before the fire
 TAGS_IN = (TAG_HOUSE, 0x8ebfa702, 0x3aa9d384)      # and its yard: boat, kayak, jet ski and Enduro; Building a Life
 K_TAG_V1, K_TAG_V2 = '$0xc4a17a2d', '$0x75ccd129'  # a tag's other two values, 0 and 0 on every tag above
@@ -245,11 +257,21 @@ def house_state(b):
         return 'unknown'
 
 
+def enclosure_missing(b):
+    """True when the house stands but for Dolores' enclosure: a house brought back with 1.69, where only the tag 1.70.0
+    takes out as well is left to do."""
+    try:
+        plan = _plan(fl.Save(b))
+    except Exception:
+        return False
+    return plan == {'tagsOut': [TAG_NO_ENCLOSURE], 'tagsIn': [], 'step': False, 'dolores': False}
+
+
 def read(b):
-    """{'owned': bool, 'estateOn': bool, 'house': house_state(), 'restorable': bool, 'alreadyRestored': bool, 'homes':
-    homes()}. restorable
-    is whether apply() can bring the house back: False for a save of the wrong shape (no property_storage, or no estate
-    row for the house: not a story save) and while the story isn't finished."""
+    """{'owned': bool, 'estateOn': bool, 'house': house_state(), 'restorable': bool, 'alreadyRestored': bool,
+    'enclosureMissing': bool (owned, on, and enclosure_missing()), 'homes': homes()}. restorable is whether
+    apply() can bring the house back: False for a save of the wrong shape (no property_storage, or no estate row for the
+    house: not a story save) and while the story isn't finished."""
     owned = _owns_property(b)
     on = estate_on(b)
     try:
@@ -260,7 +282,8 @@ def read(b):
     there = house in ('chapter1', 'standing')
     return {'owned': owned, 'estateOn': on, 'house': house,
             'restorable': _has_property_storage(b) and has_row and (there or house == 'burnt'),
-            'alreadyRestored': owned and on and there, 'homes': homes(b)}
+            'alreadyRestored': owned and on and there,
+            'enclosureMissing': owned and on and house == 'burnt' and enclosure_missing(b), 'homes': homes(b)}
 
 
 def _switch_estate_on(b, place=ESTATE):
@@ -511,16 +534,17 @@ def apply(b, choice):
                              'it as a home again.', 'property': fl.hexid(PROPERTY), 'from': 0, 'to': 1})
     # 3) the house standing (a Chapter 1 save has it as the story made it).
     if house == 'burnt':
+        again = enclosure_missing(out)
         out, plan = _rebuild(out)
         log.append({'what': FEATURE, 'feature': FEATURE, 'step': 'house', 'experimental': True,
-                    'label': "Jason's Key Lento house: standing again, as it was before the fire.",
+                    'label': "Jason's Key Lento house: Dolores' enclosure back in the yard." if again
+                    else "Jason's Key Lento house: standing again, as it was before the fire.",
                     'tagsRemoved': [fl.hexid(h) for h in plan['tagsOut']], 'tagsAdded': [fl.hexid(h) for h in plan['tagsIn']],
                     'chapter5StepFinished': plan['step'], 'doloresUnblocked': plan['dolores']})
     if log:
         log.append({'what': FEATURE, 'feature': FEATURE, 'step': 'note', 'experimental': True,
                     'label': "Jason's Key Lento house restored as a safehouse. Experimental: players had it working on "
-                             'their consoles, Save Garage has not tested it on one. The roof can show holes from above, '
-                             "Dolores' enclosure is missing and Lucia can't sleep there."})
+                             "their consoles, Save Garage has not tested it on one. Lucia can't sleep or shower there."})
     # 4) the other story homes that were picked, in the story's order
     for home in (x for x in HOMES if x in more):
         h, done = HOMES[home], []
@@ -533,7 +557,7 @@ def apply(b, choice):
         out, plan = _open_home(out, home)
         if done or changed or any(plan.values()):
             log += done + [{'what': FEATURE, 'feature': FEATURE, 'step': 'home', 'experimental': True, 'home': home,
-                            'label': '%s: open again. Experimental: one player had it working on an Xbox.' % h['name'],
+                            'label': '%s: open again. Experimental: players had it working on a PS5 and an Xbox.' % h['name'],
                             'property': fl.hexid(h['property']), 'estateSwitchedOn': changed,
                             'tagsRemoved': [fl.hexid(x) for x in plan['tagsOut']],
                             'tagsAdded': [fl.hexid(x) for x in plan['tagsIn']], 'discovered': plan['place']}]
