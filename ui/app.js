@@ -28750,7 +28750,7 @@
         ${x.time ? `<label>Best time <input type="text" class="ip" size="9" data-rt="${esc(x.id)}" data-rt-field="time" value="${rtMs(p.time ?? x.time)}"></label>` : x.score ? `<label>Best score <input type="text" class="ip" inputmode="numeric" size="6" data-rt="${esc(x.id)}" data-rt-field="score" value="${p.score ?? x.score}"></label>` : ''}
         ${medal === 'gold' ? '' : `<button class="btn small" data-act="rt-gold" data-value="${esc(x.id)}">Set to gold</button>`}
         <br><span>Gold ${k === 'score' ? 'from' : 'under'} <span data-no-i18n>${say(x.targets.gold)}</span>.${T[x.id] && now != null && fits !== medal ? ' <b>This result doesn’t match the medal.</b>' : ''}</span>
-        ${T[x.id] ? `<br><span>Was ${esc(RT_MEDAL[x.medal])}${x[k] ? `, ${say(x[k])}` : ''}.</span> <button class="btn small" data-act="rt-undo" data-value="${esc(x.id)}">Undo</button>` : ''}</li>`; };
+        ${T[x.id] ? `<br><span>Before:</span> <span>${esc(RT_MEDAL[x.medal])}</span>${x[k] ? `, <span data-no-i18n>${say(x[k])}</span>` : ''} <button class="btn small" data-act="rt-undo" data-value="${esc(x.id)}">Undo</button>` : ''}</li>`; };
     return `<div class="field" id="race-trials"><div class="name">Trials one at a time ${riskTag('experimental')}<span class="help">Set the medal and best time of a race trial you’ve finished at least once. Picking a medal also fills in a time that just earns it, which you can change. The gold times come from players’ guides, not from the game. Tested on one Xbox, not on a PS5. Keep a spare save.</span>
         ${on.some(x => (T[x.id]?.medal || x.medal) !== 'gold') ? '<button class="btn small" data-act="rt-gold" data-value="all">Set all to gold</button>' : ''}
         ${on.length ? cp3Fold('compTrials', S.keep.compTrials ?? on.some(x => T[x.id]), 'Show the trials', `${nf.format(on.filter(x => x.medal === 'gold').length)} of ${nf.format(on.length)} at gold`, ['Gellhorn Raceway', 'Boone Speedway', 'Mud Club', ''].map(g => { const q = on.filter(x => g ? x.label.startsWith(g) : !/^(Gellhorn Raceway|Boone Speedway|Mud Club)/.test(x.label)); return q.length ? `<div>${g ? `<b class="rt-group">${g}</b>` : '<b class="rt-group">Cycling and stunts</b>'}<ul class="rt-list">${q.map(row).join('')}</ul></div>` : ''; }).join(''), on.some(x => T[x.id])) : '<span class="help">No trial has been finished in this save yet.</span>'}
@@ -28804,7 +28804,7 @@
     return m ? [m[1], m[2]] : [card !== 'gellhorn' ? '' : set === 'gellhornsuper' ? TR_SUPER : r.name === 'Rallycross Loop' ? 'Unlocked later' : TR_BIKES, r.name];
   }
   // a race won before whose last result is another one: the save keeps the last (engine/trackraces.py)
-  const trLast = r => !r.last ? '' : r.last === 'dnf' ? ' (you quit your last try)' : ` (last try: ${{second: '2nd', third: '3rd', finished: 'finished'}[r.last]})`;
+  const trLast = r => !r.last ? '' : r.last === 'dnf' ? ' <span>(you quit your last try)</span>' : ` <span>${{second: '(last try: 2nd)', third: '(last try: 3rd)', finished: '(last try: finished)'}[r.last]}</span>`;
   function trackRaces(s) {
     const D = draftOf(s.file).completion.trackRaces, times = D?.times || {}, picked = new Set(D?.tracks || []), P = {first: 'Won', second: '2nd', third: '3rd', finished: 'Finished', dnf: 'Quit last time'};
     const all = S.comp[s.file].trackRaces?.tracks || [];
@@ -28818,8 +28818,8 @@
         groups.set(at[0], [...(groups.get(at[0]) || []), [t, r, at[1]]]);
       }
       if (!of) return '';
-      const row = ([t, r, name]) => `<li><span data-no-i18n>${esc(name)}</span>: ${picked.has(t.id) && !t.done && r.place !== 'first' ? `${P[r.place] || 'Not raced'} → <b>Won</b>` : P[r.place] || 'Not raced'}${trLast(r)}${
-        t.time && r.timed ? `<br><label class="tr-time">Best time <input type="text" class="ip" size="9" data-tr-time="${esc(t.id)}" value="${trMs(times[t.id] ?? t.time)}"></label>${times[t.id] ? ` <span>Was ${trMs(t.time)}.</span>` : ''}` : ''}</li>`;
+      const row = ([t, r, name]) => `<li><span data-no-i18n>${esc(name)}</span>: ${picked.has(t.id) && !t.done && r.place !== 'first' ? `<span>${P[r.place] || 'Not raced'}</span> → <b>Won</b>` : `<span>${P[r.place] || 'Not raced'}</span>`}${trLast(r)}${
+        t.time && r.timed ? `<br><label class="tr-time">Best time <input type="text" class="ip" size="9" data-tr-time="${esc(t.id)}" value="${trMs(times[t.id] ?? t.time)}"></label>${times[t.id] ? ` <span>Before:</span> <span data-no-i18n>${trMs(t.time)}</span>` : ''}` : ''}</li>`;
       const lists = [...groups].map(([g, rows]) => `${g ? `<b class="tr-sub">${esc(g)}</b>` : ''}<ul class="help vc-races">${rows.map(row).join('')}</ul>`).join('');
       const on = sets.filter(t => picked.has(t.id) && !t.done), open = sets.filter(t => t.available && !t.done && !picked.has(t.id));
       const btn = (act, ts, text) => `<button class="btn small" data-act="${act}" data-value="${ts.map(t => esc(t.id)).join(',')}">${text}</button>`;
