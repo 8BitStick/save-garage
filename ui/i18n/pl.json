@@ -11176,5 +11176,11 @@
 "The saves on this page are from an earlier download.": "Zapisy na tej stronie pochodzą z wcześniejszego pobrania.",
 "Downloaded save waiting to be decrypted": "Pobrany zapis czeka na odszyfrowanie",
 "This download is already on this computer. Retry decrypting it here without connecting to the PS5 again.": "To pobranie jest już na tym komputerze. Ponów odszyfrowanie tutaj, bez ponownego łączenia się z PS5.",
-"One player reports that Lucia no longer does things on her own around the homes, and that the Workout Wear and Swimwear outfits can’t be changed in the wardrobe anymore.": "Jeden z graczy zgłasza, że Lucia nie robi już nic sama z siebie w domach, a strojów Workout Wear i Swimwear nie da się już zmienić w szafie."
+"One player reports that Lucia no longer does things on her own around the homes, and that the Workout Wear and Swimwear outfits can’t be changed in the wardrobe anymore.": "Jeden z graczy zgłasza, że Lucia nie robi już nic sama z siebie w domach, a strojów Workout Wear i Swimwear nie da się już zmienić w szafie.",
+"A PS Plus cloud copy of a save you already edited may not download again (CE-107174-0). Don’t make it your only backup.": "Kopii już edytowanego zapisu w chmurze PS Plus może nie dać się ponownie pobrać (CE-107174-0). Niech nie będzie twoją jedyną kopią zapasową.",
+"The PS Plus cloud copy won’t download (CE-107174-0)": "Kopia z chmury PS Plus się nie pobiera (CE-107174-0)",
+"PS Plus cloud storage sometimes refuses to give back a copy of an edited save. The save on the PS5 itself can still be fine and load in the game, so don’t delete it.": "Chmura PS Plus czasem odmawia oddania kopii edytowanego zapisu. Sam zapis na PS5 może być nadal w porządku i wczytywać się w grze, więc go nie usuwaj.",
+"Load the edited save in the game, save over it in the same slot, then upload it to the cloud again and try the download. This helped two players, but not everyone.": "Wczytaj edytowany zapis w grze, zapisz na nim w tym samym slocie, potem ponownie wyślij go do chmury i spróbuj pobrać. Pomogło to dwóm graczom, ale nie wszystkim.",
+"No save left on the PS5? Save Garage keeps your original and your edited saves on this computer, and you can send one of them back.": "Na PS5 nie ma już zapisu? Save Garage przechowuje oryginał i edytowane zapisy na tym komputerze i możesz odesłać jeden z nich.",
+"rename save change the name of a save give save a title label note comment call it own name": "zmień nazwę zapisu przemianuj zapis tytuł etykieta notatka komentarz własna nazwa"
 }

@@ -67,6 +67,12 @@ body {
   padding: var(--sg-space-3) var(--sg-gutter);
   background: var(--sg-night-950); border-bottom: 1px solid var(--sg-line-1);
 }
+/* inside an Edit section the section bar stays at the top (.edit-nav), so the top bar scrolls away with the page: it is
+   taller than the section bar and covered it. In a small window it scrolls away everywhere: it took up to half of it.
+   (1.70.0) */
+body:has(.edit-nav) .mast { position: relative; }
+@media (max-width: 64rem), (max-height: 47.5rem) { .mast { position: relative; } }
+@media (max-width: 600px), (max-height: 32rem) { #main .edit-nav { position: relative; } }   /* its sections fill half of a phone's screen */
 .mast-art, .mast-img { display: none; }
 /* the two wrappers lay their children straight into the bar, so the bar can order and wrap them itself */
 .nav-top, .nav-bottom { display: contents; }
@@ -3398,7 +3404,7 @@ div.help { display: grid; gap: var(--sg-space-6); align-items: start; }   /* the
 .help-toc a .icon { width: 1.05rem; height: 1.05rem; color: var(--sg-text-3); }
 @media (hover: hover) and (pointer: fine) { .help-toc a:hover { color: var(--sg-text-1); border-color: rgb(255 255 255 / .3); background: var(--sg-surface-2); } }
 .help-groups { display: grid; gap: var(--sg-space-7); min-width: 0; }
-.help-group { display: grid; gap: var(--sg-space-4); scroll-margin-top: var(--sg-space-5); }
+.help-group { display: grid; gap: var(--sg-space-4); scroll-margin-top: calc(var(--top-room, 0px) + var(--sg-space-5)); }
 .help-group > h2 { display: flex; align-items: center; gap: var(--sg-space-4); font-size: calc(var(--sg-display-scale) * var(--sg-text-h3)); border-radius: var(--sg-radius-sm); }
 .help-group > h2:focus { outline: none; }
 .help-group > h2:focus-visible { outline: 2px solid var(--sg-focus); outline-offset: 3px; }
@@ -3406,7 +3412,7 @@ div.help { display: grid; gap: var(--sg-space-6); align-items: start; }   /* the
 .help-group > h2 .porthole .icon { width: 1.25rem; height: 1.25rem; }
 /* each answer is a real <details>: the question, a chevron, and the answer under it */
 .qa-list { border-radius: var(--sg-radius-lg); background: var(--sg-surface-1); border: 1px solid var(--sg-line-2); box-shadow: var(--sg-elev-1); }
-.qa { scroll-margin-top: var(--sg-space-5); }
+.qa { scroll-margin-top: calc(var(--top-room, 0px) + var(--sg-space-5)); }
 .qa + .qa { border-top: 1px solid var(--sg-line-1); }
 .qa > summary {
   display: flex; align-items: center; justify-content: space-between; gap: var(--sg-space-4); min-height: 3.25rem; padding: .8rem var(--sg-space-5);
@@ -4532,7 +4538,7 @@ details.note-fold > summary:focus-visible { outline: 2px solid var(--sg-focus); 
   .edit-nav .sections { display: flex; }
 }
 /* what Find a feature brings into view lands under the sticky section bar, not behind it */
-#main :is(h2, h3, h4, summary, legend, label, .name, button, strong, .ga-tabs) { scroll-margin-top: 8.5rem; }
+#main :is(h2, h3, h4, summary, legend, label, .name, button, strong, .ga-tabs) { scroll-margin-top: calc(var(--top-room, 7.5rem) + 1rem); }
 .change-save { margin: calc(-1 * var(--sg-space-3)) 0 var(--sg-space-5); }
 .change-save .saves { margin-top: var(--sg-space-3); }
 .edit-nav .en-save .saved { white-space: nowrap; }
@@ -5345,7 +5351,7 @@ details.st3-acct[open] > summary { margin-bottom: var(--sg-space-3); }
 .pp3-boost { display: grid; gap: var(--sg-space-2); margin-bottom: var(--sg-space-6); padding: var(--sg-space-4) var(--sg-space-5); border-radius: var(--sg-radius-lg); border: 1px dashed var(--sg-line-2); }
 .pp3-boost-acts { display: flex; flex-wrap: wrap; gap: var(--sg-space-2); }
 .pp3-boost .help { color: var(--sg-text-2); font-size: var(--sg-text-small); max-width: var(--sg-measure); }
-.pp3-sgroup { scroll-margin-top: 8.5rem; }
+.pp3-sgroup { scroll-margin-top: calc(var(--top-room, 7.5rem) + 1rem); }
 .pp3-sgroup + .pp3-sgroup { margin-top: var(--sg-space-7); }
 .pp3-sgroup .section-head > .pp3-problem, .pp3-sgroup .section-head > .pp3-more { grid-column: 1 / -1; max-width: var(--sg-measure); }
 .pp3-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sg-space-2); }

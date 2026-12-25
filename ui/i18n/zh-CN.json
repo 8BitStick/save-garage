@@ -11179,5 +11179,11 @@
 "The saves on this page are from an earlier download.": "此页面上的存档来自较早的一次下载。",
 "Downloaded save waiting to be decrypted": "已下载的存档正在等待解密",
 "This download is already on this computer. Retry decrypting it here without connecting to the PS5 again.": "这次下载已经在这台电脑上了。无需再次连接 PS5，在这里重新尝试解密即可。",
-"One player reports that Lucia no longer does things on her own around the homes, and that the Workout Wear and Swimwear outfits can’t be changed in the wardrobe anymore.": "有一位玩家反映，Lucia 不再在住处自己活动，而且衣柜里的 Workout Wear 和 Swimwear 服装也无法再更改。"
+"One player reports that Lucia no longer does things on her own around the homes, and that the Workout Wear and Swimwear outfits can’t be changed in the wardrobe anymore.": "有一位玩家反映，Lucia 不再在住处自己活动，而且衣柜里的 Workout Wear 和 Swimwear 服装也无法再更改。",
+"A PS Plus cloud copy of a save you already edited may not download again (CE-107174-0). Don’t make it your only backup.": "已编辑过的存档，其 PS Plus 云端副本可能无法再次下载（CE-107174-0）。不要把它当作唯一的备份。",
+"The PS Plus cloud copy won’t download (CE-107174-0)": "PS Plus 云端副本无法下载（CE-107174-0）",
+"PS Plus cloud storage sometimes refuses to give back a copy of an edited save. The save on the PS5 itself can still be fine and load in the game, so don’t delete it.": "PS Plus 云存储有时会拒绝返回已编辑存档的副本。PS5 本机上的存档可能仍然正常，也能在游戏中读取，所以不要删除它。",
+"Load the edited save in the game, save over it in the same slot, then upload it to the cloud again and try the download. This helped two players, but not everyone.": "在游戏中读取已编辑的存档，在同一栏位覆盖保存，然后重新上传到云端并尝试下载。这帮到了两位玩家，但并非对所有人都有效。",
+"No save left on the PS5? Save Garage keeps your original and your edited saves on this computer, and you can send one of them back.": "PS5 上已经没有存档了？Save Garage 会在这台电脑上保留你的原始存档和已编辑的存档，你可以把其中一个发送回去。",
+"rename save change the name of a save give save a title label note comment call it own name": "重命名存档 更改存档名称 改名 标题 标签 备注 注释"
 }

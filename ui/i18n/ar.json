@@ -11176,5 +11176,11 @@
 "The saves on this page are from an earlier download.": "ملفات الحفظ في هذه الصفحة من تنزيل سابق.",
 "Downloaded save waiting to be decrypted": "ملف حفظ تم تنزيله وينتظر فك التشفير",
 "This download is already on this computer. Retry decrypting it here without connecting to the PS5 again.": "هذا التنزيل موجود بالفعل على هذا الكمبيوتر. أعد محاولة فك التشفير هنا دون الاتصال بجهاز PS5 مرة أخرى.",
-"One player reports that Lucia no longer does things on her own around the homes, and that the Workout Wear and Swimwear outfits can’t be changed in the wardrobe anymore.": "يذكر أحد اللاعبين أن Lucia لم تعد تقوم بأنشطتها بنفسها في المنازل، وأنه لم يعد من الممكن تغيير ملابس التمرين (Workout Wear) وملابس السباحة (Swimwear) في خزانة الملابس."
+"One player reports that Lucia no longer does things on her own around the homes, and that the Workout Wear and Swimwear outfits can’t be changed in the wardrobe anymore.": "يذكر أحد اللاعبين أن Lucia لم تعد تقوم بأنشطتها بنفسها في المنازل، وأنه لم يعد من الممكن تغيير ملابس التمرين (Workout Wear) وملابس السباحة (Swimwear) في خزانة الملابس.",
+"A PS Plus cloud copy of a save you already edited may not download again (CE-107174-0). Don’t make it your only backup.": "قد لا يمكن تنزيل نسخة PS Plus السحابية من حفظ سبق أن عدّلته مرة أخرى (CE-107174-0). لا تجعلها نسختك الاحتياطية الوحيدة.",
+"The PS Plus cloud copy won’t download (CE-107174-0)": "لا يمكن تنزيل نسخة PS Plus السحابية (CE-107174-0)",
+"PS Plus cloud storage sometimes refuses to give back a copy of an edited save. The save on the PS5 itself can still be fine and load in the game, so don’t delete it.": "يرفض التخزين السحابي في PS Plus أحيانًا إعادة نسخة من حفظ معدّل. قد يظل الحفظ الموجود على PS5 نفسه سليمًا ويعمل في اللعبة، لذلك لا تحذفه.",
+"Load the edited save in the game, save over it in the same slot, then upload it to the cloud again and try the download. This helped two players, but not everyone.": "حمّل الحفظ المعدّل في اللعبة، واحفظ فوقه في الخانة نفسها، ثم ارفعه إلى السحابة مرة أخرى وجرّب التنزيل. ساعد هذا لاعبَين، لكن ليس الجميع.",
+"No save left on the PS5? Save Garage keeps your original and your edited saves on this computer, and you can send one of them back.": "لم يبق حفظ على PS5؟ يحتفظ Save Garage بحفظك الأصلي وحفظك المعدّل على هذا الكمبيوتر، ويمكنك إرسال أحدهما إلى PS5.",
+"rename save change the name of a save give save a title label note comment call it own name": "إعادة تسمية الحفظ تغيير اسم الحفظ عنوان ملاحظة تعليق اسم خاص"
 }

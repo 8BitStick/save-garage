@@ -11176,5 +11176,11 @@
 "The saves on this page are from an earlier download.": "このページのセーブは、以前のダウンロードのものです。",
 "Downloaded save waiting to be decrypted": "ダウンロードしたセーブが復号を待っています",
 "This download is already on this computer. Retry decrypting it here without connecting to the PS5 again.": "このダウンロードはすでにこのパソコンにあります。PS5に接続し直さずに、ここで復号を再試行できます。",
-"One player reports that Lucia no longer does things on her own around the homes, and that the Workout Wear and Swimwear outfits can’t be changed in the wardrobe anymore.": "あるプレイヤーの報告では、Luciaが家の中で自分から行動しなくなり、ワードローブで Workout Wear と Swimwear の衣装を変更できなくなりました。"
+"One player reports that Lucia no longer does things on her own around the homes, and that the Workout Wear and Swimwear outfits can’t be changed in the wardrobe anymore.": "あるプレイヤーの報告では、Luciaが家の中で自分から行動しなくなり、ワードローブで Workout Wear と Swimwear の衣装を変更できなくなりました。",
+"A PS Plus cloud copy of a save you already edited may not download again (CE-107174-0). Don’t make it your only backup.": "編集済みのセーブをPS Plusクラウドにコピーしても、再びダウンロードできないことがあります（CE-107174-0）。それを唯一のバックアップにしないでください。",
+"The PS Plus cloud copy won’t download (CE-107174-0)": "PS Plusクラウドのコピーをダウンロードできない（CE-107174-0）",
+"PS Plus cloud storage sometimes refuses to give back a copy of an edited save. The save on the PS5 itself can still be fine and load in the game, so don’t delete it.": "PS Plusのクラウドストレージは、編集済みセーブのコピーを返さないことがあります。PS5本体のセーブは問題なくゲームで読み込める場合があるので、削除しないでください。",
+"Load the edited save in the game, save over it in the same slot, then upload it to the cloud again and try the download. This helped two players, but not everyone.": "編集済みのセーブをゲームで読み込み、同じスロットに上書き保存してから、もう一度クラウドにアップロードしてダウンロードを試してください。2人のプレイヤーはこれで解決しましたが、全員ではありません。",
+"No save left on the PS5? Save Garage keeps your original and your edited saves on this computer, and you can send one of them back.": "PS5にセーブが残っていませんか？Save Garageは元のセーブと編集済みのセーブをこのコンピューターに保管しているので、そのどれかを送り返せます。",
+"rename save change the name of a save give save a title label note comment call it own name": "セーブ 名前 変更 名前を付ける リネーム タイトル メモ コメント"
 }

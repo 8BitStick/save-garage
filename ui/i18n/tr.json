@@ -11176,5 +11176,11 @@
 "The saves on this page are from an earlier download.": "Bu sayfadaki kayıtlar daha önceki bir indirmeden.",
 "Downloaded save waiting to be decrypted": "İndirilen kayıt şifresinin çözülmesini bekliyor",
 "This download is already on this computer. Retry decrypting it here without connecting to the PS5 again.": "Bu indirme zaten bu bilgisayarda. PS5’e yeniden bağlanmadan şifre çözmeyi burada yeniden dene.",
-"One player reports that Lucia no longer does things on her own around the homes, and that the Workout Wear and Swimwear outfits can’t be changed in the wardrobe anymore.": "Bir oyuncu, Lucia’nın evlerde artık kendi kendine bir şey yapmadığını ve Workout Wear ile Swimwear kıyafetlerinin gardıropta artık değiştirilemediğini bildiriyor."
+"One player reports that Lucia no longer does things on her own around the homes, and that the Workout Wear and Swimwear outfits can’t be changed in the wardrobe anymore.": "Bir oyuncu, Lucia’nın evlerde artık kendi kendine bir şey yapmadığını ve Workout Wear ile Swimwear kıyafetlerinin gardıropta artık değiştirilemediğini bildiriyor.",
+"A PS Plus cloud copy of a save you already edited may not download again (CE-107174-0). Don’t make it your only backup.": "Düzenlediğin bir kaydın PS Plus bulut kopyası tekrar indirilemeyebilir (CE-107174-0). Onu tek yedeğin yapma.",
+"The PS Plus cloud copy won’t download (CE-107174-0)": "PS Plus bulut kopyası indirilmiyor (CE-107174-0)",
+"PS Plus cloud storage sometimes refuses to give back a copy of an edited save. The save on the PS5 itself can still be fine and load in the game, so don’t delete it.": "PS Plus bulut depolama bazen düzenlenmiş bir kaydın kopyasını geri vermez. PS5’teki kaydın kendisi yine de sağlam olabilir ve oyunda yüklenebilir, bu yüzden onu silme.",
+"Load the edited save in the game, save over it in the same slot, then upload it to the cloud again and try the download. This helped two players, but not everyone.": "Düzenlenmiş kaydı oyunda yükle, aynı yuvada üzerine kaydet, sonra yeniden buluta yükleyip indirmeyi dene. Bu iki oyuncuya yardımcı oldu ama herkese değil.",
+"No save left on the PS5? Save Garage keeps your original and your edited saves on this computer, and you can send one of them back.": "PS5’te kayıt kalmadı mı? Save Garage orijinalini ve düzenlenmiş kayıtlarını bu bilgisayarda saklar, bunlardan birini geri gönderebilirsin.",
+"rename save change the name of a save give save a title label note comment call it own name": "kaydı yeniden adlandır kaydın adını değiştir başlık etiket not yorum kendi adı"
 }

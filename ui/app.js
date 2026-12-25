@@ -161,6 +161,7 @@
         : 'Your original save and a backup stay on this computer. The PS5 only takes your edited save once its old one is gone, so you delete it right before you send, not earlier. If sending fails, your save is still here and you can send it again.'}</p>
       ${over ? '' : `<p><strong>Don’t delete your only copy of this save unless you are sure you can send the edited one back.</strong></p>
       <p>The free transfer through GarlicSaves can be busy and slow right now, so sending back may not be straight away. Keep a backup of your current save first, for example to PS Plus cloud, as well as the original Save Garage keeps on this computer.</p>
+      <p>A PS Plus cloud copy of a save you already edited may not download again (CE-107174-0). Don’t make it your only backup.</p>
       <p>To avoid waiting on GarlicSaves’ free queue, turn on “Use the Save Garage pool for transfer keys” under Advanced options on the Sign in step. It sends only the pairing handshake to community volunteers’ PS5s, not your save.</p>`}
       ${onThisComputer() ? `<div class="row">${folderButton('open')}</div>` : ''}
       <label class="check"><input type="checkbox" data-act="send-safe" ${S.sendSafe ? 'checked' : ''}><span>${over ? 'I understand. My original and a backup stay on this computer.'
@@ -2829,6 +2830,7 @@
     const kept = editor ? editor() : false;      // the wardrobe editor: the same elements, patched (keepEditor), before anything mounts in it
     const recent = main.querySelector('[data-local-recent]');
     if (recent && !recent.closest('details:not([open])')) showRecent(recent);
+    topRoom();
     const pendingDec = main.querySelector('[data-pending-decrypt]');
     if (pendingDec) showPendingDecrypt(pendingDec);
     const fwBox = main.querySelector('[data-fw-check]');
@@ -25945,7 +25947,7 @@
   }
   function pmPin() {
     const nav = document.querySelector('.edit-nav');
-    const h = nav ? Math.round(nav.getBoundingClientRect().height) + 8 : 0;
+    const h = !nav ? 0 : getComputedStyle(nav).position === 'sticky' ? Math.round(nav.getBoundingClientRect().height) + 8 : 8;   // 1.70.0: on a phone the bar scrolls away (styles.css)
     if (h && document.documentElement.style.getPropertyValue('--pm-top') !== h + 'px') document.documentElement.style.setProperty('--pm-top', h + 'px');
     // EXPCODES' FORK: the Your cars strip sticks under that bar too; the 3D view and the search box stick under the strip
     const pick = document.querySelector('.ge-pick'), h2 = h + (pick ? Math.round(pick.getBoundingClientRect().height) + 6 : 0);
@@ -31218,6 +31220,11 @@
         para('The PS5 stopped waiting for the transfer keys. GarlicSaves makes those keys, and this happens when its key service is slow or busy. Nothing is wrong with your PS5 or Save Garage.',
           'Your saves are safe on this computer. Nothing has to be edited again.',
           'Keep this page open, wait a few minutes, then pick Save Garage on the PS5 again. If it keeps happening, try again later in the day.')],
+      // 1.70.0 (CE-107174-0: #218, #319, #755; still being asked on Discord, once with the PS5 save already deleted)
+      ['cloud-copy', 'The PS Plus cloud copy won’t download (CE-107174-0)',
+        para('PS Plus cloud storage sometimes refuses to give back a copy of an edited save. The save on the PS5 itself can still be fine and load in the game, so don’t delete it.',
+          'Load the edited save in the game, save over it in the same slot, then upload it to the cloud again and try the download. This helped two players, but not everyone.',
+          'No save left on the PS5? Save Garage keeps your original and your edited saves on this computer, and you can send one of them back.')],
       ['ipv6', quote('This transfer needs IPv6 on the local network.'),
         para('Some PS5 consoles fetch the save over IPv6, even when everything else uses IPv4. The page names the network adapter this computer uses for the PS5 and says how to turn IPv6 on for it. Nothing needs to change on the router.', AGAIN)],
       ['nothing', 'The PS5 says there’s nothing to transfer, or stops before any file arrives',
@@ -31403,6 +31410,7 @@
     if (d) d.open = true;
     const to = d || sec;
     if (!to) return;
+    topRoom();
     to.scrollIntoView({block: 'start', behavior: motionOK() ? 'smooth' : 'auto'});
     (d ? d.querySelector('summary') : sec.querySelector('h2')).focus({preventScroll: true});
   }
@@ -31430,6 +31438,8 @@
     ['Allow Save Garage through Windows Firewall', ['Pair'], 'firewall windows ports 1004 1005 1006 ce-112025-1 private network blocked python avast', {view: 'pair', find: 'Windows Firewall'}],
     ['Download save', ['Download'], 'download get save from ps5 power button', {view: 'download'}],
     ['Use an earlier download again if the saves on the PS5 look unchanged', ['Download', 'Advanced options'], 'reuse earlier download skip copying', {view: 'download', open: 'dlAdvanced'}],
+    // 1.70.0 (jsiccy on Discord: "how do I change the name of a save")
+    ['Name this save', [W_EDIT], 'rename save change the name of a save give save a title label note comment call it own name', {tab: 'overview', find: 'Name this save'}],
     ['Export this save', [W_EDIT], 'export save file button download copy to computer laptop share send to a friend give someone keep backup xbox victory whiplash convert pc other platform use on another', {tab: 'overview', open: 'platOut', find: 'Export this save'}],
     ['Send back', ['Send back'], 'upload send to ps5 transfer return', {view: 'send'}],
     ['If sending fails', ['Send back'], 'ipv4 ipv6 replace without deleting overwrite stuck 0%', {view: 'send', open: 'sendAdvanced', find: 'If sending fails'}],
@@ -31785,6 +31795,7 @@
       for (let d = el?.closest('details'); d; d = d.parentElement?.closest('details')) d.open = true;
       if (el?.tagName === 'SUMMARY') el.parentElement.open = true;
       if (!el) return;
+      topRoom();
       el.scrollIntoView({block: 'start', behavior: motionOK() ? 'smooth' : 'auto'});   // below the sticky bar (scroll-margin-top)
       if (!el.matches('button, summary, a, input, select, textarea, [tabindex]')) el.setAttribute('tabindex', '-1');
       el.focus({preventScroll: true});
@@ -33520,6 +33531,15 @@
     pendingEl.addEventListener('animationend', done, {once: true});
     setTimeout(done, 400);
   }
+  // the bar that stays at the top: the section bar inside a section, else the top bar while it is sticky (styles.css). Its
+  // height is the room above a place that is scrolled to, so the place isn't behind it (1.70.0)
+  const topRoom = () => {
+    const bar = main.querySelector('.edit-nav') || $('#mast');
+    const h = bar && getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight : 0;
+    const v = h + 'px';
+    if (document.documentElement.style.getPropertyValue('--top-room') !== v) document.documentElement.style.setProperty('--top-room', v);
+  };
+  if ($('#mast')) new ResizeObserver(topRoom).observe($('#mast'));
   // the page keeps room for the bar, and toasts sit above it
   const barHeight = () => document.documentElement.style.setProperty('--bar-h', pendingEl.hidden ? '0px' : pendingEl.offsetHeight + 'px');
   new ResizeObserver(barHeight).observe(pendingEl);
