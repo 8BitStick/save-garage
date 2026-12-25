@@ -2730,7 +2730,9 @@
     // "Your save is ready to send" card (a good news status, not a warning). 1.69.0 (Discord, baneofvader: "no color
     // editing options are appearing"): nor is one that stands where a whole part would be ([data-whole]) and says how to
     // get it; folded, only "Jason is wearing one of his saved outfits" was left of the Fursuit part, not what to do
-    const list = $$('.callout', main).filter(el => !el.matches('.info, .ok, [role="alert"], [data-whole], .key-busy, [data-send-safe], [data-send-prep]') && !el.querySelector('input[type="checkbox"], input[type="radio"]') && !el.closest('details, .wdx-root, [data-job], [data-stall], [data-fw-check], [data-pick-msg], .job, .help-groups, .pending, dialog') && el.getClientRects().length);
+    // 1.70.0 (Discord, jibberjones: "How do I fully change back to Jason", "There's no option for that"): nor is one with
+    // a button in it. NPC swap always has a danger callout, so the ways back to the own look were folded into one line
+    const list = $$('.callout', main).filter(el => !el.matches('.info, .ok, [role="alert"], [data-whole], .key-busy, [data-send-safe], [data-send-prep]') && !el.querySelector('input[type="checkbox"], input[type="radio"], button') && !el.closest('details, .wdx-root, [data-job], [data-stall], [data-fw-check], [data-pick-msg], .job, .help-groups, .pending, dialog') && el.getClientRects().length);
     if (list.length < 2) return;
     const rank = el => el.matches('.danger, .signin-first') ? 0 : 1;
     const keep = list.reduce((a, b) => rank(b) < rank(a) ? b : a);
@@ -11637,16 +11639,17 @@
     jason: 'The first button brings back his face, hair and body from before the first swap: use that one. The second is the look the game gives him at the start, for when the first doesn’t look right. Clothes you put on him yourself stay with both.'};
   const CL_BACK_GAME = {lucia: 'This brings back the face, hair and body the game gives her at the start: this browser has no copy of her look from before the swap. Clothes you put on her yourself stay.',
     jason: 'This brings back the face, hair and body the game gives him at the start: this browser has no copy of his look from before the swap. Clothes you put on him yourself stay.'};
-  function clBackHtml(s, who, c, pick, on, pre) {
+  // 1.70.0 (Discord, jibberjones): these work with Experimental options off too: they undo a look, so no switch holds them
+  function clBackHtml(s, who, c, pick, pre) {
     const kept = clKept(s.file, who), restoring = !!pick?.restore, ownPick = pick?.preset === 'own';
     const own = c.now === 'own' && !ahOn(s.file, who, c.own);   // 1.62.0 (anyhash-162): custom hashes on: not the own look
     const kb = kept && !restoring && !ownPick && !own ? clKb(s, who) : null;
-    if (kb && kb.match === false) return clLookbackHtml(who, kb, on, pre);
+    if (kb && kb.match === false) return clLookbackHtml(who, kb, pre);
     return own && !pick ? '' : `<div class="row cl-back">${restoring || ownPick
       ? `<span class="of-srow-state is-on">${esc(who === 'jason' ? 'Jason’s own look goes back when you save.' : 'Lucia’s own look goes back when you save.')}</span><button type="button" class="btn small quiet" data-act="${pre}-unpick" data-who="${who}">${esc('Remove pick')}</button>`
-      : kept ? `<button type="button" class="btn small" data-act="${pre}-restore" data-who="${who}" ${on ? '' : 'disabled'}>${ic('restore')}<span>${esc(who === 'jason' ? 'Put Jason’s own look back' : 'Put Lucia’s own look back')}</span></button>
-        <button type="button" class="btn small quiet" data-act="${pre}-own" data-who="${who}" ${on ? '' : 'disabled'}><span>${esc(who === 'jason' ? 'Put back the look the game gives Jason' : 'Put back the look the game gives Lucia')}</span></button>`
-      : `<button type="button" class="btn small" data-act="${pre}-own" data-who="${who}" ${on ? '' : 'disabled'}>${ic('restore')}<span>${esc(who === 'jason' ? 'Put back the look the game gives Jason' : 'Put back the look the game gives Lucia')}</span></button>`}</div>${restoring || ownPick ? '' : `<p class="note cl-back-note">${esc((kept ? CL_BACK_NOTE : CL_BACK_GAME)[who])}</p>`}`;
+      : kept ? `<button type="button" class="btn small" data-act="${pre}-restore" data-who="${who}">${ic('restore')}<span>${esc(who === 'jason' ? 'Put Jason’s own look back' : 'Put Lucia’s own look back')}</span></button>
+        <button type="button" class="btn small quiet" data-act="${pre}-own" data-who="${who}"><span>${esc(who === 'jason' ? 'Put back the look the game gives Jason' : 'Put back the look the game gives Lucia')}</span></button>`
+      : `<button type="button" class="btn small" data-act="${pre}-own" data-who="${who}">${ic('restore')}<span>${esc(who === 'jason' ? 'Put back the look the game gives Jason' : 'Put back the look the game gives Lucia')}</span></button>`}</div>${restoring || ownPick ? '' : `<p class="note cl-back-note">${esc((kept ? CL_BACK_NOTE : CL_BACK_GAME)[who])}</p>`}`;
   }
   // 1.61.0 (lookback; Discord thread 1581567596443213937, chcow1: "Why does Mandy keep spawning in", Lucia swapped to
   // Mandy and "Put Lucia's own look back" refused at Save edits with save_restore_mismatch; dari.anis stuck with a Vicki
@@ -11682,11 +11685,11 @@
   const CL_KB_BUILD = 'Or rebuild the look by hand: the Barber for hair and beard, Take every slider out of the save under Body sliders for the body, and Character looks.';
   const CL_KB_SURE = {lucia: 'Put Lucia’s own look back anyway? The face, hair and body from the kept copy replace the look she has now. Her clothes and what she got since stay. Experimental: keep a backup of your save.',
     jason: 'Put Jason’s own look back anyway? The face, hair and body from the kept copy replace the look he has now. His clothes and what he got since stay. Experimental: keep a backup of your save.'};
-  function clLookbackHtml(who, kb, on, pre) {
+  function clLookbackHtml(who, kb, pre) {
     const own = who === 'jason' ? 'Put back the look the game gives Jason' : 'Put back the look the game gives Lucia';
     return `<div class="callout warn cl-lookback" role="note">${sign('caution')}<div><p><strong>${esc(CL_KB_HEAD[who])}</strong></p><p>${esc(CL_KB_WHY)}</p>
-      <ul class="how cl-kb-ways">${kb.anyway ? `<li><button type="button" class="btn small" data-act="${pre}-anyway" data-who="${who}" ${on ? '' : 'disabled'}>${ic('restore')}<span>${esc(CL_KB_ANYWAY[who])}</span></button> <span class="note">${esc(CL_KB_ANYWAY_NOTE)}</span></li>` : ''}
-        <li><button type="button" class="btn small${kb.anyway ? ' quiet' : ''}" data-act="${pre}-own" data-who="${who}" ${on ? '' : 'disabled'}>${kb.anyway ? '' : ic('restore')}<span>${esc(own)}</span></button> <span class="note">${esc(CL_KB_OWN_NOTE)}</span></li>
+      <ul class="how cl-kb-ways">${kb.anyway ? `<li><button type="button" class="btn small" data-act="${pre}-anyway" data-who="${who}">${ic('restore')}<span>${esc(CL_KB_ANYWAY[who])}</span></button> <span class="note">${esc(CL_KB_ANYWAY_NOTE)}</span></li>` : ''}
+        <li><button type="button" class="btn small" data-act="${pre}-own" data-who="${who}">${kb.anyway ? '' : ic('restore')}<span>${esc(own)}</span></button> <span class="note">${esc(CL_KB_OWN_NOTE)}</span></li>
         <li><span>${esc(CL_KB_OLD)}</span></li><li><span>${esc(CL_KB_BUILD)}</span></li></ul></div></div>`;
   }
   // 1.59.0 (npcswap): the old places lead to NPC swap, where every look swap is
@@ -11737,7 +11740,7 @@
     const now = (!cw ? `<p class="bb-now note">${esc('Reading this save…')}</p>` : named ? `<p class="bb-now"><span>${esc('Look now:')}</span> <b data-no-i18n>${esc(named.name)}</b></p>` : CL_NOW[who][cw.now] ? `<p class="bb-now note">${esc(CL_NOW[who][cw.now])}</p>` : '')
       + (clPending(s, who) ? `<p class="bb-now note cl-wait">${esc(CL_WAIT)}</p>` : '')
       + (cw?.cacheMissing && CL_SKIP[who] ? `<div class="callout warn cl-skip" role="note">${sign('caution')}<span>${esc(CL_SKIP[who])}</span></div>` : '');
-    const partsHtml = clPartsHtml(who, list, pick, on, c), back = clBackHtml(s, who, c, pick, on, 'cl') + clPierceFixHtml(s, who, c, 'cl');
+    const partsHtml = clPartsHtml(who, list, pick, on, c), back = clBackHtml(s, who, c, pick, 'cl') + clPierceFixHtml(s, who, c, 'cl');
     const room = !!mdFreeSlot(s.file, who) && ofLeft(s.file, who) > 0;
     return body + intro + nsLink(who) + warn + how + gate + now + partsHtml + back + bsLink(who, c, on)
       + (list.length ? clList(s, who, list, pick, on, room) : `<p class="note">${esc('No character looks for this body yet.')}</p>`)
@@ -12084,7 +12087,7 @@
       if (!Object.keys(sh).length && !rest) toast(T('This is already the body in your save, so there is nothing to change.'));
       else toast(T(`Body code used: ${nf.format(Object.keys(got).length)} sliders. They are written when you save.`), 'ok');
     }
-    else if (!wdExp() && a !== 'cl-outfit' && a !== 'cl-ah-x' && !(a === 'cl-ah-add' && b.ahEntries && !b.ahEntries.length)) return;   // taking a waiting pick out always works
+    else if (!wdExp() && !['cl-outfit', 'cl-ah-x', 'cl-restore', 'cl-own', 'cl-anyway'].includes(a) && !(a === 'cl-ah-add' && b.ahEntries && !b.ahEntries.length)) return;   // taking a waiting pick out always works
     else if (a === 'cl-use') {
       if (c.now === 'own' && c.own && !Object.keys(c.shape || {}).length) clKeep(s.file, who, c.own);          // the own look (with the worn record and its pointers), kept before the first look is written
       const p = (R.presets?.[who] || []).find(x => x.id === b.dataset.id);
@@ -13057,7 +13060,7 @@
     const whoHtml = nsWho(s, R, who) + (cw?.cacheMissing && CL_SKIP[who] ? `<div class="callout warn cl-skip" role="note">${sign('caution')}<span>${esc(CL_SKIP[who])}</span></div>` : '');
     if (!c || c.problem) return wrap(top + whoHtml + clProblemCard(who, c) + nsAdvanced(s, who));
     const pick = clEdit(draftOf(s.file).charLooks)[who], list = (R.presets?.[who] || []).filter(p => p.id !== 'own');
-    const back = clBackHtml(s, who, c, pick, on || !!pick, 'ns');
+    const back = clBackHtml(s, who, c, pick, 'ns');
     const pierce = clPierceFixHtml(s, who, c, 'ns');   // 1.62.0 (piercebuy, GitHub #400)
     const pickHtml = `<section class="group ns-pick" aria-labelledby="ns-pick-h"><div class="ns-pick-head"><h3 id="ns-pick-h">${esc(who === 'jason' ? 'Who should Jason look like?' : 'Who should Lucia look like?')}</h3></div>
         ${back}${pierce}${clPartsHtml(who, list, pick, on || !!pick, c)}${nsWearHtml(who, list, pick, cw?.now, on)}

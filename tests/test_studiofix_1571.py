@@ -197,12 +197,12 @@ const take = (a, b) => { const i = js.indexOf(a), j = js.indexOf(b, i); assert.o
 const esc = x => String(x ?? ''), sign = k => `<svg data-sign="${k}"></svg>`, foldOpen = new Set();
 // a callout as the page draws it: its classes, role and data- attributes, and whether a tick box is in it
 class El {
-  constructor(cls, {role = '', data = [], box = false, text = ''} = {}) { Object.assign(this, {cls: cls.split(' '), role, data, box, text, folded: false}); }
+  constructor(cls, {role = '', data = [], box = false, btn = false, text = ''} = {}) { Object.assign(this, {cls: cls.split(' '), role, data, box, btn, text, folded: false}); }
   matches(sel) {
     return sel.split(',').map(x => x.trim()).some(t => t.startsWith('.') ? t.slice(1).split('.').every(c => this.cls.includes(c))
       : t.startsWith('[role=') ? t === `[role="${this.role}"]` : t.startsWith('[data-') ? this.data.includes(t.slice(1, -1)) : false);
   }
-  querySelector(sel) { return this.box && /input\[type="checkbox"\]/.test(sel) ? {} : null; }
+  querySelector(sel) { return (this.box && /input\[type="checkbox"\]/.test(sel)) || (this.btn && /\bbutton\b/.test(sel)) ? {} : null; }
   closest() { return null; }
   getClientRects() { return [1]; }
   get innerText() { return this.text; }
@@ -228,6 +228,10 @@ eval(take('  function foldWarnings() {', '  let declutterQueued') + `
   const other = new El('callout', {box: true, text: 'Tick this.'}), w2 = new El('callout danger', {text: 'First.'}), w3 = new El('callout', {text: 'Third.'});
   LIST = [w2, other, w3]; foldWarnings();
   assert.equal(other.folded, false); assert.equal(w3.folded, true);
+  // 1.70.0: nor does one with a button (NPC swap's ways back to the own look, under the page's danger callout)
+  const ways = new El('callout warn cl-lookback', {btn: true, text: 'The kept copy doesn’t match. Ways back.'}), d = new El('callout danger', {text: 'First.'});
+  LIST = [d, ways]; foldWarnings();
+  assert.equal(ways.folded, false);
   console.log('ok');
 `);
 """

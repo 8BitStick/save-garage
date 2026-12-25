@@ -412,6 +412,9 @@ h2.h3 { font-size: calc(var(--sg-display-scale) * var(--sg-text-h3)); }
   --tint: var(--sg-surface-1); border-color: var(--sg-line-2);
 }
 .callout > .btn, .callout > button { margin-inline-start: .6rem; vertical-align: middle; }
+.callout > svg { width: 1rem; height: 1rem; }
+.callout.warn > svg:first-child { display: none; }   /* the callout draws its sign itself; without a size this one filled the box (1.70.0) */
+.how.cl-kb-ways .btn { justify-self: start; }
 .callout.signin-first { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem var(--sg-space-4); }
 .callout.signin-first > span { flex: 1 1 20rem; }
 .callout.signin-first .btn { margin-inline-start: auto; }

@@ -252,7 +252,7 @@ class Page(unittest.TestCase):
         self.assertIn('nsList(s, who, list, pick, cw?.now, on)', APP)
         self.assertIn('cw?.cacheMissing && CL_SKIP[who]', APP)
         self.assertIn('c = (s && clNowOf(s, R, who)) || c0', APP)
-        self.assertIn("const back = clBackHtml(s, who, c, pick, on || !!pick, 'ns');", APP)
+        self.assertIn("const back = clBackHtml(s, who, c, pick, 'ns');", APP)
         self.assertEqual(APP.count(f"const CL_WAIT = '{WAIT}';"), 1)
 
     def test_i18n(self):
