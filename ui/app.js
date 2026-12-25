@@ -11158,6 +11158,8 @@
   // only after a reload, and it can go back to the default after a story mission or the next game launch. The console
   // rewrites the character on its own save and load, which a save edit cannot force.
   const CL_REVERT_NOTE = 'The look is saved, but on console the game may only show it after you reload the save, and it can go back to the default after a story mission or the next time you start the game. That is the game rewriting the character on its own, which a save edit can’t force. Keep a backup of your save.';
+  // 1.70.0 (chrome.xv, universi, plxyforfuck: "every time I start the game the changes are undone"): what to do then
+  const CL_REVERT_FIX = 'If that happens, load the manual save you made in the game as the new look. If that one shows Jason or Lucia too, download your save again and do the swap once more.';
   // 1.61.0 (GitHub #400: Lucia's piercings on Vicki, back after every restart): another character's face takes the
   // shop's face piercings out of the look records, as the working saves hold none (charlooks.py THE PLAYER'S SHOP PIERCINGS)
   const CL_PIERCE_OFF = 'Face piercings bought at the shop come off with another character’s face, as in the saves that work on PS5 and Xbox. Putting the own look back returns them.';
@@ -11613,6 +11615,11 @@
   // "Put back the own look": the kept copy of it (cl-restore), else the look the game gives the character (cl-own), or
   // what is staged with Remove pick. pre: the actions' prefix, 'cl' (Character looks) or 'ns' (NPC swap, which hands
   // them to onCharLooks and keeps the keyboard in its own section)
+  // 1.70.0 (asapd4, Discord: "which of the two is the right one", and whether the vest he wears goes too)
+  const CL_BACK_NOTE = {lucia: 'The first button brings back her face, hair and body from before the first swap: use that one. The second is the look the game gives her at the start, for when the first doesn’t look right. Clothes you put on her yourself stay with both.',
+    jason: 'The first button brings back his face, hair and body from before the first swap: use that one. The second is the look the game gives him at the start, for when the first doesn’t look right. Clothes you put on him yourself stay with both.'};
+  const CL_BACK_GAME = {lucia: 'This brings back the face, hair and body the game gives her at the start: this browser has no copy of her look from before the swap. Clothes you put on her yourself stay.',
+    jason: 'This brings back the face, hair and body the game gives him at the start: this browser has no copy of his look from before the swap. Clothes you put on him yourself stay.'};
   function clBackHtml(s, who, c, pick, on, pre) {
     const kept = clKept(s.file, who), restoring = !!pick?.restore, ownPick = pick?.preset === 'own';
     const own = c.now === 'own' && !ahOn(s.file, who, c.own);   // 1.62.0 (anyhash-162): custom hashes on: not the own look
@@ -11622,7 +11629,7 @@
       ? `<span class="of-srow-state is-on">${esc(who === 'jason' ? 'Jason’s own look goes back when you save.' : 'Lucia’s own look goes back when you save.')}</span><button type="button" class="btn small quiet" data-act="${pre}-unpick" data-who="${who}">${esc('Remove pick')}</button>`
       : kept ? `<button type="button" class="btn small" data-act="${pre}-restore" data-who="${who}" ${on ? '' : 'disabled'}>${ic('restore')}<span>${esc(who === 'jason' ? 'Put Jason’s own look back' : 'Put Lucia’s own look back')}</span></button>
         <button type="button" class="btn small quiet" data-act="${pre}-own" data-who="${who}" ${on ? '' : 'disabled'}><span>${esc(who === 'jason' ? 'Put back the look the game gives Jason' : 'Put back the look the game gives Lucia')}</span></button>`
-      : `<button type="button" class="btn small" data-act="${pre}-own" data-who="${who}" ${on ? '' : 'disabled'}>${ic('restore')}<span>${esc(who === 'jason' ? 'Put back the look the game gives Jason' : 'Put back the look the game gives Lucia')}</span></button>`}</div>`;
+      : `<button type="button" class="btn small" data-act="${pre}-own" data-who="${who}" ${on ? '' : 'disabled'}>${ic('restore')}<span>${esc(who === 'jason' ? 'Put back the look the game gives Jason' : 'Put back the look the game gives Lucia')}</span></button>`}</div>${restoring || ownPick ? '' : `<p class="note cl-back-note">${esc((kept ? CL_BACK_NOTE : CL_BACK_GAME)[who])}</p>`}`;
   }
   // 1.61.0 (lookback; Discord thread 1581567596443213937, chcow1: "Why does Mandy keep spawning in", Lucia swapped to
   // Mandy and "Put Lucia's own look back" refused at Save edits with save_restore_mismatch; dari.anis stuck with a Vicki
@@ -11717,7 +11724,7 @@
     const room = !!mdFreeSlot(s.file, who) && ofLeft(s.file, who) > 0;
     return body + intro + nsLink(who) + warn + how + gate + now + partsHtml + back + bsLink(who, c, on)
       + (list.length ? clList(s, who, list, pick, on, room) : `<p class="note">${esc('No character looks for this body yet.')}</p>`)
-      + `<div class="note cl-after">${clSteps(clAuto(s))}<p>${esc(CL_STEP_WRONG)}</p><p class="cl-revert">${esc(CL_REVERT_NOTE)}</p></div></section>`;
+      + `<div class="note cl-after">${clSteps(clAuto(s))}<p>${esc(CL_STEP_WRONG)}</p><p class="cl-revert">${esc(CL_REVERT_NOTE)}</p><p>${esc(CL_REVERT_FIX)}</p></div></section>`;
   }
   // BODY SLIDERS (from expcodes' fork, PR #332, experimental, tested on PS5 by players; charlooks.py BODY SLIDERS): the game's own body controls as sliders.
   // 1.60.0 (slidertested): confirmed working on a PS5 by Hasta187 (GitHub #312) and MartinXJason (GitHub #202, Jason's
@@ -13004,7 +13011,7 @@
     const pickHtml = `<section class="group ns-pick" aria-labelledby="ns-pick-h"><div class="ns-pick-head"><h3 id="ns-pick-h">${esc(who === 'jason' ? 'Who should Jason look like?' : 'Who should Lucia look like?')}</h3></div>
         ${back}${pierce}${clPartsHtml(who, list, pick, on || !!pick, c)}${nsWearHtml(who, list, pick, cw?.now, on)}
         ${list.length ? nsList(s, who, list, pick, cw?.now, on) : `<p class="note">${esc('No character looks for this body yet.')}</p>`}
-        <div class="note cl-after">${clSteps(clAuto(s))}<p>${esc(CL_STEP_WRONG)}</p></div></section>${nsPierceHtml(s, who, pick, on)}${nsHashHtml(s, who, c, pick, on)}${nsAddCharHtml(s, who, on)}`;
+        <div class="note cl-after">${clSteps(clAuto(s))}<p>${esc(CL_STEP_WRONG)}</p><p class="cl-revert">${esc(CL_REVERT_NOTE)}</p><p>${esc(CL_REVERT_FIX)}</p></div></section>${nsPierceHtml(s, who, pick, on)}${nsHashHtml(s, who, c, pick, on)}${nsAddCharHtml(s, who, on)}`;
     // 1.59.1: the body sliders (Character looks' own block and actions) in the play-as hub too; 1.62.0: in Body sliders,
     // their own section, with a link here where they were (bsLink)
     return wrap(top + whoHtml + pickHtml + bsLink(who, c, on || !!pick) + nsAdvanced(s, who));
@@ -31204,6 +31211,7 @@
     // 1.57.0 (playas): the sheet on the Edit step's main view, under the words players use for it
     ['Play as another character', [W_EDIT], 'play as mandy vicki viki sexyy sexy red valentina npc character swap change character model swap change model become look like another character skin reskin lucia jason', {tab: 'npcswap'}],
     ['NPC swap', [W_EDIT], 'npc swap play as character swap change character look like another character mandy vicki sexyy red valentina cal jason lucia face hair body skin reskin model swap proven confirmed', {tab: 'npcswap'}],
+    ['Put the own look back', [W_EDIT, 'NPC swap'], 'back to jason back to lucia reset character original look normal jason normal lucia undo npc swap remove npc take off look default face body restore', {tab: 'npcswap'}],
     ['Player model swap', [W_EDIT, 'NPC swap', 'Advanced'], 'model swap player model change model npc character swap', {tab: 'npcswap', find: 'Advanced: Player model swap'}],
     // 1.62.0 (anyhash-162): any hash on a part of the character's look (nsHashHtml)
     ['Clothes made for a character', [W_EDIT, 'NPC swap'], 'npc outfit npc clothes mission outfit mandy pipeworks bikini slippers wear npc outfit character clothes costume swap', {tab: 'npcswap', find: 'Clothes made for a character'}],

@@ -42,9 +42,8 @@ class Engine(unittest.TestCase):
     def test_a_first_look_without_a_skin_of_its_own(self):
         b, found = CL.save(), 0
         for who in L.WHO:
-            ps = L.PRESETS[who]
-            plain = [p['id'] for p in (ps.values() if isinstance(ps, dict) else ps) if p.get('body') and not L.own_skin_strips(p)
-                     and p['id'] != 'own' and not (p.get('whole') or p.get('rawworn'))]
+            plain = [i for (w, i), p in {**L.library(), **L.PRESETS}.items() if w == who and p.get('body') and not L.own_skin_strips(p)
+                     and i != 'own' and not (p.get('whole') or p.get('rawworn'))]
             for a in plain[:2]:
                 found += 1
                 L.apply(b, {'experimental': True, who: {'preset': a, 'parts': ['body'], 'faceFrom': 'mandy' if who == 'lucia' else 'sandy', 'ownSkin': True}})
