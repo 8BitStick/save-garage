@@ -11172,5 +11172,8 @@
 "This car’s own parts are greyed out until you turn on Experimental.": "開啟「實驗性」之前，這輛車本身的零件都是灰色的，無法選擇。",
 "Turn on Experimental here to change this car’s own parts too.": "在這裡開啟「實驗性」，也能更改這輛車本身的零件。",
 "GarlicSaves’ limit holds this up. It isn’t your PS5 or your network. Keep this page open. Save Garage keeps your place and carries on by itself.": "是 GarlicSaves 的限制造成了等待。不是你的 PS5 或網路的問題。請保持此頁面開啟。Save Garage 會保留你的順位並自動繼續。",
-"The search covers only the vehicles whose 3D models are on this PC ({0} now). Import more, at the top, to find parts of others.": "搜尋只涵蓋 3D 模型在這台電腦上的載具（目前 {0} 輛）。在上方匯入更多模型即可找到其他載具的零件。"
+"The search covers only the vehicles whose 3D models are on this PC ({0} now). Import more, at the top, to find parts of others.": "搜尋只涵蓋 3D 模型在這台電腦上的載具（目前 {0} 輛）。在上方匯入更多模型即可找到其他載具的零件。",
+"The saves on this page are from an earlier download.": "此頁面上的存檔來自較早的一次下載。",
+"Downloaded save waiting to be decrypted": "已下載的存檔正在等待解密",
+"This download is already on this computer. Retry decrypting it here without connecting to the PS5 again.": "這次下載已經在這台電腦上了。不必再次連接 PS5，在這裡重新嘗試解密即可。"
 }

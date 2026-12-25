@@ -4756,7 +4756,9 @@
     const el = $('[data-fw-check]'); if (el) el.innerHTML = firewallHTML();
   }
 
-  // a recent download for this PS5 that still needs decryption (asked for on the Download step, never in /api/state)
+  // a recent download for this PS5 that still needs decryption (asked for on the Download step, never in /api/state).
+  // 1.70.0: on the Edit page too, where the saves of the download before it are open meanwhile (Discord: "my save not
+  // popping up, just old saves", at GarlicSaves' limit)
   async function showPendingDecrypt(box) {
     if (!box || box.dataset.busy) return;
     box.dataset.busy = '1';
@@ -4765,7 +4767,8 @@
       if (!box.isConnected) return;
       const p = res?.pending;
       box.innerHTML = p ? `<div class="callout info"><div><strong>Downloaded save waiting to be decrypted</strong>
-          <div>The download from ${when(p.date)} (${p.slotCount === 1 ? '1 story save' : `${nf.format(p.slotCount)} story saves`}${p.user ? ` for ${esc(p.user)}` : ''}) is already on this computer. Retry decrypting it here without connecting to the PS5 again.</div>
+          <div>${when(p.date)}${p.user ? ` · <span data-no-i18n>${esc(p.user)}</span>` : ''}</div>
+          <div>This download is already on this computer. Retry decrypting it here without connecting to the PS5 again.</div>${box.dataset.pendingDecrypt === 'edit' ? '<div>The saves on this page are from an earlier download.</div>' : ''}
           <div class="row"><button class="btn primary" type="button" data-act="retry-decrypt" ${running() ? 'disabled' : ''}>${ic('refresh')}Retry decrypting</button></div></div></div>` : '';
     } catch {
       if (box.isConnected) box.innerHTML = '';
@@ -5149,7 +5152,7 @@
     // in a section the slim bar names the save (its h1), and the other saves wait one click away under Change save
     return `
       ${st.webEdit ? webEditBar() : ''}
-      ${home ? head + stepGuide('edit') + autoNote + (multi ? pickHint + row : '') + removedList(st) : sectionNav(sel) + (multi ? `<details class="other-save change-save" data-keep="changeSave" ${S.keep.changeSave ? 'open' : ''}><summary>${ic('chevron-down')}Change save</summary>${row}</details>` : '')}
+      ${home ? head + (st.localEdit || st.webEdit ? '' : '<div data-pending-decrypt="edit"></div>') + stepGuide('edit') + autoNote + (multi ? pickHint + row : '') + removedList(st) : sectionNav(sel) + (multi ? `<details class="other-save change-save" data-keep="changeSave" ${S.keep.changeSave ? 'open' : ''}><summary>${ic('chevron-down')}Change save</summary>${row}</details>` : '')}
       ${st.reuseSummary?.localGroup ? `<div class="callout info reused">Save Garage used an earlier download again instead of copying the saves from the PS5.${st.reuseSummary.sourceDate ? ` Download date: ${when(st.reuseSummary.sourceDate)}` : ''}</div>` : ''}
       ${snapshotNote(st)}
       ${st.localEdit ? '' : `${WDC_HOST}

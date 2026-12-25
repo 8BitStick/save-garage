@@ -11172,5 +11172,8 @@
 "This car’s own parts are greyed out until you turn on Experimental.": "Deneysel’i açana kadar bu arabanın kendi parçaları gri görünür.",
 "Turn on Experimental here to change this car’s own parts too.": "Bu arabanın kendi parçalarını da değiştirmek için Deneysel’i burada açın.",
 "GarlicSaves’ limit holds this up. It isn’t your PS5 or your network. Keep this page open. Save Garage keeps your place and carries on by itself.": "Bunu GarlicSaves’in sınırı bekletiyor. Sorun PS5’inde ya da ağında değil. Bu sayfayı açık tutun. Save Garage sıranızı korur ve kendiliğinden devam eder.",
-"The search covers only the vehicles whose 3D models are on this PC ({0} now). Import more, at the top, to find parts of others.": "Arama yalnızca 3B modelleri bu bilgisayarda olan araçları kapsar (şu an {0}). Diğer araçların parçalarını bulmak için üstten daha fazlasını içe aktar."
+"The search covers only the vehicles whose 3D models are on this PC ({0} now). Import more, at the top, to find parts of others.": "Arama yalnızca 3B modelleri bu bilgisayarda olan araçları kapsar (şu an {0}). Diğer araçların parçalarını bulmak için üstten daha fazlasını içe aktar.",
+"The saves on this page are from an earlier download.": "Bu sayfadaki kayıtlar daha önceki bir indirmeden.",
+"Downloaded save waiting to be decrypted": "İndirilen kayıt şifresinin çözülmesini bekliyor",
+"This download is already on this computer. Retry decrypting it here without connecting to the PS5 again.": "Bu indirme zaten bu bilgisayarda. PS5’e yeniden bağlanmadan şifre çözmeyi burada yeniden dene."
 }

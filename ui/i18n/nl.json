@@ -11172,5 +11172,8 @@
 "This car’s own parts are greyed out until you turn on Experimental.": "De eigen onderdelen van deze auto zijn grijs totdat je Experimenteel aanzet.",
 "Turn on Experimental here to change this car’s own parts too.": "Zet Experimenteel hier aan om ook de eigen onderdelen van deze auto te wijzigen.",
 "GarlicSaves’ limit holds this up. It isn’t your PS5 or your network. Keep this page open. Save Garage keeps your place and carries on by itself.": "De limiet van GarlicSaves houdt dit op. Het ligt niet aan je PS5 of je netwerk. Laat deze pagina open. Save Garage houdt je plek vast en gaat vanzelf verder.",
-"The search covers only the vehicles whose 3D models are on this PC ({0} now). Import more, at the top, to find parts of others.": "De zoekfunctie doorzoekt alleen de voertuigen waarvan de 3D-modellen op deze pc staan (nu {0}). Importeer er bovenaan meer om onderdelen van andere te vinden."
+"The search covers only the vehicles whose 3D models are on this PC ({0} now). Import more, at the top, to find parts of others.": "De zoekfunctie doorzoekt alleen de voertuigen waarvan de 3D-modellen op deze pc staan (nu {0}). Importeer er bovenaan meer om onderdelen van andere te vinden.",
+"The saves on this page are from an earlier download.": "De saves op deze pagina komen uit een eerdere download.",
+"Downloaded save waiting to be decrypted": "Gedownloade save wacht op ontsleuteling",
+"This download is already on this computer. Retry decrypting it here without connecting to the PS5 again.": "Deze download staat al op deze computer. Probeer hem hier opnieuw te ontsleutelen, zonder weer verbinding te maken met de PS5."
 }

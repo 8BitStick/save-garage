@@ -11172,5 +11172,8 @@
 "This car’s own parts are greyed out until you turn on Experimental.": "Die eigenen Teile dieses Autos sind ausgegraut, bis du Experimentell einschaltest.",
 "Turn on Experimental here to change this car’s own parts too.": "Schalte Experimentell hier ein, um auch die eigenen Teile dieses Autos zu ändern.",
 "GarlicSaves’ limit holds this up. It isn’t your PS5 or your network. Keep this page open. Save Garage keeps your place and carries on by itself.": "Das Limit von GarlicSaves hält das auf. Es liegt nicht an deiner PS5 oder deinem Netzwerk. Lass diese Seite geöffnet. Save Garage behält deinen Platz und macht von selbst weiter.",
-"The search covers only the vehicles whose 3D models are on this PC ({0} now). Import more, at the top, to find parts of others.": "Die Suche umfasst nur die Fahrzeuge, deren 3D-Modelle auf diesem PC sind (jetzt {0}). Importiere oben mehr, um Teile von anderen zu finden."
+"The search covers only the vehicles whose 3D models are on this PC ({0} now). Import more, at the top, to find parts of others.": "Die Suche umfasst nur die Fahrzeuge, deren 3D-Modelle auf diesem PC sind (jetzt {0}). Importiere oben mehr, um Teile von anderen zu finden.",
+"The saves on this page are from an earlier download.": "Die Spielstände auf dieser Seite stammen aus einem früheren Download.",
+"Downloaded save waiting to be decrypted": "Heruntergeladener Spielstand wartet auf die Entschlüsselung",
+"This download is already on this computer. Retry decrypting it here without connecting to the PS5 again.": "Dieser Download ist bereits auf diesem Computer. Entschlüssle ihn hier erneut, ohne dich wieder mit der PS5 zu verbinden."
 }
