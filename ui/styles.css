@@ -6482,15 +6482,16 @@ details.sp-fold > summary .cp3-picked { margin-inline-start: auto; }
 }
 
 /* race trials one at a time (raceTrials in app.js) */
-#race-trials .rt-list { font-weight: 400; margin: .4rem 0; }
-#race-trials .rt-list li { margin-bottom: .6rem; }
-#race-trials .rt-list label { display: inline-flex; align-items: center; gap: .4rem; margin-right: .8rem; }
-#race-trials .rt-list input { width: 8rem; }
+#race-trials .rt-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: .8rem 1.2rem; list-style: none; padding: 0; font-weight: 400; margin: .4rem 0; }
+#race-trials .rt-list label, .tr-time { display: inline-flex; align-items: center; gap: .4rem; margin: .3rem .8rem 0 0; font-weight: 400; }
+#race-trials .rt-list input, .tr-time input { width: 8rem; }
 #race-trials .rt-group { display: block; margin-top: .6rem; }
-
+#race-trials { display: block; }
+#race-trials > .name { max-width: none; }
 
 /* races won, track by track (trackRaces in app.js) */
-.tr-time { display: inline-flex; align-items: center; gap: .4rem; margin-top: .4rem; font-weight: 400; }
-.tr-time input { width: 8rem; }
 .tr-groups { margin-top: .4rem; }
 .tr-sub { display: block; margin-top: .6rem; }
+
+/* a list of the save's own names doesn't make the page wider on a phone */
+details.cp3-details pre { max-width: 100%; overflow-x: auto; }

@@ -28425,8 +28425,10 @@
       const one = x => `<div class="field" id="scan-${esc(x.id)}"><div class="name"><span data-no-i18n>${esc(x.label)}</span>
         <span class="help">${nf.format(x.scanned)} of ${nf.format(x.of)} scanned${x.items ? `, ${nf.format(x.unlocked)} of ${nf.format(x.items)} unlocked in the shops` : ''}.</span>${x.available ? '' : '<span class="help">This part of the save can’t be read yet.</span>'}</div>
         <div class="inputs">${picked.has(x.id) && !x.done ? `<span class="note">Will be marked as scanned. Save edits to apply it.</span> <button class="btn small" data-act="ss-undo" data-value="${esc(x.id)}">Undo</button>`
-          : `<button class="btn small" data-act="ss-pick" data-value="${esc(x.id)}" ${x.available && !x.done ? '' : 'disabled'}>${x.done ? 'Done' : 'Mark as scanned'}</button>`}</div></div>`;
-      return `<div class="section-head" style="margin-top:1.25rem"><h4>${title}</h4>${open.length > 1 ? `<button class="btn small" data-act="ss-pick" data-value="${open.map(x => esc(x.id)).join(',')}">Mark all as scanned</button>` : ''}<p>${help}</p></div><div class="fields">${sets.map(one).join('')}</div>`; };
+          : `<button class="btn small" data-act="ss-pick" data-value="${esc(x.id)}" ${x.available && !x.done ? '' : 'disabled'}>${x.done ? 'Done' : x.items && x.scanned >= x.of ? 'Unlock in the shops' : 'Mark as scanned'}</button>`}</div></div>`;
+      return `<div class="section-head" style="margin-top:1.25rem"><h4>${title}</h4>${open.length > 1 ? `<button class="btn small" data-act="ss-pick" data-value="${open.map(x => esc(x.id)).join(',')}">Mark all as scanned</button>` : ''}<p>${help}</p></div>${sets.length > 8
+        ? cp3Fold('compScans-' + kind, S.keep['compScans-' + kind] ?? sets.some(x => picked.has(x.id) && !x.done), 'Show them one by one', `${nf.format(sets.filter(x => x.done).length)} of ${nf.format(sets.length)} done`, `<div class="fields">${sets.map(one).join('')}</div>`, sets.some(x => picked.has(x.id) && !x.done))
+        : `<div class="fields">${sets.map(one).join('')}</div>`}`; };
     return `<div class="group" id="style-scans"><div class="section-head"><h3>Magazine and poster scans ${riskTag('experimental')}</h3><p>Written the way the game records your own scans on an Xbox. After this edit the shops sold the hair, beards and make-up on an Xbox. The tattoos and playlists haven’t been tried on a console, so keep a copy of your save. Use these instead of “Magazine styles” under Collectibles, which marks the tattoo magazines without unlocking their tattoos.</p></div>${SS_KINDS.map(field).join('')}</div>`;
   }
 
@@ -28743,13 +28745,13 @@
     const row = x => { const p = T[x.id] || {}, medal = p.medal || x.medal, k = x.score != null ? 'score' : 'time', say = v => k === 'score' ? String(v) : rtMs(v), now = p[k] ?? x[k], fits = rtEarned(x, now);
       return `<li><b data-no-i18n>${esc(x.label)}</b><br>
         <label>Medal <select data-rt="${esc(x.id)}" data-rt-field="medal">${Object.entries(RT_MEDAL).map(([k, l]) => `<option value="${k}" ${k === medal ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
-        ${x.time ? `<label>Best time <input type="text" size="9" data-rt="${esc(x.id)}" data-rt-field="time" value="${rtMs(p.time ?? x.time)}"></label>` : x.score ? `<label>Best score <input type="text" inputmode="numeric" size="6" data-rt="${esc(x.id)}" data-rt-field="score" value="${p.score ?? x.score}"></label>` : ''}
+        ${x.time ? `<label>Best time <input type="text" class="ip" size="9" data-rt="${esc(x.id)}" data-rt-field="time" value="${rtMs(p.time ?? x.time)}"></label>` : x.score ? `<label>Best score <input type="text" class="ip" inputmode="numeric" size="6" data-rt="${esc(x.id)}" data-rt-field="score" value="${p.score ?? x.score}"></label>` : ''}
         ${medal === 'gold' ? '' : `<button class="btn small" data-act="rt-gold" data-value="${esc(x.id)}">Set to gold</button>`}
         <br><span>Gold ${k === 'score' ? 'from' : 'under'} <span data-no-i18n>${say(x.targets.gold)}</span>.${T[x.id] && now != null && fits !== medal ? ' <b>This result doesn’t match the medal.</b>' : ''}</span>
         ${T[x.id] ? `<br><span>Was ${esc(RT_MEDAL[x.medal])}${x[k] ? `, ${say(x[k])}` : ''}.</span> <button class="btn small" data-act="rt-undo" data-value="${esc(x.id)}">Undo</button>` : ''}</li>`; };
     return `<div class="field" id="race-trials"><div class="name">Trials one at a time ${riskTag('experimental')}<span class="help">Set the medal and best time of a race trial you’ve finished at least once. Picking a medal also fills in a time that just earns it, which you can change. The gold times come from players’ guides, not from the game. Tested on one Xbox, not on a PS5. Keep a spare save.</span>
         ${on.some(x => (T[x.id]?.medal || x.medal) !== 'gold') ? '<button class="btn small" data-act="rt-gold" data-value="all">Set all to gold</button>' : ''}
-        ${on.length ? ['Gellhorn Raceway', 'Boone Speedway', 'Mud Club', ''].map(g => { const q = on.filter(x => g ? x.label.startsWith(g) : !/^(Gellhorn Raceway|Boone Speedway|Mud Club)/.test(x.label)); return q.length ? `<div>${g ? `<b class="rt-group">${g}</b>` : '<b class="rt-group">Cycling and stunts</b>'}<ul class="rt-list">${q.map(row).join('')}</ul></div>` : ''; }).join('') : '<span class="help">No trial has been finished in this save yet.</span>'}
+        ${on.length ? cp3Fold('compTrials', S.keep.compTrials ?? on.some(x => T[x.id]), 'Show the trials', `${nf.format(on.filter(x => x.medal === 'gold').length)} of ${nf.format(on.length)} at gold`, ['Gellhorn Raceway', 'Boone Speedway', 'Mud Club', ''].map(g => { const q = on.filter(x => g ? x.label.startsWith(g) : !/^(Gellhorn Raceway|Boone Speedway|Mud Club)/.test(x.label)); return q.length ? `<div>${g ? `<b class="rt-group">${g}</b>` : '<b class="rt-group">Cycling and stunts</b>'}<ul class="rt-list">${q.map(row).join('')}</ul></div>` : ''; }).join(''), on.some(x => T[x.id])) : '<span class="help">No trial has been finished in this save yet.</span>'}
         ${off.length ? `<span class="help">Finish these once in the game first, with any medal: <span data-no-i18n>${off.map(x => esc(x.label)).join(', ')}</span>.</span>` : ''}</div></div>`;
   }
   function onRaceTrial(el) {
@@ -28815,7 +28817,7 @@
       }
       if (!of) return '';
       const row = ([t, r, name]) => `<li><span data-no-i18n>${esc(name)}</span>: ${picked.has(t.id) && !t.done && r.place !== 'first' ? `${P[r.place] || 'Not raced'} → <b>Won</b>` : P[r.place] || 'Not raced'}${trLast(r)}${
-        t.time && r.timed ? `<br><label class="tr-time">Best time <input type="text" size="9" data-tr-time="${esc(t.id)}" value="${trMs(times[t.id] ?? t.time)}"></label>${times[t.id] ? ` <span>Was ${trMs(t.time)}.</span>` : ''}` : ''}</li>`;
+        t.time && r.timed ? `<br><label class="tr-time">Best time <input type="text" class="ip" size="9" data-tr-time="${esc(t.id)}" value="${trMs(times[t.id] ?? t.time)}"></label>${times[t.id] ? ` <span>Was ${trMs(t.time)}.</span>` : ''}` : ''}</li>`;
       const lists = [...groups].map(([g, rows]) => `${g ? `<b class="tr-sub">${esc(g)}</b>` : ''}<ul class="help vc-races">${rows.map(row).join('')}</ul>`).join('');
       const on = sets.filter(t => picked.has(t.id) && !t.done), open = sets.filter(t => t.available && !t.done && !picked.has(t.id));
       const btn = (act, ts, text) => `<button class="btn small" data-act="${act}" data-value="${ts.map(t => esc(t.id)).join(',')}">${text}</button>`;
@@ -31422,6 +31424,9 @@
     ['Gym memberships', [W_EDIT, W_COMP], 'gym', {tab: 'completion', find: 'Gym memberships'}],
     ['Robberies', [W_EDIT, W_COMP], 'robbery heist', {tab: 'completion', find: 'Robberies'}],
     ['Activities', [W_EDIT, W_COMP], 'races shooting range drone golds medals hit n run', {tab: 'completion', find: 'Activities'}],
+    ['Race trials', [W_EDIT, W_COMP], 'race trials time trial drag strip hill climb bmx downhill medal gold silver bronze best time score', {tab: 'completion', find: 'Trials one at a time'}],
+    ['Races won at a track', [W_EDIT, W_COMP], 'race track gellhorn raceway boone speedway mud club ambrosia animal crackers won first place superbikes supercars lap time', {tab: 'completion', find: 'Gellhorn Raceway'}],
+    ['Magazine and poster scans', [W_EDIT, W_COMP], 'magazines tattoo magazine playlist poster scan hairstyles beards make-up vault sniper la perle', {tab: 'completion', find: 'Magazine and poster scans'}],
     ['Basketball hoops', [W_EDIT, W_COMP], 'hoops basketball', {tab: 'completion', find: 'Basketball hoops'}],
     ['Vehicle compendium', [W_EDIT, W_COMP], 'vehicles discovered', {tab: 'completion', find: 'Vehicle compendium'}],
     ['Collectibles', [W_EDIT, W_COMP], 'cards deck doubloons meteorites signal jammers ahol collectables', {tab: 'completion', find: 'Collectibles'}],
