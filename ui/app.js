@@ -31916,6 +31916,14 @@
     updNotesFor = v;
     api('/api/update/notes').then(n => { if (n && n.version === v) updNotes = n; }).catch(() => {}).finally(() => updRender());
   }
+  // "up to date" (or "couldn't check") from more than 15 minutes ago
+  const updStale = u => !!u && ['current', 'check_failed'].includes(updMode(u)) && !(u.checked && Date.now() / 1000 - u.checked < 900);
+  // ask GitHub now, with the prompt open to show what it finds
+  function updCheck(from) {
+    if (!updDlg) openUpdate(false, from);
+    S.updErr = null;
+    api('/api/update/check', {}).then(u => { if (S.state) { S.state.update = u; renderUpdate(); } }).catch(e => { S.updErr = e.code || 'internal'; updRender(); });
+  }
   // onItsOwn: the prompt came up by itself (a new version); closing it then counts as Later
   function openUpdate(onItsOwn, from) {
     if (updDlg) { updRender(); return; }
@@ -33572,12 +33580,12 @@
     if (a === 'job-alerts') { jobAlertsSet(b.dataset.on === '1'); return; }
     if (a === 'line-skip') { act('/api/line/skip'); return; }    // leave the Save Garage line: a fallback does the job
     if (a === 'update-check') {                 // checks now, and the prompt shows what it finds
-      if (!updDlg) openUpdate(false, b);
-      S.updErr = null;
-      api('/api/update/check', {}).then(u => { if (S.state) { S.state.update = u; renderUpdate(); } }).catch(e => { S.updErr = e.code || 'internal'; updRender(); });
-      return;
+      updCheck(b); return;
     }
-    if (a === 'update-open') { openUpdate(false, b); return; }
+    if (a === 'update-open') {                  // an answer from hours ago isn't "up to date": ask again as it opens
+      if (updStale(S.state?.update)) { updCheck(b); return; }
+      openUpdate(false, b); return;
+    }
     if (a === 'update-go') { updGo(); return; }
     if (a === 'update-close') { updDlg?.close(); return; }
     if (a === 'update-later') {                 // not until Save Garage starts again (a download under way goes on)
