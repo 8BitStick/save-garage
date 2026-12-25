@@ -2958,6 +2958,11 @@ button.w3e-wpic { cursor: pointer; }
 .ns-pick .cl-back, .ns-pick .cl-parts { margin: 0; }
 .ns-tools { display: grid; gap: var(--sg-space-3); }
 .ns-tools .finder { margin: 0; }
+.ns-place { display: grid; gap: .4rem; min-width: 0; }   /* 1.70.0 (npcplaces): where the person is from */
+.ns-place-l { font-size: var(--sg-text-small); font-weight: 700; color: var(--sg-text-2); }
+.ns-off { display: flex; align-items: center; gap: .4rem; margin: 0; font-size: var(--sg-text-small); color: var(--sg-text-2); }
+.ns-off svg { flex: none; inline-size: 1rem; block-size: 1rem; }
+.ns-card-place { font-size: var(--sg-text-label); color: var(--sg-text-2); }
 .ns-count { margin: 0; }
 .ns-cards { display: grid; gap: var(--sg-space-2); }
 .ns-group-h { margin: var(--sg-space-3) 0 0; font-size: var(--sg-text-small); font-weight: 700; color: var(--sg-text-2); }

@@ -11274,5 +11274,21 @@
 "Jason gets his own face back when you save your edits.": "편집을 저장하면 Jason의 원래 얼굴이 돌아옵니다.",
 "The game needs drawing data for this piece. Save Garage adds it when you save, as long as the game has room for it. Not tested on a console yet.": "이 아이템에는 게임의 그리기 데이터가 필요해요. 게임에 자리가 있으면 저장할 때 Save Garage가 추가해요. 아직 콘솔에서 테스트하지 않았어요.",
 "Some clothes in Lucia’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, her look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Lucia의 저장된 의상 중 일부 옷이 기본 옷으로 보일 수 있어요. 게임은 외모를 포함해 약 20개의 그리기 데이터만 보관하는데 남은 자리가 없었어요. 다른 캐릭터의 아이템 종류를 줄이면 도움이 돼요.",
-"Some clothes in Jason’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, his look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Jason의 저장된 의상 중 일부 옷이 기본 옷으로 보일 수 있어요. 게임은 외모를 포함해 약 20개의 그리기 데이터만 보관하는데 남은 자리가 없었어요. 다른 캐릭터의 아이템 종류를 줄이면 도움이 돼요."
+"Some clothes in Jason’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, his look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Jason의 저장된 의상 중 일부 옷이 기본 옷으로 보일 수 있어요. 게임은 외모를 포함해 약 20개의 그리기 데이터만 보관하는데 남은 자리가 없었어요. 다른 캐릭터의 아이템 종류를 줄이면 도움이 돼요.",
+"Where they are from": "어디 사람인지",
+"Everywhere": "모든 장소",
+"Strip clubs": "스트립 클럽",
+"Nightclubs and bars": "나이트클럽과 바",
+"Gangs and criminals": "갱단과 범죄자",
+"Police, security and rescue": "경찰, 경비, 구조",
+"Beach and swimwear": "해변과 수영복",
+"Tourists": "관광객",
+"City locals": "도시 주민",
+"Countryside and trailer parks": "시골과 트레일러 파크",
+"Sport and outdoors": "스포츠와 야외 활동",
+"Tattoo studios and salons": "타투 스튜디오와 살롱",
+"Restaurants and cafés": "레스토랑과 카페",
+"Shops and banks": "상점과 은행",
+"Hotels, yachts and attractions": "호텔, 요트, 관광 명소",
+"Drivers and other jobs": "운전사와 기타 직업"
 }

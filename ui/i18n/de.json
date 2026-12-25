@@ -11274,5 +11274,21 @@
 "Jason gets his own face back when you save your edits.": "Jason bekommt sein eigenes Gesicht zurück, wenn du deine Änderungen speicherst.",
 "The game needs drawing data for this piece. Save Garage adds it when you save, as long as the game has room for it. Not tested on a console yet.": "Das Spiel braucht Zeichendaten für dieses Teil. Save Garage fügt sie beim Speichern hinzu, solange das Spiel Platz dafür hat. Noch nicht auf einer Konsole getestet.",
 "Some clothes in Lucia’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, her look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Manche Kleidung in Lucias gespeicherten Outfits erscheint vielleicht als Standardkleidung. Das Spiel behält Zeichendaten für etwa 20 Teile, ihr Aussehen eingeschlossen, und es war kein Platz mehr. Es hilft, weniger verschiedene Teile anderer Figuren zu verwenden.",
-"Some clothes in Jason’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, his look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Manche Kleidung in Jasons gespeicherten Outfits erscheint vielleicht als Standardkleidung. Das Spiel behält Zeichendaten für etwa 20 Teile, sein Aussehen eingeschlossen, und es war kein Platz mehr. Es hilft, weniger verschiedene Teile anderer Figuren zu verwenden."
+"Some clothes in Jason’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, his look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Manche Kleidung in Jasons gespeicherten Outfits erscheint vielleicht als Standardkleidung. Das Spiel behält Zeichendaten für etwa 20 Teile, sein Aussehen eingeschlossen, und es war kein Platz mehr. Es hilft, weniger verschiedene Teile anderer Figuren zu verwenden.",
+"Where they are from": "Woher sie kommen",
+"Everywhere": "Überall",
+"Strip clubs": "Stripclubs",
+"Nightclubs and bars": "Nachtclubs und Bars",
+"Gangs and criminals": "Gangs und Kriminelle",
+"Police, security and rescue": "Polizei, Sicherheit und Rettung",
+"Beach and swimwear": "Strand und Bademode",
+"Tourists": "Touristen",
+"City locals": "Stadtbewohner",
+"Countryside and trailer parks": "Land und Wohnwagenparks",
+"Sport and outdoors": "Sport und Natur",
+"Tattoo studios and salons": "Tattoostudios und Salons",
+"Restaurants and cafés": "Restaurants und Cafés",
+"Shops and banks": "Läden und Banken",
+"Hotels, yachts and attractions": "Hotels, Yachten und Attraktionen",
+"Drivers and other jobs": "Fahrer und andere Berufe"
 }

@@ -11274,5 +11274,21 @@
 "Jason gets his own face back when you save your edits.": "Jason получит своё лицо обратно, когда ты сохранишь изменения.",
 "The game needs drawing data for this piece. Save Garage adds it when you save, as long as the game has room for it. Not tested on a console yet.": "Игре нужны данные отрисовки для этой вещи. Save Garage добавит их при сохранении, пока в игре есть место. На консоли ещё не проверено.",
 "Some clothes in Lucia’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, her look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Некоторая одежда в сохранённых образах Lucia может показаться одеждой по умолчанию. Игра хранит данные отрисовки примерно для 20 вещей вместе с её внешностью, и места не осталось. Помогает брать меньше разных вещей других персонажей.",
-"Some clothes in Jason’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, his look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Некоторая одежда в сохранённых образах Jason может показаться одеждой по умолчанию. Игра хранит данные отрисовки примерно для 20 вещей вместе с его внешностью, и места не осталось. Помогает брать меньше разных вещей других персонажей."
+"Some clothes in Jason’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, his look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Некоторая одежда в сохранённых образах Jason может показаться одеждой по умолчанию. Игра хранит данные отрисовки примерно для 20 вещей вместе с его внешностью, и места не осталось. Помогает брать меньше разных вещей других персонажей.",
+"Where they are from": "Откуда они",
+"Everywhere": "Везде",
+"Strip clubs": "Стрип-клубы",
+"Nightclubs and bars": "Ночные клубы и бары",
+"Gangs and criminals": "Банды и преступники",
+"Police, security and rescue": "Полиция, охрана и спасатели",
+"Beach and swimwear": "Пляж и купальники",
+"Tourists": "Туристы",
+"City locals": "Городские жители",
+"Countryside and trailer parks": "Деревня и трейлерные парки",
+"Sport and outdoors": "Спорт и природа",
+"Tattoo studios and salons": "Тату-салоны и парикмахерские",
+"Restaurants and cafés": "Рестораны и кафе",
+"Shops and banks": "Магазины и банки",
+"Hotels, yachts and attractions": "Отели, яхты и развлечения",
+"Drivers and other jobs": "Водители и другие профессии"
 }

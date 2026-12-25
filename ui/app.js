@@ -7468,7 +7468,7 @@
       out.who[who] = {now: named ? 'preset' : c.now || null, nowName: named ? named.name : null, nowId: named ? named.id : null, problem: c.problem || null, picked: pick[who] || null,
         // in Character looks' order (1.58.0, npcall: confirmed, story characters, other people, each A to Z)
         presets: clSort(list).map(p => ({id: p.id, name: p.name, about: p.about || '', src: p.src || '', pieces: (p.kits?.face || 0) + (p.kits?.hair || 0) + (p.kits?.body || 0),
-          outfit: clOutfitN(p), confirmed: !!p.confirmed, tested: clProven(p), players: clPlayers(p), gen: !!p.gen, playersLabel: clPlayers(p) ? clPlayersLabel(p) : '', whole: clWhole(p), kind: p.kind || 'cast', faceOnly: !!p.faceOnly, skinUnsure: clSkinU(p), note: clNote(p), aka: clAka(p), model: p.model || '',
+          outfit: clOutfitN(p), confirmed: !!p.confirmed, tested: clProven(p), players: clPlayers(p), gen: !!p.gen, playersLabel: clPlayers(p) ? clPlayersLabel(p) : '', whole: clWhole(p), kind: p.kind || 'cast', place: clGroup(p), faceOnly: !!p.faceOnly, skinUnsure: clSkinU(p), note: clNote(p), aka: clAka(p), model: p.model || '',
           face: npcfUrl(p.model)}))};   // 1.61.0 (npcfaces): the face picture, '' for none
     }
     return out;
@@ -11446,11 +11446,15 @@
   // the look itself (Use this look) still works and is unchanged.
   const clNpcN = p => (Array.isArray(p?.npcOnly) ? p.npcOnly.length : Number(p?.npcOnly) | 0);
   const CL_NPC_SLOT = 'This outfit uses pieces only NPCs can wear, so the game leaves a saved outfit slot empty. Use the NPC look instead.';
-  const CL_GROUPS = [['story', 'Story characters'], ['people', 'Other people']];
-  const clGroup = p => (p.kind === 'people' || p.fullBody ? 'people' : 'story');
+  // 1.70.0 (npcplaces, ui/npcplaces.js): the looks by where the person is from (strip clubs, gangs, police, beach ...) in
+  // place of "Other people"; without that script the two groups there were
+  const NPL = globalThis.SGNpcPlaces || {PLACES: [['story', 'Story characters'], ['people', 'Other people']], of: p => (p.kind === 'people' || p.fullBody ? 'people' : 'story'),
+    hit: () => false, rank: k => (k === 'story' ? 0 : 1), label: k => (k === 'story' ? 'Story characters' : 'Other people')};
+  const CL_GROUPS = NPL.PLACES;
+  const clGroup = p => NPL.of(p);
   // 1.69.0 (npclibrary): whether a look brings a body and skin of its own ('fullBody': the whole looks players shared)
   const clBody = p => !!p.fullBody || (!p.faceOnly && !!p.kits && (Array.isArray(p.kits.body) ? p.kits.body.length : p.kits.body) > 0);
-  const clSort = list => [...list].sort((a, b) => (!!b.confirmed - !!a.confirmed) || (clGroup(a) === clGroup(b) ? 0 : clGroup(a) === 'story' ? -1 : 1)
+  const clSort = list => [...list].sort((a, b) => (!!b.confirmed - !!a.confirmed) || (NPL.rank(clGroup(a)) - NPL.rank(clGroup(b)))
     || String(a.name).localeCompare(String(b.name), 'en', {sensitivity: 'base'}));
   const clFold = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   // 1.67.0 (safeitems): a look's internal model id is searchable (here, nsShown and the Wardrobe sheet). The model
@@ -11460,9 +11464,11 @@
   // doesn't match, and the model name and the hash still match as plain text too.
   const clModelKey = v => (globalThis.SGNpcFaces ? globalThis.SGNpcFaces.key(v) : '');
   const clModelHit = (model, w) => { const k = model && clModelKey(w); return !!k && k === clModelKey(model); };
+  // one typed word fits a look: its name or model, or where the person is from ("stripper", "cop")
+  const clWordHit = (p, w) => clFold(`${p.name} ${clAka(p)} ${p.model || ''}`).includes(w) || NPL.hit(p, w) || clModelHit(p.model, w);
   function clShown(list, src, q, pick) {
     const words = clFold(q).split(/\s+/).filter(Boolean);
-    let shown = clSort(list).filter(p => (src === 'all' || clGroup(p) === src) && words.every(w => clFold(`${p.name} ${clAka(p)} ${p.model || ''}`).includes(w) || clModelHit(p.model, w)));
+    let shown = clSort(list).filter(p => (src === 'all' || clGroup(p) === src) && words.every(w => clWordHit(p, w)));
     const p = pick && list.find(x => x.id === pick);
     if (p && !shown.includes(p)) shown = [p, ...shown];
     return shown;
@@ -11480,7 +11486,7 @@
         <div class="finder wd-tools"><span class="search">${ic('search')}<input type="search" placeholder="${esc(T('Search characters, like “Nicole” or “police”'))}" aria-label="${esc(T('Search characters'))}" value="${esc(W.clQ || '')}" data-cl-q data-who="${who}" autocomplete="off" spellcheck="false"></span></div></div>` : '';
     let head = '';
     const rows = page.map(p => {
-      const g = p.confirmed ? 'confirmed' : clGroup(p), h = g === 'confirmed' ? 'Confirmed by working saves' : g === 'people' ? 'Other people' : 'Story characters';
+      const g = p.confirmed ? 'confirmed' : clGroup(p), h = g === 'confirmed' ? 'Confirmed by working saves' : NPL.label(g);
       const sep = src === 'all' && !(W.clQ || '').trim() && g !== head ? `<li class="cl-group-h" role="presentation"><h4>${esc(h)}</h4></li>` : '';
       head = g;
       return sep + clRow(s, who, p, pick, on, room);
@@ -12694,8 +12700,8 @@
   function ndPicker(f, who, attrs) {
     const L = nw3CharLooks(f)?.who?.[who], x = ndLook(f, who);
     if (!L) return '';
-    const sel = ndNpc(x) && x.id ? x.id : '', g = p => p.confirmed ? 'confirmed' : p.kind === 'people' ? 'people' : 'story';
-    const groups = [['confirmed', 'Confirmed by working saves'], ['story', 'Story characters'], ['people', 'Other people']];
+    const sel = ndNpc(x) && x.id ? x.id : '', g = p => p.confirmed ? 'confirmed' : clGroup(p);
+    const groups = [['confirmed', 'Confirmed by working saves'], ...CL_GROUPS];
     const opt = p => `<option value="${esc(p.id)}"${p.id === sel ? ' selected' : ''}>${esc(p.name)}</option>`;
     return `<select ${attrs} ${wdExp() ? '' : 'disabled'}><option value=""${sel ? '' : ' selected'}>${esc(T(who === 'jason' ? 'Jason (his own look)' : 'Lucia (her own look)'))}</option>${groups.map(([k, l]) => {
       const list = L.presets.filter(p => g(p) === k);
@@ -12854,20 +12860,23 @@
   // S.wd.who. The old places (Barber & salon's Character looks and its card, Tools & hair's model swap, the new
   // Wardrobe's sheet, Find a feature, Help, the Experimental options list) lead here (nsOpen).
   const NS_PAGE = 48;
-  const NS_FILTERS = [['all', 'All'], ['proven', 'Proven on console'], ['players', 'Confirmed by players'], ['body', 'With a body'], ['story', 'Story characters'], ['people', 'Other people']];
+  const NS_FILTERS = [['all', 'All'], ['proven', 'Proven on console'], ['players', 'Confirmed by players'], ['body', 'With a body']];
   // 1.65.0 (kerosene-165): a character the player added ("Add a character (Kerosene)", p.custom) is shown
   // first, in its own group, above the catalogue; it matches the All filter and a search like any other look
-  const nsMatch = (p, f) => p.custom ? f === 'all' : f === 'all' || (f === 'proven' ? clProven(p) : f === 'players' ? clPlayers(p) : f === 'body' ? clBody(p) : clGroup(p) === f);
-  // the groups in the list: the player's added characters first, then proven looks, the ones players confirmed, story
-  // characters, other people
-  const nsGroup = p => (p.custom ? 'added' : clProven(p) ? 'proven' : clPlayers(p) ? 'players' : p.fullBody ? 'whole' : clGroup(p));
-  const NS_RANK = {added: -1, proven: 0, players: 1, story: 2, whole: 3, people: 4};
-  const nsSort = list => [...list].sort((a, b) => NS_RANK[nsGroup(a)] - NS_RANK[nsGroup(b)]
+  // 1.70.0 (npcplaces): and where the person is from (W.nsP, a row of its own), with any of the filters above
+  const nsMatch = (p, f, place = 'all') => p.custom ? f === 'all' && place === 'all' : (place === 'all' || clGroup(p) === place)
+    && (f === 'all' || (f === 'proven' ? clProven(p) : f === 'players' ? clPlayers(p) : clBody(p)));
+  // the groups in the list: the player's added characters first, then proven looks, the ones players confirmed, then each
+  // place (1.70.0), the people with a body of their own first in it
+  const nsGroup = p => (p.custom ? 'added' : clProven(p) ? 'proven' : clPlayers(p) ? 'players' : clGroup(p));
+  const NS_RANK = {added: -3, proven: -2, players: -1};
+  const nsRank = p => { const g = nsGroup(p); return NS_RANK[g] ?? NPL.rank(g); };
+  const nsSort = list => [...list].sort((a, b) => nsRank(a) - nsRank(b) || (nsRank(a) < 0 ? 0 : !!b.fullBody - !!a.fullBody)
     || String(a.name).localeCompare(String(b.name), 'en', {sensitivity: 'base'}));
   // what a filter and a search show (a search on the name and the game's model name, accents ignored)
-  function nsShown(list, f, q) {
+  function nsShown(list, f, q, place = 'all') {
     const words = clFold(q).split(/\s+/).filter(Boolean);
-    return nsSort(list).filter(p => nsMatch(p, f) && words.every(w => clFold(`${p.name} ${clAka(p)} ${p.model || ''}`).includes(w) || clModelHit(p.model, w)));
+    return nsSort(list).filter(p => nsMatch(p, f, place) && words.every(w => clWordHit(p, w)));
   }
   const nsCount = d => clCount(d.charLooks) + ['lucia', 'jason'].filter(w => lpOn(d.lookPiercings, w)).length + (d.mmChar?.model?.id ? 1 : 0);
   // where a look comes from, in a few words
@@ -12937,6 +12946,7 @@
     // 1.69.0: with another look picked, this one can give its face or its hair alone (clCombine)
     const can = !picked && pick?.preset && pick.preset !== 'own' && !clWhole(p) && !p.rawworn ? Object.keys(CL_FROM).filter(g => !gives.includes(g) && clHasPart(p, g) && p.coverage?.parts?.[g] !== 'none') : [];   // 1.70.0: nor a part the game can’t draw
     const ones = can.map(g => { const l = g === 'face' ? 'Only the face' : 'Only the hair'; return `<button type="button" class="btn small quiet" data-act="ns-use" data-one="${g}" data-who="${who}" data-id="${esc(p.id)}" aria-label="${esc(T(l))}: ${esc(p.name)}" ${on ? '' : 'disabled'}>${esc(l)}</button>`; }).join('');
+    const from1 = p.custom ? '' : NPL.label(clGroup(p));                      // 1.70.0: where the person is from
     const pc = st === 'players' && (p.playerConfirmed.platform || p.playerConfirmed.note)
       ? `<span class="ns-card-pc" data-no-i18n>${esc([p.playerConfirmed.platform, p.playerConfirmed.note && T(p.playerConfirmed.note)].filter(Boolean).join(': '))}</span>` : '';
     const act = picked
@@ -12945,26 +12955,30 @@
       : `<button type="button" class="btn small${st === 'untested' ? '' : ' primary'}" data-act="ns-use" data-who="${who}" data-id="${esc(p.id)}" aria-label="${esc(T('Select'))}: ${esc(p.name)}" ${on ? '' : 'disabled'}>${esc('Select')}</button>${ones}`;
     return `<li class="ns-card is-${st}${picked || gives.length ? ' is-picked' : ''}" data-nsid="${esc(p.id)}">${npcfFace(p, paAv(p.id, p.name))}
         <span class="ns-card-txt"><b class="ns-card-n" data-no-i18n>${esc(p.name)}</b>${nowId === p.id ? ` <span class="ns-card-now">${esc('Look now')}</span>` : ''}
-          <span class="ns-card-from">${nsFrom(p, who)}</span><span class="ns-card-tag">${CL_TAG[st](p)}</span>${pc}${clSkinU(p) ? `<span class="ns-card-skin">${esc(CL_SKIN)}</span>` : ''}${clNote(p) ? `<span class="ns-card-note">${esc(clNote(p))}</span>` : ''}${nsCov(p)}</span>
+          ${from1 ? `<span class="ns-card-place">${esc(from1)}</span>` : ''}<span class="ns-card-from">${nsFrom(p, who)}</span><span class="ns-card-tag">${CL_TAG[st](p)}</span>${pc}${clSkinU(p) ? `<span class="ns-card-skin">${esc(CL_SKIN)}</span>` : ''}${clNote(p) ? `<span class="ns-card-note">${esc(clNote(p))}</span>` : ''}${nsCov(p)}</span>
         <span class="ns-card-act">${act}</span></li>`;
   }
   // the search, the filters (with their counts) and the cards, a page at a time; a picked look always shows, at the top
   function nsList(s, who, list, pick, nowId, on) {
     const W = S.wd, f = NS_FILTERS.some(([k]) => k === W.nsF) ? W.nsF : 'all', q = W.nsQ || '', lim = W.nsLimit || NS_PAGE;
-    const shown = nsShown(list, f, q), total = shown.length, base = shown.slice(0, lim);
+    const pl = CL_GROUPS.some(([k]) => k === W.nsP) ? W.nsP : 'all';
+    const shown = nsShown(list, f, q, pl), total = shown.length, base = shown.slice(0, lim);
     const pk = pick?.preset && list.find(p => p.id === pick.preset), extra = pk && !base.includes(pk) ? pk : null;
     const others = [...new Set(Object.values(CL_FROM).map(k => pick?.[k] && list.find(p => p.id === pick[k])))].filter(p => p && !base.includes(p));   // 1.69.0: the looks the face and hair are from too
     const on2 = [extra, ...others].filter(Boolean);
     const page = [...on2, ...base];
-    const chip = ([k, label]) => `<button type="button" class="ga-pill${f === k ? ' is-on' : ''}" data-act="ns-f" data-f="${k}" data-who="${who}" aria-pressed="${f === k}"><span>${esc(label)}</span><span class="n" data-no-i18n>${nf.format(list.filter(p => nsMatch(p, k)).length)}</span></button>`;
+    const chip = ([k, label]) => `<button type="button" class="ga-pill${f === k ? ' is-on' : ''}" data-act="ns-f" data-f="${k}" data-who="${who}" aria-pressed="${f === k}"><span>${esc(label)}</span><span class="n" data-no-i18n>${nf.format(list.filter(p => nsMatch(p, k, pl)).length)}</span></button>`;
+    const nP = k => list.filter(p => nsMatch(p, f, k)).length;
+    const chipP = ([k, label]) => { const n = nP(k); return !n && pl !== k ? '' : `<button type="button" class="ga-pill${pl === k ? ' is-on' : ''}" data-act="ns-p" data-p="${k}" data-who="${who}" aria-pressed="${pl === k}"><span>${esc(label)}</span><span class="n" data-no-i18n>${nf.format(n)}</span></button>`; };
     const tools = `<div class="ns-tools"><div class="finder wd-tools"><span class="search">${ic('search')}<input type="search" placeholder="${esc(T('Search characters, like “Nicole” or “police”'))}" aria-label="${esc(T('Search characters'))}" value="${esc(q)}" data-ns-q data-who="${who}" autocomplete="off" spellcheck="false"></span></div>
-        <div class="wd-mode-bar ns-filters" role="group" aria-label="${esc(T('Which characters'))}">${NS_FILTERS.map(chip).join('')}</div></div>`;
-    const heads = {added: 'Added by you', whole: 'Whole people, with their own body', proven: 'Proven on console', players: 'Confirmed by players', story: 'Story characters', people: 'Other people'};
+        <div class="wd-mode-bar ns-filters" role="group" aria-label="${esc(T('Which characters'))}">${NS_FILTERS.map(chip).join('')}</div>
+        <div class="ns-place"><span class="ns-place-l" id="ns-place-l">${esc('Where they are from')}</span><div class="wd-mode-bar ns-filters" role="group" aria-labelledby="ns-place-l">${[['all', 'Everywhere'], ...CL_GROUPS].map(chipP).join('')}</div></div></div>`;
+    const heads = {added: 'Added by you', proven: 'Proven on console', players: 'Confirmed by players'};
     let html = '', open = '';
     for (const p of page) {
       const g = on2.includes(p) ? 'picked' : nsGroup(p);
       if (g !== open) {
-        html += `${open ? '</ul>' : ''}${g === 'picked' ? '' : `<h4 class="ns-group-h">${esc(heads[g])}</h4>`}<ul class="ns-grid" role="list">`;
+        html += `${open ? '</ul>' : ''}${g === 'picked' ? '' : `<h4 class="ns-group-h">${esc(heads[g] || NPL.label(g))}</h4>`}<ul class="ns-grid" role="list">`;
         open = g;
       }
       html += nsCard(p, who, pick, nowId, on);
@@ -12973,7 +12987,7 @@
     const empty = f === 'players' && !q.trim() ? 'No player reports yet. Looks players confirm working in the game show here.' : 'No character matches that search.';
     const more = total > lim ? `<div class="row"><button type="button" class="btn small quiet" data-act="ns-more" data-who="${who}">${esc(`Show more (${nf.format(total - lim)} left)`)}</button></div>` : '';
     return tools + `<p class="note ns-count" role="status">${esc(`${nf.format(total)} characters`)}</p>`
-      + (on || !page.length ? '' : `<p class="note">${sign('caution')} ${esc('Turn on Experimental options at the top of this page first.')}</p>`)   // 1.70.0: why Select is greyed out
+      + (on || !page.length ? '' : `<p class="ns-off">${sign('caution')}<span>${esc('Turn on Experimental options at the top of this page first.')}</span></p>`)   // 1.70.0: why Select is greyed out
       + npcfNote(page)
       + (page.length ? `<div class="ns-cards" aria-label="${esc(T('Characters you can play as'))}" role="region">${html}</div>` : `<p class="note">${esc(empty)}</p>`) + more;
   }
@@ -13225,11 +13239,12 @@
     if (a === 'ns-dress') { if (who) W.who = who; findGo({tab: 'wardrobe', wd: 'editor'}); return; }
     if (!who) return;
     if (a === 'ns-who') { W.who = who; W.nsLimit = NS_PAGE; wdRender(true); $(`[data-act="ns-who"][data-who="${CSS.escape(who)}"]`)?.focus({preventScroll: true}); return; }
-    if (a === 'ns-f' || a === 'ns-more') {
-      if (a === 'ns-f') { W.nsF = NS_FILTERS.some(([k]) => k === b.dataset.f) ? b.dataset.f : 'all'; W.nsLimit = NS_PAGE; }
+    if (a === 'ns-f' || a === 'ns-p' || a === 'ns-more') {
+      if (a === 'ns-p') { W.nsP = CL_GROUPS.some(([k]) => k === b.dataset.p) ? b.dataset.p : 'all'; W.nsLimit = NS_PAGE; }
+      else if (a === 'ns-f') { W.nsF = NS_FILTERS.some(([k]) => k === b.dataset.f) ? b.dataset.f : 'all'; W.nsLimit = NS_PAGE; }
       else W.nsLimit = (W.nsLimit || NS_PAGE) + NS_PAGE;
       wdRender(true);
-      $(a === 'ns-f' ? `[data-act="ns-f"][data-f="${CSS.escape(W.nsF)}"]` : '[data-act="ns-more"]')?.focus({preventScroll: true});
+      $(a === 'ns-f' ? `[data-act="ns-f"][data-f="${CSS.escape(W.nsF)}"]` : a === 'ns-p' ? `[data-act="ns-p"][data-p="${CSS.escape(W.nsP)}"]` : '[data-act="ns-more"]')?.focus({preventScroll: true});
       return;
     }
     if (a === 'ns-ah-where') {                       // Boyley1996 (local change): Part and Slot from the drawing data

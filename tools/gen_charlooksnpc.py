@@ -301,11 +301,29 @@ def model_names(menu, index, names_tsv):
     return out
 
 
+# 1.70.0: names the menu had cut in the wrong place (#824: nobody found "Tattoo Par Lour Casual")
+NAMES = (('Tattoo Par Lour Casual', 'Tattoo Artist'),
+         ('Gen Mechanic', 'General Mechanic'),
+         ('Air Line Attendant', 'Airline Attendant'),
+         ('Clothing Sho Plow', 'Clothing Shop Low'),
+         ('Shop Electronic Slow', 'Shop Electronics Low'),
+         ('Carr Ental Staff', 'Car Rental Staff'),
+         ('Flush Ers', 'Flushers'),
+         ('Cellerica Tend Ers', 'Cellerica Tenders'),
+         ('Criminal Scam Mer', 'Criminal Scammer'),
+         ('Shopkeeper Sea Food Vendor', 'Shopkeeper Seafood Vendor'),
+         ('Shopkeeper Car Sale Slow', 'Shopkeeper Car Sales Low'),
+         ('Air Boat Driver', 'Airboat Driver'),
+         ('Gen Mech', 'Garage Mechanic'),
+         ('Sarasunisexsalon', "Sara’s Unisex Salon"))
+
+
 def tidy(display):
     """The menu's display name for the page: "Bar Aviator1" -> "Bar Aviator 1", "the Hitman" -> "The Hitman"."""
     s = re.sub(r'(?<=[a-z]{3})(\d+)\b', r' \1', display.strip())
     s = re.sub(r'\s+', ' ', s)
-    s = s.replace('Tattoo Par Lour Casual', 'Tattoo Artist')     # 1.70.0 (#824): the name nobody found
+    for bad, good in NAMES:
+        s = s.replace(bad, good)
     return s[:1].upper() + s[1:]
 
 

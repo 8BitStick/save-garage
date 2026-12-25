@@ -655,7 +655,10 @@ function charsCard(ctx) {
 // ("Dressing Lucia as Mandy", in the bar and at the top of Looks), the model picker (the character's own look and NPC
 // swap's looks: host.pickModel, Character looks' own actions, as NPC swap stages them) and the notes. The 3D view keeps
 // the player's own model: the 3D assets have no models of the game's other people. Wear it now is in the Write sheet.
-const NPC_GROUPS = [['confirmed', 'Confirmed by working saves'], ['story', 'Story characters'], ['people', 'Other people']];
+// 1.70.0 (npcplaces): the looks by where the person is from, the host's 'place' (ui/npcplaces.js); without it the two groups
+const npcPlaces = () => globalThis.SGNpcPlaces?.PLACES || [['story', 'Story characters'], ['people', 'Other people']];
+const npcGroup = p => p.confirmed ? 'confirmed' : p.place || (p.kind === 'people' ? 'people' : 'story');
+const npcGroups = () => [['confirmed', 'Confirmed by working saves'], ...npcPlaces()];
 const NPC_NOTE = 'The clothes here are the ones the character can buy in the game. Pieces only NPCs wear can’t go into a saved outfit: the game leaves that outfit empty. To wear the NPC’s own clothes, tick the look’s clothes option in NPC swap.';
 const NPC_WEAR = 'A saved outfit can’t hold the NPC’s face, so wearing it at a wardrobe in the game may bring the own face back. Wear it now puts the clothes into the outfit the character has on, and keeps the NPC’s face, hair and body there.';
 const NPC_3D = 'The 3D view keeps the player’s own model: there are no 3D models of the game’s other people yet.';
@@ -671,7 +674,7 @@ function drawNpc(ctx) {
     if (t && t.textContent !== label) t.textContent = label;
   }
   if (!L || !Array.isArray(L.presets)) { el.hidden = true; el.textContent = ''; delete el.dataset.wdxNpcKey; return; }
-  const exp = !!charsInfo(ctx)?.experimental, sel = npc && x.id ? x.id : '', g = p => p.confirmed ? 'confirmed' : p.kind === 'people' ? 'people' : 'story';
+  const exp = !!charsInfo(ctx)?.experimental, sel = npc && x.id ? x.id : '';
   // (1.61.0, wdx3d: lane A's hook) the "keeps the player's own model" note only while the stage doesn't draw the NPC's own
   const m3 = !!sel && (() => { try { return ctx.viewer?.stats?.()?.model === sel; } catch { return false; } })();
   const key = JSON.stringify([who, label, sel, exp, !!x?.staged, L.presets.length, m3]);
@@ -679,7 +682,7 @@ function drawNpc(ctx) {
   if (el.dataset.wdxNpcKey === key) return;                  // the same: no redraw (keeps the picker's focus)
   el.dataset.wdxNpcKey = key;
   const own = ctx.t(who === 'jason' ? 'Jason (his own look)' : 'Lucia (her own look)');
-  const opts = NPC_GROUPS.map(([k, l]) => { const list = L.presets.filter(p => g(p) === k);
+  const opts = npcGroups().map(([k, l]) => { const list = L.presets.filter(p => npcGroup(p) === k);
     return list.length ? `<optgroup label="${E(ctx.t(l))}">${list.map(p => `<option value="${E(p.id)}"${p.id === sel ? ' selected' : ''}>${E(p.name)}</option>`).join('')}</optgroup>` : ''; }).join('');
   el.innerHTML = `<p class="wdx-npc-t">${icon('user')}<span>${E(label)}</span></p>
     <span class="wdx-exp-tag">${icon('flask')}<span>Experimental, not tested on a PS5 yet</span></span>
@@ -732,9 +735,9 @@ function drawChars(ctx) {
     if (pk && !page.includes(pk)) page = [pk, ...page];
     let grp = '';
     const rows = page.map((p, i) => {
-      const g = p.confirmed ? 'confirmed' : p.kind === 'people' ? 'people' : 'story';
+      const g = npcGroup(p);
       const sep = !String(me.ui.charsQ || '').trim() && all.length > CHARS_PAGE && g !== grp
-        ? `<li class="wdx-ch-gh" role="presentation"><h4>${g === 'confirmed' ? 'Confirmed by working saves' : g === 'people' ? 'Other people' : 'Story characters'}</h4></li>` : '';
+        ? `<li class="wdx-ch-gh" role="presentation"><h4>${E(npcGroups().find(([k]) => k === g)?.[1] || 'Other people')}</h4></li>` : '';
       grp = g;
       return sep + tile(p, all.indexOf(p));
     }).join('');
@@ -790,7 +793,7 @@ const chModelKey = v => (globalThis.SGNpcFaces ? globalThis.SGNpcFaces.key(v) : 
 const chModelHit = (model, w) => { const k = model && chModelKey(w); return !!k && k === chModelKey(model); };
 function charsFind(list, q) {
   const words = fold(q).split(/\s+/).filter(Boolean);
-  return words.length ? list.filter(p => words.every(x => fold(`${p.name} ${p.aka || ''} ${p.model || ''}`).includes(x) || chModelHit(p.model, x))) : list;
+  return words.length ? list.filter(p => words.every(x => fold(`${p.name} ${p.aka || ''} ${p.model || ''}`).includes(x) || !!globalThis.SGNpcPlaces?.hit(p, x) || chModelHit(p.model, x))) : list;
 }
 let charsTimer = 0;
 function charsSearch(ctx, el) {

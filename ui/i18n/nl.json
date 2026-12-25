@@ -11274,5 +11274,21 @@
 "Jason gets his own face back when you save your edits.": "Jason krijgt zijn eigen gezicht terug wanneer je je wijzigingen opslaat.",
 "The game needs drawing data for this piece. Save Garage adds it when you save, as long as the game has room for it. Not tested on a console yet.": "Het spel heeft tekengegevens nodig voor dit kledingstuk. Save Garage voegt ze toe bij het opslaan, zolang het spel er plaats voor heeft. Nog niet op een console getest.",
 "Some clothes in Lucia’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, her look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Sommige kleding in Lucia’s opgeslagen outfits verschijnt misschien als standaardkleding. Het spel bewaart tekengegevens voor ongeveer 20 stukken, haar uiterlijk meegerekend, en er was geen plaats meer. Het helpt om minder verschillende stukken van andere personages te gebruiken.",
-"Some clothes in Jason’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, his look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Sommige kleding in Jasons opgeslagen outfits verschijnt misschien als standaardkleding. Het spel bewaart tekengegevens voor ongeveer 20 stukken, zijn uiterlijk meegerekend, en er was geen plaats meer. Het helpt om minder verschillende stukken van andere personages te gebruiken."
+"Some clothes in Jason’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, his look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Sommige kleding in Jasons opgeslagen outfits verschijnt misschien als standaardkleding. Het spel bewaart tekengegevens voor ongeveer 20 stukken, zijn uiterlijk meegerekend, en er was geen plaats meer. Het helpt om minder verschillende stukken van andere personages te gebruiken.",
+"Where they are from": "Waar ze vandaan komen",
+"Everywhere": "Overal",
+"Strip clubs": "Stripclubs",
+"Nightclubs and bars": "Nachtclubs en bars",
+"Gangs and criminals": "Bendes en criminelen",
+"Police, security and rescue": "Politie, beveiliging en redding",
+"Beach and swimwear": "Strand en badkleding",
+"Tourists": "Toeristen",
+"City locals": "Stadsbewoners",
+"Countryside and trailer parks": "Platteland en woonwagenparken",
+"Sport and outdoors": "Sport en buitenleven",
+"Tattoo studios and salons": "Tattooshops en salons",
+"Restaurants and cafés": "Restaurants en cafés",
+"Shops and banks": "Winkels en banken",
+"Hotels, yachts and attractions": "Hotels, jachten en attracties",
+"Drivers and other jobs": "Chauffeurs en andere banen"
 }

@@ -11274,5 +11274,21 @@
 "Jason gets his own face back when you save your edits.": "編集を保存すると、Jasonの顔が元に戻ります。",
 "The game needs drawing data for this piece. Save Garage adds it when you save, as long as the game has room for it. Not tested on a console yet.": "このアイテムにはゲームの描画データが必要です。ゲームに空きがあれば、保存時にSave Garageが追加します。本体ではまだテストしていません。",
 "Some clothes in Lucia’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, her look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Luciaの保存済みコーデの一部の服が、初期の服として表示されることがあります。ゲームが保持する描画データは外見も含めて約20個分で、空きがありませんでした。ほかのキャラクターのアイテムの種類を減らすと改善します。",
-"Some clothes in Jason’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, his look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Jasonの保存済みコーデの一部の服が、初期の服として表示されることがあります。ゲームが保持する描画データは外見も含めて約20個分で、空きがありませんでした。ほかのキャラクターのアイテムの種類を減らすと改善します。"
+"Some clothes in Jason’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, his look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Jasonの保存済みコーデの一部の服が、初期の服として表示されることがあります。ゲームが保持する描画データは外見も含めて約20個分で、空きがありませんでした。ほかのキャラクターのアイテムの種類を減らすと改善します。",
+"Where they are from": "どこの人か",
+"Everywhere": "すべての場所",
+"Strip clubs": "ストリップクラブ",
+"Nightclubs and bars": "ナイトクラブとバー",
+"Gangs and criminals": "ギャングと犯罪者",
+"Police, security and rescue": "警察・警備・救助",
+"Beach and swimwear": "ビーチと水着",
+"Tourists": "観光客",
+"City locals": "街の人",
+"Countryside and trailer parks": "田舎とトレーラーパーク",
+"Sport and outdoors": "スポーツとアウトドア",
+"Tattoo studios and salons": "タトゥースタジオとサロン",
+"Restaurants and cafés": "レストランとカフェ",
+"Shops and banks": "店と銀行",
+"Hotels, yachts and attractions": "ホテル・ヨット・観光施設",
+"Drivers and other jobs": "運転手とその他の仕事"
 }

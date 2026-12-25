@@ -11274,5 +11274,21 @@
 "Jason gets his own face back when you save your edits.": "Düzenlemelerinizi kaydettiğinizde Jason kendi yüzüne kavuşur.",
 "The game needs drawing data for this piece. Save Garage adds it when you save, as long as the game has room for it. Not tested on a console yet.": "Oyunun bu parça için çizim verisine ihtiyacı var. Oyunda yer olduğu sürece Save Garage bunu kaydederken ekler. Henüz bir konsolda denenmedi.",
 "Some clothes in Lucia’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, her look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Lucia’nın kayıtlı kıyafetlerindeki bazı giysiler varsayılan giysi olarak görünebilir. Oyun, görünümü dahil yaklaşık 20 parçanın çizim verisini tutar ve yer kalmamıştı. Diğer karakterlerden daha az farklı parça kullanmak işe yarar.",
-"Some clothes in Jason’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, his look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Jason’ın kayıtlı kıyafetlerindeki bazı giysiler varsayılan giysi olarak görünebilir. Oyun, görünümü dahil yaklaşık 20 parçanın çizim verisini tutar ve yer kalmamıştı. Diğer karakterlerden daha az farklı parça kullanmak işe yarar."
+"Some clothes in Jason’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, his look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Jason’ın kayıtlı kıyafetlerindeki bazı giysiler varsayılan giysi olarak görünebilir. Oyun, görünümü dahil yaklaşık 20 parçanın çizim verisini tutar ve yer kalmamıştı. Diğer karakterlerden daha az farklı parça kullanmak işe yarar.",
+"Where they are from": "Nereden oldukları",
+"Everywhere": "Her yer",
+"Strip clubs": "Striptiz kulüpleri",
+"Nightclubs and bars": "Gece kulüpleri ve barlar",
+"Gangs and criminals": "Çeteler ve suçlular",
+"Police, security and rescue": "Polis, güvenlik ve kurtarma",
+"Beach and swimwear": "Plaj ve mayo",
+"Tourists": "Turistler",
+"City locals": "Şehir halkı",
+"Countryside and trailer parks": "Kırsal ve karavan parkları",
+"Sport and outdoors": "Spor ve açık hava",
+"Tattoo studios and salons": "Dövme stüdyoları ve salonlar",
+"Restaurants and cafés": "Restoranlar ve kafeler",
+"Shops and banks": "Mağazalar ve bankalar",
+"Hotels, yachts and attractions": "Oteller, yatlar ve gezi yerleri",
+"Drivers and other jobs": "Sürücüler ve diğer işler"
 }

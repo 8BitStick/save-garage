@@ -11274,5 +11274,21 @@
 "Jason gets his own face back when you save your edits.": "Jason odzyska swoją twarz, gdy zapiszesz zmiany.",
 "The game needs drawing data for this piece. Save Garage adds it when you save, as long as the game has room for it. Not tested on a console yet.": "Gra potrzebuje danych rysowania dla tej części stroju. Save Garage dodaje je przy zapisie, o ile gra ma na nie miejsce. Jeszcze nie sprawdzono tego na konsoli.",
 "Some clothes in Lucia’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, her look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Niektóre ubrania w zapisanych strojach postaci Lucia mogą pojawić się jako domyślne. Gra przechowuje dane rysowania dla około 20 części, razem z jej wyglądem, i zabrakło miejsca. Pomaga użycie mniejszej liczby różnych części od innych postaci.",
-"Some clothes in Jason’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, his look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Niektóre ubrania w zapisanych strojach postaci Jason mogą pojawić się jako domyślne. Gra przechowuje dane rysowania dla około 20 części, razem z jego wyglądem, i zabrakło miejsca. Pomaga użycie mniejszej liczby różnych części od innych postaci."
+"Some clothes in Jason’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, his look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Niektóre ubrania w zapisanych strojach postaci Jason mogą pojawić się jako domyślne. Gra przechowuje dane rysowania dla około 20 części, razem z jego wyglądem, i zabrakło miejsca. Pomaga użycie mniejszej liczby różnych części od innych postaci.",
+"Where they are from": "Skąd są",
+"Everywhere": "Wszędzie",
+"Strip clubs": "Kluby ze striptizem",
+"Nightclubs and bars": "Kluby nocne i bary",
+"Gangs and criminals": "Gangi i przestępcy",
+"Police, security and rescue": "Policja, ochrona i ratownictwo",
+"Beach and swimwear": "Plaża i stroje kąpielowe",
+"Tourists": "Turyści",
+"City locals": "Mieszkańcy miasta",
+"Countryside and trailer parks": "Wieś i osiedla przyczep",
+"Sport and outdoors": "Sport i plener",
+"Tattoo studios and salons": "Studia tatuażu i salony",
+"Restaurants and cafés": "Restauracje i kawiarnie",
+"Shops and banks": "Sklepy i banki",
+"Hotels, yachts and attractions": "Hotele, jachty i atrakcje",
+"Drivers and other jobs": "Kierowcy i inne zawody"
 }

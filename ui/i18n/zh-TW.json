@@ -11274,5 +11274,21 @@
 "Jason gets his own face back when you save your edits.": "儲存編輯後，Jason 會恢復自己的臉。",
 "The game needs drawing data for this piece. Save Garage adds it when you save, as long as the game has room for it. Not tested on a console yet.": "遊戲需要這件服裝的繪製資料。只要遊戲還有空位，Save Garage 會在儲存時加入。尚未在主機上測試。",
 "Some clothes in Lucia’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, her look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Lucia 已儲存服裝中的部分衣物可能會顯示為預設衣物。遊戲只保留約 20 件的繪製資料（包括她的外貌），而空位已用完。減少使用其他角色的不同服裝件會有幫助。",
-"Some clothes in Jason’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, his look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Jason 已儲存服裝中的部分衣物可能會顯示為預設衣物。遊戲只保留約 20 件的繪製資料（包括他的外貌），而空位已用完。減少使用其他角色的不同服裝件會有幫助。"
+"Some clothes in Jason’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, his look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Jason 已儲存服裝中的部分衣物可能會顯示為預設衣物。遊戲只保留約 20 件的繪製資料（包括他的外貌），而空位已用完。減少使用其他角色的不同服裝件會有幫助。",
+"Where they are from": "他們來自哪裡",
+"Everywhere": "所有地方",
+"Strip clubs": "脫衣舞俱樂部",
+"Nightclubs and bars": "夜店和酒吧",
+"Gangs and criminals": "幫派和罪犯",
+"Police, security and rescue": "警察、保全和救援",
+"Beach and swimwear": "海灘和泳裝",
+"Tourists": "遊客",
+"City locals": "城市居民",
+"Countryside and trailer parks": "鄉村和拖車公園",
+"Sport and outdoors": "運動和戶外",
+"Tattoo studios and salons": "刺青店和沙龍",
+"Restaurants and cafés": "餐廳和咖啡館",
+"Shops and banks": "商店和銀行",
+"Hotels, yachts and attractions": "飯店、遊艇和景點",
+"Drivers and other jobs": "司機和其他職業"
 }

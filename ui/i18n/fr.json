@@ -11274,5 +11274,21 @@
 "Jason gets his own face back when you save your edits.": "Jason retrouve son propre visage quand vous enregistrez vos modifications.",
 "The game needs drawing data for this piece. Save Garage adds it when you save, as long as the game has room for it. Not tested on a console yet.": "Le jeu a besoin de données d’affichage pour cette pièce. Save Garage les ajoute à l’enregistrement, tant que le jeu a de la place. Pas encore testé sur console.",
 "Some clothes in Lucia’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, her look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Certains vêtements des tenues enregistrées de Lucia peuvent apparaître comme des vêtements par défaut. Le jeu garde les données d’affichage d’environ 20 pièces, son apparence comprise, et il n’y avait plus de place. Utiliser moins de pièces différentes d’autres personnages aide.",
-"Some clothes in Jason’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, his look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Certains vêtements des tenues enregistrées de Jason peuvent apparaître comme des vêtements par défaut. Le jeu garde les données d’affichage d’environ 20 pièces, son apparence comprise, et il n’y avait plus de place. Utiliser moins de pièces différentes d’autres personnages aide."
+"Some clothes in Jason’s saved outfits may show as default clothes. The game keeps drawing data for about 20 pieces, his look included, and there was no room left. It helps to use fewer different pieces from other characters.": "Certains vêtements des tenues enregistrées de Jason peuvent apparaître comme des vêtements par défaut. Le jeu garde les données d’affichage d’environ 20 pièces, son apparence comprise, et il n’y avait plus de place. Utiliser moins de pièces différentes d’autres personnages aide.",
+"Where they are from": "D’où ils viennent",
+"Everywhere": "Partout",
+"Strip clubs": "Clubs de strip-tease",
+"Nightclubs and bars": "Boîtes de nuit et bars",
+"Gangs and criminals": "Gangs et criminels",
+"Police, security and rescue": "Police, sécurité et secours",
+"Beach and swimwear": "Plage et maillots de bain",
+"Tourists": "Touristes",
+"City locals": "Habitants de la ville",
+"Countryside and trailer parks": "Campagne et parcs de caravanes",
+"Sport and outdoors": "Sport et plein air",
+"Tattoo studios and salons": "Studios de tatouage et salons",
+"Restaurants and cafés": "Restaurants et cafés",
+"Shops and banks": "Magasins et banques",
+"Hotels, yachts and attractions": "Hôtels, yachts et attractions",
+"Drivers and other jobs": "Chauffeurs et autres métiers"
 }
