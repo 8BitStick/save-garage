@@ -15197,7 +15197,7 @@
   // 1.57.0 (GitHub #263, larcoix on Xbox; engine tryonpieces.NOT_SHOWN, 'notShown'): Vicki's high-heeled combat boots left
   // Lucia barefoot, worn directly and from the car trunk, so they are no longer offered. A save that holds them on her
   // gets this calm note on that outfit, not a block
-  const NOT_SHOWN_NOTE = 'The game doesn’t show Vicki’s high-heeled combat boots on Lucia: she ends up barefoot, so Save Garage no longer offers them. Pick one of her own shoes instead.';
+  const NOT_SHOWN_NOTE = 'On an Xbox, Lucia ended up barefoot in Vicki’s high-heeled combat boots, so Save Garage doesn’t offer them. On a PS5 one player does see them on her. If she is barefoot in your game, pick one of her own shoes instead.';
   const oeHasNotShown = (file, who, kits) => { const n = new Set(OE.data[file]?.notShown?.[who] || []); return (kits || []).some(k => n.has(Array.isArray(k) ? k[0] : k?.id ?? k)); };
   const notShownNote = () => `<p class="w3e-note">${ic('info')}<span>${esc(NOT_SHOWN_NOTE)}</span></p>`;
   const oeHasBare = (file, kits) => { const b = oeBarePieces(file); return (kits || []).some(k => b.has(Array.isArray(k) ? k[0] : k?.id ?? k)); };
