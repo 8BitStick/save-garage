@@ -130,6 +130,10 @@ class Report(unittest.TestCase):
                          'GarlicSaves account check: HTTP 200; fields: username, supporter false; no Priority')
         self.assertEqual(garlic.account_report(200, [1], now=NOW),
                          "GarlicSaves account check: HTTP 200; the answer isn't a JSON object; Priority not known")
+        # 1.70.0: the value of "tier" when it is a plain word, nothing else of it
+        for tier, said in (('priority', 'tier "priority"'), ('a@b.example', 'tier'), (['x'], 'tier'), ('x' * 40, 'tier')):
+            self.assertEqual(garlic.account_report(200, {'username': 'a', 'supporter': False, 'limits': {}, 'tier': tier}, now=NOW),
+                             'GarlicSaves account check: HTTP 200; fields: username, supporter false; also limits, %s; no Priority' % said)
         self.assertEqual(garlic.account_report(401), 'GarlicSaves account check: HTTP 401; GarlicSaves refused the key; '
                                                      'Priority not known')
         self.assertEqual(garlic.account_report(503), 'GarlicSaves account check: HTTP 503; Priority not known')

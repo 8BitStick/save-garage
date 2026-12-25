@@ -1091,6 +1091,10 @@ def account_report(status, ans=None, error=None, now=None):
         else:
             parts.append(k)
     others = sorted(k for k in a if k not in ACCOUNT_FIELDS and isinstance(k, str) and re.fullmatch(r'[A-Za-z0-9_]{1,32}', k))
+    # 1.70.0: "tier" is a plain word nobody has documented; its value shows what an account with a month from VIP is given
+    tier = a.get('tier')
+    if isinstance(tier, str) and re.fullmatch(r'[A-Za-z][A-Za-z_ -]{0,19}', tier) and 'tier' in others:
+        others[others.index('tier')] = 'tier "%s"' % tier
     also = '; also %s%s' % (', '.join(others[:12]), ' and more' if len(others) > 12 else '') if others else ''
     found = {True: 'Priority found', False: 'no Priority', None: 'Priority not known'}[account_priority(a, now)]
     return '%s%s; fields: %s%s; %s' % (head, where, ', '.join(parts) or 'none', also, found)
