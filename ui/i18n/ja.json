@@ -11265,5 +11265,6 @@
 "This save needs its old name back": "このセーブは元の名前に戻す必要があります",
 "In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "パソコンのファイル一覧で、ファイル名を元になったセーブの名前（SARC0001など）に変更してください。オートセーブはmemory.datです。",
 "Not sure which one? Look at the name of the file you opened in the other tool.": "どれかわからない場合は、ほかのツールで開いたファイルの名前を確認してください。",
-"Then choose the file here again.": "そのあと、ここでもう一度ファイルを選んでください。"
+"Then choose the file here again.": "そのあと、ここでもう一度ファイルを選んでください。",
+"If you see this again, leave it for a few hours. Every try can use up more of the limit.": "もう一度これが表示されたら、数時間待ってください。試すたびに上限をさらに使うことがあります。"
 }

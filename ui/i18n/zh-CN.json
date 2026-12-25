@@ -11268,5 +11268,6 @@
 "This save needs its old name back": "这个存档需要改回原来的名字",
 "In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "在电脑的文件列表中，把文件改名为它原来的存档名，例如 SARC0001。自动存档是 memory.dat。",
 "Not sure which one? Look at the name of the file you opened in the other tool.": "不确定是哪个？看看你在另一个工具里打开的文件叫什么名字。",
-"Then choose the file here again.": "然后在这里重新选择该文件。"
+"Then choose the file here again.": "然后在这里重新选择该文件。",
+"If you see this again, leave it for a few hours. Every try can use up more of the limit.": "如果再次看到这条提示，请等几个小时。每次尝试都可能继续消耗额度。"
 }

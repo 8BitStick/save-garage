@@ -11265,5 +11265,6 @@
 "This save needs its old name back": "Этому сохранению нужно прежнее имя",
 "In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "В файлах на компьютере переименуй файл в то сохранение, из которого он сделан, например SARC0001. Автосохранение: memory.dat.",
 "Not sure which one? Look at the name of the file you opened in the other tool.": "Не знаешь, какое? Посмотри имя файла, который был открыт в другом инструменте.",
-"Then choose the file here again.": "Затем выбери файл здесь ещё раз."
+"Then choose the file here again.": "Затем выбери файл здесь ещё раз.",
+"If you see this again, leave it for a few hours. Every try can use up more of the limit.": "Если это появится снова, подожди несколько часов. Каждая попытка может расходовать лимит дальше."
 }

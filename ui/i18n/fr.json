@@ -11265,5 +11265,6 @@
 "This save needs its old name back": "Cette sauvegarde doit reprendre son ancien nom",
 "In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "Dans les fichiers de votre ordinateur, renommez le fichier avec le nom de la sauvegarde d’origine, par exemple SARC0001. La sauvegarde automatique est memory.dat.",
 "Not sure which one? Look at the name of the file you opened in the other tool.": "Vous ne savez pas laquelle ? Regardez le nom du fichier que vous avez ouvert dans l’autre outil.",
-"Then choose the file here again.": "Puis choisissez de nouveau le fichier ici."
+"Then choose the file here again.": "Puis choisissez de nouveau le fichier ici.",
+"If you see this again, leave it for a few hours. Every try can use up more of the limit.": "Si ce message revient, attendez quelques heures. Chaque essai peut consommer une partie de la limite."
 }

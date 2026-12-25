@@ -11265,5 +11265,6 @@
 "This save needs its old name back": "Dieser Spielstand braucht seinen alten Namen zurück",
 "In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "Benenne die Datei auf deinem Computer in den Spielstand um, aus dem sie entstanden ist, zum Beispiel SARC0001. Der Autosave heißt memory.dat.",
 "Not sure which one? Look at the name of the file you opened in the other tool.": "Nicht sicher, welcher? Schau nach, wie die Datei hieß, die du im anderen Tool geöffnet hast.",
-"Then choose the file here again.": "Wähle die Datei dann hier noch einmal."
+"Then choose the file here again.": "Wähle die Datei dann hier noch einmal.",
+"If you see this again, leave it for a few hours. Every try can use up more of the limit.": "Wenn das noch einmal kommt, warte ein paar Stunden. Jeder Versuch kann mehr von dem Limit verbrauchen."
 }

@@ -78,13 +78,17 @@ class Page(unittest.TestCase):
         import test_problem_cards as pc
         out = pc.node("""const O = {ok: true, closed: false, cooldown: false, freeQueued: 0, workers: 37, age: 0};
           const at = (code, detail, gs) => { const p = problemOf({code, detail}, {kind: 'upload', garlicStats: gs, priority: false});
-            return [p.why, p.live || []]; };
+            return [p.why, p.live || [], p.steps]; };
           const L = 'Key service: rate limited by GarlicSaves (no retry time given)';
           console.log(JSON.stringify([at('send_keys_late', L, O), at('garlic_rate_limited', '', O), at('send_keys_late', 'Key service: no answer', O),
             at('send_keys_late', L, {...O, closed: true})]));""")
         self.assertIn('yours reached that limit', out[0][0])
         self.assertEqual((out[0][1], out[1][1]), ([], []))
         self.assertIn('while your PS5 waited', out[2][0])          # not the limit: its own words, and the queue
+        for o in (out[0], out[1]):                                 # counted over 12 hours: a minute's wait doesn't help
+            self.assertIn('leave it for a few hours', str(o[2][-1]))
+            self.assertNotIn('Wait a minute.', o[2])
+        self.assertNotIn('few hours', str(out[2][2]))
         self.assertIn('0 waiting', out[2][1])
         self.assertIn('free queue closed', out[3][1])              # a closed queue is still worth saying
 

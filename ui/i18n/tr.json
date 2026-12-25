@@ -11265,5 +11265,6 @@
 "This save needs its old name back": "Bu kaydın eski adına ihtiyacı var",
 "In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "Bilgisayarınızın dosya listesinde dosyayı, yapıldığı kaydın adıyla yeniden adlandırın, örneğin SARC0001. Otomatik kayıt memory.dat’tır.",
 "Not sure which one? Look at the name of the file you opened in the other tool.": "Hangisi olduğundan emin değil misiniz? Diğer araçta açtığınız dosyanın adına bakın.",
-"Then choose the file here again.": "Sonra dosyayı burada yeniden seçin."
+"Then choose the file here again.": "Sonra dosyayı burada yeniden seçin.",
+"If you see this again, leave it for a few hours. Every try can use up more of the limit.": "Bunu tekrar görürseniz birkaç saat bekleyin. Her deneme sınırın daha fazlasını kullanabilir."
 }

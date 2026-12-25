@@ -11265,5 +11265,6 @@
 "This save needs its old name back": "هذا الحفظ يحتاج إلى اسمه القديم",
 "In your computer’s file list, rename the file to the save it was made from, such as SARC0001. The autosave is memory.dat.": "في قائمة الملفات على جهاز الكمبيوتر، أعد تسمية الملف باسم الحفظ الذي صُنع منه، مثل SARC0001. الحفظ التلقائي هو memory.dat.",
 "Not sure which one? Look at the name of the file you opened in the other tool.": "لست متأكدًا أيها؟ انظر إلى اسم الملف الذي فتحته في الأداة الأخرى.",
-"Then choose the file here again.": "ثم اختر الملف هنا مرة أخرى."
+"Then choose the file here again.": "ثم اختر الملف هنا مرة أخرى.",
+"If you see this again, leave it for a few hours. Every try can use up more of the limit.": "إذا رأيت هذا مرة أخرى، فاتركه لبضع ساعات. كل محاولة قد تستهلك المزيد من الحد."
 }
