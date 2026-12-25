@@ -11182,5 +11182,19 @@
 "PS Plus cloud storage sometimes refuses to give back a copy of an edited save. The save on the PS5 itself can still be fine and load in the game, so don’t delete it.": "Der PS Plus-Cloud-Speicher gibt die Kopie eines bearbeiteten Spielstands manchmal nicht wieder heraus. Der Spielstand auf der PS5 selbst kann trotzdem in Ordnung sein und im Spiel laden, also lösche ihn nicht.",
 "Load the edited save in the game, save over it in the same slot, then upload it to the cloud again and try the download. This helped two players, but not everyone.": "Lade den bearbeiteten Spielstand im Spiel, speichere im selben Slot darüber, lade ihn dann erneut in die Cloud hoch und versuche den Download. Das hat zwei Spielern geholfen, aber nicht allen.",
 "No save left on the PS5? Save Garage keeps your original and your edited saves on this computer, and you can send one of them back.": "Kein Spielstand mehr auf der PS5? Save Garage bewahrt dein Original und deine bearbeiteten Spielstände auf diesem Computer auf, und du kannst einen davon zurücksenden.",
-"rename save change the name of a save give save a title label note comment call it own name": "spielstand umbenennen namen eines spielstands ändern titel notiz kommentar beschriften eigener name"
+"rename save change the name of a save give save a title label note comment call it own name": "spielstand umbenennen namen eines spielstands ändern titel notiz kommentar beschriften eigener name",
+"No hunger, tiredness or fitness loss": "Kein Hunger, keine Müdigkeit, kein Fitnessverlust",
+"No hunger, tiredness or fitness loss (Lucia)": "Kein Hunger, keine Müdigkeit, kein Fitnessverlust (Lucia)",
+"No hunger, tiredness or fitness loss (Jason)": "Kein Hunger, keine Müdigkeit, kein Fitnessverlust (Jason)",
+"The game stops counting toward hungry and tired, and toward losing strength and cardio, for about ten years of game time.": "Das Spiel zählt für etwa zehn Jahre Spielzeit nicht mehr auf hungrig und müde und auf den Verlust von Kraft und Ausdauer hin.",
+"A meal starts hunger again, a night’s sleep can start tiredness again, and a finished workout starts the loss of what it trained again: turn this on once more after that.": "Eine Mahlzeit startet den Hunger wieder, Schlafen kann die Müdigkeit wieder starten, und ein beendetes Training startet den Verlust dessen, was es trainiert hat: Schalte das danach noch einmal ein.",
+"A player tested these values on a PS5 with his own editor.": "Ein Spieler hat diese Werte mit seinem eigenen Editor auf einer PS5 getestet.",
+"Save Garage’s own version isn’t tested yet, so keep a backup.": "Die Version von Save Garage selbst ist noch nicht getestet, also behalte eine Sicherung.",
+"Will be turned on.": "Wird eingeschaltet.",
+"Will be turned off.": "Wird ausgeschaltet.",
+"On in this save.": "In diesem Spielstand an.",
+"Partly on: a meal, a sleep or a workout started some of it again.": "Teilweise an: Eine Mahlzeit, Schlaf oder ein Training hat einen Teil wieder gestartet.",
+"Over time the game no longer makes this character hungry, tired or weaker.": "Mit der Zeit macht das Spiel diese Figur nicht mehr hungrig, müde oder schwächer.",
+"hungry hunger food eat eating meal tired sleepy sleep freeze stop decay lose losing muscle strength cardio fitness gym workout": "hunger hungrig essen mahlzeit müde müdigkeit schlaf schlafen einfrieren stoppen verlieren muskeln kraft ausdauer fitness training gym",
+"Turn on": "Einschalten"
 }

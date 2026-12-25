@@ -11182,5 +11182,19 @@
 "PS Plus cloud storage sometimes refuses to give back a copy of an edited save. The save on the PS5 itself can still be fine and load in the game, so don’t delete it.": "Chmura PS Plus czasem odmawia oddania kopii edytowanego zapisu. Sam zapis na PS5 może być nadal w porządku i wczytywać się w grze, więc go nie usuwaj.",
 "Load the edited save in the game, save over it in the same slot, then upload it to the cloud again and try the download. This helped two players, but not everyone.": "Wczytaj edytowany zapis w grze, zapisz na nim w tym samym slocie, potem ponownie wyślij go do chmury i spróbuj pobrać. Pomogło to dwóm graczom, ale nie wszystkim.",
 "No save left on the PS5? Save Garage keeps your original and your edited saves on this computer, and you can send one of them back.": "Na PS5 nie ma już zapisu? Save Garage przechowuje oryginał i edytowane zapisy na tym komputerze i możesz odesłać jeden z nich.",
-"rename save change the name of a save give save a title label note comment call it own name": "zmień nazwę zapisu przemianuj zapis tytuł etykieta notatka komentarz własna nazwa"
+"rename save change the name of a save give save a title label note comment call it own name": "zmień nazwę zapisu przemianuj zapis tytuł etykieta notatka komentarz własna nazwa",
+"No hunger, tiredness or fitness loss": "Bez głodu, zmęczenia i utraty kondycji",
+"No hunger, tiredness or fitness loss (Lucia)": "Bez głodu, zmęczenia i utraty kondycji (Lucia)",
+"No hunger, tiredness or fitness loss (Jason)": "Bez głodu, zmęczenia i utraty kondycji (Jason)",
+"The game stops counting toward hungry and tired, and toward losing strength and cardio, for about ten years of game time.": "Gra przestaje odliczać do głodu i zmęczenia oraz do utraty siły i kondycji na około dziesięć lat czasu gry.",
+"A meal starts hunger again, a night’s sleep can start tiredness again, and a finished workout starts the loss of what it trained again: turn this on once more after that.": "Posiłek znów uruchamia głód, sen może znów uruchomić zmęczenie, a ukończony trening znów uruchamia utratę tego, co ćwiczył: włącz to potem jeszcze raz.",
+"A player tested these values on a PS5 with his own editor.": "Jeden z graczy przetestował te wartości na PS5 własnym edytorem.",
+"Save Garage’s own version isn’t tested yet, so keep a backup.": "Wersja z Save Garage nie jest jeszcze przetestowana, więc zachowaj kopię zapasową.",
+"Will be turned on.": "Zostanie włączone.",
+"Will be turned off.": "Zostanie wyłączone.",
+"On in this save.": "Włączone w tym zapisie.",
+"Partly on: a meal, a sleep or a workout started some of it again.": "Częściowo włączone: posiłek, sen lub trening uruchomił część na nowo.",
+"Over time the game no longer makes this character hungry, tired or weaker.": "Z czasem gra nie sprawia już, że ta postać jest głodna, zmęczona lub słabsza.",
+"hungry hunger food eat eating meal tired sleepy sleep freeze stop decay lose losing muscle strength cardio fitness gym workout": "głód głodny jedzenie posiłek zmęczenie zmęczony sen spać zamrozić zatrzymać utrata mięśnie siła kondycja siłownia trening",
+"Turn on": "Włącz"
 }

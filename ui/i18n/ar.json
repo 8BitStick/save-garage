@@ -11182,5 +11182,19 @@
 "PS Plus cloud storage sometimes refuses to give back a copy of an edited save. The save on the PS5 itself can still be fine and load in the game, so don’t delete it.": "يرفض التخزين السحابي في PS Plus أحيانًا إعادة نسخة من حفظ معدّل. قد يظل الحفظ الموجود على PS5 نفسه سليمًا ويعمل في اللعبة، لذلك لا تحذفه.",
 "Load the edited save in the game, save over it in the same slot, then upload it to the cloud again and try the download. This helped two players, but not everyone.": "حمّل الحفظ المعدّل في اللعبة، واحفظ فوقه في الخانة نفسها، ثم ارفعه إلى السحابة مرة أخرى وجرّب التنزيل. ساعد هذا لاعبَين، لكن ليس الجميع.",
 "No save left on the PS5? Save Garage keeps your original and your edited saves on this computer, and you can send one of them back.": "لم يبق حفظ على PS5؟ يحتفظ Save Garage بحفظك الأصلي وحفظك المعدّل على هذا الكمبيوتر، ويمكنك إرسال أحدهما إلى PS5.",
-"rename save change the name of a save give save a title label note comment call it own name": "إعادة تسمية الحفظ تغيير اسم الحفظ عنوان ملاحظة تعليق اسم خاص"
+"rename save change the name of a save give save a title label note comment call it own name": "إعادة تسمية الحفظ تغيير اسم الحفظ عنوان ملاحظة تعليق اسم خاص",
+"No hunger, tiredness or fitness loss": "بلا جوع أو تعب أو فقدان لياقة",
+"No hunger, tiredness or fitness loss (Lucia)": "بلا جوع أو تعب أو فقدان لياقة (Lucia)",
+"No hunger, tiredness or fitness loss (Jason)": "بلا جوع أو تعب أو فقدان لياقة (Jason)",
+"The game stops counting toward hungry and tired, and toward losing strength and cardio, for about ten years of game time.": "تتوقف اللعبة عن العد نحو الجوع والتعب ونحو فقدان القوة واللياقة القلبية لنحو عشر سنوات من وقت اللعبة.",
+"A meal starts hunger again, a night’s sleep can start tiredness again, and a finished workout starts the loss of what it trained again: turn this on once more after that.": "تبدأ الوجبة الجوع من جديد، وقد يبدأ النوم التعب من جديد، ويبدأ التمرين المكتمل فقدان ما درّبه من جديد: شغّل هذا مرة أخرى بعد ذلك.",
+"A player tested these values on a PS5 with his own editor.": "اختبر أحد اللاعبين هذه القيم على PS5 بمحرره الخاص.",
+"Save Garage’s own version isn’t tested yet, so keep a backup.": "نسخة Save Garage نفسها لم تُختبر بعد، لذا احتفظ بنسخة احتياطية.",
+"Will be turned on.": "سيتم التشغيل.",
+"Will be turned off.": "سيتم الإيقاف.",
+"On in this save.": "مفعّل في هذا الحفظ.",
+"Partly on: a meal, a sleep or a workout started some of it again.": "مفعّل جزئيًا: وجبة أو نوم أو تمرين أعاد بدء بعضه.",
+"Over time the game no longer makes this character hungry, tired or weaker.": "مع مرور الوقت لم تعد اللعبة تجعل هذه الشخصية جائعة أو متعبة أو أضعف.",
+"hungry hunger food eat eating meal tired sleepy sleep freeze stop decay lose losing muscle strength cardio fitness gym workout": "جوع جائع طعام أكل وجبة تعب متعب نوم تجميد إيقاف فقدان عضلات قوة لياقة تمرين نادي",
+"Turn on": "تشغيل"
 }

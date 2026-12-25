@@ -11182,5 +11182,19 @@
 "PS Plus cloud storage sometimes refuses to give back a copy of an edited save. The save on the PS5 itself can still be fine and load in the game, so don’t delete it.": "A veces el almacenamiento en la nube de PS Plus se niega a devolver la copia de una partida editada. La partida de la propia PS5 puede seguir bien y cargarse en el juego, así que no la borres.",
 "Load the edited save in the game, save over it in the same slot, then upload it to the cloud again and try the download. This helped two players, but not everyone.": "Carga la partida editada en el juego, guarda encima en la misma ranura, vuelve a subirla a la nube y prueba la descarga. Esto ayudó a dos jugadores, pero no a todos.",
 "No save left on the PS5? Save Garage keeps your original and your edited saves on this computer, and you can send one of them back.": "¿No queda ninguna partida en la PS5? Save Garage guarda tu original y tus partidas editadas en este ordenador, y puedes enviar una de ellas de vuelta.",
-"rename save change the name of a save give save a title label note comment call it own name": "renombrar partida cambiar el nombre de una partida título etiqueta nota comentario nombre propio"
+"rename save change the name of a save give save a title label note comment call it own name": "renombrar partida cambiar el nombre de una partida título etiqueta nota comentario nombre propio",
+"No hunger, tiredness or fitness loss": "Sin hambre, cansancio ni pérdida de forma",
+"No hunger, tiredness or fitness loss (Lucia)": "Sin hambre, cansancio ni pérdida de forma (Lucia)",
+"No hunger, tiredness or fitness loss (Jason)": "Sin hambre, cansancio ni pérdida de forma (Jason)",
+"The game stops counting toward hungry and tired, and toward losing strength and cardio, for about ten years of game time.": "El juego deja de contar hacia el hambre y el cansancio, y hacia la pérdida de fuerza y cardio, durante unos diez años de tiempo de juego.",
+"A meal starts hunger again, a night’s sleep can start tiredness again, and a finished workout starts the loss of what it trained again: turn this on once more after that.": "Una comida vuelve a iniciar el hambre, dormir puede volver a iniciar el cansancio y un entrenamiento terminado vuelve a iniciar la pérdida de lo que entrenó: activa esto otra vez después.",
+"A player tested these values on a PS5 with his own editor.": "Un jugador probó estos valores en una PS5 con su propio editor.",
+"Save Garage’s own version isn’t tested yet, so keep a backup.": "La versión propia de Save Garage aún no está probada, así que guarda una copia de seguridad.",
+"Will be turned on.": "Se activará.",
+"Will be turned off.": "Se desactivará.",
+"On in this save.": "Activado en esta partida.",
+"Partly on: a meal, a sleep or a workout started some of it again.": "Activado en parte: una comida, un sueño o un entrenamiento volvió a iniciar algo.",
+"Over time the game no longer makes this character hungry, tired or weaker.": "Con el tiempo el juego ya no hace que este personaje tenga hambre, se canse o se debilite.",
+"hungry hunger food eat eating meal tired sleepy sleep freeze stop decay lose losing muscle strength cardio fitness gym workout": "hambre comer comida cansado cansancio sueño dormir congelar parar perder músculo fuerza cardio forma gimnasio entrenamiento",
+"Turn on": "Activar"
 }

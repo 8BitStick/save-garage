@@ -11182,5 +11182,19 @@
 "PS Plus cloud storage sometimes refuses to give back a copy of an edited save. The save on the PS5 itself can still be fine and load in the game, so don’t delete it.": "PS Plusのクラウドストレージは、編集済みセーブのコピーを返さないことがあります。PS5本体のセーブは問題なくゲームで読み込める場合があるので、削除しないでください。",
 "Load the edited save in the game, save over it in the same slot, then upload it to the cloud again and try the download. This helped two players, but not everyone.": "編集済みのセーブをゲームで読み込み、同じスロットに上書き保存してから、もう一度クラウドにアップロードしてダウンロードを試してください。2人のプレイヤーはこれで解決しましたが、全員ではありません。",
 "No save left on the PS5? Save Garage keeps your original and your edited saves on this computer, and you can send one of them back.": "PS5にセーブが残っていませんか？Save Garageは元のセーブと編集済みのセーブをこのコンピューターに保管しているので、そのどれかを送り返せます。",
-"rename save change the name of a save give save a title label note comment call it own name": "セーブ 名前 変更 名前を付ける リネーム タイトル メモ コメント"
+"rename save change the name of a save give save a title label note comment call it own name": "セーブ 名前 変更 名前を付ける リネーム タイトル メモ コメント",
+"No hunger, tiredness or fitness loss": "空腹・疲労・体力低下なし",
+"No hunger, tiredness or fitness loss (Lucia)": "空腹・疲労・体力低下なし (Lucia)",
+"No hunger, tiredness or fitness loss (Jason)": "空腹・疲労・体力低下なし (Jason)",
+"The game stops counting toward hungry and tired, and toward losing strength and cardio, for about ten years of game time.": "ゲーム内時間で約10年間、空腹や疲労、筋力と心肺の低下に向けたカウントが止まります。",
+"A meal starts hunger again, a night’s sleep can start tiredness again, and a finished workout starts the loss of what it trained again: turn this on once more after that.": "食事をすると空腹が、眠ると疲労が再び始まることがあり、トレーニングを終えると鍛えた能力の低下が再び始まります。その後でもう一度オンにしてください。",
+"A player tested these values on a PS5 with his own editor.": "あるプレイヤーが自作のエディターでこの値をPS5でテストしました。",
+"Save Garage’s own version isn’t tested yet, so keep a backup.": "Save Garage自体の機能はまだテストされていないので、バックアップを残してください。",
+"Will be turned on.": "オンになります。",
+"Will be turned off.": "オフになります。",
+"On in this save.": "このセーブではオンです。",
+"Partly on: a meal, a sleep or a workout started some of it again.": "一部オン：食事、睡眠、またはトレーニングで一部が再び始まりました。",
+"Over time the game no longer makes this character hungry, tired or weaker.": "時間がたっても、このキャラクターが空腹になったり、疲れたり、弱くなったりしなくなります。",
+"hungry hunger food eat eating meal tired sleepy sleep freeze stop decay lose losing muscle strength cardio fitness gym workout": "空腹 お腹 食事 食べる 疲労 疲れ 睡眠 眠る 停止 固定 低下 筋肉 筋力 心肺 フィットネス ジム トレーニング",
+"Turn on": "オンにする"
 }

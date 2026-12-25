@@ -1703,6 +1703,9 @@ Every key may be left out, and every edit is checked against the save before any
   put on at a wardrobe, the armour shows.
 - `relationship` is refused while the story has it locked (`relationship_locked`) or switched off
   (`relationship_disabled`), and outside its caps (`out_of_range`). Its level isn't changed.
+- `levels` also takes `freeze` per character (1 or 0, 1.70.0): the times of the last meal and sleep and of the next loss
+  of strength and cardio go about ten years of game time ahead, or back to normal. `read` gives each character `freeze`
+  (`on`, `some`), or null where the save's list isn't as the game writes it (then refused, `levels_layout`).
 - `levels` sets strength (`muscle`, 0 to 4 for Lucia, 0 to 3 for Jason), `cardio` and `focus` (0 to 3), counted from 0
   as the save keeps them (the game shows them from 1). Jason's strength stops at 3 because a 4 written into the save
   was reported stuck in the game; a save already holding it is repaired by setting 3 (the `repair` choice `read` gives). Both copies are written: the character's record in ScriptCharacterPhysique, which the game

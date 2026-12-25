@@ -11182,5 +11182,19 @@
 "PS Plus cloud storage sometimes refuses to give back a copy of an edited save. The save on the PS5 itself can still be fine and load in the game, so don’t delete it.": "PS Plus bulut depolama bazen düzenlenmiş bir kaydın kopyasını geri vermez. PS5’teki kaydın kendisi yine de sağlam olabilir ve oyunda yüklenebilir, bu yüzden onu silme.",
 "Load the edited save in the game, save over it in the same slot, then upload it to the cloud again and try the download. This helped two players, but not everyone.": "Düzenlenmiş kaydı oyunda yükle, aynı yuvada üzerine kaydet, sonra yeniden buluta yükleyip indirmeyi dene. Bu iki oyuncuya yardımcı oldu ama herkese değil.",
 "No save left on the PS5? Save Garage keeps your original and your edited saves on this computer, and you can send one of them back.": "PS5’te kayıt kalmadı mı? Save Garage orijinalini ve düzenlenmiş kayıtlarını bu bilgisayarda saklar, bunlardan birini geri gönderebilirsin.",
-"rename save change the name of a save give save a title label note comment call it own name": "kaydı yeniden adlandır kaydın adını değiştir başlık etiket not yorum kendi adı"
+"rename save change the name of a save give save a title label note comment call it own name": "kaydı yeniden adlandır kaydın adını değiştir başlık etiket not yorum kendi adı",
+"No hunger, tiredness or fitness loss": "Açlık, yorgunluk ve form kaybı yok",
+"No hunger, tiredness or fitness loss (Lucia)": "Açlık, yorgunluk ve form kaybı yok (Lucia)",
+"No hunger, tiredness or fitness loss (Jason)": "Açlık, yorgunluk ve form kaybı yok (Jason)",
+"The game stops counting toward hungry and tired, and toward losing strength and cardio, for about ten years of game time.": "Oyun, yaklaşık on yıllık oyun süresi boyunca açlığa ve yorgunluğa, güç ve kardiyo kaybına doğru saymayı bırakır.",
+"A meal starts hunger again, a night’s sleep can start tiredness again, and a finished workout starts the loss of what it trained again: turn this on once more after that.": "Bir öğün açlığı yeniden başlatır, uyumak yorgunluğu yeniden başlatabilir ve biten bir antrenman çalıştırdığı şeyin kaybını yeniden başlatır: bundan sonra bunu bir kez daha aç.",
+"A player tested these values on a PS5 with his own editor.": "Bir oyuncu bu değerleri kendi düzenleyicisiyle bir PS5’te denedi.",
+"Save Garage’s own version isn’t tested yet, so keep a backup.": "Save Garage’ın kendi sürümü henüz denenmedi, bu yüzden bir yedek sakla.",
+"Will be turned on.": "Açılacak.",
+"Will be turned off.": "Kapatılacak.",
+"On in this save.": "Bu kayıtta açık.",
+"Partly on: a meal, a sleep or a workout started some of it again.": "Kısmen açık: bir öğün, uyku veya antrenman bir kısmını yeniden başlattı.",
+"Over time the game no longer makes this character hungry, tired or weaker.": "Zamanla oyun bu karakteri artık aç, yorgun veya daha zayıf yapmaz.",
+"hungry hunger food eat eating meal tired sleepy sleep freeze stop decay lose losing muscle strength cardio fitness gym workout": "açlık aç yemek öğün yorgun yorgunluk uyku uyumak dondur durdur kayıp kas güç kardiyo form spor salonu antrenman",
+"Turn on": "Aç"
 }

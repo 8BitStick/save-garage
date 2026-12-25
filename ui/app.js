@@ -29609,6 +29609,20 @@
     return worldField('Weight', 'experimental', help, `<div class="world-acts">${opts}${note}</div>`);
   }
 
+  // 1.70.0 (#817): the hunger, sleep, strength and cardio timers far ahead (levels.py HUNGER, SLEEP AND FITNESS LOSS);
+  // d.levels[who].freeze is 1 (on) or 0 (back to normal)
+  const FREEZE_NAME = 'No hunger, tiredness or fitness loss';
+  function freezeField(L, key, dl) {
+    const f = L && !L.problem ? L.characters.find(x => x.key === key)?.freeze : null;
+    if (!f) return '';
+    const pick = dl.freeze, btn = (to, text) => `<button type="button" class="btn small" data-act="world-fill" data-what="freeze" data-who="${key}" data-to="${to}">${text}</button>`;
+    const help = 'The game stops counting toward hungry and tired, and toward losing strength and cardio, for about ten years of game time. A meal starts hunger again, a night’s sleep can start tiredness again, and a finished workout starts the loss of what it trained again: turn this on once more after that. A player tested these values on a PS5 with his own editor. Save Garage’s own version isn’t tested yet, so keep a backup.';
+    const ctl = pick != null ? pp3Waiting(pick ? 'Will be turned on.' : 'Will be turned off.', `data-act="world-undo" data-what="freeze" data-who="${key}"`)
+      : (f.on ? '' : btn(1, 'Turn on')) + (f.some ? (f.on ? '' : ' ') + btn(0, 'Turn off') : '');
+    return worldField(FREEZE_NAME, 'experimental', help, `<div class="world-acts">${ctl}</div>`,
+      f.on ? 'On in this save.' : f.some ? 'Partly on: a meal, a sleep or a workout started some of it again.' : 'Over time the game no longer makes this character hungry, tired or weaker.');
+  }
+
   // Repair body after an edit (levels.py BODY STUCK, experimental): the body value, the strength and the weight written
   // back the way a game-written save holds them, at a strength level the user picks (d.levels[who].body, from 0).
   // Offered where the copies disagree (c.body.needsRepair); the record's weight is kept (brought into 0 to 3).
@@ -29681,7 +29695,7 @@
     const pending = (what, text) => pp3Waiting(text, `data-act="world-undo" data-what="${what}" data-who="${c.key}"`);
     const key = c.key === 'jason' ? 'jason' : 'lucia';
     // body and skills first, then the meter and attribute skills, the criminal profile and the vest
-    let rows = levelsField(L, c.key, dl) + capacityField(G, c.key, dg) + weightField(L, c.key, dl) + bodyField(L, c.key, dl);
+    let rows = levelsField(L, c.key, dl) + capacityField(G, c.key, dg) + weightField(L, c.key, dl) + bodyField(L, c.key, dl) + freezeField(L, c.key, dl);
     if (c.attributesProblem || !c.skills) rows += worldField('Special meter and skills', 'experimental', ERR['save_' + c.attributesProblem] || ERR.save_layout_changed, '');
     else {
       const full = c.meter >= P.meterFull, lo = Math.min(...c.skills), hi = Math.max(...c.skills), now = lo === hi ? String(lo) : `${lo} to ${hi}`;
@@ -31573,6 +31587,7 @@
     ['Season and colours', [W_EDIT, W_WORLD], 'season weather filter green yellow tint colour color grading light winter spring summer autumn fall chapter 4', {tab: 'world', find: 'Season and colours'}],
     ['News articles', [W_EDIT, W_WORLD], 'news app articles unread read phone notifications', {tab: 'world', find: 'News articles'}],
     ['Phone contacts', [W_EDIT, W_WORLD], 'phone contacts call cellphone restore add wyman', {tab: 'world', find: 'Phone contacts'}],
+    ['No hunger, tiredness or fitness loss', [W_EDIT, W_WORLD], 'hungry hunger food eat eating meal tired sleepy sleep freeze stop decay lose losing muscle strength cardio fitness gym workout', {tab: 'world', find: 'No hunger, tiredness or fitness loss'}],
     ['Weight', [W_EDIT, W_WORLD], 'body weight fat thin muscle bodybuilder shape', {tab: 'world', find: 'Weight'}],
     ['Criminal profile', [W_EDIT, W_WORLD], 'criminal profile professional hardened irredeemable', {tab: 'world', find: 'Criminal profile'}],
     ['Relationship', [W_EDIT, W_WORLD], 'relationship holding hands jason lucia couple', {tab: 'world', find: 'Relationship'}],
@@ -33363,7 +33378,8 @@
       }),
       ...Object.entries(w.levels || {}).flatMap(([k, ch]) => {
         const c = now?.levels?.characters?.find(x => x.key === k), name = c?.name || (k === 'lucia' ? 'Lucia' : 'Jason');
-        return Object.entries(ch || {}).map(([a, v]) => { const x = a === 'weight' ? c?.weight : c?.levels?.[a === 'body' ? 'muscle' : a];   // body: the strength it repairs at
+        return Object.entries(ch || {}).map(([a, v]) => { if (a === 'freeze') return {label: `${FREEZE_NAME} (${name})`, value: '', newValue: v ? 'on' : 'off'};
+          const x = a === 'weight' ? c?.weight : c?.levels?.[a === 'body' ? 'muscle' : a];   // body: the strength it repairs at
           return {label: LEVEL_REVIEW[a] ? LEVEL_REVIEW[a](name) : a, value: x ? (a === 'weight' ? x.raw ?? x.value : x.value) + 1 : '', newValue: v + 1}; });
       }),
       ...Object.entries(w.growth || {}).flatMap(([k, ch]) => {
@@ -34925,6 +34941,7 @@
         if (all[who]?.body != null && ch.muscle == null) ch.body = all[who].body;   // a body repair stays unless strength moves
         // the top strength is written with the lowest weight (levels.py TOP OF THE SCALE): a higher weight pick goes
         if (all[who]?.weight != null && !(all[who].weight > 0 && ch.muscle != null && ch.muscle >= c.levels.muscle.max)) ch.weight = all[who].weight;
+        if (all[who]?.freeze != null) ch.freeze = all[who].freeze;
         if (Object.keys(ch).length) all[who] = ch; else delete all[who];
         if (Object.keys(all).length) d.levels = all; else delete d.levels;
       } else if (what === 'levelsFix') {          // a level stuck past what Save Garage writes: its top, in both places (levels.py)
@@ -34938,6 +34955,12 @@
         const to = Number(b.dataset.to);
         // the weight it already holds is still written where the body needs it (the fat and muscle slots, levels.py THE LOOK)
         if (a === 'world-undo' || !x || !w.levels.weightOffered || !Number.isInteger(to) || to < 0 || to > w.levels.weightMax || (to === x.raw && x.consistent && !c.body?.needsRepair)) delete ch.weight; else ch.weight = to;
+        if (Object.keys(ch).length) all[who] = ch; else delete all[who];
+        if (Object.keys(all).length) d.levels = all; else delete d.levels;
+      } else if (what === 'freeze') {             // hunger, sleep and fitness loss (1.70.0, #817)
+        const f = w.levels?.characters?.find(x => x.key === who)?.freeze, all = d.levels || {}, ch = all[who] || {};
+        const to = Number(b.dataset.to);
+        if (a === 'world-undo' || !f || ![0, 1].includes(to) || (to ? f.on : !f.some)) delete ch.freeze; else ch.freeze = to;
         if (Object.keys(ch).length) all[who] = ch; else delete all[who];
         if (Object.keys(all).length) d.levels = all; else delete d.levels;
       } else if (what === 'body') {               // Repair body after an edit at the picked strength (levels.py BODY STUCK)

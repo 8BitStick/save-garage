@@ -11185,5 +11185,19 @@
 "PS Plus cloud storage sometimes refuses to give back a copy of an edited save. The save on the PS5 itself can still be fine and load in the game, so don’t delete it.": "PS Plus 云存储有时会拒绝返回已编辑存档的副本。PS5 本机上的存档可能仍然正常，也能在游戏中读取，所以不要删除它。",
 "Load the edited save in the game, save over it in the same slot, then upload it to the cloud again and try the download. This helped two players, but not everyone.": "在游戏中读取已编辑的存档，在同一栏位覆盖保存，然后重新上传到云端并尝试下载。这帮到了两位玩家，但并非对所有人都有效。",
 "No save left on the PS5? Save Garage keeps your original and your edited saves on this computer, and you can send one of them back.": "PS5 上已经没有存档了？Save Garage 会在这台电脑上保留你的原始存档和已编辑的存档，你可以把其中一个发送回去。",
-"rename save change the name of a save give save a title label note comment call it own name": "重命名存档 更改存档名称 改名 标题 标签 备注 注释"
+"rename save change the name of a save give save a title label note comment call it own name": "重命名存档 更改存档名称 改名 标题 标签 备注 注释",
+"No hunger, tiredness or fitness loss": "不会饥饿、疲劳或体能下降",
+"No hunger, tiredness or fitness loss (Lucia)": "不会饥饿、疲劳或体能下降 (Lucia)",
+"No hunger, tiredness or fitness loss (Jason)": "不会饥饿、疲劳或体能下降 (Jason)",
+"The game stops counting toward hungry and tired, and toward losing strength and cardio, for about ten years of game time.": "在约十年的游戏时间内，游戏不再累计饥饿和疲劳，也不再累计力量和心肺的下降。",
+"A meal starts hunger again, a night’s sleep can start tiredness again, and a finished workout starts the loss of what it trained again: turn this on once more after that.": "吃一餐会重新开始饥饿计时，睡觉可能重新开始疲劳计时，完成一次锻炼会重新开始所练能力的下降：之后请再次开启。",
+"A player tested these values on a PS5 with his own editor.": "一位玩家用自己的编辑器在 PS5 上测试过这些数值。",
+"Save Garage’s own version isn’t tested yet, so keep a backup.": "Save Garage 自己的版本尚未测试，请保留备份。",
+"Will be turned on.": "将会开启。",
+"Will be turned off.": "将会关闭。",
+"On in this save.": "此存档中已开启。",
+"Partly on: a meal, a sleep or a workout started some of it again.": "部分开启：一餐、睡眠或锻炼重新开始了其中一部分。",
+"Over time the game no longer makes this character hungry, tired or weaker.": "随着时间推移，游戏不再让这个角色饥饿、疲劳或变弱。",
+"hungry hunger food eat eating meal tired sleepy sleep freeze stop decay lose losing muscle strength cardio fitness gym workout": "饥饿 饿 食物 吃 用餐 疲劳 累 睡觉 睡眠 冻结 停止 下降 流失 肌肉 力量 心肺 体能 健身房 锻炼",
+"Turn on": "开启"
 }
