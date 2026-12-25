@@ -2316,6 +2316,13 @@
   let pollTimer = 0, polling = false;
   const pollNext = () => { clearTimeout(pollTimer); pollTimer = setTimeout(poll, document.hidden ? POLL_HIDDEN_MS : POLL_MS); };
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !polling && pollTimer) { clearTimeout(pollTimer); pollTimer = setTimeout(poll, 0); } });
+  // 1.70.0 (yamahafoxer: one try without an answer at the start, and the page said the service was offline for the whole
+  // evening): asked again every minute until it answers, while the page is looked at
+  let netAsked = Date.now();
+  function askNetworkAgain(st) {
+    if (st.network?.ok !== false || st.localEdit || xboxUI() || document.hidden || Date.now() - netAsked < 60000) return;
+    netAsked = Date.now(); api('/api/network', {}).catch(() => {});
+  }
   async function poll() {
     polling = true;
     try {
@@ -2323,6 +2330,7 @@
       S.failures = 0; S.offline = false;
       if (S.slow) slowClear();
       try { onState(st); } catch (e) { console.error('State', e); window.SGBoot?.problem(e); }   // a drawing problem isn't Save Garage not answering (boot-check.js shows it when the page is still empty)
+      askNetworkAgain(st);
     } catch (e) {
       if (e?.code === 'slow_answer') slowSay(e);
       if (S.restarting) {
@@ -35604,9 +35612,6 @@
   stLookCss();                                   // EXPCODES' FORK: the studio look kept in this browser
   takeCarry();                                   // after a reload for a new version: the edits, save, tab and PS5 it had
   api('/api/network', {}).catch(() => {});
-  // 1.70.0 (yamahafoxer: one try without an answer at the start, and the page said the service was offline for the whole
-  // evening): asked again every minute until it answers
-  setInterval(() => { const st = S.state; if (st?.network?.ok === false && !st.localEdit && !xboxUI() && !document.hidden && !S.offline) api('/api/network', {}).catch(() => {}); }, 60000);
   poll();
   openHash();
 })();
