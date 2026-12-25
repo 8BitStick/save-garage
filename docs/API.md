@@ -1702,7 +1702,7 @@ Every key may be left out, and every edit is checked against the save before any
   when the character has no vest in the wardrobe (`no_vest`) or the vest's state is `unknown` (`layout_changed`); a
   vest with armour already, worn or stored, is left as is. Tested on a PS5 after title update 930.087.001: with the vest
   put on at a wardrobe, the armour shows.
-- `strongVest` per character (1.70.0, experimental): 10000 or 10000000 sets the armour kept for the vest and its maximum,
+- `strongVest` per character (1.70.0, experimental): 10000, 10000000 or 1099511627776 (no damage at all) sets the armour kept for the vest and its maximum,
   150 puts the game's own back. Any other value is `out_of_range`; not together with `removeVest`.
 - `relationship` is refused while the story has it locked (`relationship_locked`) or switched off
   (`relationship_disabled`), and outside its caps (`out_of_range`). Its level isn't changed.

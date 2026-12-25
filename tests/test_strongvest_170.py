@@ -61,7 +61,12 @@ class StrongVest(unittest.TestCase):
     def test_values_a_float32_holds_exactly(self):
         for v in P.STRONG_VESTS:
             self.assertEqual(fl.f32(float(v)), v)
-            self.assertLessEqual(v, 2 ** 24)
+        top = float(P.STRONG_VESTS[-1])
+        self.assertEqual(top, 2 ** 40)
+        self.assertEqual(fl.f32(top - 32767), top)               # a hit this small takes nothing off (GitHub #818)
+        out, _ = P.apply(two(), {'lucia': {'strongVest': 2 ** 40}})
+        self.assertIn(b'"$0x45b925e3":1099511627776.000000,"$0x9f8e2fa0":1099511627776.000000', synth.sections(out)[P.LOOKS])
+        self.assertEqual(P.apply(out, {'lucia': {'strongVest': 2 ** 40}}), (out, []))
 
 
 class Page(unittest.TestCase):

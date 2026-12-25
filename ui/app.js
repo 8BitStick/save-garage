@@ -29723,7 +29723,7 @@
     // 1.70.0 (#818): the armour kept for the vest above the game's 150 (player.py strongVest)
     if (['can_add', 'worn', 'stored'].includes(V.state) && P.strongVests) {
       const over = V.max > P.vestArmour, pick = dc.strongVest, sBtn = (v, text) => `<button class="btn small" data-act="world-fill" data-what="strongVest" data-who="${c.key}" data-to="${v}">${text}</button>`;
-      rows += worldField('Stronger vest', 'experimental', 'The game gives a vest 150 armour. Here the vest can hold much more: with 10,000 the armour bar goes down very slowly, and with 10,000,000 it hardly moves. The vest has to be on to protect you. A new vest from the shop most likely has 150 again. A player tested this on a PS5 with his own editor. Save Garage’s own version isn’t tested yet, so keep a backup.',
+      rows += worldField('Stronger vest', 'experimental', 'The game gives a vest 150 armour. Here the vest can hold much more: with 10,000 the armour bar goes down very slowly, and with 10,000,000 it hardly moves. With 1,099,511,627,776 it takes no damage at all. The vest has to be on to protect you. A new vest from the shop has 150 again. A player tested this on a PS5 with his own editor. Save Garage’s own version isn’t tested yet, so keep a backup.',
         pick ? pending('strongVest', pick > P.vestArmour ? `Will hold ${nf.format(pick)} armour.` : 'Will be back to normal.')
           : P.strongVests.filter(v => v !== V.max || V.armour < V.max).map(v => sBtn(v, nf.format(v))).join(' ') + (over ? ` ${sBtn(P.vestArmour, 'Back to normal')}` : ''),
         over ? `This vest holds ${nf.format(V.max)} armour.` : 'A vest that holds far more armour than the game’s own.');

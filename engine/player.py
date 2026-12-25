@@ -49,9 +49,10 @@ WHAT IT CHANGES (each value is replaced in place after its old token is checked;
   * A stronger vest ('strongVest', 1.70.0, experimental; theofficialrhett, GitHub #818): the armour kept for the vest, part
     1's fArmour and fMaxArmour, to a figure above the game's 150, with bCachedArmourValues true. He found no maximum in
     the game's scripts or in the vest's data, and tested it on a PS5 with his own editor: 10,000 stayed through a game
-    save and lasted over 45 minutes of fighting, and the bar goes down slowly. The values are 32-bit floats, exact up to
-    16,777,216, so STRONG_VESTS stops at 10,000,000. 150 takes it back. A new vest bought in the game most likely has
-    150 again. Works for a worn, a stored and a bare vest ('can_add', which gets its armour with it), and together with
+    save and lasted over 45 minutes of fighting, and the bar goes down slowly. With 2^40 (1,099,511,627,776) no gunshot or
+    explosion ever took anything off it, and the game saved and loaded it: the values are 32-bit floats, so next to 2^40 a
+    hit below 32,768 rounds away. 150 takes it back. A new vest bought in the game has 150 again (he bought one); putting
+    on another vest the character owns keeps the figure. Works for a worn, a stored and a bare vest ('can_add', which gets its armour with it), and together with
     'vest' or 'wear the vest'; not with 'removeVest'.
   * Wear the vest: puts the vest on in the save, so a 'can_add' or 'stored' vest reads 'worn'. It writes the two marks the
     game sets for a worn vest - EquippedFlags true on the vest's wardrobe row (slotid_wardrobe_armor_torso), and the vest
@@ -201,7 +202,7 @@ PROFILES = (('professional', 'Professional', 4.0, 0, (4.0, PROFILE_MAX), True),
 REL_FORCE_LEVEL = 3
 REL_LEVELS = ((90, REL_FORCE_LEVEL), (69, 2))
 N_PARTS, VEST_PART, VEST_ARMOUR = 6, 1, 150.0
-STRONG_VESTS = (10000, 10000000)                     # 'strongVest' (1.70.0); 150 puts the game's own armour back
+STRONG_VESTS = (10000, 10000000, 2 ** 40)            # 'strongVest' (1.70.0); 150 puts the game's own armour back
 KEYS = ('lucia', 'jason', 'relationship', 'relationshipForce')  # the World tab's edits handled here
 CHAR_KEYS = ('meter', 'skills', 'profile', 'profileLevel', 'profileForce', 'vest', 'wearVest', 'strongVest', 'removeVest')
 # why the Save data browser keeps the relationship's own fields read-only (see raw_rules)
