@@ -11127,5 +11127,10 @@
 "Experimental: not tested on a console yet, and the game may set the story’s own season again.": "Thử nghiệm: chưa được kiểm tra trên máy chơi game, và trò chơi có thể đặt lại mùa của cốt truyện.",
 "not known": "chưa rõ",
 "{0} in this save": "{0} trong bản lưu này",
-"${0} in this save": "${0} trong bản lưu này"
+"${0} in this save": "${0} trong bản lưu này",
+"Sending back fails with NW-{0}-{1}": "Gửi trả lại thất bại với mã NW-{0}-{1}",
+"The PS5 stopped waiting for the transfer keys.": "PS5 đã ngừng chờ khóa chuyển dữ liệu.",
+"GarlicSaves makes those keys, and this happens when its key service is slow or busy.": "GarlicSaves tạo các khóa đó, và điều này xảy ra khi dịch vụ khóa của họ chậm hoặc quá tải.",
+"Nothing has to be edited again.": "Không cần chỉnh sửa lại gì cả.",
+"If it keeps happening, try again later in the day.": "Nếu vẫn tiếp diễn, hãy thử lại vào lúc khác trong ngày."
 }

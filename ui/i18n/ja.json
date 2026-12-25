@@ -11127,5 +11127,10 @@
 "Experimental: not tested on a console yet, and the game may set the story’s own season again.": "実験的機能: ゲーム機ではまだテストしていません。ゲームがストーリーの季節に戻す場合があります。",
 "not known": "不明",
 "{0} in this save": "このセーブでは{0}",
-"${0} in this save": "このセーブでは${0}"
+"${0} in this save": "このセーブでは${0}",
+"Sending back fails with NW-{0}-{1}": "NW-{0}-{1}が出て送り返せない",
+"The PS5 stopped waiting for the transfer keys.": "PS5が転送キーを待つのをやめました。",
+"GarlicSaves makes those keys, and this happens when its key service is slow or busy.": "このキーはGarlicSavesが作るもので、キーサービスが遅いときや混雑しているときに起こります。",
+"Nothing has to be edited again.": "もう一度編集する必要はありません。",
+"If it keeps happening, try again later in the day.": "何度も続く場合は、時間をおいてからもう一度試してください。"
 }

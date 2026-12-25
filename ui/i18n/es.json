@@ -11127,5 +11127,10 @@
 "Experimental: not tested on a console yet, and the game may set the story’s own season again.": "Experimental: aún no se ha probado en una consola, y el juego puede volver a poner la estación de la historia.",
 "not known": "no se conoce",
 "{0} in this save": "{0} en esta partida",
-"${0} in this save": "${0} en esta partida"
+"${0} in this save": "${0} en esta partida",
+"Sending back fails with NW-{0}-{1}": "El envío de vuelta falla con NW-{0}-{1}",
+"The PS5 stopped waiting for the transfer keys.": "La PS5 dejó de esperar las claves de transferencia.",
+"GarlicSaves makes those keys, and this happens when its key service is slow or busy.": "GarlicSaves crea esas claves, y esto pasa cuando su servicio de claves va lento o está saturado.",
+"Nothing has to be edited again.": "No hay que volver a editar nada.",
+"If it keeps happening, try again later in the day.": "Si sigue pasando, inténtalo de nuevo más tarde."
 }

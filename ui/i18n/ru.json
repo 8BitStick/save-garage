@@ -11127,5 +11127,10 @@
 "Experimental: not tested on a console yet, and the game may set the story’s own season again.": "Экспериментально: на консоли ещё не проверено, и игра может вернуть время года из сюжета.",
 "not known": "неизвестно",
 "{0} in this save": "{0} в этом сохранении",
-"${0} in this save": "${0} в этом сохранении"
+"${0} in this save": "${0} в этом сохранении",
+"Sending back fails with NW-{0}-{1}": "Отправка обратно прерывается с ошибкой NW-{0}-{1}",
+"The PS5 stopped waiting for the transfer keys.": "PS5 перестала ждать ключи передачи.",
+"GarlicSaves makes those keys, and this happens when its key service is slow or busy.": "Эти ключи создаёт GarlicSaves, и так бывает, когда его служба ключей работает медленно или перегружена.",
+"Nothing has to be edited again.": "Ничего не нужно редактировать заново.",
+"If it keeps happening, try again later in the day.": "Если это повторяется, попробуй ещё раз позже в течение дня."
 }

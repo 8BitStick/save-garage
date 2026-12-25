@@ -11127,5 +11127,10 @@
 "Experimental: not tested on a console yet, and the game may set the story’s own season again.": "Experimenteel: nog niet getest op een console, en de game kan het seizoen van het verhaal weer terugzetten.",
 "not known": "niet bekend",
 "{0} in this save": "{0} in deze savegame",
-"${0} in this save": "${0} in deze savegame"
+"${0} in this save": "${0} in deze savegame",
+"Sending back fails with NW-{0}-{1}": "Terugsturen mislukt met NW-{0}-{1}",
+"The PS5 stopped waiting for the transfer keys.": "De PS5 is gestopt met wachten op de overdrachtssleutels.",
+"GarlicSaves makes those keys, and this happens when its key service is slow or busy.": "GarlicSaves maakt die sleutels, en dit gebeurt als de sleuteldienst traag of druk is.",
+"Nothing has to be edited again.": "Je hoeft niets opnieuw te bewerken.",
+"If it keeps happening, try again later in the day.": "Als het blijft gebeuren, probeer het dan later op de dag opnieuw."
 }

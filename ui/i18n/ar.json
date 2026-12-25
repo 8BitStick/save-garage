@@ -11127,5 +11127,10 @@
 "Experimental: not tested on a console yet, and the game may set the story’s own season again.": "تجريبي: لم يُختبر على جهاز ألعاب بعد، وقد تعيد اللعبة ضبط موسم القصة.",
 "not known": "غير معروف",
 "{0} in this save": "{0} في هذا الحفظ",
-"${0} in this save": "${0} في هذا الحفظ"
+"${0} in this save": "${0} في هذا الحفظ",
+"Sending back fails with NW-{0}-{1}": "يفشل الإرسال مع الرمز NW-{0}-{1}",
+"The PS5 stopped waiting for the transfer keys.": "توقف جهاز PS5 عن انتظار مفاتيح النقل.",
+"GarlicSaves makes those keys, and this happens when its key service is slow or busy.": "ينشئ GarlicSaves هذه المفاتيح، ويحدث هذا عندما تكون خدمة المفاتيح لديه بطيئة أو مشغولة.",
+"Nothing has to be edited again.": "لا حاجة إلى إعادة أي تعديل.",
+"If it keeps happening, try again later in the day.": "إذا استمر ذلك، فحاول مرة أخرى في وقت لاحق من اليوم."
 }

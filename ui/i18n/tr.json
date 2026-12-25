@@ -11127,5 +11127,10 @@
 "Experimental: not tested on a console yet, and the game may set the story’s own season again.": "Deneysel: henüz bir konsolda test edilmedi ve oyun hikâyenin kendi mevsimini geri getirebilir.",
 "not known": "bilinmiyor",
 "{0} in this save": "Bu kayıtta {0}",
-"${0} in this save": "Bu kayıtta ${0}"
+"${0} in this save": "Bu kayıtta ${0}",
+"Sending back fails with NW-{0}-{1}": "Geri gönderme NW-{0}-{1} ile başarısız oluyor",
+"The PS5 stopped waiting for the transfer keys.": "PS5 aktarım anahtarlarını beklemeyi bıraktı.",
+"GarlicSaves makes those keys, and this happens when its key service is slow or busy.": "Bu anahtarları GarlicSaves oluşturur; anahtar hizmeti yavaş veya yoğun olduğunda bu olur.",
+"Nothing has to be edited again.": "Hiçbir şeyi yeniden düzenlemeniz gerekmez.",
+"If it keeps happening, try again later in the day.": "Tekrarlanırsa günün ilerleyen saatlerinde yeniden deneyin."
 }

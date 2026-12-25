@@ -31131,6 +31131,11 @@
       ['nw', 'Sending back fails with NW-102248-7, NW-102264-5 or NW-102265-6, or stops after “PS5 connected”',
         para('This is nearly always caused by the network on this computer or at home. Check these, in this order:') + howList(NW_CHECKS)
         + para('Running Save Garage as administrator isn’t needed. Only Allow Save Garage through Windows Firewall asks for administrator rights, and Windows asks you first.', AGAIN)],
+      // 1.70.0 (cpt.donut1 and others on Discord ask what the code means, often after deleting the save on the PS5)
+      ['nwkeys', 'Sending back fails with NW-102254-4',
+        para('The PS5 stopped waiting for the transfer keys. GarlicSaves makes those keys, and this happens when its key service is slow or busy. Nothing is wrong with your PS5 or Save Garage.',
+          'Your saves are safe on this computer. Nothing has to be edited again.',
+          'Keep this page open, wait a few minutes, then pick Save Garage on the PS5 again. If it keeps happening, try again later in the day.')],
       ['ipv6', quote('This transfer needs IPv6 on the local network.'),
         para('Some PS5 consoles fetch the save over IPv6, even when everything else uses IPv4. The page names the network adapter this computer uses for the PS5 and says how to turn IPv6 on for it. Nothing needs to change on the router.', AGAIN)],
       ['nothing', 'The PS5 says there’s nothing to transfer, or stops before any file arrives',

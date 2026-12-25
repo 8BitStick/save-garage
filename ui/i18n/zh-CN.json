@@ -11130,5 +11130,10 @@
 "Experimental: not tested on a console yet, and the game may set the story’s own season again.": "实验性功能：尚未在主机上测试，游戏可能会恢复剧情本身的季节。",
 "not known": "未知",
 "{0} in this save": "此存档中为 {0}",
-"${0} in this save": "此存档中为 ${0}"
+"${0} in this save": "此存档中为 ${0}",
+"Sending back fails with NW-{0}-{1}": "发回时失败并显示 NW-{0}-{1}",
+"The PS5 stopped waiting for the transfer keys.": "PS5 不再等待传输密钥。",
+"GarlicSaves makes those keys, and this happens when its key service is slow or busy.": "这些密钥由 GarlicSaves 生成，当它的密钥服务缓慢或繁忙时就会这样。",
+"Nothing has to be edited again.": "无需重新编辑任何内容。",
+"If it keeps happening, try again later in the day.": "如果一直这样，请当天晚些时候再试。"
 }
