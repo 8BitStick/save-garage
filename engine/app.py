@@ -3484,7 +3484,27 @@ def discover():
             pass
     # drop transfer processes on this computer that pose as a console (hostId 02000000xxxx)
     cons = [c for c in map(console_answer, cons) if c]
-    return [c for c in cons if not c['hostId'].startswith('0200000000') and not c['host'].startswith('127.')]
+    cons = [c for c in cons if not c['hostId'].startswith('0200000000') and not c['host'].startswith('127.')]
+    FOUND.clear()
+    FOUND.update({c['host']: (time.monotonic(), c) for c in cons})
+    return cons
+
+
+# 1.70.0: the consoles of the last search ({host: (time.monotonic(), console_answer)}), for picked_host.
+FOUND, FOUND_FOR = {}, 600                      # seconds an answer counts as this console's
+
+
+def picked_host(host):
+    """The console at host, for POST /api/console: asked now, or as the search on the page just found it. The question is
+    one UDP packet, sent without a choice of network (probe_host), so on Wi-Fi or with a second network it can get lost: a
+    PS5 the page had in its list then "didn't answer" (Discord, a Mac, 25 Dec 2026). A typed address is asked twice."""
+    c = probe_host(host)
+    if c:
+        return c
+    at, seen = FOUND.get(host, (None, None)) if isinstance(host, str) else (None, None)
+    if seen and time.monotonic() - at <= FOUND_FOR:
+        return dict(seen)
+    return probe_host(host)
 
 
 # What a console's discovery answer may hold (secapp-160). Anything on the network can answer the search on UDP 1006, and
@@ -11595,7 +11615,7 @@ class H(BaseHTTPRequestHandler):
                 cons = discover()
                 return self._send(200, {'consoles': cons})
             if path == '/api/console':
-                c = probe_host(body['host'])
+                c = picked_host(body['host'])
                 if not c:
                     raise Fail('console_not_found')
                 _select_console(c)
