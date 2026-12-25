@@ -164,6 +164,7 @@ import charlooksnpc as CLN
 import featurelib as fl
 import guns
 import hairdata
+import hairkits
 import items
 import money
 import outfitdata as D
@@ -215,7 +216,7 @@ def _i(x):
 
 
 BEARD_KITS = (EXPLORER_BEARDS | {_i(i) for i, _, _, _ in SH.BEARDS} | {_i(k) for k in BEARD_WORN.values()}
-              | {_i(i) for i in BD.ALL_BEARDS})
+              | {_i(i) for i in BD.ALL_BEARDS} | hairkits.BEARDS)   # 1.70.0: and the beards of the game's own characters
 BC_ITEMS = {_i(w): tuple(_i(x) for x in subs) for w, subs in BEARD_COLOUR_WORN.values()}
 BC_SUBS = {_i(s): _i(w) for w, subs in BEARD_COLOUR_WORN.values() for s in subs}
 BROW_IDS = {_i(i) for i, _, _, _ in SH.BROWS}
@@ -247,7 +248,7 @@ for _shop, _worn in BEARD_WORN.items():
 def name(h):
     """A kit or item's readable name: the game's (barberdata), a story kit's own, else hairdata's, else None."""
     x = h if isinstance(h, str) else '%08x' % h
-    return NAMES.get(x) or hairdata.NAMES.get(x)
+    return NAMES.get(x) or hairdata.NAMES.get(x) or hairkits.name(x)
 
 
 # ---------------------------------------------------------------- what is on offer

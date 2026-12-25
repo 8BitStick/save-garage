@@ -522,6 +522,7 @@ import featurelib as fl
 import garmentdata
 import guns
 import hairdata
+import hairkits
 import items
 import money
 import nikolookdata as NK
@@ -1327,7 +1328,7 @@ for _d in CW.LOOKS.values():
         _ZRANK.setdefault(_k, _i)
     for _i, _k in enumerate(_d['after']):
         _ARANK.setdefault(_k, _i)
-_HAIR = (SH.STORY_STYLE_IDS | hairdata.STYLES | hairdata.COLOURS | {SH.STORY_COLOUR}
+_HAIR = (SH.STORY_STYLE_IDS | hairdata.STYLES | hairkits.STYLES | hairdata.COLOURS | {SH.STORY_COLOUR}
          | {int(x, 16) for x in BD.ALL_STYLES} | {int(x, 16) for x in BD.ALL_COLOURS})
 _FACE = BB.BROW_IDS | BB.LASH_IDS
 _BEARD = BB.BEARD_KITS | set(BB.BC_ITEMS) | set(BB.BC_SUBS) | {int(x, 16) for x in BD.ALL_BEARD_COLOURS}

@@ -80,6 +80,7 @@ import charlooksdata as C
 import featurelib as fl
 import garmentdata
 import items
+import hairkits
 import kitbodies
 import skintones
 import storyhair as SH
@@ -320,6 +321,8 @@ def verdict(who, part, kit):
         return 'ok', k
     if k['body'] == [other]:
         return 'other_body', k
+    if not k['body'] and hairkits.body(kit) == other:   # 1.70.0: an NPC's hair for the other body asks, as an unknown one did
+        return 'unknown', k
     return 'ok', k
 
 
@@ -459,6 +462,8 @@ def check(who, part, text, slot=None):
            'lineState': line[1] if line else None}
     if known(who, kit) is None and kitbodies.body(kit):          # 1.70.0: the game's own, without a name
         out['madeFor'] = kitbodies.body(kit)
+    if v == 'unknown' and k and hairkits.body(kit):              # an NPC's hair, made for the other body
+        out['madeFor'] = hairkits.body(kit)
     if v == 'unknown' and is_version(kit):
         out['version'] = True
     if part == 'piece':
