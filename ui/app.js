@@ -17447,7 +17447,7 @@
       : sub === 'merge' ? mmEditor(s, plan)                // EXPCODES' FORK: Car Editor Studio (ST.on), else Merge Cars' Workbench
       : sub === 'special' ? gaEditions(s, plan) + gaStandouts(s, plan) + gaSpecials(s, plan, true)
       : sub === 'props' ? gaProperties(s)
-      : gaGarages(s, plan) + gaNumberClash(s) + gaTracker(s);
+      : gaCarsOut(s) + gaGarages(s, plan) + gaNumberClash(s) + gaTracker(s);
     // the Experimental switch (1.51.0: at the top of the tab, where it is seen; Garages and properties points here)
     // 1.60.0 (Discord, _sandyyshores_: "it's hard to tell if the Experimental switch is on"): it says On or Off beside it
     // in words, with a tick when on, not by colour alone; the switch itself tells a screen reader (role switch, checked)
@@ -17530,6 +17530,24 @@
       ${st === 'too_early' ? ga3Problem(GA_TRACKER_STATE[st], 'Play on until Randy’s showroom contact, save in the game, then open that save here.')
         : GA_TRACKER_STATE[st] ? `<p class="note ga-tracker-state">${GA_TRACKER_STATE[st]}</p>` : ''}
       ${on && st !== 'available' ? `<p class="note ga-tracker-unlock-note">${esc(T(GA_TRACKER_UNLOCK_ONLY))}</p>` : ''}${cars}</div>`;
+  }
+  // 1.70.0 (Discord: kukiman123, victorwtrs, princemoskova, sledgang0484): several cars of one character out at once, after
+  // which ScooterBrothers does nothing. None of the 186 distinct saves read here has more than one per character, so the
+  // page can tell; no broken save has been read, so nothing is repaired, only what helped a player (selling one) and
+  // the Remove every such car has already (ga-rmloose)
+  const GA_OUT = {title: 'More than one car out at a time', head: '{0} has {1} cars out in the game at once.',
+    help: 'In every save of the game we have read, each character has one car out at most. Players with more say that ScooterBrothers then stops sending cars.',
+    fix: 'One player fixed it by selling an extra car in the game. You can also take the extra cars out of the save here. A removed car is gone, so keep the one you like best, and keep a backup.'};
+  function gaCarsOut(s) {
+    const G = S.garage[s.file], g = gaDraft(s.file), X = gaIndex(G);
+    const sets = ['lucia', 'jason'].map(who => [who, (G.vehicles || []).filter(v => v.storage === 'personal' && v.owner === who)]).filter(([, l]) => l.length > 1);
+    if (!sets.length) return '';
+    const row = v => { const rid = gaLooseId(v), rm = !!g.remove[rid], name = X.byId.get(v.model)?.label || v.label || v.model;
+      return `<li><span><span data-no-i18n>${esc(name)}${v.plate ? ` (${esc(v.plate)})` : ''}</span>${v.tracked ? ' <span class="ga-flag is-active">Active car</span>' : ''}${rm ? ' <span class="ga-flag warn">Will be removed</span>' : ''}</span>
+        ${rid ? `<button type="button" class="btn small quiet${rm ? '' : ' ga-danger'}" data-act="ga-rmloose" data-rid="${esc(rid)}" data-ident="${esc(rid)}" aria-label="${esc(`${T(rm ? 'Keep this car' : 'Remove')}: ${name}`)}">${ic(rm ? 'restore' : 'trash')}${rm ? 'Keep this car' : 'Remove'}</button>` : ''}</li>`; };
+    return `<div class="group ga-carsout"><div class="section-head"><h3>${esc(T(GA_OUT.title))}</h3></div>
+      ${sets.map(([who, l]) => `<p><b>${esc(T(GA_OUT.head).replace('{0}', whoName(who)).replace('{1}', nf.format(l.length)))}</b></p><ul class="ga-carsout-list">${l.map(row).join('')}</ul>`).join('')}
+      <p class="note">${esc(T(GA_OUT.help))}</p><p class="note">${esc(T(GA_OUT.fix))}</p></div>`;
   }
   // RECORD NUMBERS (garage.py, 1.58.0; Discord, 1.57.0: "some of the cars that I added can't be called through
   // ScooterBros ... The car isn't there, another car is, and the registration on that car has disappeared"): an added
@@ -26407,6 +26425,7 @@
         <p>Brings Jason’s Key Lento house back after the story burnt it down: standing again and yours, with its parking and its icon on the map. Players worked this out and had it running on their own consoles. Save Garage hasn’t tested it on a console yet.</p></div>
       ${offer ? `<ul class="note ga-house-notes">
         <li>Lucia can’t sleep or shower there, and Jason can’t call her from inside the house. Just outside the door it works.</li>
+        <li>Leave the home before you switch to the other character. For one Xbox player the game froze when the other one was in the penthouse.</li>
         <li>If a character is stuck after you switch, load the save again. That fixed it for the player who had it.</li>
         <li>Don’t leave money in the bedroom stash there. One player lost it when switching characters.</li>
         <li>One player reports that Lucia no longer does things on her own around the homes, and that the Workout Wear and Swimwear outfits can’t be changed in the wardrobe anymore.</li>
@@ -29580,7 +29599,7 @@
       + ' The game keeps each level in two places, and both are changed together.'
       + ' A level at the top can’t go higher in the game.'
       + (c.weight ? ' Strength also sets the body’s muscle; the weight below is kept.'
-        + ' At the top strength level the weight is set to the lowest, as in the game’s own saves.' : '');   // TOP OF THE SCALE (levels.py)
+        + (c.weight.lockedAtTop ? ' At the top strength level the weight is set to the lowest, as in the game’s own saves.' : '') : '');   // TOP OF THE SCALE (levels.py)
     // a level past that top (or a copy of it): the fix sets the top in both places, as choosing it does
     const stuck = LEVELS.filter(a => c.levels[a].stuck);
     const fixed = stuck.length && stuck.every(a => dl[a] === c.levels[a].max);
@@ -29600,7 +29619,8 @@
     if (!x) return '';
     const top = L.weightMax ?? x.max;
     // the top strength (as it is, or as picked) is written with the lowest weight (levels.py TOP OF THE SCALE)
-    const lv = c.levels.muscle, atTop = (dl.muscle ?? dl.body ?? Math.min(lv.value, lv.max)) >= lv.max;
+    // for Lucia only: the game itself holds Jason at the top strength with the top weight (1.70.0, #816)
+    const lv = c.levels.muscle, atTop = !!x.lockedAtTop && (dl.muscle ?? dl.body ?? Math.min(lv.value, lv.max)) >= lv.max;
     if (!L.weightOffered) return worldField('Weight', 'notWorking', `Weight level ${x.value + 1} of ${top + 1}. Setting the weight is switched off for now: after a weight or strength edit some players found the body stuck in the game, and why isn’t known yet.`, '');
     const pick = dl.weight != null && atTop ? 0 : dl.weight, cur = pick ?? x.value;
     const opts = Array.from({length: top + 1}, (_, v) => `<button type="button" class="btn small${cur === v ? ' primary' : ''}" data-act="world-fill" data-what="weight" data-who="${key}" data-to="${v}" aria-pressed="${cur === v}"${atTop && v > 0 ? ' disabled' : ''}>${v + 1}</button>`).join(' ');
@@ -29641,7 +29661,7 @@
       : lookOnly ? 'The body fat and muscle values don’t match the strength and weight levels, most likely after an earlier edit, so the body can look low whatever the levels say.'
       : 'The body value doesn’t match the strength and weight levels, most likely after an earlier edit. The game only changes the body when a level moves, so it stays stuck.')
       + ' The repair writes them back as the game does, at the strength level you pick, and keeps the weight.'
-      + ' At the top strength level the weight is set to the lowest, as in the game’s own saves.'
+      + (c.weight?.lockedAtTop ? ' At the top strength level the weight is set to the lowest, as in the game’s own saves.' : '')
       + (topWeight && B.pick < c.levels.muscle.max ? ` Suggested: strength level ${B.pick + 1}, which keeps the weight and leaves the gym room to raise strength again.` : '')
       + ' A strength at the top can’t go higher in the game, so pick a lower level if the gym should still raise it. Not tested on a PS5 yet.';
     const note = pick != null ? ` <span class="note">Will be repaired at strength level ${pick + 1}. Save edits to apply it.</span> <button class="btn small" data-act="world-undo" data-what="body" data-who="${key}">Undo</button>` : '';
@@ -29940,7 +29960,7 @@
       const all = d.levels || {}, ch = all[who] || {};
       if (!ok || same) delete ch[what]; else ch[what] = v - 1;
       if (what === 'muscle' && ch.muscle != null) delete ch.body;   // a strength change writes the body too (levels.py BODY STUCK)
-      if (what === 'muscle' && ch.muscle >= x.max && ch.weight > 0) delete ch.weight;   // the top: the lowest weight (TOP OF THE SCALE)
+      if (what === 'muscle' && ch.muscle >= x.max && ch.weight > 0 && w.levels.characters.find(c => c.key === who)?.weight?.lockedAtTop) delete ch.weight;   // Lucia's top: the lowest weight (TOP OF THE SCALE)
       if (Object.keys(ch).length) all[who] = ch; else delete all[who];
       if (Object.keys(all).length) d.levels = all; else delete d.levels;
       mark(el.closest('.cell'), ok && !same, el);
@@ -34970,8 +34990,8 @@
         const c = w.levels?.characters?.find(x => x.key === who), all = d.levels || {}, ch = {};
         for (const a of LEVELS) { const x = c?.levels?.[a]; if (x && (x.value !== x.max || x.stuck)) ch[a] = x.max; }
         if (all[who]?.body != null && ch.muscle == null) ch.body = all[who].body;   // a body repair stays unless strength moves
-        // the top strength is written with the lowest weight (levels.py TOP OF THE SCALE): a higher weight pick goes
-        if (all[who]?.weight != null && !(all[who].weight > 0 && ch.muscle != null && ch.muscle >= c.levels.muscle.max)) ch.weight = all[who].weight;
+        // Lucia's top strength is written with the lowest weight (levels.py TOP OF THE SCALE): a higher weight pick goes
+        if (all[who]?.weight != null && !(c.weight?.lockedAtTop && all[who].weight > 0 && ch.muscle != null && ch.muscle >= c.levels.muscle.max)) ch.weight = all[who].weight;
         if (all[who]?.freeze != null) ch.freeze = all[who].freeze;
         if (Object.keys(ch).length) all[who] = ch; else delete all[who];
         if (Object.keys(all).length) d.levels = all; else delete d.levels;
@@ -34998,7 +35018,7 @@
         const c = w.levels?.characters?.find(x => x.key === who), all = d.levels || {}, ch = all[who] || {};
         const to = Number(b.dataset.to);
         if (a === 'world-undo' || !c?.body || !Number.isInteger(to) || to < 0 || to > c.levels.muscle.max) delete ch.body;
-        else { ch.body = to; delete ch.muscle; if (to >= c.levels.muscle.max && ch.weight > 0) delete ch.weight; }   // the top: the lowest weight
+        else { ch.body = to; delete ch.muscle; if (to >= c.levels.muscle.max && ch.weight > 0 && c.weight?.lockedAtTop) delete ch.weight; }   // Lucia's top: the lowest weight
         if (Object.keys(ch).length) all[who] = ch; else delete all[who];
         if (Object.keys(all).length) d.levels = all; else delete d.levels;
       } else if (what === 'capacities') {         // one character's four bars, each to the maximum the game writes

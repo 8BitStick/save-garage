@@ -11227,5 +11227,11 @@
 "Save Garage adds the pieces it can to the wardrobe when you save.": "Save Garage legt die Teile, bei denen das geht, beim Speichern in die Garderobe.",
 "If a piece is refused, turn on “Allow pieces the game hasn’t given” under Advanced options, or take it off.": "Wird ein Teil abgelehnt, erlaube unter den erweiterten Optionen Teile, die das Spiel nicht vergeben hat, oder zieh es aus.",
 "It’s experimental: the game may still hide the outfit or drop a piece. If it does, take off the pieces the editor marks.": "Das ist experimentell: Das Spiel kann das Outfit trotzdem ausblenden oder ein Teil weglassen. Zieh dann die Teile aus, die der Editor markiert.",
-"The game won’t save my outfit: not all clothes are owned": "Das Spiel speichert mein Outfit nicht: nicht alle Kleidungsstücke im Besitz"
+"The game won’t save my outfit: not all clothes are owned": "Das Spiel speichert mein Outfit nicht: nicht alle Kleidungsstücke im Besitz",
+"More than one car out at a time": "Mehr als ein Auto gleichzeitig draußen",
+"{0} has {1} cars out in the game at once.": "{0} hat {1} Autos gleichzeitig im Spiel draußen.",
+"In every save of the game we have read, each character has one car out at most. Players with more say that ScooterBrothers then stops sending cars.": "In jedem Spielstand des Spiels, den wir gelesen haben, hat jede Figur höchstens ein Auto draußen. Spieler mit mehr berichten, dass ScooterBrothers dann keine Autos mehr schickt.",
+"One player fixed it by selling an extra car in the game. You can also take the extra cars out of the save here. A removed car is gone, so keep the one you like best, and keep a backup.": "Ein Spieler hat es behoben, indem er ein überzähliges Auto im Spiel verkauft hat. Du kannst die überzähligen Autos auch hier aus dem Spielstand nehmen. Ein entferntes Auto ist weg, also behalte dein liebstes und eine Sicherung.",
+"Leave the home before you switch to the other character.": "Verlass das Zuhause, bevor du zur anderen Figur wechselst.",
+"For one Xbox player the game froze when the other one was in the penthouse.": "Bei einem Xbox-Spieler fror das Spiel ein, als die andere im Penthouse war."
 }

@@ -200,6 +200,13 @@ TOP OF THE SCALE (1.57.0; blackcat0173 on Discord, 10 Dec: after Save Garage edi
   of day edit) and the workout windows in $0x539625d9 stay ahead of it; the game reaches them again within that
   in-game day. Lucia's strength 4 before Making Gainz is in no game-written save (the highest there is 3), but the
   mission writes 4 itself, the same top shape as above.
+  JASON'S TOP TAKES A WEIGHT (1.70.0, GitHub #816, Nicholas-Ferguson on an Xbox): his Jason has strength 4 of 4 and
+  ate his way up to the top weight in the game, and the game's own body page says "Overweight Strong, Muscle - Max,
+  Body Fat - Max" for him, "You will maintain weight". Save Garage called that body locked and offered to repair it,
+  which took the weight away again. Jason's body values end at 4 x 3 + 3 = 15, the last value of a scale with four
+  strengths and four weights, so 13 to 15 aren't past the scale; what came back low was 16 (his old strength 4), which
+  is 'above_top'. So the lock is Lucia's only (TOP_LOCKED): her 17 to 19 lie past the 16 the story gives her, and no
+  save or screenshot shows one. Jason's strength 3 now keeps the weight he has and takes any weight.
   RISK: experimental, not tested on a PS5. What would settle it: the locked save as sent back, then Repair body at the
   suggested level, one gym level-up and one "Weight gained" in the game, and the next save after each.
 
@@ -254,6 +261,7 @@ KEEP_COUNTS = ('cardio', 'focus', 'weight')          # currentlevel = numlevelup
 WEIGHT_LEVEL, WEIGHT_POINTS = '$0x1f03ac22', '$0x08afad69'   # the weight level and its points (WEIGHT above)
 WEIGHT_MAX = 3                                       # the highest weight level a game-written save holds (THE BODY)
 WEIGHT_AT_TOP = 0                                    # the weight with the top strength level (TOP OF THE SCALE)
+TOP_LOCKED = ('lucia',)                              # whose top strength takes no other weight (JASON'S TOP TAKES A WEIGHT)
 WEIGHT_OFFERED = True                                # 1.53.0: written with the body (BODY STUCK); False refuses it
 # the sessions done toward the next level (0 to 2), set back to 0 by the game at a level-up (THE BODY)
 METER = {'muscle': '$0x9e5680ec', 'cardio': '$0x62d12a89'}
@@ -391,8 +399,9 @@ def _in_range(v):
 
 
 def _weight_with(who, strength, weight):
-    """The weight written beside that strength: WEIGHT_AT_TOP at the character's top strength (TOP OF THE SCALE)."""
-    return WEIGHT_AT_TOP if strength >= CHAR_MAX[who]['muscle'] else weight
+    """The weight written beside that strength: WEIGHT_AT_TOP at Lucia's top strength (TOP OF THE SCALE), the weight
+    itself everywhere else, Jason's top included (JASON'S TOP TAKES A WEIGHT)."""
+    return WEIGHT_AT_TOP if who in TOP_LOCKED and strength >= CHAR_MAX[who]['muscle'] else weight
 
 
 def _count(st, a, o, v, label):
@@ -432,7 +441,7 @@ def _body(ph, st, who, look=None):
         problems.append('weight_copies')             # the stats' weight differs from the record's
     if ph[who]['muscle']['points'][1] or w['points'][1]:
         problems.append('points')                    # 0 in every game-written save
-    if (lvl >= top and raw > WEIGHT_AT_TOP) or 4 * top + WEIGHT_AT_TOP < prog < 4 * (top + 1):
+    if who in TOP_LOCKED and ((lvl >= top and raw > WEIGHT_AT_TOP) or 4 * top + WEIGHT_AT_TOP < prog < 4 * (top + 1)):
         problems.append('top_weight')                # the top strength with a weight: past the scale (TOP OF THE SCALE)
     pick, weight = min(lvl, top), _in_range(raw)
     shown = None
@@ -441,7 +450,7 @@ def _body(ph, st, who, look=None):
         want = _look_of(who, pick, weight)
         if any(look[i][1] != v for i, v in want.items()):
             problems.append('look')                  # the fat and muscle slots differ from the levels' (THE LOOK)
-    if pick == top and weight > WEIGHT_AT_TOP:
+    if who in TOP_LOCKED and pick == top and weight > WEIGHT_AT_TOP:
         pick = top - 1                               # the weight kept, and room for the gym (TOP OF THE SCALE)
     return {'value': prog, 'level': lvl, 'weight': weight, 'pick': pick,
             'expected': 4 * pick + _weight_with(who, pick, weight), 'look': shown, 'problems': problems,
@@ -472,7 +481,7 @@ def read(b):
             stat = st.value('currentlevel', 'weight', OWNER[who])
             out = any(not 0 <= x <= WEIGHT_MAX for x in (wv, stat, prog % 4))
             weight = {'value': _in_range(wv), 'raw': wv, 'stat': stat, 'max': WEIGHT_MAX, 'outOfRange': out,
-                      'inShape': prog % 4, 'consistent': prog % 4 == wv, 'bodyShape': prog}
+                      'inShape': prog % 4, 'consistent': prog % 4 == wv, 'bodyShape': prog, 'lockedAtTop': who in TOP_LOCKED}
             body = _body(ph, st, who, looks.get(who))
         freeze = None
         tm = None if problem else _timers(sv.text(SEC), who)

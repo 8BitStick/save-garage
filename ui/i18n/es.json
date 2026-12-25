@@ -11227,5 +11227,11 @@
 "Save Garage adds the pieces it can to the wardrobe when you save.": "Save Garage añade al armario las prendas que puede cuando guardas.",
 "If a piece is refused, turn on “Allow pieces the game hasn’t given” under Advanced options, or take it off.": "Si se rechaza una prenda, activa en las opciones avanzadas que se permitan prendas que el juego no ha dado, o quítala.",
 "It’s experimental: the game may still hide the outfit or drop a piece. If it does, take off the pieces the editor marks.": "Es experimental: el juego aún puede ocultar el conjunto o quitar una prenda. Si pasa, quita las prendas que marca el editor.",
-"The game won’t save my outfit: not all clothes are owned": "El juego no guarda mi conjunto: no tienes toda la ropa"
+"The game won’t save my outfit: not all clothes are owned": "El juego no guarda mi conjunto: no tienes toda la ropa",
+"More than one car out at a time": "Más de un coche fuera a la vez",
+"{0} has {1} cars out in the game at once.": "{0} tiene {1} coches fuera a la vez en el juego.",
+"In every save of the game we have read, each character has one car out at most. Players with more say that ScooterBrothers then stops sending cars.": "En todas las partidas del juego que hemos leído, cada personaje tiene como mucho un coche fuera. Los jugadores con más dicen que ScooterBrothers deja entonces de enviar coches.",
+"One player fixed it by selling an extra car in the game. You can also take the extra cars out of the save here. A removed car is gone, so keep the one you like best, and keep a backup.": "Un jugador lo arregló vendiendo un coche de más en el juego. También puedes sacar los coches de más de la partida aquí. Un coche quitado se pierde, así que quédate con el que más te guste y guarda una copia de seguridad.",
+"Leave the home before you switch to the other character.": "Sal de la casa antes de cambiar al otro personaje.",
+"For one Xbox player the game froze when the other one was in the penthouse.": "A un jugador de Xbox se le congeló el juego cuando el otro estaba en el ático."
 }

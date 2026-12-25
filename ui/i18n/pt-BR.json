@@ -11227,5 +11227,11 @@
 "Save Garage adds the pieces it can to the wardrobe when you save.": "Ao salvar, o Save Garage adiciona ao guarda-roupa as peças que consegue.",
 "If a piece is refused, turn on “Allow pieces the game hasn’t given” under Advanced options, or take it off.": "Se uma peça for recusada, permita nas opções avançadas peças que o jogo não deu, ou tire a peça.",
 "It’s experimental: the game may still hide the outfit or drop a piece. If it does, take off the pieces the editor marks.": "É experimental: o jogo ainda pode esconder o traje ou remover uma peça. Se isso acontecer, tire as peças que o editor marca.",
-"The game won’t save my outfit: not all clothes are owned": "O jogo não salva meu traje: nem todas as roupas são suas"
+"The game won’t save my outfit: not all clothes are owned": "O jogo não salva meu traje: nem todas as roupas são suas",
+"More than one car out at a time": "Mais de um carro fora ao mesmo tempo",
+"{0} has {1} cars out in the game at once.": "{0} está com {1} carros fora ao mesmo tempo no jogo.",
+"In every save of the game we have read, each character has one car out at most. Players with more say that ScooterBrothers then stops sending cars.": "Em todos os saves do jogo que lemos, cada personagem tem no máximo um carro fora. Jogadores com mais dizem que o ScooterBrothers para de enviar carros.",
+"One player fixed it by selling an extra car in the game. You can also take the extra cars out of the save here. A removed car is gone, so keep the one you like best, and keep a backup.": "Um jogador resolveu vendendo um carro extra no jogo. Você também pode tirar os carros extras do save aqui. Um carro removido some de vez, então fique com o seu favorito e guarde um backup.",
+"Leave the home before you switch to the other character.": "Saia da casa antes de trocar para o outro personagem.",
+"For one Xbox player the game froze when the other one was in the penthouse.": "Para um jogador de Xbox, o jogo travou quando o outro estava na cobertura."
 }

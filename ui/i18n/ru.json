@@ -11227,5 +11227,11 @@
 "Save Garage adds the pieces it can to the wardrobe when you save.": "При сохранении Save Garage добавляет в гардероб те вещи, которые может.",
 "If a piece is refused, turn on “Allow pieces the game hasn’t given” under Advanced options, or take it off.": "Если вещь отклонена, разрешите в расширенных параметрах вещи, которые игра не выдавала, или снимите её.",
 "It’s experimental: the game may still hide the outfit or drop a piece. If it does, take off the pieces the editor marks.": "Это экспериментально: игра всё равно может скрыть наряд или убрать вещь. Тогда снимите вещи, отмеченные редактором.",
-"The game won’t save my outfit: not all clothes are owned": "Игра не сохраняет мой наряд: не вся одежда в наличии"
+"The game won’t save my outfit: not all clothes are owned": "Игра не сохраняет мой наряд: не вся одежда в наличии",
+"More than one car out at a time": "Одновременно снаружи больше одной машины",
+"{0} has {1} cars out in the game at once.": "{0}: в игре одновременно снаружи машин: {1}.",
+"In every save of the game we have read, each character has one car out at most. Players with more say that ScooterBrothers then stops sending cars.": "Во всех прочитанных нами сохранениях игры у каждого персонажа снаружи не больше одной машины. Игроки, у которых их больше, говорят, что ScooterBrothers перестаёт присылать машины.",
+"One player fixed it by selling an extra car in the game. You can also take the extra cars out of the save here. A removed car is gone, so keep the one you like best, and keep a backup.": "Один игрок исправил это, продав лишнюю машину в игре. Лишние машины можно также убрать из сохранения здесь. Убранная машина пропадёт, поэтому оставьте любимую и храните резервную копию.",
+"Leave the home before you switch to the other character.": "Выйдите из дома, прежде чем переключаться на другого персонажа.",
+"For one Xbox player the game froze when the other one was in the penthouse.": "У одного игрока на Xbox игра зависла, когда второй персонаж был в пентхаусе."
 }

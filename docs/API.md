@@ -1111,8 +1111,8 @@ and `errors` says why:
   (the record's weight brought into range), `pick` (the strength the repair keeps: the record's, at most the top, and
   from 1.57.0 one below the top where that keeps a weight above 0), `expected` (4 x `pick` + the weight written with
   it: `weight`, or 0 at the top strength), `problems` (`above_top`, `body_value`, `weight_range`, `weight_copies`,
-  `points`, and from 1.57.0 `top_weight`, the top strength with a weight above 0 or a body value past 4 x the top, a
-  body no game-written save holds: each way the copies differ from a game-written save) and `needsRepair`. From
+  `points`, and from 1.57.0 `top_weight`, Lucia's top strength with a weight above 0 or a body value past 4 x the top, a
+  body no game-written save holds (Jason can have it from 1.70.0, `weight.lockedAtTop` says whose top is locked): each way the copies differ from a game-written save) and `needsRepair`. From
   1.57.0 a `weight` choice, or the weight kept with a strength, is written as 0 beside the top strength.
 - `growth`: `characters`, one per character (`key`, `name` and `capacities`: `healthmax`, `staminamax`,
   `meleestaminamax` and `specialabilitymax`, each `{"value", "label", "max", "consistent"}`); `max` (100) and

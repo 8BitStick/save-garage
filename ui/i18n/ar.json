@@ -11227,5 +11227,11 @@
 "Save Garage adds the pieces it can to the wardrobe when you save.": "يضيف Save Garage القطع الممكنة إلى الخزانة عند الحفظ.",
 "If a piece is refused, turn on “Allow pieces the game hasn’t given” under Advanced options, or take it off.": "إذا رُفضت قطعة، فشغّل خيار السماح بالقطع التي لم تمنحها اللعبة ضمن الخيارات المتقدمة، أو انزعها.",
 "It’s experimental: the game may still hide the outfit or drop a piece. If it does, take off the pieces the editor marks.": "هذا تجريبي: قد تخفي اللعبة الزي أو تسقط قطعة منه. إن حدث ذلك، فانزع القطع التي يعلّمها المحرر.",
-"The game won’t save my outfit: not all clothes are owned": "اللعبة لا تحفظ زيّي: بعض الملابس غير مملوكة"
+"The game won’t save my outfit: not all clothes are owned": "اللعبة لا تحفظ زيّي: بعض الملابس غير مملوكة",
+"More than one car out at a time": "أكثر من سيارة واحدة في الخارج في الوقت نفسه",
+"{0} has {1} cars out in the game at once.": "لدى {0} ‏{1} من السيارات خارج المرآب في اللعبة في الوقت نفسه.",
+"In every save of the game we have read, each character has one car out at most. Players with more say that ScooterBrothers then stops sending cars.": "في كل ملفات حفظ اللعبة التي قرأناها، لكل شخصية سيارة واحدة على الأكثر في الخارج. ويقول اللاعبون الذين لديهم أكثر إن ScooterBrothers يتوقف بعدها عن إرسال السيارات.",
+"One player fixed it by selling an extra car in the game. You can also take the extra cars out of the save here. A removed car is gone, so keep the one you like best, and keep a backup.": "أصلح أحد اللاعبين ذلك ببيع سيارة زائدة داخل اللعبة. يمكنك أيضًا إخراج السيارات الزائدة من الحفظ هنا. السيارة المحذوفة تختفي نهائيًا، فأبقِ على المفضلة لديك واحتفظ بنسخة احتياطية.",
+"Leave the home before you switch to the other character.": "غادر المنزل قبل التبديل إلى الشخصية الأخرى.",
+"For one Xbox player the game froze when the other one was in the penthouse.": "تجمدت اللعبة لدى أحد لاعبي Xbox عندما كانت الشخصية الأخرى في البنتهاوس."
 }

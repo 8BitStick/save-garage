@@ -11227,5 +11227,11 @@
 "Save Garage adds the pieces it can to the wardrobe when you save.": "Quando salvi, Save Garage aggiunge al guardaroba i capi che può.",
 "If a piece is refused, turn on “Allow pieces the game hasn’t given” under Advanced options, or take it off.": "Se un capo viene rifiutato, consenti nelle opzioni avanzate i capi che il gioco non ha dato, oppure toglilo.",
 "It’s experimental: the game may still hide the outfit or drop a piece. If it does, take off the pieces the editor marks.": "È sperimentale: il gioco può comunque nascondere il completo o togliere un capo. In quel caso togli i capi segnalati dall’editor.",
-"The game won’t save my outfit: not all clothes are owned": "Il gioco non salva il mio completo: non possiedi tutti i vestiti"
+"The game won’t save my outfit: not all clothes are owned": "Il gioco non salva il mio completo: non possiedi tutti i vestiti",
+"More than one car out at a time": "Più di un’auto fuori alla volta",
+"{0} has {1} cars out in the game at once.": "{0} ha {1} auto fuori contemporaneamente nel gioco.",
+"In every save of the game we have read, each character has one car out at most. Players with more say that ScooterBrothers then stops sending cars.": "In tutti i salvataggi del gioco che abbiamo letto, ogni personaggio ha al massimo un’auto fuori. Chi ne ha di più dice che ScooterBrothers smette di inviare auto.",
+"One player fixed it by selling an extra car in the game. You can also take the extra cars out of the save here. A removed car is gone, so keep the one you like best, and keep a backup.": "Un giocatore ha risolto vendendo un’auto in più nel gioco. Puoi anche togliere qui dal salvataggio le auto in più. Un’auto rimossa è persa, quindi tieni quella che preferisci e una copia di backup.",
+"Leave the home before you switch to the other character.": "Esci dalla casa prima di passare all’altro personaggio.",
+"For one Xbox player the game froze when the other one was in the penthouse.": "A un giocatore Xbox il gioco si è bloccato quando l’altro era nell’attico."
 }

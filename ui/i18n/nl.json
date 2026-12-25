@@ -11227,5 +11227,11 @@
 "Save Garage adds the pieces it can to the wardrobe when you save.": "Save Garage voegt bij het opslaan de stukken die kunnen toe aan de kledingkast.",
 "If a piece is refused, turn on “Allow pieces the game hasn’t given” under Advanced options, or take it off.": "Wordt een stuk geweigerd, sta dan bij de geavanceerde opties stukken toe die het spel niet heeft gegeven, of trek het uit.",
 "It’s experimental: the game may still hide the outfit or drop a piece. If it does, take off the pieces the editor marks.": "Dit is experimenteel: het spel kan de outfit nog steeds verbergen of een stuk weglaten. Trek dan de stukken uit die de editor markeert.",
-"The game won’t save my outfit: not all clothes are owned": "Het spel slaat mijn outfit niet op: niet alle kleding in bezit"
+"The game won’t save my outfit: not all clothes are owned": "Het spel slaat mijn outfit niet op: niet alle kleding in bezit",
+"More than one car out at a time": "Meer dan één auto tegelijk buiten",
+"{0} has {1} cars out in the game at once.": "{0} heeft {1} auto’s tegelijk buiten in het spel.",
+"In every save of the game we have read, each character has one car out at most. Players with more say that ScooterBrothers then stops sending cars.": "In elke save van het spel die we hebben gelezen, heeft elk personage hoogstens één auto buiten. Spelers met meer zeggen dat ScooterBrothers dan geen auto’s meer stuurt.",
+"One player fixed it by selling an extra car in the game. You can also take the extra cars out of the save here. A removed car is gone, so keep the one you like best, and keep a backup.": "Eén speler loste het op door een extra auto in het spel te verkopen. Je kunt de extra auto’s ook hier uit de save halen. Een verwijderde auto is weg, dus houd je favoriet en een back-up.",
+"Leave the home before you switch to the other character.": "Verlaat het huis voordat je naar het andere personage wisselt.",
+"For one Xbox player the game froze when the other one was in the penthouse.": "Bij één Xbox-speler liep het spel vast toen de ander in het penthouse was."
 }

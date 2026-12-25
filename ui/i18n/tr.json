@@ -11227,5 +11227,11 @@
 "Save Garage adds the pieces it can to the wardrobe when you save.": "Save Garage, kaydederken ekleyebildiği parçaları gardıroba ekler.",
 "If a piece is refused, turn on “Allow pieces the game hasn’t given” under Advanced options, or take it off.": "Bir parça reddedilirse gelişmiş seçeneklerde oyunun vermediği parçalara izin ver ya da parçayı çıkar.",
 "It’s experimental: the game may still hide the outfit or drop a piece. If it does, take off the pieces the editor marks.": "Bu deneyseldir: oyun yine de kombini gizleyebilir veya bir parçayı kaldırabilir. Öyle olursa düzenleyicinin işaretlediği parçaları çıkar.",
-"The game won’t save my outfit: not all clothes are owned": "Oyun kombinimi kaydetmiyor: tüm kıyafetlere sahip değilsin"
+"The game won’t save my outfit: not all clothes are owned": "Oyun kombinimi kaydetmiyor: tüm kıyafetlere sahip değilsin",
+"More than one car out at a time": "Aynı anda birden fazla araba dışarıda",
+"{0} has {1} cars out in the game at once.": "{0} oyunda aynı anda {1} arabayı dışarıda tutuyor.",
+"In every save of the game we have read, each character has one car out at most. Players with more say that ScooterBrothers then stops sending cars.": "Okuduğumuz her oyun kaydında her karakterin dışarıda en fazla bir arabası var. Daha fazlası olan oyuncular ScooterBrothers’ın artık araba göndermediğini söylüyor.",
+"One player fixed it by selling an extra car in the game. You can also take the extra cars out of the save here. A removed car is gone, so keep the one you like best, and keep a backup.": "Bir oyuncu fazla arabayı oyunda satarak düzeltti. Fazla arabaları burada kayıttan da çıkarabilirsin. Kaldırılan araba geri gelmez, bu yüzden en sevdiğini tut ve bir yedek sakla.",
+"Leave the home before you switch to the other character.": "Diğer karaktere geçmeden önce evden çıkın.",
+"For one Xbox player the game froze when the other one was in the penthouse.": "Bir Xbox oyuncusunda, diğer karakter çatı katındayken oyun dondu."
 }

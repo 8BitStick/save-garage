@@ -11230,5 +11230,11 @@
 "Save Garage adds the pieces it can to the wardrobe when you save.": "保存时，Save Garage 会把能添加的衣物加入衣柜。",
 "If a piece is refused, turn on “Allow pieces the game hasn’t given” under Advanced options, or take it off.": "如果某件衣物被拒绝，请在高级选项中允许游戏未给予的衣物，或把它脱下。",
 "It’s experimental: the game may still hide the outfit or drop a piece. If it does, take off the pieces the editor marks.": "这是实验性功能：游戏仍可能隐藏这套服装或丢掉某件衣物。遇到这种情况，请脱下编辑器标记的衣物。",
-"The game won’t save my outfit: not all clothes are owned": "游戏不保存我的服装：有衣物未拥有"
+"The game won’t save my outfit: not all clothes are owned": "游戏不保存我的服装：有衣物未拥有",
+"More than one car out at a time": "同时有不止一辆车在外面",
+"{0} has {1} cars out in the game at once.": "{0}在游戏里同时有 {1} 辆车在外面。",
+"In every save of the game we have read, each character has one car out at most. Players with more say that ScooterBrothers then stops sending cars.": "在我们读取过的所有游戏存档中，每个角色最多只有一辆车在外面。有更多车在外面的玩家说，ScooterBrothers 之后就不再送车了。",
+"One player fixed it by selling an extra car in the game. You can also take the extra cars out of the save here. A removed car is gone, so keep the one you like best, and keep a backup.": "有位玩家在游戏里卖掉多余的车后恢复正常。你也可以在这里把多余的车从存档中移除。移除的车不会再回来，所以请留下最喜欢的那辆，并保留备份。",
+"Leave the home before you switch to the other character.": "切换到另一个角色之前，请先离开住所。",
+"For one Xbox player the game froze when the other one was in the penthouse.": "一位 Xbox 玩家在另一个角色位于顶层公寓时切换，游戏卡死了。"
 }

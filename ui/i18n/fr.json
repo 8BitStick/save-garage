@@ -11227,5 +11227,11 @@
 "Save Garage adds the pieces it can to the wardrobe when you save.": "Save Garage ajoute à la garde-robe les pièces qu’il peut quand vous enregistrez.",
 "If a piece is refused, turn on “Allow pieces the game hasn’t given” under Advanced options, or take it off.": "Si une pièce est refusée, autorisez dans les options avancées les pièces que le jeu n’a pas données, ou retirez-la.",
 "It’s experimental: the game may still hide the outfit or drop a piece. If it does, take off the pieces the editor marks.": "C’est expérimental : le jeu peut quand même masquer la tenue ou supprimer une pièce. Dans ce cas, retirez les pièces signalées par l’éditeur.",
-"The game won’t save my outfit: not all clothes are owned": "Le jeu n’enregistre pas ma tenue : vêtements non possédés"
+"The game won’t save my outfit: not all clothes are owned": "Le jeu n’enregistre pas ma tenue : vêtements non possédés",
+"More than one car out at a time": "Plus d’une voiture dehors à la fois",
+"{0} has {1} cars out in the game at once.": "{0} a {1} voitures dehors en même temps dans le jeu.",
+"In every save of the game we have read, each character has one car out at most. Players with more say that ScooterBrothers then stops sending cars.": "Dans toutes les sauvegardes du jeu que nous avons lues, chaque personnage a au plus une voiture dehors. Les joueurs qui en ont plus disent que ScooterBrothers n’envoie alors plus de voitures.",
+"One player fixed it by selling an extra car in the game. You can also take the extra cars out of the save here. A removed car is gone, so keep the one you like best, and keep a backup.": "Un joueur a réglé cela en vendant une voiture en trop dans le jeu. Vous pouvez aussi retirer les voitures en trop de la sauvegarde ici. Une voiture retirée est perdue : gardez votre préférée et une copie de sauvegarde.",
+"Leave the home before you switch to the other character.": "Quittez le logement avant de passer à l’autre personnage.",
+"For one Xbox player the game froze when the other one was in the penthouse.": "Chez un joueur Xbox, le jeu s’est figé quand l’autre était dans le penthouse."
 }

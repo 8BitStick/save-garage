@@ -11227,5 +11227,11 @@
 "Save Garage adds the pieces it can to the wardrobe when you save.": "저장할 때 Save Garage가 추가할 수 있는 옷을 옷장에 넣습니다.",
 "If a piece is refused, turn on “Allow pieces the game hasn’t given” under Advanced options, or take it off.": "거부되는 옷이 있으면 고급 옵션에서 게임이 주지 않은 옷을 허용하거나 그 옷을 벗기세요.",
 "It’s experimental: the game may still hide the outfit or drop a piece. If it does, take off the pieces the editor marks.": "실험적 기능입니다. 게임이 의상을 숨기거나 옷을 없앨 수 있습니다. 그럴 때는 편집기가 표시한 옷을 벗기세요.",
-"The game won’t save my outfit: not all clothes are owned": "게임에서 의상이 저장되지 않음: 소유하지 않은 옷"
+"The game won’t save my outfit: not all clothes are owned": "게임에서 의상이 저장되지 않음: 소유하지 않은 옷",
+"More than one car out at a time": "동시에 두 대 이상의 차가 나와 있음",
+"{0} has {1} cars out in the game at once.": "{0}의 차 {1}대가 게임에 동시에 나와 있습니다.",
+"In every save of the game we have read, each character has one car out at most. Players with more say that ScooterBrothers then stops sending cars.": "지금까지 읽은 모든 게임 세이브에서 캐릭터마다 나와 있는 차는 최대 한 대입니다. 더 많은 플레이어들은 그 뒤로 ScooterBrothers가 차를 보내지 않는다고 말합니다.",
+"One player fixed it by selling an extra car in the game. You can also take the extra cars out of the save here. A removed car is gone, so keep the one you like best, and keep a backup.": "한 플레이어는 게임에서 남는 차를 팔아 해결했습니다. 여기에서 남는 차를 세이브에서 뺄 수도 있습니다. 제거한 차는 사라지므로 가장 좋아하는 차를 남기고 백업을 보관하세요.",
+"Leave the home before you switch to the other character.": "다른 캐릭터로 전환하기 전에 집 밖으로 나가세요.",
+"For one Xbox player the game froze when the other one was in the penthouse.": "한 Xbox 플레이어는 다른 캐릭터가 펜트하우스에 있을 때 게임이 멈췄습니다."
 }

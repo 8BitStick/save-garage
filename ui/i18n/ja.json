@@ -11227,5 +11227,11 @@
 "Save Garage adds the pieces it can to the wardrobe when you save.": "保存するとき、Save Garageは追加できる服をワードローブに加えます。",
 "If a piece is refused, turn on “Allow pieces the game hasn’t given” under Advanced options, or take it off.": "拒否された服がある場合は、詳細オプションでゲームから与えられていない服を許可するか、その服を外してください。",
 "It’s experimental: the game may still hide the outfit or drop a piece. If it does, take off the pieces the editor marks.": "これは実験的な機能です。ゲームが服装を隠したり、服を消したりすることがあります。その場合は、エディターが印を付けた服を外してください。",
-"The game won’t save my outfit: not all clothes are owned": "ゲームで服装を保存できない：所有していない服がある"
+"The game won’t save my outfit: not all clothes are owned": "ゲームで服装を保存できない：所有していない服がある",
+"More than one car out at a time": "同時に2台以上の車が外に出ています",
+"{0} has {1} cars out in the game at once.": "{0}はゲーム内で同時に{1}台の車を外に出しています。",
+"In every save of the game we have read, each character has one car out at most. Players with more say that ScooterBrothers then stops sending cars.": "これまでに読み取ったゲームのセーブでは、どのキャラクターも外に出ている車は最大1台です。それより多いプレイヤーは、ScooterBrothersが車を届けなくなると報告しています。",
+"One player fixed it by selling an extra car in the game. You can also take the extra cars out of the save here. A removed car is gone, so keep the one you like best, and keep a backup.": "あるプレイヤーは、余分な車をゲーム内で売って直しました。ここで余分な車をセーブから取り除くこともできます。取り除いた車は戻らないので、一番好きな車を残し、バックアップを取っておいてください。",
+"Leave the home before you switch to the other character.": "もう一人のキャラクターに切り替える前に、家の外に出てください。",
+"For one Xbox player the game froze when the other one was in the penthouse.": "あるXboxプレイヤーの場合、もう一人がペントハウスにいるときに切り替えるとゲームが固まりました。"
 }

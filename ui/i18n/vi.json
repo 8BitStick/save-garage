@@ -11227,5 +11227,11 @@
 "Save Garage adds the pieces it can to the wardrobe when you save.": "Khi lưu, Save Garage thêm vào tủ đồ những món có thể thêm.",
 "If a piece is refused, turn on “Allow pieces the game hasn’t given” under Advanced options, or take it off.": "Nếu một món bị từ chối, hãy cho phép các món trò chơi chưa trao trong phần tùy chọn nâng cao, hoặc cởi món đó ra.",
 "It’s experimental: the game may still hide the outfit or drop a piece. If it does, take off the pieces the editor marks.": "Đây là tính năng thử nghiệm: trò chơi vẫn có thể ẩn bộ đồ hoặc bỏ mất một món. Khi đó hãy cởi những món trình chỉnh sửa đánh dấu.",
-"The game won’t save my outfit: not all clothes are owned": "Trò chơi không lưu bộ đồ của tôi: chưa sở hữu hết quần áo"
+"The game won’t save my outfit: not all clothes are owned": "Trò chơi không lưu bộ đồ của tôi: chưa sở hữu hết quần áo",
+"More than one car out at a time": "Nhiều hơn một xe ở ngoài cùng lúc",
+"{0} has {1} cars out in the game at once.": "{0} có {1} xe ở ngoài cùng lúc trong trò chơi.",
+"In every save of the game we have read, each character has one car out at most. Players with more say that ScooterBrothers then stops sending cars.": "Trong mọi bản lưu của trò chơi mà chúng tôi đã đọc, mỗi nhân vật có tối đa một xe ở ngoài. Người chơi có nhiều hơn cho biết ScooterBrothers sau đó ngừng gửi xe.",
+"One player fixed it by selling an extra car in the game. You can also take the extra cars out of the save here. A removed car is gone, so keep the one you like best, and keep a backup.": "Một người chơi đã khắc phục bằng cách bán bớt xe thừa trong trò chơi. Bạn cũng có thể lấy xe thừa ra khỏi bản lưu tại đây. Xe đã xóa sẽ mất hẳn, nên hãy giữ chiếc bạn thích nhất và giữ bản sao lưu.",
+"Leave the home before you switch to the other character.": "Hãy rời khỏi nhà trước khi chuyển sang nhân vật kia.",
+"For one Xbox player the game froze when the other one was in the penthouse.": "Với một người chơi Xbox, trò chơi bị treo khi nhân vật kia ở trong penthouse."
 }

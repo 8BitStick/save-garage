@@ -11227,5 +11227,11 @@
 "Save Garage adds the pieces it can to the wardrobe when you save.": "Przy zapisie Save Garage dodaje do szafy te elementy, które może.",
 "If a piece is refused, turn on “Allow pieces the game hasn’t given” under Advanced options, or take it off.": "Jeśli jakiś element zostanie odrzucony, zezwól w opcjach zaawansowanych na elementy, których gra nie dała, albo go zdejmij.",
 "It’s experimental: the game may still hide the outfit or drop a piece. If it does, take off the pieces the editor marks.": "To funkcja eksperymentalna: gra może nadal ukryć strój albo usunąć element. Wtedy zdejmij elementy oznaczone przez edytor.",
-"The game won’t save my outfit: not all clothes are owned": "Gra nie zapisuje mojego stroju: nie wszystkie ubrania posiadane"
+"The game won’t save my outfit: not all clothes are owned": "Gra nie zapisuje mojego stroju: nie wszystkie ubrania posiadane",
+"More than one car out at a time": "Więcej niż jedno auto naraz na zewnątrz",
+"{0} has {1} cars out in the game at once.": "{0} ma w grze naraz {1} auta na zewnątrz.",
+"In every save of the game we have read, each character has one car out at most. Players with more say that ScooterBrothers then stops sending cars.": "W każdym zapisie gry, który odczytaliśmy, postać ma na zewnątrz najwyżej jedno auto. Gracze, którzy mają więcej, mówią, że ScooterBrothers przestaje wtedy wysyłać auta.",
+"One player fixed it by selling an extra car in the game. You can also take the extra cars out of the save here. A removed car is gone, so keep the one you like best, and keep a backup.": "Jeden gracz naprawił to, sprzedając nadmiarowe auto w grze. Możesz też usunąć nadmiarowe auta z zapisu tutaj. Usunięte auto przepada, więc zostaw ulubione i zachowaj kopię zapasową.",
+"Leave the home before you switch to the other character.": "Wyjdź z domu, zanim przełączysz się na drugą postać.",
+"For one Xbox player the game froze when the other one was in the penthouse.": "U jednego gracza na Xboxie gra się zawiesiła, gdy druga postać była w penthousie."
 }
