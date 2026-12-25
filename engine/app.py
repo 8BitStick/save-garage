@@ -1526,6 +1526,20 @@ def key_service_state():
     return {'ready': True, 'why': None, 'seconds': None}
 
 
+KEY_REFUSED_RECENT = 2 * 3600     # seconds a request GarlicSaves turned down for its limit is worth a warning
+
+
+def key_service_page():
+    """key_service_state for the page, with 'refusedAgo' (1.70.0): how many seconds ago GarlicSaves last turned a request
+    down for its limit on this sign-in, while the keys look ready again and none have come since (KEY_REFUSED_RECENT),
+    else None. 24 Dec 2026: the limit came back with every try for hours, each limit was over within a minute or so,
+    the step then said nothing, and players deleted the save on their PS5 for a send that failed again."""
+    st = key_service_state()
+    seen = G.limit_seen
+    ago = None if seen is None or not st['ready'] or _keys_elsewhere() else int(time.monotonic() - seen)
+    return dict(st, refusedAgo=ago if ago is not None and ago <= KEY_REFUSED_RECENT else None)
+
+
 def key_service_check():
     """GET /api/key-check, asked by the Send back step before it tells the player to delete their PS5 save:
     key_service_state, and when that is ready, whether GarlicSaves answers at all (G.reachable, its home page: no job,
@@ -6048,7 +6062,7 @@ def queue_retry(tries, held, code, refused, detail):
     return wait
 
 
-def download_error(err, reached, late, refused=None):
+def download_error(err, reached, late, refused=None, starved=False):
     """The error code for a failed download try. A key request GarlicSaves refused decides it (refused: that derivation's
     reason, see KEY_REFUSED): the transfer code can't go on without those keys. The PS5's own refusal of the power request
     is console_rejected, whatever its name says (1.56.0: result 0x12 is AUTH_TIMEOUT, the PS5's wait for its button; the
@@ -6056,7 +6070,9 @@ def download_error(err, reached, late, refused=None):
     (1.56.0: "EOFError: connection closed after 0/24 bytes", lllsicxzerlll): it went into rest mode or turned off, so a
     try straight away can't reach it and none is made. Otherwise a timeout while the power prompt is up is the power
     button's; any other timeout is the key service's when a derivation of this try gave the transfer code no keys in time
-    (late), else the PS5's, which didn't answer."""
+    (late), else the PS5's, which didn't answer. starved (1.70.0, Discord, 24 Dec 2026): the keys never came
+    (Derivation.starved), so a PS5 that then closed the connection did what it does without keys; that is the key
+    service's too, where the page said "The PS5 stopped sending your saves"."""
     if refused in KEY_REFUSED:
         return KEY_REFUSED[refused]
     m = err.lower()
@@ -6066,7 +6082,7 @@ def download_error(err, reached, late, refused=None):
                                     or 'connection closed' in m):
         return 'power_closed'
     if 'timed out' not in m and 'timeout' not in m:
-        return 'download_failed'
+        return 'key_timeout' if starved and reached != 'need_power' else 'download_failed'
     if reached == 'need_power':
         return 'power_timeout'
     return 'key_timeout' if late else 'console_timeout'
@@ -6166,7 +6182,10 @@ def job_download(reuse=False):
             if w in KEY_REFUSED:
                 refused, why, detail = d, w, d.summary()
                 break
-        code = download_error(r['err'], r['stage'], late, why)
+        starved = [d for d in late if d.starved()]
+        code = download_error(r['err'], r['stage'], late, why, bool(starved))
+        if code == 'key_timeout' and starved and 'timed out' not in detail.lower() and 'timeout' not in detail.lower():
+            detail = '%s; %s' % (starved[-1].summary(key_wait()), detail)      # the keys first, then how the connection ended
         # before the power prompt with nothing downloaded yet, one more try: 5 s later when the key service was too slow,
         # once the rate limit is over when GarlicSaves limited the requests. While waiting in GarlicSaves' queue (#253):
         # more tries, spaced out, until the queue-wait limit (queue_retry).
@@ -9481,7 +9500,7 @@ def public_state(polling=False):
         s['backupService'] = backup_state()
         s['ownPs5'] = own_state()
         s['pool'] = pool_state()
-        s['keyService'] = key_service_state()
+        s['keyService'] = key_service_page()
         s['queueWait'] = queue_state()
         s['awake'] = AWAKE.active()                     # awake-161: the computer is kept from sleeping for a job now
         s['saveLine'] = line_state()

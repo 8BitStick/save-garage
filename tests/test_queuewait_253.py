@@ -479,6 +479,9 @@ class Derivation:
     def __init__(self, why='no_worker'):
         self.why = why
 
+    def starved(self):
+        return False
+
     def late(self, wait):
         return True
 

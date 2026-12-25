@@ -309,10 +309,10 @@ class PageAsks(unittest.TestCase):
             gsWant(true); await later(() => 0);
             console.log(JSON.stringify({limited: gsLine(undefined, true), queued: gsLine()}));
           })();""" % json.dumps({**STATS, 'closed': False, 'cooldown': False, 'freeQueued': 0}))
-        said = 'That count is the queue, and you aren’t in it'
-        self.assertIn('<span>0 waiting</span>', out['limited'])
-        self.assertIn(said, out['limited'])
-        self.assertNotIn(said, out['queued'])
+        # 1.70.0: seven more on 24 Dec read the count and not the sentence under it, so there is no count at the limit
+        self.assertNotIn('waiting</span>', out['limited'])
+        self.assertIn('So you aren’t waiting in a queue', out['limited'])
+        self.assertIn('<span>0 waiting</span>', out['queued'])
         self.assertIn("gsLine(undefined, q.status === 'limited')", JS)
         self.assertIn("q.status === 'limited' ? 'Waiting for GarlicSaves’ limit to pass'", JS)
 
@@ -351,7 +351,7 @@ class Load(unittest.TestCase):
         # ... and the five waiting lines: GarlicSaves' queue, a save job queued 20 s or more, the Save Garage line, the
         # keys card of the Send back step (not for the user's own PS5), a save decrypting in the background (decinfo-159),
         # and a send-back waiting for GarlicSaves before its PS5 step (1.60.0, sendkeys-160)
-        uses = [m.start() for m in re.finditer(r"gsLine\((?:\)|'gs-live'\)|undefined, )", JS)]
+        uses = [m.start() for m in re.finditer(r"gsLine\((?:\)|'gs-live', |undefined, )", JS)]
         self.assertEqual(len(uses), 6)
         where = [max(n for n in (JS.rfind(a, 0, u) for a in ('const queueBox = job =>', 'function cryptoLines(job)',
                                                               'const lineBox = job =>', 'function keyBusyCard(',
@@ -359,7 +359,7 @@ class Load(unittest.TestCase):
                  for u in uses]
         self.assertEqual(len(set(where)), 6)
         self.assertIn("const note = long ? `<div class=\"detail queue-note\">", JS)
-        self.assertIn("${k.why === 'worker' ? '' : gsLine('gs-live')}", JS)
+        self.assertIn("${k.why === 'worker' ? '' : gsLine('gs-live', k.why === 'limited')}", JS)
         # a view drawn once (the Sign in step's card, the Send back step's keys card) is drawn again when the line changes
         render = JS[JS.index('  function renderMain() {'):JS.index('    if (key === S.mainKey) return;')]
         self.assertIn("['signin', 'pair', 'download', 'send'].includes(view) ? gsParts(gsNow()).join('/') : ''", render)

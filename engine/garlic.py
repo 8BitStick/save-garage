@@ -1174,6 +1174,14 @@ class Derivation:
         with self._lock:
             return self.answered is not True or self.seconds >= wait
 
+    STARVED = 20            # seconds without keys after which a closed connection counts as the keys' doing
+
+    def starved(self):
+        """Whether the transfer code was left without keys: it gave up on them, or has waited STARVED seconds. A PS5 that
+        gets no keys closes its connection after a while, which on its own looks like the PS5's doing (1.70.0)."""
+        with self._lock:
+            return self.answered is False or (self.answered is None and time.monotonic() - self.started >= self.STARVED)
+
     def report_unanswered(self):
         """For a job that stopped waiting: the summary if it is still waiting (marked as reported), else None."""
         with self._lock:
@@ -1406,6 +1414,7 @@ class Garlic:
         self.curl = (os.path.join(os.environ.get('SystemRoot') or r'C:\Windows', 'System32', 'curl.exe') if os.name == 'nt'
                      else shutil.which('curl') or 'curl')
         self.limited_until = 0.0                # time.monotonic() until which GarlicSaves said it is limiting requests
+        self.limit_seen = None                  # time.monotonic() of the latest 429, until keys come in time again (1.70.0)
         self.queue_busy_until = 0.0             # time.monotonic() until which the backup goes first (a job stayed queued)
         self._queue_lock = threading.Lock()     # queue_busy_until is shared by every job that uses this sign-in
         self.stop = None                        # a threading.Event that cancels a wait for a save job (engine/app.py CANCEL)
@@ -1533,7 +1542,8 @@ class Garlic:
     def _note_limit(self, wait):
         """Record that GarlicSaves answered 429: it is limiting this sign-in's requests until limited_until (its
         Retry-After `wait` in seconds, or RATE_WINDOW when it gave none), kept across a restart (LimitStore)."""
-        self.limited_until = time.monotonic() + (RATE_WINDOW if wait is None else wait)
+        self.limit_seen = time.monotonic()
+        self.limited_until = self.limit_seen + (RATE_WINDOW if wait is None else wait)
         self._keep('limited', self.limited_until)
 
     @staticmethod
@@ -3415,6 +3425,8 @@ class OracleRelay:
         health = getattr(self.g, 'health', None)
         if health is not None and (in_time or busy):
             health.keys(rec.seconds, in_time)
+        if in_time:
+            self.g.limit_seen = None            # keys came: the limit from before says nothing any more
         paused = None
         with self._lock:
             if in_time:

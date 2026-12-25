@@ -1435,14 +1435,16 @@
   const gsOpenWait = d => d && d.closed === false && !d.cooldown && Number.isFinite(d.freeQueued) && d.freeQueued > 0 && !gsPrio();
   // in a waiting line: ask for it, and show it once it is there
   // limited (1.69.0, Discord, about ten people on 23 Dec): the sign-in is at GarlicSaves' limit, so the job isn't in the
-  // queue at all. "0 waiting" under it read as a broken app, so the line says what is really being waited for
-  const GS_LIMITED = 'That count is the queue, and you aren’t in it: GarlicSaves limits how much one sign-in can ask for, and yours reached that limit. It lifts by itself, and then Save Garage carries on.';
+  // queue at all. "0 waiting" under it read as a broken app, so the line says what is really being waited for. 1.70.0:
+  // seven more people read the count and not the sentence under it, so the queue isn't shown at all then
+  const GS_LIMITED = 'GarlicSaves limits how much one sign-in can ask for, and yours reached that limit. So you aren’t waiting in a queue, and other people’s place in it doesn’t matter. The limit lifts by itself, but on a very busy day it can come back for hours. Save Garage carries on as soon as it can.';
   function gsLine(cls = 'detail gs-live', limited = false) {
     gsWant(false);
+    if (limited) return `<p class="detail gs-why">${esc(T(GS_LIMITED))}</p>`;
     const d = gsNow();
     const parts = gsParts(d);
     if (!parts.length) return '';
-    const note = limited ? `<p class="detail gs-why">${esc(T(GS_LIMITED))}</p>` : gsOpenWait(d) ? `<p class="detail gs-why">${esc(T('Open means GarlicSaves is taking jobs again, but there is a line, so you still wait your turn. The wait is GarlicSaves, the free key service, not Save Garage. Your PS5 and your saves are fine.'))}</p>` : '';
+    const note = gsOpenWait(d) ? `<p class="detail gs-why">${esc(T('Open means GarlicSaves is taking jobs again, but there is a line, so you still wait your turn. The wait is GarlicSaves, the free key service, not Save Garage. Your PS5 and your saves are fine.'))}</p>` : '';
     return `<div class="${cls}">${gsSpans(parts)}</div>${note}`;
   }
   // 1.68.0 (queuewarn-168): GarlicSaves is very busy right now for a free account (queue closed, paused, no workers, or
@@ -1451,8 +1453,16 @@
   const gsBusyNow = d => !!d && d.ok !== false && !gsPrio() && (d.closed || d.cooldown || d.workers === 0 || (Number.isFinite(d.freeQueued) && d.freeQueued >= 25));
   // the warning shown at the delete step while GarlicSaves is very busy; '' when not busy, when overwriting (no delete),
   // or when the live status is not known yet. Reuses the live status line (gsLine).
+  // 1.70.0: also while GarlicSaves turned down a request a short while ago (state.keyService.refusedAgo): the limit itself
+  // may be over, but it came back with every try on 24 Dec, and people deleted their PS5 save for a send that failed
   function gsDeleteWarn() {
-    if (S.overwrite || !gsBusyNow(gsNow())) return '';
+    if (S.overwrite) return '';
+    const ago = S.state?.keyService?.refusedAgo;
+    if (Number.isFinite(ago)) {
+      const min = Math.max(2, Math.round(ago / 60));
+      return `<div class="callout warn gs-delete-warn"><p><strong>${esc(T('Keep the save on your PS5 for now, if you can wait.'))}</strong> ${esc(T(`About ${min} minutes ago GarlicSaves turned down a request, because your sign-in had reached its limit. That can happen again on the next try, and once you delete the save, your PS5 has none until a send goes through.`))}</p><p>${esc(T('Your edits stay safe on this computer, so you can also send them later today or tomorrow.'))}</p></div>`;
+    }
+    if (!gsBusyNow(gsNow())) return '';
     return `<div class="callout warn gs-delete-warn"><p><strong>${esc(T('GarlicSaves is very busy right now, so sending your save back may take a while.'))}</strong> ${esc(T('You can keep the GTA VI save on your PS5 until it is your turn, then delete it right before you send. Your edits stay safe on this computer the whole time.'))}</p>${gsLine('detail gs-live')}</div>`;
   }
   // a "down" card, when GarlicSaves' workers are online: up, with its free queue closed, or up and this request failed.
@@ -30437,7 +30447,7 @@
       : ['closed', 'down'].includes(k.why) ? `A PS5 waits only about ${PS5_KEY_MINUTES} minutes for its transfer keys, and GarlicSaves can’t send them right away now. Save Garage shows the delete step once it can.` : '';
     return `<div class="callout key-busy" role="status"><div><strong>${title}</strong>
       ${k.why === 'worker' ? '<p>Check GarlicTransfer’s helper is still running on your PS5, or sign in to GarlicSaves so it can step in.</p>' : ''}${what ? `<p>${what}</p>` : ''}
-      ${during ? '' : '<p>Don’t delete your PS5 save yet. Try again in a few minutes.</p>'}${wait}${k.why === 'worker' ? '' : gsLine('gs-live')}<p>Your edits are safe in Save Garage.</p>
+      ${during ? '' : '<p>Don’t delete your PS5 save yet. Try again in a few minutes.</p>'}${wait}${k.why === 'worker' ? '' : gsLine('gs-live', k.why === 'limited')}<p>Your edits are safe in Save Garage.</p>
       ${during ? '' : `<div class="row"><button class="btn small" type="button" data-act="key-check" ${S.keyCheck?.busy ? 'disabled' : ''}>${ic('refresh')}Check again</button>${guideLink(k.why === 'unreachable' ? 'signin' : 'garlicsaves')}</div>`}
       ${during || k.why === 'worker' ? '' : waitSupport(S.state)}</div></div>`;
   }
