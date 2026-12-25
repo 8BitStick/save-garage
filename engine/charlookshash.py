@@ -80,6 +80,7 @@ import charlooksdata as C
 import featurelib as fl
 import garmentdata
 import items
+import kitbodies
 import storyhair as SH
 
 M32 = 0xffffffff
@@ -307,6 +308,9 @@ def verdict(who, part, kit):
     """'ok' (the repo knows it as this part, for this body), 'wrong_part', 'other_body' or 'unknown'; and known()."""
     k = known(who, kit)
     if k is None:
+        # 1.70.0 (ED014EA6 on Discord): a garment of the game's own wardrobe that no list names, made for this body
+        if part == 'piece' and kitbodies.body(kit) == who and (where_of(kit) or {}).get('part') == 'piece':
+            return 'ok', {'parts': ['piece'], 'what': 'piece', 'body': [who]}
         return 'unknown', None
     if part not in k['parts']:
         return 'wrong_part', k
@@ -435,7 +439,8 @@ def check(who, part, text, slot=None):
     """What the page shows for a typed hash before it is added (GET /api/charlooks/hash): {'hash': 8 hex digits, 'how',
     'name' or None, 'verdict', 'what', 'parts', 'body', 'cache': the repo has its render-cache entry, 'worn': it goes
     into the outfit the character wears too, 'slot': the slot a piece takes, and Boyley1996 (local change) 'states': the
-    versions its drawing data lists, 'where': where the game puts it, 'lineState': the version a pasted line named},
+    versions its drawing data lists, 'where': where the game puts it, 'lineState': the version a pasted line named, and
+    1.70.0 'madeFor': whose body a piece of the game without a name is made for},
     or {'verdict': 'bad'}."""
     if who not in L.WHO or part not in WHO_PARTS[who]:
         raise fl.FeatureError('bad_request')
@@ -449,6 +454,8 @@ def check(who, part, text, slot=None):
            'parts': (k or {}).get('parts', []), 'body': (k or {}).get('body', []), 'cache': kit in L.CUSTOM_CACHE,
            'worn': part in worn_parts(who), 'states': states_of(kit), 'where': where_of(kit),
            'lineState': line[1] if line else None}
+    if known(who, kit) is None and kitbodies.body(kit):          # 1.70.0: the game's own, without a name
+        out['madeFor'] = kitbodies.body(kit)
     if v == 'unknown' and is_version(kit):
         out['version'] = True
     if part == 'piece':

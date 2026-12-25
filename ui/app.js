@@ -12180,6 +12180,10 @@
     jason: 'Always keep the backup of your save. To undo it, put Jason’s own look back above.'};
   const AH_AFTER = {lucia: 'Custom hashes are in Lucia’s look. If the game doesn’t show them, shows them wrongly or loads her oddly, put her own look back in NPC swap and send the save again, or use your backup.',
     jason: 'Custom hashes are in Jason’s look. If the game doesn’t show them, shows them wrongly or loads him oddly, put his own look back in NPC swap and send the save again, or use your backup.'};
+  // 1.70.0 (ED014EA6 on Discord): about 16,000 pieces the game has and nobody named; the engine knows whose they are
+  const AH_NONAME = 'A piece without a name';
+  const AH_MADE = {lucia: 'The game has this piece, made for Lucia’s body. Save Garage just has no name or picture for it.',
+    jason: 'The game has this piece, made for Jason’s body. Save Garage just has no name or picture for it.'};
   const AH_BAD = 'That isn’t a hash. Type 0x and up to 8 hex digits, 8 hex digits, a whole number, or a name.';
   // Boyley1996 (local change): a kit's versions (states, from its drawing data: GET /api/charlooks/hash 'states'),
   // picked in a State box; base is what Save Garage wrote before. Names for the body piercings' versions as Kerosene
@@ -12210,11 +12214,12 @@
   function ahRow(who, e, i, x) {
     const n = ahName(e.hash), slot = e.part === 'piece' && e.slot ? AH_SLOTS.find(([k]) => k === e.slot)?.[1] : '';
     // 1.69.0: an unknown hash says so (villevallu on Discord read "Without the game's drawing data" as a missing update)
+    const own = AHN[e.hash]?.madeFor;            // 1.70.0: a piece of the game's own without a name
     const draw = AHN[e.hash]?.worn ? (AHN[e.hash].cache ? 'With the game’s drawing data' : n ? 'Without the game’s drawing data'
       : 'Save Garage doesn’t know this hash. It may be wrong or belong to another part, and the game may not show it.') : '';
     return `<li class="ah-row"><span class="ah-row-part"><span>${esc(AH_PART_NAME[e.part])}</span>${slot ? ` <span aria-hidden="true">·</span> <span>${esc(slot)}</span>` : ''}</span>
         <code class="ah-row-hash" data-no-i18n>0x${esc(e.hash.toUpperCase())}</code>
-        ${n ? `<span class="ah-row-name" data-no-i18n>${esc(n)}</span>` : `<span class="ah-row-name is-unknown">${esc('Unknown hash')}</span>`}
+        ${n ? `<span class="ah-row-name" data-no-i18n>${esc(n)}</span>` : `<span class="ah-row-name is-unknown">${esc(own ? AH_NONAME : 'Unknown hash')}</span>`}
         ${e.state ? `<span class="tag ah-state" data-no-i18n>${esc('Version: ' + ahStateName(e.hash, e.state))}</span>` : ''}${e.anyway ? `<span class="tag ah-anyway">${esc('Written anyway')}</span>` : ''}${draw ? `<span class="note ah-draw">${esc(draw)}</span>` : ''}
         ${x ? `<button type="button" class="btn small quiet" data-act="ns-ah-x" data-who="${who}" data-i="${i}" aria-label="${esc(T('Remove'))}: 0x${esc(e.hash.toUpperCase())}">${esc('Remove')}</button>` : ''}</li>`;
   }
@@ -12224,18 +12229,20 @@
     if (!r || A.rWho !== who) return '';
     if (r.verdict === 'bad') return `<p class="note warn ah-res" role="status">${esc(AH_BAD)}</p>`;
     if (!r.hash) return `<p class="note warn ah-res" role="status">${esc('Save Garage couldn’t check this hash. Try again.')}</p>`;   // no answer (the web demo has none)
-    const head = `<p class="ah-res-h"><code data-no-i18n>0x${esc(r.hash.toUpperCase())}</code> ${r.name ? `<b data-no-i18n>${esc(r.name)}</b>` : `<b class="is-unknown">${esc('Unknown hash')}</b>`}
+    const head = `<p class="ah-res-h"><code data-no-i18n>0x${esc(r.hash.toUpperCase())}</code> ${r.name ? `<b data-no-i18n>${esc(r.name)}</b>` : `<b class="is-unknown">${esc(r.madeFor ? AH_NONAME : 'Unknown hash')}</b>`}
         ${r.how === 'line' ? `<span class="note" data-no-i18n>${esc(`Read from the pasted line${r.lineState ? ': version 0x' + r.lineState.toUpperCase() + ' picked below' : ''}.`)}</span>` : r.how === 'decimal' ? `<span class="note">${esc('Read as a whole number.')}</span>` : r.how === 'name' ? `<span class="note">${esc('Read as a name the game hashes.')}</span>` : ''}</p>`;
     let say = '', can = false;
     if (r.verdict === 'ok') {
       can = true;
-      say = `<p class="note">${esc('Save Garage knows this hash as this part.')}</p>`
+      say = `<p class="note">${esc(r.madeFor ? AH_MADE[who] : 'Save Garage knows this hash as this part.')}</p>`
         + (r.worn ? `<p class="note">${esc(r.cache ? 'The game’s drawing data for it is known, so it goes in with it, as a look’s own piece does.' : 'Save Garage has no drawing data for it, so it goes in without it, and the game may not show it.')}</p>` : '');
     } else if (r.verdict === 'unknown' && r.version) {   // 1.69.0: a version's code pasted as a piece's (44E21C90, DAFF4881)
       say = `<p class="note warn">${esc('This is the code of a version (a colour or style) of other pieces, not a piece itself. Type the piece’s own hash, then pick the version in the box that appears.')}</p>`;
     } else if (r.verdict === 'unknown') {
       can = true;
-      say = `<p class="note warn">${esc('Save Garage doesn’t know this hash, so it can’t check that it is a kit for this part.')}</p>
+      say = `<p class="note warn">${esc(!r.madeFor ? 'Save Garage doesn’t know this hash, so it can’t check that it is a kit for this part.'
+        : r.madeFor !== who ? (who === 'jason' ? 'This piece from the game is made for Lucia’s body. On Jason it may not show or may look wrong.' : 'This piece from the game is made for Jason’s body. On Lucia it may not show or may look wrong.')
+        : 'This piece from the game belongs to another part. Use the Part and Slot shown here.')}</p>
         <label class="check ah-anyway-box"><input type="checkbox" data-ah-anyway data-who="${who}" ${A.anyway ? 'checked' : ''} ${on ? '' : 'disabled'}><span>${esc('Write it anyway. I know it may not work.')}</span></label>`;
     } else if (r.verdict === 'wrong_part') {
       say = `<p class="note warn"><span>${esc('Save Garage knows this hash as another part, so it isn’t written on this one:')}</span> <b>${esc(AH_WHAT[r.what] || AH_WHAT.item)}</b></p>`;
