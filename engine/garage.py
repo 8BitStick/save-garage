@@ -1786,6 +1786,8 @@ CRASH_WARN_CALL = {
     J('buffalo6'): "hearts4icecoffee (Discord): the '19 Buffalo crashed when called",
     J('buffalo'): "vzfg (Discord): the police '07 Buffalo crashed when ordered from ScooterBrothers",
     J('akane'): 'vzfg (Discord): crashed when ordered from ScooterBrothers',
+    J('mambagt'): "mfuery (Discord, 26 Dec 2026, Xbox Series X): the '64 Mamba GT crashed on the white transition screen, "
+                  'more than once, in a save that had not reached the mission that gives the car',
 }
 CRASH_WARN_CALL_TEXT = ('Players report the game can crash when ScooterBrothers delivers this car after it was added. Get '
                         'it from its garage instead of calling it, and keep a backup of your save before you load it.')
