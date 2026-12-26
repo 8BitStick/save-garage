@@ -11329,5 +11329,19 @@
 "See each make-up of the game on Lucia, from soft to bold.": "게임의 모든 메이크업을 은은한 것부터 진한 것까지 Lucia에게서 확인하세요.",
 "Make-up picked.": "메이크업을 선택했습니다.",
 "It is written when you save.": "저장할 때 기록됩니다.",
-"Masks and glasses are hidden while you look.": "보는 동안 마스크와 안경은 숨겨집니다."
+"Masks and glasses are hidden while you look.": "보는 동안 마스크와 안경은 숨겨집니다.",
+"A lost Moses vehicle job won’t reopen": "잃어버린 Moses의 차량 일이 다시 열리지 않음",
+"One of the vehicles Moses asked for was lost, for example seized and then destroyed.": "Moses가 요청한 차량 하나를 잃었어요. 예를 들어 압수된 뒤 파괴된 경우예요.",
+"The job is marked failed, the car never comes back and his list stays open.": "일은 실패로 표시되고, 차는 다시 나오지 않으며, 목록은 열린 채로 남아요.",
+"What it changes: the lost job is open again: back on the list of active jobs and discovered places, and its completion record is removed.": "바뀌는 것: 잃어버린 일이 다시 열려요. 진행 중인 일과 발견한 장소 목록으로 돌아오고, 완료 기록은 삭제돼요.",
+"No car, money or other mission changes.": "자동차, 돈, 다른 미션은 바뀌지 않아요.",
+"After loading the save: go back to where the vehicle first stood (Bastion Street for the Yosemite 1500) and take it to Moses.": "세이브를 불러온 뒤: 차량이 처음 있던 곳(Yosemite 1500은 Bastion Street)으로 돌아가 Moses에게 가져가세요.",
+"An old marker may show until the job is done.": "일이 끝날 때까지 예전 표시가 보일 수 있어요.",
+"Keep the save from before.": "이전 세이브를 보관하세요.",
+"Experimental: raphal1998 finished the Yosemite 1500 job with it on one PS5.": "실험적: raphal1998이 PS5 한 대에서 이 방법으로 Yosemite 1500 일을 끝냈어요.",
+"The other six vehicles get the same edits and haven’t been tried yet.": "나머지 차량 여섯 대도 똑같이 수정되지만 아직 시험해 보지 않았어요.",
+"This save is stuck here: a vehicle Moses asked for was lost, and his job can’t come back.": "이 세이브는 여기서 막혀 있어요: Moses가 요청한 차량을 잃어서 그 일이 돌아올 수 없어요.",
+"This save doesn’t show the exact sign of a lost job, so the fix isn’t offered.": "이 세이브에는 잃어버린 일의 정확한 흔적이 없어서 이 수정을 제공하지 않아요.",
+"Moses hasn’t asked for a vehicle in this save yet.": "이 세이브에서는 Moses가 아직 차량을 요청하지 않았어요.",
+"Not stuck: Moses’ jobs are still open in this save.": "막히지 않았어요: 이 세이브에서는 Moses의 일이 아직 열려 있어요."
 }

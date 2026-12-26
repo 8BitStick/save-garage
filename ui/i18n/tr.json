@@ -11329,5 +11329,19 @@
 "See each make-up of the game on Lucia, from soft to bold.": "Oyundaki her makyajı Lucia üzerinde gör, sadeden iddialıya.",
 "Make-up picked.": "Makyaj seçildi.",
 "It is written when you save.": "Kaydettiğinde yazılır.",
-"Masks and glasses are hidden while you look.": "Sen bakarken maskeler ve gözlükler gizlenir."
+"Masks and glasses are hidden while you look.": "Sen bakarken maskeler ve gözlükler gizlenir.",
+"A lost Moses vehicle job won’t reopen": "Moses’ın kaybolan araç işi yeniden açılmıyor",
+"One of the vehicles Moses asked for was lost, for example seized and then destroyed.": "Moses’ın istediği araçlardan biri kayboldu, örneğin el konulup sonra yok edildi.",
+"The job is marked failed, the car never comes back and his list stays open.": "İş başarısız olarak işaretlenir, araba bir daha gelmez ve listesi açık kalır.",
+"What it changes: the lost job is open again: back on the list of active jobs and discovered places, and its completion record is removed.": "Ne değişir: kaybolan iş yeniden açılır: etkin işler ve keşfedilen yerler listesine geri döner, tamamlanma kaydı da silinir.",
+"No car, money or other mission changes.": "Hiçbir araba, para veya başka görev değişmez.",
+"After loading the save: go back to where the vehicle first stood (Bastion Street for the Yosemite 1500) and take it to Moses.": "Kaydı yükledikten sonra: aracın ilk durduğu yere dön (Yosemite 1500 için Bastion Street) ve onu Moses’a götür.",
+"An old marker may show until the job is done.": "İş bitene kadar eski bir işaret görünebilir.",
+"Keep the save from before.": "Önceki kaydı sakla.",
+"Experimental: raphal1998 finished the Yosemite 1500 job with it on one PS5.": "Deneysel: raphal1998, Yosemite 1500 işini bununla bir PS5’te bitirdi.",
+"The other six vehicles get the same edits and haven’t been tried yet.": "Diğer altı araç da aynı düzenlemeleri alır ve henüz denenmedi.",
+"This save is stuck here: a vehicle Moses asked for was lost, and his job can’t come back.": "Bu kayıt burada takılı: Moses’ın istediği bir araç kayboldu ve işi geri gelemiyor.",
+"This save doesn’t show the exact sign of a lost job, so the fix isn’t offered.": "Bu kayıtta kaybolan bir işin kesin belirtisi yok, bu yüzden düzeltme sunulmuyor.",
+"Moses hasn’t asked for a vehicle in this save yet.": "Moses bu kayıtta henüz bir araç istemedi.",
+"Not stuck: Moses’ jobs are still open in this save.": "Takılı değil: Moses’ın işleri bu kayıtta hâlâ açık."
 }

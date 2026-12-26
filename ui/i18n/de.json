@@ -11329,5 +11329,19 @@
 "See each make-up of the game on Lucia, from soft to bold.": "Sieh dir jedes Make-up des Spiels an Lucia an, von dezent bis kräftig.",
 "Make-up picked.": "Make-up gewählt.",
 "It is written when you save.": "Es wird beim Speichern geschrieben.",
-"Masks and glasses are hidden while you look.": "Masken und Brillen sind ausgeblendet, solange du schaust."
+"Masks and glasses are hidden while you look.": "Masken und Brillen sind ausgeblendet, solange du schaust.",
+"A lost Moses vehicle job won’t reopen": "Ein verlorener Fahrzeugauftrag von Moses öffnet sich nicht wieder",
+"One of the vehicles Moses asked for was lost, for example seized and then destroyed.": "Eines der Fahrzeuge, die Moses haben wollte, ging verloren, zum Beispiel beschlagnahmt und dann zerstört.",
+"The job is marked failed, the car never comes back and his list stays open.": "Der Auftrag gilt als gescheitert, das Auto kommt nie zurück und seine Liste bleibt offen.",
+"What it changes: the lost job is open again: back on the list of active jobs and discovered places, and its completion record is removed.": "Was sich ändert: Der verlorene Auftrag ist wieder offen: Er steht wieder in der Liste der aktiven Aufträge und entdeckten Orte, und sein Abschlusseintrag wird entfernt.",
+"No car, money or other mission changes.": "Kein Auto, kein Geld und keine andere Mission ändert sich.",
+"After loading the save: go back to where the vehicle first stood (Bastion Street for the Yosemite 1500) and take it to Moses.": "Nach dem Laden des Spielstands: Geh dorthin zurück, wo das Fahrzeug zuerst stand (Bastion Street beim Yosemite 1500), und bring es zu Moses.",
+"An old marker may show until the job is done.": "Eine alte Markierung kann zu sehen sein, bis der Auftrag erledigt ist.",
+"Keep the save from before.": "Behalte den Spielstand von vorher.",
+"Experimental: raphal1998 finished the Yosemite 1500 job with it on one PS5.": "Experimentell: raphal1998 hat damit den Auftrag mit dem Yosemite 1500 auf einer PS5 abgeschlossen.",
+"The other six vehicles get the same edits and haven’t been tried yet.": "Die anderen sechs Fahrzeuge bekommen dieselben Änderungen und wurden noch nicht ausprobiert.",
+"This save is stuck here: a vehicle Moses asked for was lost, and his job can’t come back.": "Dieser Spielstand hängt hier fest: Ein Fahrzeug, das Moses haben wollte, ging verloren, und sein Auftrag kann nicht zurückkommen.",
+"This save doesn’t show the exact sign of a lost job, so the fix isn’t offered.": "Dieser Spielstand zeigt nicht das genaue Zeichen eines verlorenen Auftrags, deshalb wird die Korrektur nicht angeboten.",
+"Moses hasn’t asked for a vehicle in this save yet.": "Moses hat in diesem Spielstand noch kein Fahrzeug verlangt.",
+"Not stuck: Moses’ jobs are still open in this save.": "Hängt nicht fest: Die Aufträge von Moses sind in diesem Spielstand noch offen."
 }

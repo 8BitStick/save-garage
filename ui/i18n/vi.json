@@ -11329,5 +11329,19 @@
 "See each make-up of the game on Lucia, from soft to bold.": "Xem từng kiểu trang điểm của game trên Lucia, từ nhẹ đến đậm.",
 "Make-up picked.": "Đã chọn trang điểm.",
 "It is written when you save.": "Nó được ghi khi bạn lưu.",
-"Masks and glasses are hidden while you look.": "Mặt nạ và kính được ẩn trong lúc bạn xem."
+"Masks and glasses are hidden while you look.": "Mặt nạ và kính được ẩn trong lúc bạn xem.",
+"A lost Moses vehicle job won’t reopen": "Việc lấy xe bị mất của Moses không mở lại",
+"One of the vehicles Moses asked for was lost, for example seized and then destroyed.": "Một trong những chiếc xe Moses yêu cầu đã bị mất, ví dụ bị tịch thu rồi bị phá hủy.",
+"The job is marked failed, the car never comes back and his list stays open.": "Việc này bị đánh dấu thất bại, chiếc xe không bao giờ quay lại và danh sách của ông vẫn mở.",
+"What it changes: the lost job is open again: back on the list of active jobs and discovered places, and its completion record is removed.": "Những gì thay đổi: việc bị mất được mở lại: trở về danh sách việc đang làm và địa điểm đã khám phá, và bản ghi hoàn thành của nó bị xóa.",
+"No car, money or other mission changes.": "Không có xe, tiền hay nhiệm vụ nào khác thay đổi.",
+"After loading the save: go back to where the vehicle first stood (Bastion Street for the Yosemite 1500) and take it to Moses.": "Sau khi tải bản lưu: quay lại nơi chiếc xe đỗ lúc đầu (Bastion Street với Yosemite 1500) và đưa nó đến cho Moses.",
+"An old marker may show until the job is done.": "Một dấu cũ có thể vẫn hiện cho đến khi xong việc.",
+"Keep the save from before.": "Hãy giữ lại bản lưu trước đó.",
+"Experimental: raphal1998 finished the Yosemite 1500 job with it on one PS5.": "Thử nghiệm: raphal1998 đã hoàn thành việc Yosemite 1500 bằng cách này trên một máy PS5.",
+"The other six vehicles get the same edits and haven’t been tried yet.": "Sáu chiếc xe còn lại nhận cùng các chỉnh sửa và chưa được thử.",
+"This save is stuck here: a vehicle Moses asked for was lost, and his job can’t come back.": "Bản lưu này bị kẹt ở đây: một chiếc xe Moses yêu cầu đã bị mất, và việc của ông không thể quay lại.",
+"This save doesn’t show the exact sign of a lost job, so the fix isn’t offered.": "Bản lưu này không có dấu hiệu chính xác của một việc bị mất, nên cách sửa không được đưa ra.",
+"Moses hasn’t asked for a vehicle in this save yet.": "Moses chưa yêu cầu chiếc xe nào trong bản lưu này.",
+"Not stuck: Moses’ jobs are still open in this save.": "Không bị kẹt: các việc của Moses vẫn đang mở trong bản lưu này."
 }

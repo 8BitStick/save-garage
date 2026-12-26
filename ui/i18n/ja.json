@@ -11329,5 +11329,19 @@
 "See each make-up of the game on Lucia, from soft to bold.": "ゲームのすべてのメイクを、控えめなものから大胆なものまで Lucia で確認できます。",
 "Make-up picked.": "メイクを選択しました。",
 "It is written when you save.": "保存するときに書き込まれます。",
-"Masks and glasses are hidden while you look.": "確認中はマスクとメガネが非表示になります。"
+"Masks and glasses are hidden while you look.": "確認中はマスクとメガネが非表示になります。",
+"A lost Moses vehicle job won’t reopen": "失われた Moses の車両の仕事が再開しない",
+"One of the vehicles Moses asked for was lost, for example seized and then destroyed.": "Moses が求めた車両の1台が失われました。たとえば押収されたあとに破壊された場合です。",
+"The job is marked failed, the car never comes back and his list stays open.": "仕事は失敗扱いになり、車は二度と戻らず、リストは開いたままになります。",
+"What it changes: the lost job is open again: back on the list of active jobs and discovered places, and its completion record is removed.": "変更内容: 失われた仕事が再び開きます。進行中の仕事と発見済みの場所のリストに戻り、完了記録は削除されます。",
+"No car, money or other mission changes.": "車、お金、ほかのミッションは変わりません。",
+"After loading the save: go back to where the vehicle first stood (Bastion Street for the Yosemite 1500) and take it to Moses.": "セーブを読み込んだあと: 車両が最初にあった場所(Yosemite 1500 は Bastion Street)に戻り、Moses に届けてください。",
+"An old marker may show until the job is done.": "仕事が終わるまで古いマーカーが表示されることがあります。",
+"Keep the save from before.": "前のセーブは残しておいてください。",
+"Experimental: raphal1998 finished the Yosemite 1500 job with it on one PS5.": "実験的: raphal1998 が PS5 1台で、これを使って Yosemite 1500 の仕事を完了しました。",
+"The other six vehicles get the same edits and haven’t been tried yet.": "ほかの6台にも同じ変更が入りますが、まだ試されていません。",
+"This save is stuck here: a vehicle Moses asked for was lost, and his job can’t come back.": "このセーブはここで止まっています: Moses が求めた車両が失われ、仕事が戻りません。",
+"This save doesn’t show the exact sign of a lost job, so the fix isn’t offered.": "このセーブには失われた仕事の正確な特徴がないため、この修正は表示されません。",
+"Moses hasn’t asked for a vehicle in this save yet.": "このセーブでは Moses はまだ車両を求めていません。",
+"Not stuck: Moses’ jobs are still open in this save.": "止まっていません: このセーブでは Moses の仕事はまだ開いています。"
 }

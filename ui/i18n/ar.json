@@ -11329,5 +11329,19 @@
 "See each make-up of the game on Lucia, from soft to bold.": "شاهد كل مكياج في اللعبة على Lucia، من الناعم إلى الجريء.",
 "Make-up picked.": "تم اختيار المكياج.",
 "It is written when you save.": "سيُكتب عند الحفظ.",
-"Masks and glasses are hidden while you look.": "الأقنعة والنظارات مخفية أثناء المشاهدة."
+"Masks and glasses are hidden while you look.": "الأقنعة والنظارات مخفية أثناء المشاهدة.",
+"A lost Moses vehicle job won’t reopen": "مهمة مركبة مفقودة لدى Moses لا تُفتح من جديد",
+"One of the vehicles Moses asked for was lost, for example seized and then destroyed.": "فُقدت إحدى المركبات التي طلبها Moses، كأن تُحتجز ثم تُدمَّر.",
+"The job is marked failed, the car never comes back and his list stays open.": "تُسجَّل المهمة كفاشلة، ولا تعود السيارة أبدًا وتبقى قائمته مفتوحة.",
+"What it changes: the lost job is open again: back on the list of active jobs and discovered places, and its completion record is removed.": "ما الذي يغيّره: تُفتح المهمة المفقودة من جديد: تعود إلى قائمة المهام النشطة والأماكن المكتشفة، ويُزال سجل إكمالها.",
+"No car, money or other mission changes.": "لا تتغير أي سيارة أو أموال أو مهمة أخرى.",
+"After loading the save: go back to where the vehicle first stood (Bastion Street for the Yosemite 1500) and take it to Moses.": "بعد تحميل الحفظ: عُد إلى المكان الذي كانت فيه المركبة أول مرة (Bastion Street بالنسبة إلى Yosemite 1500) وخذها إلى Moses.",
+"An old marker may show until the job is done.": "قد تظهر علامة قديمة حتى تنتهي المهمة.",
+"Keep the save from before.": "احتفظ بالحفظ السابق.",
+"Experimental: raphal1998 finished the Yosemite 1500 job with it on one PS5.": "تجريبي: أكمل raphal1998 مهمة Yosemite 1500 بهذا الإصلاح على جهاز PS5 واحد.",
+"The other six vehicles get the same edits and haven’t been tried yet.": "تحصل المركبات الست الأخرى على التعديلات نفسها ولم تُجرَّب بعد.",
+"This save is stuck here: a vehicle Moses asked for was lost, and his job can’t come back.": "هذا الحفظ عالق هنا: فُقدت مركبة طلبها Moses، ولا يمكن أن تعود مهمته.",
+"This save doesn’t show the exact sign of a lost job, so the fix isn’t offered.": "لا يُظهر هذا الحفظ العلامة الدقيقة لمهمة مفقودة، لذلك لا يُعرض الإصلاح.",
+"Moses hasn’t asked for a vehicle in this save yet.": "لم يطلب Moses أي مركبة في هذا الحفظ بعد.",
+"Not stuck: Moses’ jobs are still open in this save.": "ليس عالقًا: ما زالت مهام Moses مفتوحة في هذا الحفظ."
 }

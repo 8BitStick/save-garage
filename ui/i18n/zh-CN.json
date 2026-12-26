@@ -11332,5 +11332,19 @@
 "See each make-up of the game on Lucia, from soft to bold.": "在 Lucia 脸上查看游戏里的每个妆容，从淡妆到浓妆。",
 "Make-up picked.": "已选择妆容。",
 "It is written when you save.": "保存时写入。",
-"Masks and glasses are hidden while you look.": "查看时会隐藏面具和眼镜。"
+"Masks and glasses are hidden while you look.": "查看时会隐藏面具和眼镜。",
+"A lost Moses vehicle job won’t reopen": "Moses 丢失的车辆任务无法重新开启",
+"One of the vehicles Moses asked for was lost, for example seized and then destroyed.": "Moses 要的其中一辆车丢失了，例如被扣押后又被摧毁。",
+"The job is marked failed, the car never comes back and his list stays open.": "任务被标记为失败，车辆再也不会出现，他的清单一直开着。",
+"What it changes: the lost job is open again: back on the list of active jobs and discovered places, and its completion record is removed.": "更改内容：丢失的任务会重新开启：回到进行中任务和已发现地点的清单，并删除它的完成记录。",
+"No car, money or other mission changes.": "不会更改任何车辆、金钱或其他任务。",
+"After loading the save: go back to where the vehicle first stood (Bastion Street for the Yosemite 1500) and take it to Moses.": "载入存档后：回到车辆最初停放的地方（Yosemite 1500 在 Bastion Street），把它开给 Moses。",
+"An old marker may show until the job is done.": "任务完成前可能会显示旧的标记。",
+"Keep the save from before.": "请保留之前的存档。",
+"Experimental: raphal1998 finished the Yosemite 1500 job with it on one PS5.": "实验性：raphal1998 在一台 PS5 上用它完成了 Yosemite 1500 任务。",
+"The other six vehicles get the same edits and haven’t been tried yet.": "其他六辆车会得到相同的修改，但还没有人试过。",
+"This save is stuck here: a vehicle Moses asked for was lost, and his job can’t come back.": "此存档卡在这里：Moses 要的一辆车丢失了，他的任务无法恢复。",
+"This save doesn’t show the exact sign of a lost job, so the fix isn’t offered.": "此存档没有丢失任务的确切特征，因此不提供此修复。",
+"Moses hasn’t asked for a vehicle in this save yet.": "在此存档中，Moses 还没有要过车辆。",
+"Not stuck: Moses’ jobs are still open in this save.": "没有卡住：此存档中 Moses 的任务仍然开着。"
 }

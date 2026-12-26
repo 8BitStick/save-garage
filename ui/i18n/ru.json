@@ -11329,5 +11329,19 @@
 "See each make-up of the game on Lucia, from soft to bold.": "Посмотрите каждый макияж из игры на Lucia, от лёгкого до яркого.",
 "Make-up picked.": "Макияж выбран.",
 "It is written when you save.": "Он запишется при сохранении.",
-"Masks and glasses are hidden while you look.": "Маски и очки скрыты, пока вы смотрите."
+"Masks and glasses are hidden while you look.": "Маски и очки скрыты, пока вы смотрите.",
+"A lost Moses vehicle job won’t reopen": "Потерянное задание Мозеса с машиной не открывается снова",
+"One of the vehicles Moses asked for was lost, for example seized and then destroyed.": "Одна из машин, которые просил Мозес, потеряна, например конфискована, а потом уничтожена.",
+"The job is marked failed, the car never comes back and his list stays open.": "Задание отмечено как проваленное, машина больше не появляется, а список остаётся открытым.",
+"What it changes: the lost job is open again: back on the list of active jobs and discovered places, and its completion record is removed.": "Что меняется: потерянное задание снова открыто: оно возвращается в список активных заданий и найденных мест, а запись о его завершении удаляется.",
+"No car, money or other mission changes.": "Машины, деньги и другие миссии не меняются.",
+"After loading the save: go back to where the vehicle first stood (Bastion Street for the Yosemite 1500) and take it to Moses.": "После загрузки сохранения: вернись туда, где машина стояла сначала (Bastion Street для Yosemite 1500), и отвези её Мозесу.",
+"An old marker may show until the job is done.": "Старая метка может быть видна, пока задание не выполнено.",
+"Keep the save from before.": "Оставь прежнее сохранение.",
+"Experimental: raphal1998 finished the Yosemite 1500 job with it on one PS5.": "Экспериментально: raphal1998 выполнил так задание с Yosemite 1500 на одной PS5.",
+"The other six vehicles get the same edits and haven’t been tried yet.": "Остальные шесть машин получают такие же правки, их ещё не проверяли.",
+"This save is stuck here: a vehicle Moses asked for was lost, and his job can’t come back.": "Это сохранение застряло здесь: машина, которую просил Мозес, потеряна, и его задание не может вернуться.",
+"This save doesn’t show the exact sign of a lost job, so the fix isn’t offered.": "В этом сохранении нет точного признака потерянного задания, поэтому исправление не предлагается.",
+"Moses hasn’t asked for a vehicle in this save yet.": "В этом сохранении Мозес ещё не просил машину.",
+"Not stuck: Moses’ jobs are still open in this save.": "Не застряло: задания Мозеса в этом сохранении ещё открыты."
 }

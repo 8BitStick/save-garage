@@ -11329,5 +11329,19 @@
 "See each make-up of the game on Lucia, from soft to bold.": "Bekijk elke make-up uit het spel op Lucia, van zacht tot uitgesproken.",
 "Make-up picked.": "Make-up gekozen.",
 "It is written when you save.": "Het wordt geschreven als je opslaat.",
-"Masks and glasses are hidden while you look.": "Maskers en brillen zijn verborgen terwijl je kijkt."
+"Masks and glasses are hidden while you look.": "Maskers en brillen zijn verborgen terwijl je kijkt.",
+"A lost Moses vehicle job won’t reopen": "Een verloren voertuigklus van Moses gaat niet meer open",
+"One of the vehicles Moses asked for was lost, for example seized and then destroyed.": "Een van de voertuigen die Moses wilde hebben ging verloren, bijvoorbeeld in beslag genomen en daarna vernield.",
+"The job is marked failed, the car never comes back and his list stays open.": "De klus staat als mislukt, de auto komt nooit terug en zijn lijst blijft open.",
+"What it changes: the lost job is open again: back on the list of active jobs and discovered places, and its completion record is removed.": "Wat het verandert: de verloren klus staat weer open: terug op de lijst met actieve klussen en ontdekte plekken, en de registratie dat hij klaar is wordt verwijderd.",
+"No car, money or other mission changes.": "Geen auto, geld of andere missie verandert.",
+"After loading the save: go back to where the vehicle first stood (Bastion Street for the Yosemite 1500) and take it to Moses.": "Na het laden van de save: ga terug naar waar het voertuig eerst stond (Bastion Street voor de Yosemite 1500) en breng het naar Moses.",
+"An old marker may show until the job is done.": "Er kan een oude markering te zien zijn tot de klus klaar is.",
+"Keep the save from before.": "Bewaar de save van ervoor.",
+"Experimental: raphal1998 finished the Yosemite 1500 job with it on one PS5.": "Experimenteel: raphal1998 maakte de klus met de Yosemite 1500 hiermee af op één PS5.",
+"The other six vehicles get the same edits and haven’t been tried yet.": "De andere zes voertuigen krijgen dezelfde aanpassingen en zijn nog niet geprobeerd.",
+"This save is stuck here: a vehicle Moses asked for was lost, and his job can’t come back.": "Deze save zit hier vast: een voertuig dat Moses wilde hebben ging verloren, en zijn klus kan niet terugkomen.",
+"This save doesn’t show the exact sign of a lost job, so the fix isn’t offered.": "Deze save laat niet het precieze teken van een verloren klus zien, dus de oplossing wordt niet aangeboden.",
+"Moses hasn’t asked for a vehicle in this save yet.": "Moses heeft in deze save nog niet om een voertuig gevraagd.",
+"Not stuck: Moses’ jobs are still open in this save.": "Zit niet vast: de klussen van Moses staan in deze save nog open."
 }

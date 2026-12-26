@@ -11329,5 +11329,19 @@
 "See each make-up of the game on Lucia, from soft to bold.": "Mira cada maquillaje del juego en Lucia, de suave a atrevido.",
 "Make-up picked.": "Maquillaje elegido.",
 "It is written when you save.": "Se escribe al guardar.",
-"Masks and glasses are hidden while you look.": "Las máscaras y las gafas están ocultas mientras miras."
+"Masks and glasses are hidden while you look.": "Las máscaras y las gafas están ocultas mientras miras.",
+"A lost Moses vehicle job won’t reopen": "Un trabajo de vehículo perdido de Moses no se vuelve a abrir",
+"One of the vehicles Moses asked for was lost, for example seized and then destroyed.": "Uno de los vehículos que pidió Moses se perdió, por ejemplo, incautado y después destruido.",
+"The job is marked failed, the car never comes back and his list stays open.": "El trabajo queda como fallido, el coche no vuelve nunca y su lista sigue abierta.",
+"What it changes: the lost job is open again: back on the list of active jobs and discovered places, and its completion record is removed.": "Qué cambia: el trabajo perdido vuelve a estar abierto: regresa a la lista de trabajos activos y lugares descubiertos, y se elimina su registro de finalización.",
+"No car, money or other mission changes.": "No cambia ningún coche, dinero ni otra misión.",
+"After loading the save: go back to where the vehicle first stood (Bastion Street for the Yosemite 1500) and take it to Moses.": "Después de cargar la partida: vuelve a donde estaba el vehículo al principio (Bastion Street para el Yosemite 1500) y llévaselo a Moses.",
+"An old marker may show until the job is done.": "Puede verse un marcador antiguo hasta que termines el trabajo.",
+"Keep the save from before.": "Conserva la partida anterior.",
+"Experimental: raphal1998 finished the Yosemite 1500 job with it on one PS5.": "Experimental: raphal1998 terminó con esto el trabajo del Yosemite 1500 en una PS5.",
+"The other six vehicles get the same edits and haven’t been tried yet.": "Los otros seis vehículos reciben los mismos cambios y aún no se han probado.",
+"This save is stuck here: a vehicle Moses asked for was lost, and his job can’t come back.": "Esta partida está atascada aquí: se perdió un vehículo que pidió Moses y su trabajo no puede volver.",
+"This save doesn’t show the exact sign of a lost job, so the fix isn’t offered.": "Esta partida no muestra la señal exacta de un trabajo perdido, así que no se ofrece la corrección.",
+"Moses hasn’t asked for a vehicle in this save yet.": "Moses todavía no ha pedido ningún vehículo en esta partida.",
+"Not stuck: Moses’ jobs are still open in this save.": "No está atascada: los trabajos de Moses siguen abiertos en esta partida."
 }

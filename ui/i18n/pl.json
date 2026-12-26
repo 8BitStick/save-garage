@@ -11329,5 +11329,19 @@
 "See each make-up of the game on Lucia, from soft to bold.": "Zobacz każdy makijaż z gry na Lucii, od delikatnego do wyrazistego.",
 "Make-up picked.": "Wybrano makijaż.",
 "It is written when you save.": "Zostanie zapisany, gdy zapiszesz zmiany.",
-"Masks and glasses are hidden while you look.": "Maski i okulary są ukryte podczas oglądania."
+"Masks and glasses are hidden while you look.": "Maski i okulary są ukryte podczas oglądania.",
+"A lost Moses vehicle job won’t reopen": "Utracone zlecenie Mosesa na pojazd nie otwiera się ponownie",
+"One of the vehicles Moses asked for was lost, for example seized and then destroyed.": "Jeden z pojazdów, o które prosił Moses, przepadł, na przykład został zajęty, a potem zniszczony.",
+"The job is marked failed, the car never comes back and his list stays open.": "Zlecenie jest oznaczone jako nieudane, samochód nigdy nie wraca, a lista pozostaje otwarta.",
+"What it changes: the lost job is open again: back on the list of active jobs and discovered places, and its completion record is removed.": "Co to zmienia: utracone zlecenie jest znów otwarte: wraca na listę aktywnych zleceń i odkrytych miejsc, a zapis o jego ukończeniu zostaje usunięty.",
+"No car, money or other mission changes.": "Nie zmienia się żaden samochód, pieniądze ani inna misja.",
+"After loading the save: go back to where the vehicle first stood (Bastion Street for the Yosemite 1500) and take it to Moses.": "Po wczytaniu zapisu: wróć tam, gdzie pojazd stał na początku (Bastion Street w przypadku Yosemite 1500), i zawieź go do Mosesa.",
+"An old marker may show until the job is done.": "Stary znacznik może być widoczny do czasu ukończenia zlecenia.",
+"Keep the save from before.": "Zachowaj poprzedni zapis.",
+"Experimental: raphal1998 finished the Yosemite 1500 job with it on one PS5.": "Eksperymentalne: raphal1998 ukończył w ten sposób zlecenie na Yosemite 1500 na jednym PS5.",
+"The other six vehicles get the same edits and haven’t been tried yet.": "Pozostałe sześć pojazdów dostaje te same zmiany i nie zostało jeszcze sprawdzone.",
+"This save is stuck here: a vehicle Moses asked for was lost, and his job can’t come back.": "Ten zapis utknął tutaj: pojazd, o który prosił Moses, przepadł, a jego zlecenie nie może wrócić.",
+"This save doesn’t show the exact sign of a lost job, so the fix isn’t offered.": "Ten zapis nie pokazuje dokładnego śladu utraconego zlecenia, więc poprawka nie jest oferowana.",
+"Moses hasn’t asked for a vehicle in this save yet.": "Moses nie poprosił jeszcze w tym zapisie o żaden pojazd.",
+"Not stuck: Moses’ jobs are still open in this save.": "Nie utknął: zlecenia Mosesa są w tym zapisie nadal otwarte."
 }
