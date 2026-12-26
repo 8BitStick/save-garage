@@ -800,6 +800,8 @@ export function create(ctx = {}) {
       if (which && !now.length) return;
       for (const [k, sl] of now) { if (!off.has(k) || slots.get(k) !== sl) continue; v.removeSlot(k, false); slots.delete(k); unpin(sl.key); if (lit === sl.id) lit = null; }
       for (const x of now) gone.splice(gone.indexOf(x), 1);
+      // skin hidden under what went comes back at once (coverAll() then hides what the new clothes cover)
+      if (now.length) v.base?.root.traverse(o => { if (o.isMesh && o.userData.sgCover && !v.isSlotMesh(o)) o.userData.sgCover = null; });
       handoffDone();
       afterChange();
     };
