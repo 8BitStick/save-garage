@@ -2997,7 +2997,13 @@ def unworn(t, who, st, drawn, gone=(), cache=None, choice=None):
     if choice is not None and choice[0] == 'preset':
         held -= {k for g in choice[1][1] for k, _ in choice[1][0].get(g) or []}
     if choice is not None and choice[0] in ('preset', 'restore'):
-        held &= {k for d in CW.LOOKS.values() for k in d['looked']}
+        looked = {k for d in CW.LOOKS.values() for k in d['looked']}
+        # 1.70.0 (Discord, 26 December 2026): once the game has saved over a look, its worn record can hold the clothes
+        # only, with the look in the look records. Picking just the hair of another look then took the drawing data of
+        # the head, eyes, hands and feet that stay, and the game showed the character's own face again.
+        if choice[0] == 'preset' and set(choice[1][1]) < set(GROUPS):
+            looked |= {k for k in held if ROLES.get(k)}
+        held &= looked
     return [(k, BASE) for k in dict.fromkeys(have) if k in held and k in cache and not grooming(who, k)]
 
 
