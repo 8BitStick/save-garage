@@ -210,6 +210,15 @@ TOP OF THE SCALE (1.57.0; blackcat0173 on Discord, 10 Dec: after Save Garage edi
   RISK: experimental, not tested on a PS5. What would settle it: the locked save as sent back, then Repair body at the
   suggested level, one gym level-up and one "Weight gained" in the game, and the next save after each.
 
+THE RING AT THE TOP (1.70.0, GitHub #816, Nicholas-Ferguson: a level set here starts at the lowest of its three steps)
+  The ring round a level on the phone is the sessions counter (METER). Below the top the game writes 0 to 2 and starts
+  again at 0 with the next level. At the top there is no next level and the counter goes on to 3, the full ring: Jason's
+  strength 3, Lucia's strength 4 and cardio 3 of both hold 3 in saves of three players, and no record below the top does.
+  So a strength or cardio level raised to the top gets 3, the full ring, and any other level 0 as before (also a
+  strength past the top that is brought back to it). Focus has
+  no such counter; its points are 0 at the top in all 100 records there.
+  RISK: experimental, not tested on a console with Save Garage's own write.
+
 REPAIR (repair(), and the World tab's fix): a save that holds Jason's strength above 3 in either copy, or a body value
   past level 3, gets the consistent level 3 state, the one a game save holds at that level (BODY STUCK above), and
   every body whose copies disagree is written as above at the record's strength and weight (one level below the top
@@ -263,7 +272,9 @@ WEIGHT_MAX = 3                                       # the highest weight level 
 WEIGHT_AT_TOP = 0                                    # the weight with the top strength level (TOP OF THE SCALE)
 TOP_LOCKED = ('lucia',)                              # whose top strength takes no other weight (JASON'S TOP TAKES A WEIGHT)
 WEIGHT_OFFERED = True                                # 1.53.0: written with the body (BODY STUCK); False refuses it
-# the sessions done toward the next level (0 to 2), set back to 0 by the game at a level-up (THE BODY)
+# the sessions done toward the next level (0 to 2), set back to 0 by the game at a level-up (THE BODY), and up to
+# METER_TOP with the top level (THE RING AT THE TOP)
+METER_TOP = 3
 METER = {'muscle': '$0x9e5680ec', 'cardio': '$0x62d12a89'}
 # THE LOOK (1.54.0): PlayerCharacter's attribute slots the game works out from the body value, written with it
 SLOT_MUSCLE, SLOT_WEIGHT = 29, 14                    # slot 14 is BodyWeight by the game's own name
@@ -538,7 +549,8 @@ def apply(b, choice):
     record and stats hold the weight, strength ('muscle' or 'body') and the weight are written together, the way a
     game-written save holds them (BODY STUCK): both strength copies, the weight in the record and the stats, the body
     value 4 x strength + weight, the points 0, and the weight 0 beside the top strength (TOP OF THE SCALE). A level that
-    moves also has its sessions counter set to 0, as the game does at a level-up."""
+    moves also has its sessions counter set to 0, as the game does at a level-up, or to 3 at the top (THE RING AT THE
+    TOP)."""
     want = _checked(choice)
     s, ph, st = _load(b)
     if any(('body' in c or 'weight' in c) and ph[who]['weight'] is None for who, c in want.items()):
@@ -558,10 +570,10 @@ def apply(b, choice):
             log.append({'what': 'world', 'label': FREEZE_LABEL % NAME[who], 'from': 'on' if len(_frozen(rows, now)) == 4 else 'off',
                         'to': 'on' if on else 'off'})
 
-    def meter(who, a):                                # a level moved: its sessions toward the next level start again
-        m = ph[who][a].get('meter')
-        if m is not None and m[1]:
-            edits.append((m[0], 0))
+    def meter(who, a, v):                             # a level moved: its sessions start again, or are full at the top
+        m, new = ph[who][a].get('meter'), METER_TOP if ph[who][a]['level'][1] < v == CHAR_MAX[who][a] else 0
+        if m is not None and m[1] != new:
+            edits.append((m[0], new))
 
     for who, c in want.items():
         o = OWNER[who]
@@ -581,7 +593,7 @@ def apply(b, choice):
             ups, downs = st.value('numlevelups', 'weight', o), st.value('numleveldowns', 'weight', o)
             if now != sv:
                 edits.append((span, sv))
-                meter(who, 'muscle')
+                meter(who, 'muscle', sv)
             if points:
                 edits.append((pspan, 0))
             if raw != wv:
@@ -612,7 +624,7 @@ def apply(b, choice):
             stat_now = st.value('currentlevel', a, o)
             if now != v:
                 edits.append((span, v))
-                meter(who, a)
+                meter(who, a, v)
                 if points:
                     edits.append((pspan, 0))
             moved = False
