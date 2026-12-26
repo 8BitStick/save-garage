@@ -2818,12 +2818,16 @@ def _swap_changes(st, sw):
 # cdfb47ab (the factory armour of the Windsor Drop and Landstalker), _02 db37e224 (a Stallion and a Futo look), _03 and
 # _04. Bullets went through an untouched Windsor Drop's _01 body, and _04 alone did not stop them either: only _03 did
 # (with glass _01 and tyres _01, after dying, recalling and loading the autosave). So "body" counts only with _03 in
-# the record. Make Bulletproof puts _03 in place of a car's _01 or _02 (the word swapped where it stands, as a part
-# swap does) and adds _03 next to an _04 (the two body grades, as stacking fits them). Turn off takes the parts out
-# and, where _03 took the place of the model's factory _01 or _02 (its stock build, _factory_body), puts that back.
+# the record. Make Bulletproof puts _03 in place of a car's lower grade (the word swapped where it stands, as a part
+# swap does). Turn off takes the parts out and, where _03 took the place of the model's factory grade (its stock build,
+# _factory_body), puts that back.
+# _04 COUNTS AS A LOWER GRADE HERE (1.70.0, GitHub #827, zondazar, PS5): up to 1.69.1 a car with _04 got _03 next to it.
+# A '92 Patriot, whose factory body armour is _04, came back from the game with _04 alone: the body armour is one slot
+# and the game kept one part. So _03 takes _04's place too. Only the stack ('stack') still writes both.
 PROTECTION = {'glass': (0xb8f23806,), 'tyres': (0x814a5969, 0x701436fd), 'body': (0xf9951ee2, 0x06f8b9a9)}
 PROTECTION_WORDS = frozenset(w for group in PROTECTION.values() for w in group)
 BODY_LOW = (0xcdfb47ab, 0xdb37e224)     # cmn_body_armour_statmod_bulletproof_01, _02: bullets go through
+BODY_WEAK = BODY_LOW + (0x06f8b9a9,)    # and _04, which didn't stop them on its own either
 ARMOUR_WORDS = PROTECTION_WORDS | frozenset(BODY_LOW)
 _FACTORY_BODY = {}
 
@@ -2871,29 +2875,30 @@ def _protection_label(words):
 
 
 def _factory_body(mh):
-    """The lower body armour grade (_01 or _02) the model's stock build carries, or None (BODY ARMOUR GRADES)."""
+    """The body armour grade bullets go through (_01, _02 or _04) of the model's stock build, or None (BODY ARMOUR
+    GRADES)."""
     if mh not in _FACTORY_BODY:
         try:
             d = _donor(mh, False) if mh is not None else None
         except (fl.FeatureError, KeyError):
             d = None
-        _FACTORY_BODY[mh] = next((w for w in (_build_words(d) if d else ()) if w in BODY_LOW), None)
+        _FACTORY_BODY[mh] = next((w for w in (_build_words(d) if d else ()) if w in BODY_WEAK), None)
     return _FACTORY_BODY[mh]
 
 
 def _protection_words(words, on, low=None):
     """The record's words with protection on (True, or 'stack' for both tyre and body grades) or off. `low`: the
-    model's factory lower body grade, put back in _03's place on turning off when the record has no lower grade."""
+    model's factory body grade, put back in _03's place on turning off when the record has no lower grade."""
     if not _protection_ok(words):
         raise fl.FeatureError('mod_slot_locked')
     body, body_high = PROTECTION['body']
     if not on:
-        put = low if low in BODY_LOW and body in words and not any(w in BODY_LOW for w in words) else None
+        put = low if low in BODY_WEAK and body in words and not any(w in BODY_LOW for w in words) else None
         return [put if w == body and put is not None else w for w in words
                 if w not in PROTECTION_WORDS or (w == body and put is not None)]
     words = list(words)
-    if body not in words:                       # _03 in the place of _01 or _02, where the word stands
-        at = next((i for i, w in enumerate(words) if w in BODY_LOW), None)
+    if body not in words:                       # _03 in the place of _01, _02 or _04, where the word stands
+        at = next((i for i, w in enumerate(words) if w in BODY_WEAK), None)
         if at is not None:
             words[at] = body
     words = [w for w in words if w not in BODY_LOW]
