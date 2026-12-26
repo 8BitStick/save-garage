@@ -1,6 +1,7 @@
 """placed.py, the Map builder: objects and vehicles in the game's list of placed objects (section 0x63872e4a), other
 rows kept byte for byte and first, the row of zeros last, and the start on the build."""
 import json
+import math
 import pathlib
 import sys
 import unittest
@@ -56,6 +57,32 @@ class Builder(unittest.TestCase):
         self.assertEqual([(i['k'], i['f'], i['g']) for i in r['items']], [('container_long', True, 3), (CAR, False, 0)])
         self.assertEqual(r['items'][0]['r'], [18, 0, 0])
         self.assertEqual(placed.apply(b, {'items': r['items']}), (b, []))                 # the same again: nothing
+
+    def test_objects_are_written_where_the_game_lifts_them_from(self):
+        """The game puts an object's lowest point at the row's height: the stunt ramp (1.22 m below its own zero) hung in
+        the air. The row is that much lower, and reading gives back the height asked for. Vehicles are not lifted."""
+        low = placed.OBJECTS['boat_ramp'][6][2]
+        self.assertLess(low, -1)
+        items = [{'k': 'boat_ramp', 'p': [-2280, -1306, 5.34], 'r': [0, 0, 0]}, {'k': 'barrier', 'p': [-2264, -1320, 4.12], 'r': [0, 0, 0]},
+                 {'k': CAR, 'p': [-2264, -1330, 4.7], 'r': [0, 0, 90], 'f': True}]
+        b, _ = placed.apply(make(), {'items': items})
+        z = [r['pos'][2] for _, r in rows(b)[:3]]
+        self.assertAlmostEqual(z[0], 5.34 + low)
+        self.assertEqual(z[1:], [4.12, 4.7])
+        r = placed.read(b)['items']
+        self.assertEqual([i['p'] for i in r], [i['p'] for i in items])
+        self.assertEqual(placed.apply(b, {'items': r}), (b, []))
+
+    def test_rotations_are_radians_in_the_save(self):
+        """The game reads a row's rotation as radians (degrees stood the test loop's containers at odd angles)."""
+        turns = [[0, -75.809, 90], [18, 0, 0], [-360, 0.001, 359.999], [0, 170.506, -90]]
+        b, _ = placed.apply(make(), {'items': [{'k': 'container_short', 'p': [-2264, -1300, 4.1], 'r': t} for t in turns]})
+        got = [r['rot'] for _, r in rows(b)[:len(turns)]]
+        for g, t in zip(got, turns):
+            for a, d in zip(g, t):
+                self.assertAlmostEqual(a, math.radians(d), places=6)
+        self.assertEqual([i['r'] for i in placed.read(b)['items']], turns)               # the app sees degrees again
+        self.assertEqual(placed.apply(b, {'items': placed.read(b)['items']}), (b, []))
 
     def test_the_games_rows_stay_first_and_untouched(self):
         b, _ = placed.apply(make((TIN, ZERO)), {'items': ITEMS})

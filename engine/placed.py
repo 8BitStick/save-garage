@@ -4,17 +4,23 @@
 WHERE IT IS
   The game keeps a list of objects its story puts in the world and wants back after a load (the paint tins at Jason's
   house, GitHub #637): section 0x63872e4a, $0x24d043f2 / $0x63872e4a / $0x45a134ec / $0x70f131eb[]. A row:
-    $0xb442a806 the setup: $0x8fee59af position, $0x2717a354 rotation (degrees, turned round y, then x, then z),
+    $0xb442a806 the setup: $0x8fee59af position, $0x2717a354 rotation (radians, turned round y, then x, then z),
                 $0x94d6f0ef model (placeddata.py says how it is worked out), $0x4b621302 switches,
                 $0xf24e7aeb how far the player may go before it is put back (0: never)
     $0x0c928991 and $0x8d559faf the position and rotation when the game last saved
     $0xe30a73b2 the row's own number
   A save without any holds one row of zeros.
 
-WHAT THE GAME DOES WITH IT (read from its script; not yet confirmed on a console)
+WHAT THE GAME DOES WITH IT (read from its script; seen on the PC build on 26 Dec 2026, not yet on a console)
   It goes through the rows from the first one and stops at the first row of zeros, so that row has to stay last. Every
   row gets its object at the setup's position, however far away the player is. A second row with the same number is
   skipped. The switches used here: 16 keeps the object where it is, 64 makes it a vehicle.
+  An object is made so that its lowest point is at the row's height, before it is turned: the game lifts it by however
+  far its shape reaches below its own zero. Most shapes start at zero, but the stunt ramp starts 1.22 m below it and
+  hung that far above the runway in the owner's test. So the height written is the one asked for plus the bottom of the
+  object's box (_sunk), and read() takes it off again. Rotations are radians: the first test saves held degrees, and
+  the loop and the quarter pipe in the owner's picture stood exactly as those numbers read as radians (75.8 as 23.5
+  degrees). The app itself, its codes and this module's items use degrees; _row's callers turn them. Vehicles aren't lifted (a frozen one stood on the ground).
 
 WHAT IS WRITTEN
   The rows this app made are replaced by the ones asked for; every other row is kept byte for byte, and first. Our rows
@@ -23,7 +29,8 @@ WHAT IS WRITTEN
   'start' puts the player on the build (teleport.place): the same two positions the Teleport tab sets.
 
 LIMITS
-  MAX_ITEMS and MAX_VEHICLES are this app's own, careful ones. How many the game takes isn't known yet."""
+  MAX_ITEMS and MAX_VEHICLES are this app's own. A save with both full (44 barriers and 16 cars) loaded with all rows of
+  them there; how many more the game takes isn't known."""
 import math
 
 import featurelib as fl
@@ -99,6 +106,11 @@ def catalogue():
             'vehicles': [{'k': k, 'kind': v[0], 'name': v[1], 'make': v[2], 'box': list(v[5])} for k, v in VEHICLES.items()]}
 
 
+def _sunk(k):
+    """How far off the asked height this object's row has to be: the bottom of its box (see WHAT THE GAME DOES)."""
+    return OBJECTS[k][6][2] if k in OBJECTS else 0.0
+
+
 def read(b):
     B = teleport.bounds()
     out = {'feature': FEATURE, 'risk': 'experimental', 'items': [], 'others': 0, 'maxItems': MAX_ITEMS, 'maxVehicles': MAX_VEHICLES,
@@ -110,7 +122,9 @@ def read(b):
         return out
     for _, r in rows:
         if _ours(r):
-            out['items'].append({'k': _BY_MODEL[r['model']], 'p': list(r['pos']), 'r': list(r['rot']),
+            k, (x, y, z) = _BY_MODEL[r['model']], r['pos']
+            turn = [round(math.degrees(a), 3) + 0.0 for a in r['rot']]
+            out['items'].append({'k': k, 'p': [x, y, round(z - _sunk(k), 6)], 'r': turn,
                                  'f': bool(r['flags'] & FROZEN), 'g': r['number'] >> 16 & 255})
         elif not _empty(r):
             out['others'] += 1
@@ -154,6 +168,8 @@ def _build(items):
             model = VEHICLES[k][4]
         else:
             model = OBJECTS[k][2]
+        rot = tuple(math.radians(round(a, 3)) for a in rot)            # the save holds radians
+        pos = pos[:2] + (round(pos[2] + _sunk(k), 6),)
         out.append(_row(pos, rot, model, flags, MARK << 24 | piece << 16 | n + 1))
     if len(out) > MAX_ITEMS or vehicles > MAX_VEHICLES:
         raise fl.FeatureError('builder_too_many')
