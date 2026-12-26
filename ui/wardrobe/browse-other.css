@@ -162,6 +162,11 @@
 .wdx .wdx-oc-mini { display: grid; place-items: center; inline-size: 100%; aspect-ratio: 3 / 4; }
 .wdx .wdx-oc-mini :is(img, .wdx-oc-cell) { inline-size: 100%; block-size: auto; aspect-ratio: 1; object-fit: contain; }
 .wdx .wdx-oc-settxt { display: grid; gap: 1px; min-inline-size: 0; padding-inline: 2px; }
+.wdx .wdx-oc-play { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .6rem; inline-size: 100%; padding: .55rem .7rem; border: 1px solid var(--sg-line-1); border-radius: var(--sg-radius-md); background: var(--sg-surface-2); color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.wdx .wdx-oc-play:hover { border-color: var(--sg-text-accent); background: var(--sg-surface-3); }
+.wdx .wdx-oc-play:focus-visible { outline: 2px solid var(--sg-focus); outline-offset: 2px; }
+.wdx .wdx-oc-play :is(.wdx-oc-name, .wdx-oc-hash) { white-space: normal; }
+.wdx .wdx-oc-play > svg:last-child:dir(rtl) { transform: scaleX(-1); }
 .wdx .wdx-oc-set .wdx-oc-name { white-space: normal; }
 .wdx .wdx-oc-more { flex: none; border-block-start: 1px solid var(--sg-line-1); }
 .wdx .wdx-oc-more .wd3-fold-body { display: grid; gap: .4rem; }

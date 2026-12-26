@@ -41,7 +41,7 @@ class List(unittest.TestCase):
 
     def test_uniforms_can_be_written(self):
         sets, _ = lists()
-        self.assertGreaterEqual(len(sets), 13)
+        self.assertGreaterEqual(len(sets), 43)
         self.assertEqual({s[1] for s in sets}, {'lucia', 'jason'})
         b = T.save()
         for sid, who, name, kits in sets:
@@ -54,7 +54,7 @@ class List(unittest.TestCase):
 
     def test_pieces_can_be_written(self):
         _, pieces = lists()
-        self.assertGreater(len(pieces), 100)
+        self.assertGreater(len(pieces), 350)
         self.assertEqual(len({(p[0], p[1]) for p in pieces}), len(pieces))
         b = T.save()
         for h, who, state, _group, name, _worn in pieces:
@@ -63,6 +63,15 @@ class List(unittest.TestCase):
                 self.assertNotRegex(name, r'_|^[0-9a-f]{8}$')
                 codes = X.check_pieces(b, edit(who, [[h, state]]))[who][EMPTY][h]
                 self.assertFalse(set(codes) - {'unwritten_garment', 'untested_state'}, codes)
+
+    def test_pieces_come_with_drawing_data(self):
+        """Save places a piece's own drawing data (npcwear.py) for all but the few of the game's Police outfit that have none."""
+        import npcwear
+        _, pieces = lists()
+        without = {p[0] for p in pieces if p[0] not in npcwear.PIECES and npcwear._entry(p[0]) is None}
+        self.assertLessEqual(len(without), 12)
+        self.assertEqual({h: npcwear.PIECES[h]['who'] for h, who, *_ in pieces if h in npcwear.PIECES},
+                         {h: who for h, who, *_ in pieces if h in npcwear.PIECES})
 
     def test_groups_are_the_pages(self):
         _, pieces = lists()

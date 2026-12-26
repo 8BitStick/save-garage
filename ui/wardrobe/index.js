@@ -833,9 +833,10 @@ function charsMore(ctx, w) {
   drawChars(ctx);
   current.ui.charsFocus = '';
 }
-function openChars(ctx) {
+function openChars(ctx, find) {
   const dlg = q(ctx, '[data-wdx-chars-dlg]');
   if (!dlg) return;
+  if (find && current) { current.ui.charsQ = find; current.ui.charsMore = {}; }
   drawChars(ctx);
   show(dlg);
   dlg.querySelector('h2')?.focus();
@@ -1032,7 +1033,8 @@ export async function mount(root, host = {}) {
     if (t.closest?.('[data-wdx-wear-undo]')) { wearNow(ctx, false); return; }
     if (t.closest?.('[data-wdx-dlg-close]')) { t.closest('dialog')?.close(); return; }
     if (t.closest?.('[data-wdx-keys]')) { openKeys(ctx); return; }
-    if (t.closest?.('[data-wdx-chars]')) { openChars(ctx); return; }
+    const ch = t.closest?.('[data-wdx-chars]');
+    if (ch) { openChars(ctx, ch.dataset.wdxCharsFind); return; }           // the Police section's own opens it on its officers
     const cw = t.closest?.('[data-wdx-chars-who]');
     if (cw) { const w = cw.dataset.wdxCharsWho; q(ctx, '[data-wdx-chars-dlg]')?.close(); setWho(ctx, w); return; }
     const cu = t.closest?.('[data-wdx-chars-use]');

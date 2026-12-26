@@ -44,8 +44,9 @@ export const SLOT_FILTERS = Object.freeze([
   ['beards', 'Beards', 'scissors'], ['other', 'Other', 'bag']]);
 // the Police section's groups (police-list.js PIECES)
 export const POLICE_FILTERS = Object.freeze([
-  ['all', 'All', 'grid'], ['hats', 'Hats', 'hat'], ['vests', 'Vests and armor', 'armour'], ['belts', 'Belts and badges', 'tag'],
-  ['tops', 'Shirts', 'shirt'], ['bottoms', 'Pants', 'pants'], ['boots', 'Boots and gloves', 'shoe'], ['glasses', 'Glasses', 'glasses'], ['watches', 'Watches', 'gem']]);
+  ['all', 'All', 'grid'], ['hats', 'Hats', 'hat'], ['masks', 'Masks', 'tag'], ['vests', 'Vests and armor', 'armour'], ['belts', 'Belts and badges', 'tag'],
+  ['tops', 'Shirts', 'shirt'], ['bottoms', 'Pants', 'pants'], ['boots', 'Boots', 'shoe'], ['gloves', 'Gloves', 'tag'], ['glasses', 'Glasses', 'glasses'],
+  ['watches', 'Watches', 'gem']]);
 const CHARS = Object.freeze([['lucia', 'Lucia'], ['jason', 'Jason'], ['both', 'Both characters']]);
 export const LIMIT_MSG = Object.freeze({
   bad_state: 'The game has no wearable state for this on your character.',
@@ -272,12 +273,20 @@ export function create(ctx = {}, opts = {}) {
     const S = search(), compiled = q && S ? S.compile(q, {partial: true}) : null;
     const sets = filter === 'all' ? setsNow().filter(([, , name]) => !compiled || compiled.test([name, tr(name)])) : [];
     wrap.hidden = !sets.length;
+    // a piece without a 3D model can't be drawn: the card says how many, so the 3D view never looks like it lost them
+    const no3d = noModels();
     wrap.querySelector('[data-wdx-oc-setlist]').innerHTML = sets.map(([id, who, name, kits]) => {
+      const lost = no3d ? kits.filter(([k]) => no3d.has(k)).length : 0;
       const pics = leadOf(kits, who).map(k => cellHtml(k, who)).filter(Boolean).slice(0, 4).join('');
       return `<li><button type="button" class="wdx-oc-set" data-wdx-oc-set="${esc(id)}" aria-pressed="false"><span class="wdx-oc-setpic" aria-hidden="true">${pics || icon('armour', 'wdx-oc-ic')}</span>
-        <span class="wdx-oc-settxt"><span class="wdx-oc-name">${esc(tr(name))}</span><span class="wdx-oc-hash">${esc(tr('{0} pieces', kits.length))}</span></span><span class="wdx-oc-on">${icon('check')}</span></button></li>`;
+        <span class="wdx-oc-settxt"><span class="wdx-oc-name">${esc(tr(name))}</span><span class="wdx-oc-hash">${esc(tr('{0} pieces', kits.length))}</span>${lost ? `<span class="wdx-oc-hash">${esc(tr('{0} not shown in 3D', lost))}</span>` : ''}</span><span class="wdx-oc-on">${icon('check')}</span></button></li>`;
     }).join('');
     markSets();
+  }
+  // the dressed character's police pieces without a 3D model; null while the list of models isn't there
+  function noModels() {
+    if (!manifest()) return null;
+    return new Set((cat[curWho()] || []).filter(p => !p.hasModel).map(p => p.id));
   }
   function markSets() {
     if (!POLICE || !box) return;
@@ -493,6 +502,7 @@ export function create(ctx = {}, opts = {}) {
         <section class="wdx-oc-sets" data-wdx-oc-sets aria-labelledby="wdx-oc-sets-h" hidden>
           <h4 id="wdx-oc-sets-h">Uniforms</h4>
           <ul data-wdx-oc-setlist></ul>
+          <button type="button" class="wdx-oc-play" data-wdx-chars data-wdx-chars-find="police">${icon('user')}<span class="wdx-oc-settxt"><span class="wdx-oc-name">Play as a police officer</span><span class="wdx-oc-hash">Pick one of the game’s own officers as your character’s look</span></span>${icon('chevron-right')}</button>
         </section>
         <h4 class="wdx-oc-ph">Pieces</h4>
       </div>
@@ -503,7 +513,7 @@ export function create(ctx = {}, opts = {}) {
       <details class="wd3-fold wdx-oc-fold wdx-oc-more"><summary>${icon('chevron-down')}<span>How it works</span></summary>
         <div class="wd3-fold-body">
           <p>A uniform replaces the whole outfit, a piece goes on over what is worn. Undo brings the old outfit back.</p>
-          <p>In the game, most officers’ shirts and trousers are part of the officer, so they can’t be taken over. Everything here can.</p>
+          <p>Some officers in the game wear a shirt that is part of their body. That one can’t be taken over, so the uniforms here use the closest real shirt.</p>
           <p>Many of these pieces belong to other characters. They are experimental and not tested on a console yet, so keep a backup of your save.</p>
         </div>
       </details>
