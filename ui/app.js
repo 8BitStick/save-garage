@@ -14363,6 +14363,20 @@
     if (x.flag && !whole && x.flag !== c?.slots?.find(z => z.slot === to)?.flag) x.flag = 0;
     return x;
   }
+  // 1.70.0 (Discord, smicko_, 26 Dec: "swap outfit 1 with outfit 2 to change the order"): two outfits trade places, each
+  // record whole, in one undo step. Not the worn slot (slot_worn), an unknown one, or one Saved outfits changes.
+  const oeSwapSlots = (file, who, c, sel) => c.slots.filter(sl => sl.slot !== sel && sl.listed !== false && !sl.unknown
+    && sl.slot !== c.current?.slot && !oeStaged(file, who, sl.slot));
+  function oeSwap(file, who, c, a, z) {
+    if (a === c.current?.slot || oeStaged(file, who, a) || !oeSwapSlots(file, who, c, a).some(sl => sl.slot === z)) return false;
+    const x = oeNow(file, who, c, a), y = oeNow(file, who, c, z);
+    if (!x && !y) return false;
+    const toZ = oeCopyOf(c, a, z, x), toA = oeCopyOf(c, z, a, y);
+    oeSet(file, who, z, toZ);
+    oeSet(file, who, a, toA);
+    OE.hist[file].pop();                                                      // one Undo puts both back
+    return true;
+  }
   // a garment's wardrobe slot (hex): the save's (its wardrobe row, as the engine reads it), else the catalogue's; null
   const oeWSlot = (c, id) => [c?.current, ...(c?.slots || [])].flatMap(x => x?.kits || []).find(k => k.id === id)?.slot || WDX?.byId?.get(id)?.s || null;
   // whether two wardrobe slots are a pair the game wears together (outfiteditor.LAYERS, sent as 'layers')
@@ -14609,6 +14623,7 @@
       const t = oeNow(s.file, who, c, sel), kits = t ? t.kits : [], i = c.slots.findIndex(x => x.slot === sel);
       const labels = c.labels.map(l => `<option value="${l.hash}" ${t && t.label === l.hash ? 'selected' : ''}>${esc(l.name || '0x' + l.hash.toUpperCase())}</option>`).join('');
       const others = c.slots.filter(sl => sl.slot !== sel && oeFree(s.file, who, c, sl));
+      const swaps = sel === c.current?.slot || c.slots[i].unknown || oeStaged(s.file, who, sel) ? [] : oeSwapSlots(s.file, who, c, sel);
       const saves = (S.state?.slots || []).filter(x => x.file !== s.file && !pendingDec(x));   // a save not decrypted yet can't take it (1.56.0)
       const edited = sel in dr.slots, x = oeSlotLabel(c, c.slots[i], s.file, who), staged = oeStaged(s.file, who, sel);
       const oc = ofChar(s.file, who), heldId = oc?.outfitSlots?.find(sl => sl.slot === sel)?.has || null;
@@ -14666,6 +14681,8 @@
             <div class="w3e-anyver" data-oe-verbox${oeVerHtml() && OEV.text === String(W3E.code || '').trim() ? '' : ' hidden'}>${OEV.text === String(W3E.code || '').trim() ? oeVerHtml() : ''}</div></div>
           <div class="w3e-adv-sec"><h5>Copy and reset</h5><div class="w3e-adv-row">
             ${others.length ? `<label class="ga-sel"><span>Duplicate to</span><select data-oe="dup"><option value="">${esc(T('Choose an empty outfit'))}</option>${others.map(sl => `<option value="${sl.slot}">${esc(`Outfit ${c.slots.indexOf(sl) + 1}`)}</option>`).join('')}</select></label>` : ''}
+            ${t && swaps.length ? `<label class="ga-sel"><span>Swap places with</span><select data-oe="swap"><option value="">${esc(T('Choose an outfit'))}</option>${swaps.map(sl => { const k = c.slots.indexOf(sl) + 1, z = oeSlotLabel(c, sl, s.file, who).name;
+              return `<option value="${sl.slot}">${esc(z ? `${T(`Outfit ${k}`)}: ${T(z)}` : T(`Outfit ${k} (empty)`))}</option>`; }).join('')}</select></label>` : ''}
             ${saves.length ? `<label class="ga-sel"><span>Copy to another save</span><select data-oe="copy"><option value="">${esc(T('Choose a save'))}</option>${saves.map(z => `<option value="${esc(z.file)}">${esc(z.subtitle || z.inner || z.file)}</option>`).join('')}</select></label>` : ''}</div>
             <div class="w3e-adv-row"><button class="btn small quiet" data-act="oe-clear" ${t ? '' : 'disabled'}>${ic('trash')}<span>Empty this outfit</span></button>
               <button class="btn small quiet" data-act="oe-bare" ${c.barePreset ? '' : 'disabled'}>${ic('shirt', 1)}<span>Remove all clothing</span></button>
@@ -14899,6 +14916,7 @@
       wdRender(true); $(`[data-oe="state"][data-id="${el.dataset.id}"]`)?.focus({preventScroll: true}); return;
     }
     else if (k === 'dup' && el.value) { oeSet(s.file, who, el.value, oeCopyOf(c, sel, el.value, t)); OE.sel[s.file][who] = el.value; }
+    else if (k === 'swap' && el.value) { if (oeSwap(s.file, who, c, sel, el.value)) OE.sel[s.file][who] = el.value; }
     else if (k === 'copy' && el.value) {
       const d2 = draftOf(el.value); d2.outfitEditor ||= {}; (d2.outfitEditor[who] ||= {slots: {}}).slots[sel] = oeCopyOf(oeChar(el.value, who), null, sel, t);   // its outfits aren't this save's: a flag stays only with the slot's own
       toast('Copied into the other save, same outfit. Save it there too.'); renderPending?.();
@@ -31818,7 +31836,7 @@
     ['Ready-made outfits', [W_EDIT, W_WD, 'Saved outfits'], 'ready made outfits share codes import', {tab: 'wardrobe', wd: 'outfits', ofv: 'ready', find: 'Ready-made outfits'}],
     ['Your outfit slots', [W_EDIT, W_WD, 'Saved outfits'], 'empty replace remove outfit slot download outfits file', {tab: 'wardrobe', wd: 'outfits', ofv: 'slots', find: 'Your outfit slots'}],
     ['Import a shared outfit', [W_EDIT, W_WD, 'Outfit editor'], 'share code SG2 SG1 outfit file import paste put insert outfit code', {tab: 'wardrobe', wd: 'editor', find: 'Import a shared outfit'}],
-    ['Outfit editor', [W_EDIT, W_WD], 'outfit editor remove all clothing naked nude undress bare build custom outfit hash pieces 3d costume bondage suit gimp latex bodysuit furry mascot animal onesie fursuit tail mermaid antlers werewolf rabbit bunny mask try on other characters advanced options put insert piece code chains rings glasses jewelry vest holster', {tab: 'wardrobe', wd: 'editor'}],
+    ['Outfit editor', [W_EDIT, W_WD], 'outfit editor remove all clothing naked nude undress bare build custom outfit hash pieces 3d costume bondage suit gimp latex bodysuit furry mascot animal onesie fursuit tail mermaid antlers werewolf rabbit bunny mask try on other characters advanced options put insert piece code chains rings glasses jewelry vest holster swap order reorder move outfit slot number', {tab: 'wardrobe', wd: 'editor'}],
     // 1.54.0: the costume looks under Ready-made outfits (moddedlooks.py, group 'costume')
     ['Costume looks', [W_EDIT, W_WD, 'Saved outfits'], 'costume costumes furry fursuit mascot animal onesie bunny rabbit werewolf cat eagle reindeer merman mermaid firefighter pilot doctor maid devil demon halloween dress up', {tab: 'wardrobe', wd: 'outfits', ofv: 'ready', find: 'Costume looks'}],
     ['Tattoos', [W_EDIT, W_WD, 'Clothing & style'], 'tattoo tattoos tattoo parlour ink wreath significant other owned worn', {tab: 'wardrobe', wd: 'clothing', cat: 'tattoos'}],
