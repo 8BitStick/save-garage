@@ -11364,5 +11364,6 @@
 "GarlicSaves counts every new sign-in and takes only four in 24 hours. After that you have to wait, so sign out only to change the account.": "GarlicSaves は新しいサインインを毎回数え、24時間に4回までしか受け付けません。それを超えると待つ必要があるため、サインアウトはアカウントを変えるときだけにしてください。",
 "NPC tattoos": "NPCのタトゥー",
 "Want a tattoo an NPC wears? Paste its hash under Custom hash in NPC swap.": "NPCのタトゥーを入れたいときは、NPCスワップの「カスタムハッシュ」にハッシュを貼り付けてください。",
-"Early in the story, missions that wait for race wins can open sooner than planned after this. A player got Yago’s missions a chapter early.": "ストーリーの序盤では、この操作のあと、レースの勝利を条件とするミッションが予定より早く始まることがあります。あるプレイヤーでは、Yagoのミッションが一つ前のチャプターで出ました。"
+"Early in the story, missions that wait for race wins can open sooner than planned after this. A player got Yago’s missions a chapter early.": "ストーリーの序盤では、この操作のあと、レースの勝利を条件とするミッションが予定より早く始まることがあります。あるプレイヤーでは、Yagoのミッションが一つ前のチャプターで出ました。",
+"It’s on in your save and stays there. Another outfit slot may not take it.": "セーブデータで着用中で、そのまま残ります。別の服装スロットには入れられないことがあります。"
 }

@@ -338,7 +338,9 @@ function drawFooter(ctx) {
   if (status) status.textContent = !n ? (me.ui.touched ? 'Nothing on yet. Pick clothes in Browse, or start from a look.' : 'Try things on. Nothing changes in your save until you write it.')
     : n === 1 ? '1 piece on.' : `${n} pieces on.`;
   if (list) {
-    list.innerHTML = n && check ? statusCounts(o, check).map(([s, k]) => `<li class="wdx-st wdx-st-${s}">${icon(STATUS_ICON[s])}<span>${STATUS_TEXT[s].replace('{0}', k)}</span></li>`).join('') : '';
+    // 1.70.0: nothing changed, so nothing is refused: the pieces are in the save (builder.js shownOf)
+    const same = !!ctx.builder?.asSaved?.(st.who);
+    list.innerHTML = n && check ? statusCounts(o, check).filter(([s]) => !(same && s === 'refused')).map(([s, k]) => `<li class="wdx-st wdx-st-${s}">${icon(STATUS_ICON[s])}<span>${STATUS_TEXT[s].replace('{0}', k)}</span></li>`).join('') : '';
   }
   const demo = !!ctx.host.demo, file = ctx.host.file?.() || '';
   for (const b of qa(ctx, '[data-wdx-write]')) {

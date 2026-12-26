@@ -71,7 +71,7 @@ const STYLE_N = L('Style {0}');                 // var_001, var_002...: "Style 1
 const NONAME = L('Piece (no name yet)');        // a piece nobody has named (not in the catalogue, the save or the game's lists)
 // the status words as the strip shows them: [icon, English label]
 const BADGE = {safe: ['check', L('OK')], added: ['plus', L('Will be added to your wardrobe')], experimental: ['sign-caution', L('Experimental')],
-  refused: ['lock', L('Can’t be saved')], unknown: ['help', L('Not checked yet')]};
+  refused: ['lock', L('Can’t be saved')], unknown: ['help', L('Not checked yet')], kept: ['check', L('In your save')]};
 // the icon of a piece without a picture, by its 3D part
 const PART_ICON = {top: 'shirt', outer: 'shirt', full: 'hanger', bottom: 'pants', feet: 'shoe', hat: 'hat', mask: 'hat', accessory: 'gem',
   neck: 'gem', watch: 'time', bracelet: 'gem', gloves: 'hanger', hair: 'scissors', beard: 'scissors'};
@@ -605,6 +605,19 @@ export function create(ctx = {}) {
       changed: [...is.values()].filter(p => was.has(p.id)).map(p => ({id: p.id, from: was.get(p.id).state, to: stateOf(p, w)}))
         .filter(x => x.from && x.to && x.from !== x.to)};
   }
+  // the draft is the outfit as the save has it: nothing put on, taken off or worn another way
+  function asSaved(who) {
+    if (!store?.get().saved[who_(who)]?.pieces?.length) return false;
+    const d = diff(who);
+    return !d.added.length && !d.removed.length && !d.changed.length;
+  }
+  // a worn piece as the strip shows it. 1.70.0: the clothes that came with another character's look read "Can't be saved",
+  // in red, in an outfit nobody had changed. They are in the save and stay there: only another outfit slot refuses them,
+  // and that is said once a slot is picked or something changed (the write dialog and blockers() as before)
+  function shownOf(id, w) {
+    const d = detailOf(id, w);
+    return d.s === 'refused' && asSaved(w) ? {s: 'kept', code: ''} : d;
+  }
   // the engine's target for the draft (outfiteditor.py _target): {kits: [[id, state]], label, flag, allowUnwritten?}.
   // A piece whose way of wearing nothing knows (no engine data) is left out: it can't be written anyway.
   function target(who) {
@@ -750,7 +763,7 @@ export function create(ctx = {}) {
     el?.querySelector(`[data-wdx-b="colour"][data-wdx-id="${to}"][data-wdx-to="${to}"]`)?.focus({preventScroll: true});
   }
   function chip(p, w, sel, tab) {
-    const d = detailOf(p.id, w), nm = esc(nameOf(p.id, w)), list = ways(p, w), cur = stateOf(p, w);
+    const d = shownOf(p.id, w), nm = esc(nameOf(p.id, w)), list = ways(p, w), cur = stateOf(p, w);
     const way = list.length > 1 ? list.find(x => x.h === cur) : null;
     const flags = (p.pinned ? flag('pin', 'Kept when you randomise or clear') : '') + (p.hidden ? flag('eyeoff', 'Hidden in the 3D view') : '')
       + (shownUsual(p, w) ? flag('info', 'Usual way in 3D') : '');
@@ -763,7 +776,7 @@ export function create(ctx = {}) {
   function insp(id, w) {
     const p = now(w).pieces.find(x => x.id === id);
     if (!p) return '';
-    const d = detailOf(id, w), x = why(id, w, d), it = item(id, w);
+    const d = shownOf(id, w), x = why(id, w, d), it = item(id, w);
     const cat = (ctx.exports?.data?.CATEGORIES || []).find(c => c[0] === it?.cat)?.[1] || '', col = it?.colour?.name || '';
     const code = named(id, w) ? '' : `<span class="wdx-chip-code" data-no-i18n>0x${esc(id.toUpperCase())}</span>`;
     const meta = cat || col || code ? `<span class="wdx-prob-meta">${cat ? `<span>${esc(cat)}</span>` : ''}${col ? `<span data-no-i18n>${esc(col)}</span>` : ''}${code}</span>` : '';
@@ -819,6 +832,7 @@ export function create(ctx = {}) {
       case 'try_on': text = 'A try-on piece made for someone else. It isn’t tested on a console: the game may swap it back or drop it.'; break;
       case 'added': text = jason ? 'Jason doesn’t own this piece yet. Saving adds it to his wardrobe too, so the outfit can use it. This is experimental and not tested on a PS5 yet.'
         : 'Lucia doesn’t own this piece yet. Saving adds it to her wardrobe too, so the outfit can use it. This is experimental and not tested on a PS5 yet.'; break;
+      case 'kept': text = 'It’s on in your save and stays there. Another outfit slot may not take it.'; break;
       case 'unknown': text = engine() ? 'Save Garage checks the outfit a moment after each change.' : 'Checked when you open this look in the app with a save.'; break;
       default: text = '';
     }
@@ -843,7 +857,7 @@ export function create(ctx = {}) {
   // a piece's row under the strip: what needs attention, and for the selected piece always (its whole name, kind and
   // colour, which the chip cuts short)
   function noteRow(id, w, sel) {
-    const d = detailOf(id, w), x = why(id, w, d);
+    const d = shownOf(id, w), x = why(id, w, d);
     if (!sel && !x.text && !x.fix && !x.three) return '';
     const it = item(id, w), cat = sel ? (ctx.exports?.data?.CATEGORIES || []).find(c => c[0] === it?.cat)?.[1] || '' : '', col = sel ? it?.colour?.name || '' : '';
     const meta = cat || col ? `<p class="wdx-prob-meta">${cat ? `<span>${esc(cat)}</span>` : ''}${col ? `<span data-no-i18n>${esc(col)}</span>` : ''}</p>` : '';
@@ -856,7 +870,7 @@ export function create(ctx = {}) {
     const o = now(w), jason = w === 'jason', exp = experimental();
     const by = {allow: [], untested: [], ack: []};
     for (const p of o.pieces) {
-      const d = detailOf(p.id, w);
+      const d = shownOf(p.id, w);
       const k = d.s === 'refused' ? needs(p.id, w, d) : d.code === 'unwritten_garment' ? 'allow' : d.code === 'untested_state' ? 'untested' : d.s === 'experimental' && d.code === 'unknown_state' ? 'ack' : '';
       if (k) by[k].push(p.id);
     }
@@ -869,7 +883,7 @@ export function create(ctx = {}) {
       ? `<p class="wdx-sw-for"><span>Needed for:</span> ${tags(by[k])}${k === 'ack' && badName ? ' <span class="wdx-tag">The outfit’s name</span>' : ''}</p>`
       : wrong ? '' : '<p class="wdx-sw-for">Nothing in this outfit needs this.</p>';
     const allowName = jason ? 'Allow pieces the game hasn’t given Jason (this outfit only)' : 'Allow pieces the game hasn’t given Lucia (this outfit only)';
-    const refusedIds = k => o.pieces.filter(p => { const d = detailOf(p.id, w); return d.s === 'refused' && needs(p.id, w, d) === k; }).map(p => p.id);
+    const refusedIds = k => o.pieces.filter(p => { const d = shownOf(p.id, w); return d.s === 'refused' && needs(p.id, w, d) === k; }).map(p => p.id);
     const refusedBy = k => refusedIds(k).length > 0;
     // a switch that is on and covers nothing while another one is needed: which one, and for which pieces (GitHub #263;
     // 1.60.0, outfitsize-160: without "Nothing in this outfit needs this" above it, which read as if nothing were needed)
@@ -918,9 +932,9 @@ export function create(ctx = {}) {
     // (refused, then experimental) and the outfit's switches
     const rank = {refused: 0, experimental: 1, added: 2, unknown: 3, safe: 4};
     const det = sel && o.pieces.some(p => p.id === sel) ? insp(sel, w) : '';
-    const notes = o.pieces.filter(p => p.id !== sel && ['refused', 'experimental'].includes(detailOf(p.id, w).s))
+    const notes = o.pieces.filter(p => p.id !== sel && ['refused', 'experimental'].includes(shownOf(p.id, w).s))
       .sort((a, b) => rank[detailOf(a.id, w).s] - rank[detailOf(b.id, w).s]).map(p => noteRow(p.id, w, false)).join('');
-    const sw = switches(w), refused = o.pieces.filter(p => detailOf(p.id, w).s === 'refused').length;
+    const sw = switches(w), refused = o.pieces.filter(p => shownOf(p.id, w).s === 'refused').length;
     const exp = o.pieces.filter(p => detailOf(p.id, w).s === 'experimental').length;
     const count = (n, s) => (n ? `<span class="wdx-badge wdx-is-${s}">${ic(BADGE[s][0])}<span>${n}</span><span class="vh">${BADGE[s][1]}</span></span>` : '');
     const moreB = notes || sw ? `<button type="button" class="wdx-wear-tog" data-wdx-b="more" aria-expanded="${!!moreOpen}" aria-controls="wdx-more-p"><span>Problems and options</span> ${count(refused, 'refused')} ${count(exp, 'experimental')}${ic('chevron-down', 'icon wdx-tog-i')}</button>` : '';
@@ -1077,5 +1091,5 @@ export function create(ctx = {}) {
     el?.querySelector?.('[data-wdx-wear]')?.remove?.();
     el = null;
   }
-  return {mount, apply, undo, redo, diff, target, status, check, stage, blockers, dispose};
+  return {mount, apply, undo, redo, diff, asSaved, target, status, check, stage, blockers, dispose};
 }
