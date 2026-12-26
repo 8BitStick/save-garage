@@ -151,7 +151,7 @@ EXTRA = {
         '4d64dcd4': ('Police badge on a neck chain',), '6f3b6b69': ('Leg holster, olive',), '4eb6ce4d': ('Leg holster, brown',)}}
 SETS = (('j-ca6379ea-ps5', 'Police, cap and vest'), ('j-fd375f91', 'Police, uniform hat'), ('j-b8a05664', 'SWAT'),
         ('l-police-ps5', 'Police, cap and vest'), ('l-fefd631d', 'Police, uniform hat'), ('j-a1205245', 'Soldier'), ('j-9c0b9d3b', 'Officer XXX'))
-TEE = {'jason': ('dd1de611', 'cf0f312f'), 'lucia': ('0ce3804e', 'f8a80346')}      # the shirt under each one's Police vest
+TEE = {'jason': ('975df912', 'cf0f312f'), 'lucia': ('0ce3804e', 'f8a80346')}      # the T-shirt under each one's vest
 # what an officer wears in the game, plus what is part of the officer there and so has to come from somewhere (a shirt, trousers)
 NPC_SETS = (('jason', 's_m_x_aa_lightarmoredswat_00', 'SWAT, light gear', (TEE['jason'],)),
             ('jason', 'deputy_giordano', 'Deputy', (('9319f3ea', '591b8574'), ('37afc76e', BASE))),
@@ -190,8 +190,8 @@ MADE = (
     ('m-l-swat-gas', 'lucia', 'SWAT, gas mask', ('f402de5f', 'aa9decef', '0ce3804e', '62aa5568', '13939910', '572496a3', 'a10f972c', '46c38801')),
     ('m-l-guard', 'lucia', 'Security guard', ('8820ed70', '65601d69', '62aa5568', '1cd3b40f', '30184e05', '46c38801')))
 KIT_SETS = (('j-md-swat-tactical', 'SWAT, full gear'), ('l-md-swat-tactical', 'SWAT, full gear'))      # Save Garage's own (moddedlooks.py)
-FIRST = ['Police, cap and vest', 'Police, uniform hat', 'Vice City police', 'Vice Beach police', 'Vice-Dale police', 'Port Gellhorn police', 'Watson Bay police', 'State trooper',
-         'Sheriff', 'Patrol officer', 'Police raid, POLICE vest', 'Sheriff raid, SHERIFF vest', 'Police STF', 'SWAT', 'SWAT, full gear', 'SWAT, light gear', 'SWAT, olive', 'SWAT, desert', 'SWAT, gas mask',
+FIRST = ['Vice City police', 'Vice Beach police', 'Vice-Dale police', 'Port Gellhorn police', 'Watson Bay police', 'State trooper', 'Sheriff', 'Patrol officer',
+         'Police, cap and vest', 'Police, uniform hat', 'Police raid, POLICE vest', 'Sheriff raid, SHERIFF vest', 'Police STF', 'SWAT', 'SWAT, full gear', 'SWAT, light gear', 'SWAT, olive', 'SWAT, desert', 'SWAT, gas mask',
          'SWAT, heavy armor', 'Police raid, body armor', 'Deputy', 'Park ranger']   # then the rest
 
 
