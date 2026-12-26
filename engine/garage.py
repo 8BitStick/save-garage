@@ -745,7 +745,8 @@ STANDOUT VEHICLES (add with "standout": "<preset>", only with "experimental": tr
   Tempesta) loaded, worked and stayed after a save and reload, added by his branch on the 1.44.0 and 1.45.0 writers
   (4 Dec 2026), with their trackers then. This form (1.51.0: without trackers) is tested offline only. He saw the
   Firebug Dominator grey with a closed hood (its reference is red, supercharged) and an orange tracker light on the
-  Rocket Slamvan, whose recipe has no tracker part; both stay as they are.
+  Rocket Slamvan, whose recipe has no tracker part; the Slamvan stays as it is, the Dominator is built from a player's
+  own car from 1.70.0 on (standoutplayers.py, GitHub #831).
   TRUNK (issue #136, pull request #147 by dylldev, 1.53.0): the recipes' child rows have no trunk row, so a Truth &
   Justice Caracara added from one couldn't stow a bag. Game-made Kamacho and Caracara 4x4 cars carry
   vehicle_trunk_storage_6 at slotid_trunk (eq False, the main list), and with that row added a Caracara kept a stowed

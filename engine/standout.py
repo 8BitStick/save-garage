@@ -14,7 +14,8 @@ import garagevariants
 import standoutdata
 import standoutplayers
 
-# the Charred Toros comes from a player's own car instead (standoutplayers.py, GitHub #766)
+# the Charred Toros, the Endurance Mamba GT and the Firebug Dominator come from players' own cars instead (standoutplayers.py,
+# GitHub #766, #827, #831)
 RECIPES = {**standoutdata.RECIPES, **standoutplayers.REPLACED}
 
 ART = Path(getattr(sys, '_MEIPASS', None) or Path(__file__).resolve().parents[1]) / 'ui' / 'art' / 'standouts'
