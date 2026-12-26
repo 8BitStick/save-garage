@@ -152,7 +152,7 @@ export function create(ctx = {}) {
   // again when they are: host:update)
   function ensure() {
     const f = file();
-    if (!engine() || typeof host.outfitEditor !== 'function') { rules = null; rulesRaw = null; rulesFor = f; return Promise.resolve(null); }
+    if (!engine() || typeof host.outfitEditor !== 'function') { rules = null; rulesRaw = null; if (rulesFor !== f) seedDemo(f); rulesFor = f; return Promise.resolve(null); }
     // asked again while a read is on its way (the page drew again when the rules arrived): read once more after it, so
     // the answer that arrived meanwhile is never missed
     if (loading?.file === f) { loading.again = true; return loading.p; }
@@ -179,17 +179,30 @@ export function create(ctx = {}) {
   // each character's starting draft: what the save shows them wearing, while their draft is empty and has no history
   // (store.seed refuses otherwise, so this never replaces work). Asked after every read of the rules, as the shell may
   // have started the drafts over (another save) after the rules first arrived.
-  function seedAll() {
+  function seedAll() { for (const w of ['lucia', 'jason']) { const C = char(w); if (C) seedWorn(w, C.raw); } }
+  function seedWorn(w, raw) {
     if (!store?.seed) return;
-    for (const w of ['lucia', 'jason']) {
-      const C = char(w);
-      if (!C) continue;
-      // 1.60.0 (npcdress): an NPC look's face, hair and skin in the outfit worn (lookPieces) aren't clothes to dress with
-      const look = new Set(Array.isArray(C.raw.current?.lookPieces) ? C.raw.current.lookPieces : []);
-      const cur = (C.raw.current?.kits || []).filter(k => HEX8.test(k?.id || '') && !look.has(k.id));
-      if (cur.length) store.seed(w, {who: w, slot: null, label: null, flag: 0, allowUnwritten: false,
-        pieces: cur.map(k => ({id: k.id, state: HEX8.test(k.state || '') ? k.state : null, hidden: false, pinned: false}))});
-    }
+    // 1.60.0 (npcdress): an NPC look's face, hair and skin in the outfit worn (lookPieces) aren't clothes to dress with
+    const look = new Set(Array.isArray(raw?.current?.lookPieces) ? raw.current.lookPieces : []);
+    const cur = (raw?.current?.kits || []).filter(k => HEX8.test(k?.id || '') && !look.has(k.id));
+    if (cur.length) store.seed(w, {who: w, slot: null, label: null, flag: 0, allowUnwritten: false,
+      pieces: cur.map(k => ({id: k.id, state: HEX8.test(k.state || '') ? k.state : null, hidden: false, pinned: false}))});
+  }
+  // the website's demo has no engine to check an outfit with, but its save was read: its characters start in what they
+  // wear there, too
+  function seedDemo(f) {
+    if (!host.demo || !f || typeof host.outfitEditor !== 'function') return;
+    Promise.resolve().then(() => host.outfitEditor(false)).then(d => {
+      if (disposed || file() !== f) return;
+      if (d?.loading) { if ((retries[f] = (retries[f] || 0) + 1) <= 120) setTimeout(() => { if (!disposed && file() === f) seedDemo(f); }, 500); return; }
+      for (const c of Array.isArray(d?.characters) ? d.characters : []) if (['lucia', 'jason'].includes(c?.key) && !c.problem) seedWorn(c.key, c);
+      demoNames(who_());
+    }).catch(() => {});
+  }
+  // the pieces worn are named by the catalogue there, which can come after them
+  function demoNames(w) {
+    if (!host.demo || typeof ctx.data?.load !== 'function') return;
+    Promise.resolve().then(() => ctx.data.load(w)).then(() => { if (!disposed) { asked[w].clear(); askNames(w); render(); } }).catch(() => {});
   }
   // after the rules arrive: each character's starting draft (what the save shows them wearing, no undo step), the save's
   // outfit to compare with, the lookups the rules leave open, a check
@@ -1044,7 +1057,7 @@ export function create(ctx = {}) {
         fillSaved(w); askNames(w); publish(w, null); lookups(w); schedule(w); render();
       }));
       offs.push(bus.on('item:fav', d => { if (d?.from !== NAME) Promise.resolve().then(render); }));   // a heart elsewhere (after looks.js kept it)
-      offs.push(bus.on('char:change', d => { const w = who_(d?.who); fillSaved(w); askNames(w); publish(w, ext().checks?.[w] || null); lookups(w); schedule(w); render(); }));
+      offs.push(bus.on('char:change', d => { const w = who_(d?.who); fillSaved(w); askNames(w); publish(w, ext().checks?.[w] || null); lookups(w); schedule(w); render(); demoNames(w); }));
       offs.push(bus.on('host:update', () => {
         const exp = experimental();
         ensure().then(() => { if (exp !== expWas) { expWas = exp; render(); } });

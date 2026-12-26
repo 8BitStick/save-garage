@@ -3049,6 +3049,28 @@ def _unsaved(t, who, before, new):
     return {k for k in before if k in worn or k not in saved}
 
 
+def npc_worn(st, new):
+    """The clothes only NPCs wear that the worn record holds (new) and whose drawing data is gone from the save, or is
+    Save Garage's own. 1.70.0: the game keeps the drawing data of about 23 pieces when it saves, and builds none for these.
+    Up to 1.68.0 the next custom hash gave the clothes of the ones before it their drawing data back; since 1.69.0 it was
+    given to that write's own hashes only, so the rest of an outfit made in several steps no longer showed (Discord,
+    26 December 2026). The wardrobe's own clothes stay the game's (custom_cache)."""
+    import npcpiecedata
+    if st['cache'] is None:
+        return set()
+    try:
+        have = {_kitid(e): bytes(e) for e in st['cache'][1]}
+    except fl.FeatureError:
+        return set()
+    out = set()
+    for k, _ in new:
+        if k not in CUSTOM_CACHE or k in ALL_CACHE or k not in npcpiecedata.PIECES or items.ITEMS.get(int(k, 16), {}).get('k') == 'clothing':
+            continue
+        if k not in have or have[k] == CUSTOM_CACHE[k]:
+            out.add(k)
+    return out
+
+
 def custom_extras(t, who, choice, st):
     """extras() of custom hashes (1.62.0, anyhash-162; charlookshash.py): the worn record with the parts drawn from it,
     the render cache as for a look (each worn hash's entry where the repo has one, an entry of hair no longer worn out),
@@ -3071,7 +3093,8 @@ def custom_extras(t, who, choice, st):
         info['worn'] = new
     mine = {e['kit'] for e in ents}
     # 1.69.0: these and the ones written before, never the clothes beside them
-    cache = custom_cache(mine | _unsaved(t, who, choice[5], new))
+    # 1.70.0: and the NPC clothes still worn from an earlier write
+    cache = custom_cache(mine | _unsaved(t, who, choice[5], new) | npc_worn(st, new))
     drawn = [x for x in new if x[0] in mine or not grooming(who, x[0])]
     gone = set()
     if any(e['part'] == 'hair' for e in ents):
