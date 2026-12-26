@@ -10192,7 +10192,7 @@
 "Your save is decrypted": "تم فك تشفير ملف الحفظ الخاص بك",
 "Choose it in the list to edit it.": "اختره من القائمة لتعديله.",
 "Retry decrypting": "إعادة محاولة فك التشفير",
-"Experimental, not tested with VODKA by players yet": "تجريبي، لم يختبره اللاعبون مع VODKA بعد",
+"Experimental: tested with VODKA by a player": "تجريبي: اختبره لاعب مع VODKA",
 "A save from VODKA on this PC": "ملف حفظ من VODKA على هذا الحاسوب",
 "VODKA on this PC": "VODKA على هذا الحاسوب",
 "VODKA runs the Xbox Series version of GTA VI on a PC. Save Garage opens its saves and edits them like Xbox saves.": "يشغّل VODKA نسخة Xbox Series من GTA VI على حاسوب. يفتح Save Garage ملفات حفظه ويعدّلها مثل ملفات حفظ Xbox.",
@@ -11367,5 +11367,6 @@
 "Early in the story, missions that wait for race wins can open sooner than planned after this. A player got Yago’s missions a chapter early.": "في بداية القصة، قد تُفتح بعد ذلك المهمات التي تنتظر الفوز بالسباقات أبكر من المخطط لها. حصل أحد اللاعبين على مهمات Yago قبل فصل كامل من موعدها.",
 "It’s on in your save and stays there. Another outfit slot may not take it.": "هذه القطعة في حفظك وستبقى فيه. قد لا تقبلها خانة زي أخرى.",
 "Playing on an Xbox?": "هل تلعب على Xbox؟",
-"This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.": "هذا الخيار لمظهر يظهر شعره أسود. وهو لا يوحّد لون بشرة الوجه والجسم: استخدم «لون البشرة» لذلك."
+"This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.": "هذا الخيار لمظهر يظهر شعره أسود. وهو لا يوحّد لون بشرة الوجه والجسم: استخدم «لون البشرة» لذلك.",
+"To take a piece off this one, change clothes in the game and save there, then open that save here.": "لإزالة قطعة من هذا الزي، غيّر الملابس داخل اللعبة واحفظ هناك، ثم افتح ذلك الحفظ هنا."
 }

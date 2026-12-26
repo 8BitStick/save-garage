@@ -10192,7 +10192,7 @@
 "Your save is decrypted": "Seu save foi descriptografado",
 "Choose it in the list to edit it.": "Escolha-o na lista para editá-lo.",
 "Retry decrypting": "Tentar descriptografar de novo",
-"Experimental, not tested with VODKA by players yet": "Experimental, ainda não testado com o VODKA por jogadores",
+"Experimental: tested with VODKA by a player": "Experimental: testado com o VODKA por um jogador",
 "A save from VODKA on this PC": "Um save do VODKA neste PC",
 "VODKA on this PC": "VODKA neste PC",
 "VODKA runs the Xbox Series version of GTA VI on a PC. Save Garage opens its saves and edits them like Xbox saves.": "O VODKA roda a versão de Xbox Series do GTA VI em um PC. O Save Garage abre os saves dele e os edita como saves de Xbox.",
@@ -11367,5 +11367,6 @@
 "Early in the story, missions that wait for race wins can open sooner than planned after this. A player got Yago’s missions a chapter early.": "No começo da história, as missões que esperam vitórias em corridas podem abrir antes do previsto depois disso. Um jogador recebeu as missões do Yago um capítulo antes.",
 "It’s on in your save and stays there. Another outfit slot may not take it.": "Você está usando esta peça no seu save e ela fica lá. Outro espaço de roupa pode não aceitá-la.",
 "Playing on an Xbox?": "Joga no Xbox?",
-"This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.": "É para um visual cujo cabelo aparece preto. Não iguala a pele do rosto e do corpo: para isso use Tom de pele."
+"This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.": "É para um visual cujo cabelo aparece preto. Não iguala a pele do rosto e do corpo: para isso use Tom de pele.",
+"To take a piece off this one, change clothes in the game and save there, then open that save here.": "Para tirar uma peça deste, troque de roupa no jogo e salve lá. Depois abra esse save aqui."
 }

@@ -3982,7 +3982,7 @@
   // to edit one like an Xbox save, then Where you'll play it, VODKA, puts it back into VODKA's folder as a new version,
   // with VODKA's game closed and a copy of the save it replaces kept in Save Garage's data folder. A save from a PS5
   // download or an Xbox file goes into VODKA the same way (VODKA is a destination there too), and a VODKA save goes to a
-  // PS5 or an Xbox through the destinations that were there. Experimental: not tested with VODKA by players yet.
+  // PS5 or an Xbox through the destinations that were there. Experimental: one player tested it both ways with a stock PS5 (GitHub #663).
   let vodka = null, vodkaAsked = false, vodkaTyped = '', vodkaBusy = null, vodkaErr = null;
   function vodkaLoad(again) {
     if ((vodkaAsked && !again) || !onThisComputer()) return;
@@ -5323,7 +5323,7 @@
                          xboxPs5Players: `<span class="risk caution">${sign('caution')}Experimental: tested by players on an Xbox and a PS5</span>`,   // encounters.py (#193, #412)
                          tpOnce: `<span class="risk caution">${sign('caution')}Experimental, doesn’t fully work yet</span>`,   // Teleport (teleport.py PS5 TEST, ROAD DECKS)
                          platform: `<span class="risk caution">${sign('caution')}Experimental, not tested yet</span>`,   // saves from other platforms
-                         vodka: `<span class="risk caution">${sign('caution')}Experimental, not tested with VODKA by players yet</span>`,   // vodka-161
+                         vodka: `<span class="risk caution">${sign('caution')}Experimental: tested with VODKA by a player</span>`,   // vodka-161; 1.70.0: both ways on a stock PS5 (Albabit, GitHub #663)
                          stacks: `<span class="risk caution">${sign('caution')}May not be spendable</span>`,
                          notWorking: `<span class="risk caution">${sign('caution')}Not working yet</span>`})[r] || '';   // guns.py legendary (1.52.0)
   // 1.53.0: every switch that turns on something experimental says so the same way: the yellow diamond and the word
@@ -14462,10 +14462,12 @@
       : code === 'slot_clash' ? 'Take off one of the two pieces under What you’re wearing.'
       : code === 'too_many_kits' ? 'Take off some pieces.'
       : code === 'slot_worn' ? 'Pick another outfit in step 2.' : '';
+    // 1.70.0 (poblabs, GitHub #757: a necklace the game saved into the worn outfit): how to change the worn one all the same
+    const also = code === 'slot_worn' ? 'To take a piece off this one, change clothes in the game and save there, then open that save here.' : '';
     const acts = OE_ADV.has(code) ? `<button type="button" class="btn small" data-act="w3e-adv-open">${ic('wrench')}<span>Open Advanced options</span></button>`
       : OE_PIECE.has(code) && piece ? `<button type="button" class="btn small" data-act="oe-remove" data-id="${esc(piece)}">${ic('minus')}<span>Take it off</span></button>${OE_ALLOW.has(code) ? oeAllowBtn('data-act="oe-allow-on"') : ''}` : '';
     const says = code === 'unverified_garment' && tryOnOf(piece) ? `${esc(T(tryOnLine(piece)))} ${esc(T(tryOnHow()))}` : esc(oeSays(code));
-    return wd3Problem({title: 'This outfit can’t be saved yet', what: (piece ? `<strong data-no-i18n>${esc(name(piece))}</strong>: ` : '') + says, fix: esc(fix), acts});
+    return wd3Problem({title: 'This outfit can’t be saved yet', what: (piece ? `<strong data-no-i18n>${esc(name(piece))}</strong>: ` : '') + says, fix: also ? `<span>${esc(fix)}</span> <span>${esc(also)}</span>` : esc(fix), acts});
   }
   // a save refused for one edited outfit (outfiteditor.py _where: part 'outfitEditor', field '<who>:<slot>', the detail
   // the garment for a garment's refusal), 1.52.0: whose outfit, which piece by its name, what to do, and a button

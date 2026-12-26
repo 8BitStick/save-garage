@@ -22,6 +22,7 @@ NEW = {
     0x242f09fb: 'Diablo Roofing',
     0x83b80f3c: 'MX Helmet (Yellow)',
     0x9a02f875: 'S4S Chain',
+    0x20f0b828: 'The Hunt Necklace',
     0xb1b4c74d: 'Black Surgical Mask',
     0xfb2eb321: 'Scuba Mask',
 }

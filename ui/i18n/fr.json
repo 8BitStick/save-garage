@@ -10192,7 +10192,7 @@
 "Your save is decrypted": "Ta sauvegarde est déchiffrée",
 "Choose it in the list to edit it.": "Choisis-la dans la liste pour la modifier.",
 "Retry decrypting": "Réessayer le déchiffrement",
-"Experimental, not tested with VODKA by players yet": "Expérimental, pas encore testé avec VODKA par des joueurs",
+"Experimental: tested with VODKA by a player": "Expérimental : testé avec VODKA par un joueur",
 "A save from VODKA on this PC": "Une sauvegarde de VODKA sur ce PC",
 "VODKA on this PC": "VODKA sur ce PC",
 "VODKA runs the Xbox Series version of GTA VI on a PC. Save Garage opens its saves and edits them like Xbox saves.": "VODKA fait tourner la version Xbox Series de GTA VI sur un PC. Save Garage ouvre ses sauvegardes et les modifie comme des sauvegardes Xbox.",
@@ -11367,5 +11367,6 @@
 "Early in the story, missions that wait for race wins can open sooner than planned after this. A player got Yago’s missions a chapter early.": "Au début de l’histoire, les missions qui attendent des victoires en course peuvent ensuite s’ouvrir plus tôt que prévu. Un joueur a eu les missions de Yago un chapitre trop tôt.",
 "It’s on in your save and stays there. Another outfit slot may not take it.": "Cette pièce est portée dans ta sauvegarde et y reste. Un autre emplacement de tenue peut la refuser.",
 "Playing on an Xbox?": "Tu joues sur Xbox ?",
-"This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.": "C’est pour un look dont les cheveux sortent noirs. Cela n’accorde pas la peau du visage et du corps : utilise Teint pour ça."
+"This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.": "C’est pour un look dont les cheveux sortent noirs. Cela n’accorde pas la peau du visage et du corps : utilise Teint pour ça.",
+"To take a piece off this one, change clothes in the game and save there, then open that save here.": "Pour enlever une pièce de celle-ci, change de vêtements dans le jeu et sauvegarde, puis ouvre cette sauvegarde ici."
 }

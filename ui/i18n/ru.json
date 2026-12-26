@@ -10192,7 +10192,7 @@
 "Your save is decrypted": "Твоё сохранение расшифровано",
 "Choose it in the list to edit it.": "Выбери его в списке, чтобы изменить.",
 "Retry decrypting": "Повторить расшифровку",
-"Experimental, not tested with VODKA by players yet": "Экспериментально, игроки ещё не проверяли с VODKA",
+"Experimental: tested with VODKA by a player": "Экспериментально: проверено игроком с VODKA",
 "A save from VODKA on this PC": "Сохранение из VODKA на этом ПК",
 "VODKA on this PC": "VODKA на этом ПК",
 "VODKA runs the Xbox Series version of GTA VI on a PC. Save Garage opens its saves and edits them like Xbox saves.": "VODKA запускает версию GTA VI для Xbox Series на ПК. Save Garage открывает её сохранения и редактирует их как сохранения Xbox.",
@@ -11367,5 +11367,6 @@
 "Early in the story, missions that wait for race wins can open sooner than planned after this. A player got Yago’s missions a chapter early.": "В начале сюжета миссии, которые ждут побед в гонках, после этого могут открыться раньше, чем задумано. У одного игрока миссии Yago появились на главу раньше.",
 "It’s on in your save and stays there. Another outfit slot may not take it.": "Эта вещь надета в вашем сохранении и там останется. Другая ячейка наряда может её не принять.",
 "Playing on an Xbox?": "Играете на Xbox?",
-"This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.": "Это для образа, у которого волосы становятся чёрными. Цвет кожи лица и тела это не выравнивает: для этого есть «Тон кожи»."
+"This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.": "Это для образа, у которого волосы становятся чёрными. Цвет кожи лица и тела это не выравнивает: для этого есть «Тон кожи».",
+"To take a piece off this one, change clothes in the game and save there, then open that save here.": "Чтобы снять вещь с этого наряда, переоденься в игре и сохранись там, а потом открой это сохранение здесь."
 }

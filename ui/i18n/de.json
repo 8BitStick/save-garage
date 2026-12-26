@@ -10192,7 +10192,7 @@
 "Your save is decrypted": "Dein Spielstand ist entschlüsselt",
 "Choose it in the list to edit it.": "Wähle ihn in der Liste, um ihn zu bearbeiten.",
 "Retry decrypting": "Erneut entschlüsseln",
-"Experimental, not tested with VODKA by players yet": "Experimentell, noch nicht von Spielern mit VODKA getestet",
+"Experimental: tested with VODKA by a player": "Experimentell: von einem Spieler mit VODKA getestet",
 "A save from VODKA on this PC": "Ein Spielstand von VODKA auf diesem PC",
 "VODKA on this PC": "VODKA auf diesem PC",
 "VODKA runs the Xbox Series version of GTA VI on a PC. Save Garage opens its saves and edits them like Xbox saves.": "VODKA lässt die Xbox-Series-Version von GTA VI auf einem PC laufen. Save Garage öffnet ihre Spielstände und bearbeitet sie wie Xbox-Spielstände.",
@@ -11367,5 +11367,6 @@
 "Early in the story, missions that wait for race wins can open sooner than planned after this. A player got Yago’s missions a chapter early.": "Früh in der Story können danach Missionen, die auf Rennsiege warten, eher als geplant aufgehen. Ein Spieler bekam Yagos Missionen ein Kapitel zu früh.",
 "It’s on in your save and stays there. Another outfit slot may not take it.": "Das Teil ist in deinem Spielstand an und bleibt dort. Ein anderer Outfit-Platz nimmt es vielleicht nicht an.",
 "Playing on an Xbox?": "Spielst du auf einer Xbox?",
-"This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.": "Das ist für einen Look, dessen Haare schwarz erscheinen. Es gleicht die Haut von Gesicht und Körper nicht an: Nimm dafür Hautton."
+"This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.": "Das ist für einen Look, dessen Haare schwarz erscheinen. Es gleicht die Haut von Gesicht und Körper nicht an: Nimm dafür Hautton.",
+"To take a piece off this one, change clothes in the game and save there, then open that save here.": "Um hier ein Teil auszuziehen, zieh dich im Spiel um und speichere dort. Öffne dann diesen Spielstand hier."
 }

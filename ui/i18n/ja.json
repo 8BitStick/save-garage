@@ -10192,7 +10192,7 @@
 "Your save is decrypted": "セーブデータは復号済みです",
 "Choose it in the list to edit it.": "編集するには一覧から選んでください。",
 "Retry decrypting": "復号を再試行",
-"Experimental, not tested with VODKA by players yet": "実験的・VODKA でのプレイヤーによる検証はまだ",
+"Experimental: tested with VODKA by a player": "実験的：プレイヤーがVODKAでテスト済み",
 "A save from VODKA on this PC": "この PC の VODKA のセーブ",
 "VODKA on this PC": "この PC の VODKA",
 "VODKA runs the Xbox Series version of GTA VI on a PC. Save Garage opens its saves and edits them like Xbox saves.": "VODKA は GTA VI の Xbox Series 版を PC で動かします。Save Garage はそのセーブを開き、Xbox のセーブと同じように編集します。",
@@ -11367,5 +11367,6 @@
 "Early in the story, missions that wait for race wins can open sooner than planned after this. A player got Yago’s missions a chapter early.": "ストーリーの序盤では、この操作のあと、レースの勝利を条件とするミッションが予定より早く始まることがあります。あるプレイヤーでは、Yagoのミッションが一つ前のチャプターで出ました。",
 "It’s on in your save and stays there. Another outfit slot may not take it.": "セーブデータで着用中で、そのまま残ります。別の服装スロットには入れられないことがあります。",
 "Playing on an Xbox?": "Xbox でプレイしていますか？",
-"This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.": "髪が黒く表示されるルック用です。顔と体の肌の色は合わせません。それには「肌の色」を使ってください。"
+"This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.": "髪が黒く表示されるルック用です。顔と体の肌の色は合わせません。それには「肌の色」を使ってください。",
+"To take a piece off this one, change clothes in the game and save there, then open that save here.": "この衣装からアイテムを外すには、ゲーム内で着替えてセーブし、そのセーブをここで開いてください。"
 }

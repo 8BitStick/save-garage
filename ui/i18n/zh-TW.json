@@ -10192,7 +10192,7 @@
 "Your save is decrypted": "你的存檔已解密",
 "Choose it in the list to edit it.": "在清單中選擇它即可修改。",
 "Retry decrypting": "重新嘗試解密",
-"Experimental, not tested with VODKA by players yet": "實驗性，玩家尚未在 VODKA 上測試",
+"Experimental: tested with VODKA by a player": "實驗性：已由玩家在 VODKA 上測試",
 "A save from VODKA on this PC": "這臺電腦上 VODKA 的存檔",
 "VODKA on this PC": "這臺電腦上的 VODKA",
 "VODKA runs the Xbox Series version of GTA VI on a PC. Save Garage opens its saves and edits them like Xbox saves.": "VODKA 在電腦上執行 GTA VI 的 Xbox Series 版本。Save Garage 可以開啟它的存檔，並像 Xbox 存檔一樣編輯。",
@@ -11367,5 +11367,6 @@
 "Early in the story, missions that wait for race wins can open sooner than planned after this. A player got Yago’s missions a chapter early.": "在劇情早期，這樣做之後，需要賽車獲勝才出現的任務可能會比原定更早開啟。有玩家提前一章就拿到了 Yago 的任務。",
 "It’s on in your save and stays there. Another outfit slot may not take it.": "這件衣物在你的存檔裡正穿著，會保留在那裡。其他服裝欄位可能不接受它。",
 "Playing on an Xbox?": "你在 Xbox 上玩嗎？",
-"This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.": "這是給頭髮變成黑色的外觀用的。它不會讓臉和身體的膚色一致：請用「膚色」。"
+"This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.": "這是給頭髮變成黑色的外觀用的。它不會讓臉和身體的膚色一致：請用「膚色」。",
+"To take a piece off this one, change clothes in the game and save there, then open that save here.": "要從這套裡取下一件，請在遊戲裡換衣服並儲存，然後在這裡開啟那個存檔。"
 }

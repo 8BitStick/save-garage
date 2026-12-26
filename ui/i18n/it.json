@@ -10192,7 +10192,7 @@
 "Your save is decrypted": "Il tuo salvataggio è decifrato",
 "Choose it in the list to edit it.": "Sceglilo nell’elenco per modificarlo.",
 "Retry decrypting": "Riprova a decifrare",
-"Experimental, not tested with VODKA by players yet": "Sperimentale, non ancora testato con VODKA dai giocatori",
+"Experimental: tested with VODKA by a player": "Sperimentale: provato con VODKA da un giocatore",
 "A save from VODKA on this PC": "Un salvataggio di VODKA su questo PC",
 "VODKA on this PC": "VODKA su questo PC",
 "VODKA runs the Xbox Series version of GTA VI on a PC. Save Garage opens its saves and edits them like Xbox saves.": "VODKA esegue la versione Xbox Series di GTA VI su un PC. Save Garage apre i suoi salvataggi e li modifica come salvataggi Xbox.",
@@ -11367,5 +11367,6 @@
 "Early in the story, missions that wait for race wins can open sooner than planned after this. A player got Yago’s missions a chapter early.": "All’inizio della storia, dopo questa modifica le missioni che aspettano vittorie nelle gare possono aprirsi prima del previsto. Un giocatore ha avuto le missioni di Yago un capitolo prima.",
 "It’s on in your save and stays there. Another outfit slot may not take it.": "È indossato nel tuo salvataggio e ci resta. Un altro slot outfit potrebbe non accettarlo.",
 "Playing on an Xbox?": "Giochi su Xbox?",
-"This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.": "Serve per un look i cui capelli escono neri. Non uniforma la pelle di viso e corpo: per quello usa Tono della pelle."
+"This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.": "Serve per un look i cui capelli escono neri. Non uniforma la pelle di viso e corpo: per quello usa Tono della pelle.",
+"To take a piece off this one, change clothes in the game and save there, then open that save here.": "Per togliere un pezzo da questo, cambia vestiti nel gioco e salva lì, poi apri quel salvataggio qui."
 }

@@ -10212,7 +10212,7 @@
 "Your save is decrypted": "Đã giải mã bản lưu",
 "Choose it in the list to edit it.": "Chọn nó trong danh sách để chỉnh sửa nó.",
 "Retry decrypting": "Thử giải mã lại",
-"Experimental, not tested with VODKA by players yet": "Đang thử nghiệm, chưa được người chơi thử nghiệm với VODKA",
+"Experimental: tested with VODKA by a player": "Thử nghiệm: được người chơi thử nghiệm với VODKA",
 "A save from VODKA on this PC": "Tệp lưu từ VODKA trên PC này",
 "VODKA on this PC": "VODKA trên PC này",
 "VODKA runs the Xbox Series version of GTA VI on a PC. Save Garage opens its saves and edits them like Xbox saves.": "VODKA chạy phiên bản Xbox Series của GTA VI trên PC. Save Garage mở các bản lưu và chỉnh sửa chúng giống như các bản lưu của Xbox.",
@@ -11367,5 +11367,6 @@
 "Early in the story, missions that wait for race wins can open sooner than planned after this. A player got Yago’s missions a chapter early.": "Ở đầu cốt truyện, các nhiệm vụ chờ chiến thắng trong cuộc đua có thể mở sớm hơn dự kiến sau thao tác này. Một người chơi nhận được nhiệm vụ của Yago sớm một chương.",
 "It’s on in your save and stays there. Another outfit slot may not take it.": "Món này đang được mặc trong bản lưu của bạn và sẽ ở lại đó. Ô trang phục khác có thể không nhận.",
 "Playing on an Xbox?": "Bạn chơi trên Xbox?",
-"This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.": "Tùy chọn này dành cho ngoại hình có tóc bị đen. Nó không làm da mặt và da người giống nhau: hãy dùng Màu da cho việc đó."
+"This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.": "Tùy chọn này dành cho ngoại hình có tóc bị đen. Nó không làm da mặt và da người giống nhau: hãy dùng Màu da cho việc đó.",
+"To take a piece off this one, change clothes in the game and save there, then open that save here.": "Để bỏ một món khỏi bộ này, hãy thay đồ trong game và lưu ở đó, rồi mở bản lưu ấy tại đây."
 }

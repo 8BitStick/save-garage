@@ -10192,7 +10192,7 @@
 "Your save is decrypted": "Je savegame is ontsleuteld",
 "Choose it in the list to edit it.": "Kies hem in de lijst om hem te bewerken.",
 "Retry decrypting": "Opnieuw ontsleutelen",
-"Experimental, not tested with VODKA by players yet": "Experimenteel, nog niet door spelers getest met VODKA",
+"Experimental: tested with VODKA by a player": "Experimenteel: getest met VODKA door een speler",
 "A save from VODKA on this PC": "Een savegame van VODKA op deze pc",
 "VODKA on this PC": "VODKA op deze pc",
 "VODKA runs the Xbox Series version of GTA VI on a PC. Save Garage opens its saves and edits them like Xbox saves.": "VODKA draait de Xbox Series-versie van GTA VI op een pc. Save Garage opent de savegames ervan en bewerkt ze als Xbox-savegames.",
@@ -11367,5 +11367,6 @@
 "Early in the story, missions that wait for race wins can open sooner than planned after this. A player got Yago’s missions a chapter early.": "Vroeg in het verhaal kunnen missies die op racezeges wachten hierna eerder opengaan dan bedoeld. Een speler kreeg Yago’s missies een hoofdstuk te vroeg.",
 "It’s on in your save and stays there. Another outfit slot may not take it.": "Je draagt dit in je save en het blijft daar. Een ander outfitslot neemt het misschien niet aan.",
 "Playing on an Xbox?": "Speel je op een Xbox?",
-"This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.": "Dit is voor een look waarvan het haar zwart wordt. Het maakt de huid van gezicht en lichaam niet gelijk: gebruik daarvoor Huidskleur."
+"This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.": "Dit is voor een look waarvan het haar zwart wordt. Het maakt de huid van gezicht en lichaam niet gelijk: gebruik daarvoor Huidskleur.",
+"To take a piece off this one, change clothes in the game and save there, then open that save here.": "Wil je hier een stuk uithalen, trek dan in de game iets anders aan en sla daar op. Open daarna die save hier."
 }
