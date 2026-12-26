@@ -24,6 +24,7 @@ export const EVENTS = Object.freeze({
   'camera:change': 'viewer',      // {preset}
   'light:change': 'lighting',     // {mood, backdrop}
   'photo:open': 'lighting',       // {}
+  'makeup:change': 'lighting',    // {kit} (1.70.0: the make-up shown on Lucia's face, '' none)
   'photo:close': 'lighting',      // {}
   'quality:change': 'index',      // {quality, hdplus}: hdplus true when High uses the HD+ tier (ctx.prefs 'hdplus')
   'look:wear': 'looks',           // {look, source}: load a whole look as a new draft (builder applies 'load')

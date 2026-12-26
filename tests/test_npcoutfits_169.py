@@ -50,7 +50,7 @@ class Outfits(unittest.TestCase):
 
     def test_the_page_can_read_the_short_form(self):
         w = N.short(MANDY)
-        self.assertTrue(w[-1].startswith('pipeworks|Pipeworks outfit|chillybinn||662d9bf7:3edc3c10 '))
+        self.assertTrue(next(x for x in w if x.startswith('pipeworks|')).startswith('pipeworks|Pipeworks outfit|chillybinn||662d9bf7:3edc3c10 '))
         self.assertEqual(next(x for x in L.generated()['lucia'] if x.get('wears'))['wears'][0].count('|'), 4)
 
     def test_an_imported_character_keeps_its_clothes_for_the_list(self):

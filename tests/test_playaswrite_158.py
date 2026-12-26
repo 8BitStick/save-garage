@@ -83,7 +83,7 @@ class Data(unittest.TestCase):
                 self.assertNotIn(k, C.OWN[who], (p['id'], k))
                 self.assertIn(k, L.ALL_CACHE, (p['id'], k))
             self.assertEqual(worn, [k for k, _ in L.worn_candidates(p)], p['id'])
-            if p.get('faceOnly') or p.get('kind') == 'people':
+            if p.get('faceOnly') or p.get('kind') == 'people' and not p['body']:
                 self.assertFalse({'hands', 'feet'} & set(roles), p['id'])
             n[who] += 1
         self.assertGreater(n['lucia'], 500)

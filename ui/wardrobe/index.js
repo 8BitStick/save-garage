@@ -302,13 +302,17 @@ function syncBar(ctx) {
 }
 
 // the 3D quality picker (its options are in the page's language: a select's text isn't translated by the page)
+// what is picked and what can be: {now, choices: [[value, English label]]} (ctx.qualityState; the HD textures panel too)
+function qualityState(ctx) {
+  const hasHdp = !!ctx.host.models3d?.()?.manifest?.hdplus, k = ctx.store.get().quality;
+  return {now: k === 'hd' && hasHdp && ctx.prefs.get('hdplus', false) ? 'hdp' : k, choices: QUALITY_CHOICES.filter(([c]) => c !== 'hdp' || hasHdp)};
+}
 function drawQuality(ctx) {
   const sel = q(ctx, '[data-wdx-quality]');
   if (!sel) return;
   sel.setAttribute('aria-label', ctx.t('3D quality'));         // the page's translator leaves a <select> alone
-  const hasHdp = !!ctx.host.models3d?.()?.manifest?.hdplus;
-  const now = ctx.store.get().quality === 'hd' && hasHdp && ctx.prefs.get('hdplus', false) ? 'hdp' : ctx.store.get().quality;
-  sel.innerHTML = QUALITY_CHOICES.filter(([k]) => k !== 'hdp' || hasHdp)
+  const {now, choices} = qualityState(ctx);
+  sel.innerHTML = choices
     .map(([k, label]) => `<option value="${k}"${k === now ? ' selected' : ''}>${ctx.esc(ctx.t(label))}</option>`).join('');
 }
 
@@ -717,7 +721,8 @@ function drawChars(ctx) {
       // 1.60.0 (nikolook): the host's 'playersLabel' when the report names its own ("Confirmed on PS5 (community)")
       const gen = p.tested === true ? '' : p.players ? `<span class="wdx-ch-ok">${icon('check')}<span>${E(p.playersLabel || 'Confirmed by players')}</span></span>`
         : `<span class="wdx-ch-sub wdx-ch-gen">${icon('sign-caution')}<span>Not tested yet</span></span>`;
-      const people = (p.kind === 'people' || p.faceOnly ? `<span class="wdx-ch-sub">${w === 'jason' ? 'Face and hair only: Jason’s own body stays.' : 'Face and hair only: Lucia’s own body stays.'}</span>` : '')
+      // 1.70.0 (npcbody): the host's 'body', a crowd person who brings a body and skin
+      const people = ((p.kind === 'people' || p.faceOnly) && !p.body ? `<span class="wdx-ch-sub">${w === 'jason' ? 'Face and hair only: Jason’s own body stays.' : 'Face and hair only: Lucia’s own body stays.'}</span>` : '')
         // 1.60.0 (npcskin): the host's 'skinUnsure' (charlooks.skin_unsure); Keep the own skin is in NPC swap
         + (p.skinUnsure ? '<span class="wdx-ch-sub wdx-ch-skin">Skin may not match this character in game (not confirmed on a PS5).</span>' : '')
         // 1.61.0 (bones): the host's 'note', how the look's tattoos come with it (charlooks.LOOK_NOTES)
@@ -939,6 +944,8 @@ export async function mount(root, host = {}) {
   root.classList.add('wdx');
   root.innerHTML = shellHtml(who0, !!host.studio);
   const ctx = makeCtx(root, host, v, abort.signal);
+  ctx.setQuality = choice => { setQuality(ctx, choice); drawQuality(ctx); };   // 1.70.0: the HD textures panel (lighting.js)
+  ctx.qualityState = () => qualityState(ctx);
   const me = current = {root, ctx, mods: {}, abort, offs: [], rove: new Map(), roveT: 0, ui: {drawer: false, full: !!host.studio || ctx.prefs.get('full', true) !== false, check: {}, touched: false}};
   ctx.css('shell.css');
   if (host.studio) ctx.css('studio.css');

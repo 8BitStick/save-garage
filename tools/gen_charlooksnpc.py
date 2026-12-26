@@ -35,8 +35,8 @@ WHO IS OFFERED (classify())
     no other look uses (so the page can tell which look is on; the ambient models share their faces, so they are
     shared out by a matching, share_faces(), and as many models as can get a face of their own), the hairstyle most of
     its outfits wear with the brows and lashes of the first outfit that wears it; face and hair only: a model of many
-    people has several skin sets and nothing in the data says which skin goes with which face, so the player's own
-    body and skin stay.
+    people has several skin sets, and this input doesn't say which skin goes with which face. The wardrobe files do:
+    tools/gen_npcbodydata.py adds the body and skin (1.70.0, engine/npcbodydata.py).
   A story character with no hairstyle in its data (bald) is left out, but for those of BALD (1.61.0: Bones, Freddie,
   Big Mike, Dardan, Jermaine Dukes), whose look keeps the player's own hair and takes the brows and body decals
   (Bones' tattoos) of its outfit.
@@ -97,6 +97,10 @@ FILL = {'lucia': {'brows': ['2e50b2e8'], 'lashes': ['5305781b']}, 'jason': {'bro
 # have two head sets (read as models of many people, where bald() doesn't apply: face and hair only); Dirtycop 01, Kent
 # Andrews, Mangrove Hunter, the Hitman and the Papa assistants wear a hat or helmet in their outfits (their hair is
 # hidden, not missing); Jasir and Papa Assistant 01 have a hairstyle.
+# 1.70.0 (GitHub #828, molyy2034's mapping of all 23 outfits): pieces _look() leaves out. Bae-Luxe wears a second build
+# preset in every outfit (its own set, included beside the first one's), and a decoration on her head in 12 of the 23,
+# her usual clothes among them.
+MORE = {'cs_nastydimez_baelux': {'body': ('f63c6e35', '521ed5d2')}}
 BALD = frozenset({'cs_bones', 'cs_big_mike', 'cs_freddie', 'cs_dardan', 'cs_jermaine_dukes'})
 # 1.62.0 (gangpeds; Discord: "can you add more ptt youngins and sanfo variants (i need them for they hair)").
 # EXTRA: ped models of the game the menu's list lacks, offered like its models. The PTT Youngin$ gang (gangs.py 'ptty')
@@ -510,6 +514,8 @@ def classify(e, model, vs, own_heads, used_heads, shop, pick=None):
     look = G._look([v for v in vs if v['id'] not in others], kinds)
     if model in BALD:
         look, kinds = bald(vs, kinds, who, look)
+    for g, ks in MORE.get(model, {}).items():
+        look[g] += [[k, kinds[k][1]] for k in ks if k not in {i for i, _ in look[g]}]
     got = _finish(vs, kinds, who, look, False, shop)
     if got[0] is None:
         return got
@@ -842,12 +848,12 @@ def render(presets, roles):
              'ped data; do not edit. engine/charlooks.py has the research and the write, tools/gen_charlooksnpc.py the rules.',
              '',
              'LOOKS: (id, model, who, kind, name, outfits, face, hair, body, outfit); kind \'cast\' (one face: the story cast and',
-             '  cameos) or \'people\' (a model of many people: one face of it, face and hair only). Kit lists are space-separated',
+             '  cameos) or \'people\' (a model of many people: one face of it; its body is in npcbodydata.py). Kit lists are space-separated',
              '  item ids, ".state" after one whose StateName isn\'t 44e21c90 (base).',
              'ROLES: role -> the look kits of that role (as charlooksdata.ROLES).',
              'HAIR (1.62.0): look id -> the look it is a hairstyle of (the same face, another hairstyle of that model\'s outfits;',
              '  tools/gen_charlooksnpc.py HAIR_VARIANTS).',
-             'FACE (1.62.0): look id -> the look it is another face of (another club dancer of that model, face and hair only;',
+             'FACE (1.62.0): look id -> the look it is another face of (another club dancer of that model;',
              '  tools/gen_charlooksnpc.py FACE_VARIANTS). Each has its own head, so charlooks.now() tells them apart by it.',
              'SHARED (1.62.0): the looks whose head another look has too (HAIR, and models the menu lacks whose every face is',
              '  another look\'s: EXTRA); charlooks.now() tells them apart by the share of their kits the records hold.',

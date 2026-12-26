@@ -1,7 +1,7 @@
 # Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Whole looks of the game's other people, body and skin included (1.69.0). The generated looks of a model of many
-people (charlooksnpc.py) are face and hair only: nothing in the ped data says which skin goes with which face. The game
-itself does, for the person it draws: a mod menu's saved NPC line holds that person's own face, hair, body and skin
+people (charlooksnpc.py) were face and hair only then (1.70.0 gives them a body too: npcbodydata.py). The game itself
+says which skin goes with which face, for the person it draws: a mod menu's saved NPC line holds that person's own face, hair, body and skin
 together. Players collected these lines and shared them as an edited charlooksnpc.py (ixxix212, macaru, paidinfully;
 Discord threads 1583128788676378624 and 1582159728044277920). Every update of Save Garage put the program's own file
 back, so the looks went (kh3ros., Discord, 23 Dec 2026: "cuban dancer 0 isnt in the list anymore", "the body doesnt
@@ -14,6 +14,13 @@ list: looks already on offer, doubles, and lines without hands and feet (not a w
 and feet, with a build and body shape of their own.
 Reported working by players with the shared files; not tested on a console by Save Garage: the page says so."""
 LOOKS = (
+    # 1.70.0 (GitHub #797, asked for by javothemes): look 8 of the salon's model, from the game's own ped data: its outfit,
+    # skin, head and body shape variations 1630b215, a5edd62e, 5196284e and b77fdeb7. Outfit, hair and face are those of
+    # the pictures in the issue. She has Liliana Saavedra's head with other brows, lashes and hair
+    ('salon_belville', 'Salon stylist, A Better You (Belville)', 'A Better You', 's_f_x_bv_abetteryousalon_00',
+     '0247d7bb 9a20772d adb206b7 edd4ee2e ed030e9a b5d23a86 64478c1f 72c83830 af5a96eb d8b2c602 9af18562 '
+     '36fad0fe cd14d2ba 8989f992 b5256ed9 cb07daea d5020a69 531a7496.07b2e66b 56c86deb 96a42eda.f94ab2b3 '
+     '0a8c4227 5e66e5fe d60acfec'),
     ('cm_k13', 'Baddie (look 0)', '', '0x08b175ef516db719',
      '73de0afc 9a20772d adb206b7 5258c32f 81ba8d7b b233fc57 9b192bf8 25931df4 465e2f0d 72c83830 6675a3a8 '
      '06bed6f8 c8679107 d101d677 c275d7b4 0ff1d707 76dc7729 e0ca00f5 78dbdd55 110cd8f4 a1c5ccdd 1dbc4ba4 '

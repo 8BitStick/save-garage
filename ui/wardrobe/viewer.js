@@ -75,6 +75,8 @@ export function create(ctx = {}) {
   // private parts and the page's viewer module, loaded once
   let M = null;                                  // {V, THREE, S, H, L, C}
   let el = null, dom = {};                       // the stage region and its elements
+  let faceU = null;                               // 1.70.0: the make-up over the face (viewer-look.js faceUniforms)
+  const mk = {id: '', job: 0, tex: null};         // the make-up asked for, and its picture
   let view = null, hairShared = null, hairLod = null, cache = null, queue = null, slicer = null;
   let who = '', shape = '', quality = 'web', framed = false, built = 0, stage = null, disposed = false;
   let C = null;                                  // the character's manifest entry
@@ -314,6 +316,8 @@ export function create(ctx = {}) {
     built++;
     const {THREE, S, H} = P;
     hairShared = H.sharedUniforms(THREE);
+    faceU = P.L.faceUniforms(THREE);
+    if (mk.id) makeup(mk.id, {url: mk.url});
     slicer = S.createSlicer({budget: 8});
     cache ||= new S.ByteLRU(S.CACHE_BYTES[quality === 'hdp' ? 'hd' : quality] || S.CACHE_BYTES.web, {onEvict: e => freeTemplate(e)});
     queue ||= S.createQueue({fetch: (src, o) => P.V.fetchModel(src, o)});
@@ -610,7 +614,7 @@ export function create(ctx = {}) {
       o.userData.sgOwn = true;
       for (const m of [].concat(o.material)) if (m.color) m.userData.sgBase = m.color.clone();
     });
-    L.patchTree(THREE, c, U, {base: isBase, shared: hairShared, raycast: H.hairRaycast(THREE), lod: hairLod || (hairLod = H.hairLod(THREE))});
+    L.patchTree(THREE, c, U, {base: isBase, face: faceU, shared: hairShared, raycast: H.hairRaycast(THREE), lod: hairLod || (hairLod = H.hairLod(THREE))});
     c.userData.sgU = U;
     cache.pin(entry.key);
     perf.bytesDirty = true;
@@ -667,6 +671,7 @@ export function create(ctx = {}) {
       const obj = instance(eb, U, {base: true});
       v.useBase(obj, {meshLayers: C.layers || {}});
       base = {key: eb.key, tier: 'web', uniforms: U, src: C.base};
+      syncFace();
       if (eh) putBaseHair([{slot: 'base-hair', entry: eh, tier: 'web'}], {fade: false});
       if (sh) await applyShape(sh);
       stance.key = null; stance.feet = ''; stance.floor = v.ground ? v.ground.position.y : null; stance.y0 = v.base.root.position.y;
@@ -1514,7 +1519,24 @@ export function create(ctx = {}) {
   function viewOf(name) {
     const {THREE, C: Cm} = M;
     const at = n => { const b = view.base?.bones.get(n); return b ? b.getWorldPosition(new THREE.Vector3()) : null; };
-    return Cm.presetView(THREE, name, {at, box: bodyBox(), fov: view.camera.fov, aspect: view.camera.aspect, side: cam.side, inset: insets()});
+    const to = Cm.presetView(THREE, name, {at, box: bodyBox(), fov: view.camera.fov, aspect: view.camera.aspect, side: cam.side, inset: insets()});
+    // 1.70.0: beside a panel over the stage (makeRoom): the picture moves by that many pixels, the camera the other way
+    const H = dom.canvas?.clientHeight || 0;
+    if (H && (cam.room?.x || cam.room?.y)) {
+      to.position.sub(to.target).multiplyScalar(cam.room.far || 1).add(to.target);
+      const dir = to.target.clone().sub(to.position), px = 2 * dir.length() * Math.tan(view.camera.fov * Math.PI / 360) / H;
+      const right = dir.normalize().clone().cross(view.camera.up).normalize(), up = right.clone().cross(dir);
+      const by = right.multiplyScalar(-cam.room.x * px).add(up.multiplyScalar(cam.room.y * px));
+      to.target.add(by); to.position.add(by);
+    }
+    return to;
+  }
+  // x, y: how far right and down the character stands from the stage's middle, in CSS pixels (0, 0: in the middle); far:
+  // how many times further the camera is
+  function makeRoom(x = 0, y = 0, far = 1) {
+    if (Math.abs((cam.room?.x || 0) - x) < 2 && Math.abs((cam.room?.y || 0) - y) < 2) return;
+    cam.room = {x, y, far};
+    if (!cam.moved) camera(cam.preset);
   }
   function camera(name, {instant = false} = {}) {
     if (name === 'reset') name = 'three-quarter';
@@ -1791,6 +1813,40 @@ export function create(ctx = {}) {
       camera: view?.camera ? {preset: cam.preset, moved: !!cam.moved, at: view.camera.position.toArray().map(x => Math.round(x * 1000) / 1000)} : null};
   }
 
+  // ---- a make-up on the face (1.70.0): id a kit ('' none), url its picture. View only, the outfit untouched. The
+  // game's women share one face layout, so it fits another character's face on Lucia too. Answers whether it shows
+  const faceOk = () => who === 'lucia' && !!base;
+  function syncFace() { if (faceU) faceU.sgMakeupOn.value = mk.tex && mk.id && faceOk() ? 1 : 0; }
+  async function makeup(id, {url = ''} = {}) {
+    const job = ++mk.job;
+    mk.id = id || ''; mk.url = url;
+    let tex = null;
+    if (id && url && M && faceU) {
+      const {THREE} = M;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`makeup ${res.status}`);
+        const bmp = await createImageBitmap(await res.blob(), {premultiplyAlpha: 'none', colorSpaceConversion: 'none'});
+        if (job !== mk.job || disposed) { bmp.close?.(); return false; }
+        tex = new THREE.Texture(bmp);
+        tex.flipY = false; tex.colorSpace = THREE.NoColorSpace; tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.anisotropy = 4;
+        tex.needsUpdate = true;
+      } catch (e) {
+        if (job !== mk.job) return false;
+        mk.id = '';
+        emit('error', {module: 'viewer', code: 'makeup', detail: String(e?.message || e)});
+      }
+    }
+    if (id && !tex && mk.id) return false;                       // no view yet: ensureView asks again
+    const old = mk.tex;
+    mk.tex = tex;
+    if (faceU) faceU.sgMakeup.value = tex || faceU.none;
+    if (old) { old.dispose(); old.image?.close?.(); }
+    syncFace();
+    redraw();
+    return !!tex && faceOk();
+  }
+
   // ---- extras around the contract: view events by name, and one piece shown (view only, the outfit untouched)
   function on(name, fn) { const n = name.includes(':') ? name : `viewer:${name}`; return bus ? bus.on(n, fn) : () => {}; }
   function wear(id) { if (!HEX8.test(id || '') || want.some(p => p.id === id)) return Promise.resolve(); return dress([...want, {id, hidden: false}]); }
@@ -1807,5 +1863,5 @@ export function create(ctx = {}) {
     el?.querySelector?.('[data-wdx-view]')?.remove?.();
     el = null; dom = {}; stage = null;
   }
-  return {mount, setCharacter, dress, preview, endPreview, camera, highlight, setHidden, setQuality, setStage, renderTo, stats, three, showLook, on, wear, prefetch, pause, holdPose, idle: setIdle, repaint, redraw, dispose};
+  return {mount, setCharacter, dress, preview, endPreview, camera, highlight, setHidden, setQuality, setStage, renderTo, stats, three, showLook, on, wear, prefetch, pause, holdPose, idle: setIdle, repaint, redraw, makeup, makeRoom, dispose};
 }

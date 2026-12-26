@@ -283,6 +283,11 @@ second); not on Simple or a software driver unless `ctx.prefs` 'still' is true. 
 where it is at most 25 % bigger than its hd file (the stitch repair). Viewer gains `setStance(stance)` and `studioEnv()`
 (ui/viewer3d.js) and a `drawHook`.
 
+1.70.0: `makeup(kit, {url})` -> Promise<boolean> (a see-through picture over Lucia's face, '' none; whether it shows; it
+stays through a face's sharper version, a new view and another character's face on her) and `makeRoom(x, y, far)` (the character
+that many CSS pixels right of and below the stage's middle, for a panel over the stage, far: how many times further the
+camera is; 0, 0 puts it back).
+
 ### lighting.js (lane B)
 Exports `MOODS` (neutral, daylight, sunset, neon, spotlight, mono, overcast, pastel, storm, poolside, with labels
 Neutral, Daylight, Sunset, Neon night, Spotlight, Monochrome, Overcast, Pastel morning, Storm light, Poolside; the
@@ -293,7 +298,9 @@ them on the first viewer:ready, and a second mount does nothing; hands the viewe
 index | -1, `updateLight(i, patch)`, `removeLight(i)`, `openPhoto()`, `closePhoto()`, `capture({aspect, long,
 transparent})` -> Promise<Blob|null>. Light = `{colour: '#rrggbb', intensity: 0..10, angle: degrees, height: -1..1}`.
 Real three.js lights only. Photo mode's own SSAO and accumulated anti-aliasing stay; the live view's still picture
-(viewer.js, studio pass) is the viewer's. The neutral mood is the studio (wdx-studio-157): five lights placed as the
+(viewer.js, studio pass) is the viewer's. 1.70.0: HD textures and Make-up are two more buttons beside Lighting and Photo
+mode, with their own panels in the same place; makeup.js and makeup-list.js are private files of lighting.js (read when
+Make-up is first opened, or when the save holds one of its make-ups). The neutral mood is the studio (wdx-studio-157): five lights placed as the
 viewer's studio environment's lamps (`studio: true`, Viewer.studioEnv) and Neutral tone mapping (`tone: 'neutral'`).
 
 ### browse.js (lane D)
@@ -589,7 +596,7 @@ breaks a caller.
   },
   "events": ["store:change", "host:update", "char:change", "layout:change", "outfit:change", "item:try", "item:preview", "item:preview-end",
              "item:fav", "item:select", "viewer:pick", "viewer:ready", "viewer:progress", "viewer:lost", "camera:change",
-             "light:change", "photo:open", "photo:close", "quality:change", "look:wear", "check:result", "write:request",
+             "light:change", "photo:open", "photo:close", "makeup:change", "quality:change", "look:wear", "check:result", "write:request",
              "write:done", "share:open", "toast", "announce", "error"],
   "host": ["contract", "version", "demo", "file", "who", "api", "T", "esc", "lang", "experimental", "platform", "models3d", "loadModels3d",
            "viewerModule", "quality", "setQuality", "guard", "toast", "outfitEditor", "editorDraft", "stageSlot", "lastCheck", "outfitSlots", "lost",
@@ -659,6 +666,14 @@ breaks a caller.
   - index: `DEBUG_KEY` and the QA hook `window.__wdxDebug`; the phone's Wearing tab and sheet panel; the stage keeps
     30% of the phone's height.
   - words: dev_scratch/i18n/delta_158_wdx_polish.py.
+
+- Contract 1, 1.70.0 (HD textures and Make-up, additions only):
+  - ctx: `setQuality(choice)` and `qualityState()` -> `{now, choices: [[value, English label]]}` (index.js; choice is
+    'simple', 'web', 'hd' or 'hdp'). The More menu's select stays.
+  - host: `makeupNow()` -> `{staged, saved}` (the make-up kit in the page's pick and in the save, '' none) and
+    `makeupUse(kit, all)` (stage it as Custom hash's part 'overlay', '' takes it out; all: every kit of the panel).
+    Without them the panel only shows the make-ups.
+  - bus: `makeup:change` {kit}, sent by lighting (makeup.js).
 
 - Contract 1, wdx-studio-157 (the studio pass, additions only): viewer.js's standing pose, "Arms out" switch, clothes
   inset, still picture and contact shadows; private file viewer-still.js and viewer-stances.js (the standing poses; since

@@ -187,8 +187,8 @@ class GameData(unittest.TestCase):
 class Unsure(unittest.TestCase):
     def test_which_looks(self):
         """skin_unsure: a look of another character made from the game's data with skin kits of its own; never a
-        confirmed or community save's look, the own look, a story disguise, or a look with no skin of its own (the
-        game's other people: face and hair only)."""
+        confirmed or community save's look, the own look, a story disguise, or a look with no skin of its own
+        (1.70.0: the game's other people bring one, npcbodydata, so they say it too)."""
         P = L.PRESETS
         for pid in REPORTED + ('andy',):
             self.assertTrue(L.skin_unsure(P[('lucia', pid)]), pid)
@@ -197,7 +197,7 @@ class Unsure(unittest.TestCase):
             self.assertFalse(L.skin_unsure(P[('lucia', pid)]), pid)
         self.assertFalse(L.skin_unsure(P[('jason', 'hitman')]))
         for (w, pid), p in P.items():
-            if p.get('src') == 'story' or p.get('kind') == 'people' or p.get('cw'):
+            if p.get('src') == 'story' or p.get('cw') or not p.get('body') and p.get('kind') == 'people':
                 self.assertFalse(L.skin_unsure(p), (w, pid))
             if L.skin_unsure(p):
                 self.assertTrue(skin_of(p), (w, pid))

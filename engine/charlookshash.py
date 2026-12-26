@@ -13,7 +13,8 @@ WHAT IT IS
     haircolour  the hair colour the Barber counts as one (barber._kind 'colour'), in place of the one there
     brows       the brows (Lucia's 'brows'; Jason's 'brows' kits that aren't one of his beards)
     beard       Jason only: his beard (barber._kind 'beard')
-    overlay     a skin overlay or make-up decal, put in beside the ones there (a look has many)
+    overlay     a skin overlay or make-up decal, put in beside the ones there (a look has many; 1.70.0: a whole
+                make-up, makeups.KITS, in place of another one)
     skin        the complexion (skin tone, role 'complexion'), in place of the one there
     tattoo      a tattoo or body decal, put in beside the ones there
     piece       a garment in the outfit the character wears (charlooks.WORN 9d26590d), in place of the player's
@@ -83,6 +84,7 @@ import garmentdata
 import items
 import hairkits
 import kitbodies
+import makeups
 import skintones
 import storyhair as SH
 
@@ -180,6 +182,8 @@ def known(who, kit):
         return None
     if NA.for_lucia(kit):                      # 1.70.0: nails go in her old ones' place, not beside them as a piece
         return {'parts': [NA.part_of(kit)], 'what': NA.part_of(kit), 'body': ['lucia']}
+    if kit in makeups.KITS:                    # 1.70.0: a whole make-up (a look can list one as a tattoo)
+        return {'parts': ['overlay'], 'what': 'overlay', 'body': ['lucia']}
     h = int(kit, 16)
     parts, what, body = set(), None, set()
     roles = set()
@@ -579,6 +583,8 @@ def _put(who, kits, e, hashes, worn=False):
     isn't worn (as no preset wears one, and no game-written save does): in the worn record it only takes out what it
     replaces."""
     part, kit = e['part'], e['kit']
+    if part == 'overlay' and kit in makeups.KITS:  # 1.70.0: the game draws one make-up, so it takes the other's place
+        kits = [x for x in kits if x[0] == kit or x[0] not in makeups.KITS]
     have = [k for k, _ in kits]
     mine = worn and kit in C.OWN[who]
     if part in ADD_PARTS:

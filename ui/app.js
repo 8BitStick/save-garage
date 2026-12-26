@@ -7452,6 +7452,11 @@
       // the classic page for the rest: 'charlooks' (Barber & salon, Character looks), 'modelswap' (Tools & hair,
       // Character glitches) or 'experimental' (the Experimental options switch); the editor closes as the page moves
       goTo: (place, who) => nw3GoTo(place, who),
+      // 1.70.0: the Make-up panel. The make-up kits in Lucia's look as Custom hash holds them ({staged, saved}: the last of
+      // each), and one put into the pick in place of the others (kit '' takes the picked one out; all: every kit of the panel)
+      makeupNow: () => { const f = file(), s = slotOf(S.slot), last = l => (l || []).filter(e => e.part === 'overlay').map(e => e.hash).pop() || '';
+        return f ? {staged: last(clEdit(draftOf(f).charLooks).lucia?.custom), saved: last(clEdit(s?.applied?.charLooks).lucia?.custom)} : {staged: '', saved: ''}; },
+      makeupUse: (kit, all) => onCharLooks('cl-ah-add', {dataset: {who: 'lucia'}, ahMakeup: true, ahOut: [...all], ...(kit ? {ahEntry: {part: 'overlay', hash: kit}} : {ahEntries: []})}),
       // 1.60.0 (npcdress): the model the character is dressed as ({id, name, staged} | {mixed} | {own}, label: "Dressing
       // Lucia as Mandy" in English), the model picker (Character looks' own actions, ndPick), and Wear it now over an NPC
       // look (kits [[id, state]] or null to take it back; answers whether it was staged) with what is staged
@@ -7477,7 +7482,7 @@
       out.who[who] = {now: named ? 'preset' : c.now || null, nowName: named ? named.name : null, nowId: named ? named.id : null, problem: c.problem || null, picked: pick[who] || null,
         // in Character looks' order (1.58.0, npcall: confirmed, story characters, other people, each A to Z)
         presets: clSort(list).map(p => ({id: p.id, name: p.name, about: p.about || '', src: p.src || '', pieces: (p.kits?.face || 0) + (p.kits?.hair || 0) + (p.kits?.body || 0),
-          outfit: clOutfitN(p), confirmed: !!p.confirmed, tested: clProven(p), players: clPlayers(p), gen: !!p.gen, playersLabel: clPlayers(p) ? clPlayersLabel(p) : '', whole: clWhole(p), kind: p.kind || 'cast', place: clGroup(p), faceOnly: !!p.faceOnly, skinUnsure: clSkinU(p), note: clNote(p), aka: clAka(p), model: p.model || '',
+          outfit: clOutfitN(p), confirmed: !!p.confirmed, tested: clProven(p), players: clPlayers(p), gen: !!p.gen, playersLabel: clPlayers(p) ? clPlayersLabel(p) : '', whole: clWhole(p), kind: p.kind || 'cast', place: clGroup(p), faceOnly: !!p.faceOnly, body: clBody(p), skinUnsure: clSkinU(p), note: clNote(p), aka: clAka(p), model: p.model || '',
           face: npcfUrl(p.model)}))};   // 1.61.0 (npcfaces): the face picture, '' for none
     }
     return out;
@@ -11458,7 +11463,7 @@
     if (clNote(p)) notes.push(`<li class="cl-note">${esc(clNote(p))}</li>`);   // 1.61.0 (bones): how the look's tattoos come
     // 1.58.0 (playaswrite): a story character whose skin in the game's data is the player's own: head, face and hair only
     if (p.faceOnly && p.kind !== 'people') notes.push(`<li>${esc(who === 'jason' ? 'Face and hair only: Jason’s own body stays.' : 'Face and hair only: Lucia’s own body stays.')}</li>`);
-    if (p.kind === 'people') notes.push(`<li>${esc(who === 'jason' ? 'One face of this kind of person, face and hair only: Jason’s own body and skin stay.' : 'One face of this kind of person, face and hair only: Lucia’s own body and skin stay.')}</li>`);
+    if (p.kind === 'people') notes.push(`<li>${esc(clBody(p) ? 'One person of this kind, with a body and skin that go with the face.' : who === 'jason' ? 'One face of this kind of person, face and hair only: Jason’s own body and skin stay.' : 'One face of this kind of person, face and hair only: Lucia’s own body and skin stay.')}</li>`);
     if (npc) notes.push(`<li class="cl-npcslot">${esc(CL_NPC_SLOT)}</li>`);
     const nLeft = npc ? 0 : clLeftN(p);           // what the free slot leaves out: said only when the slot is offered
     if (nLeft) notes.push(`<li>${esc(nLeft === 1 ? 'One piece of the outfit is left out: the game wears it in a way it never writes for the player.' : `${nf.format(nLeft)} pieces of the outfit are left out: the game wears them in a way it never writes for the player.`)}</li>`);
@@ -12202,7 +12207,7 @@
         const es = b.ahEntries || (b.ahEntry ? [b.ahEntry] : []);   // 1.69.0 (npcoutfits): an NPC's whole outfit at once
         if (!es.length && !b.ahOut) return;
         if (es.length && !list.length && !pk.preset && c.now === 'own' && c.own && !Object.keys(c.shape || {}).length) clKeep(s.file, who, c.own);   // the own look, kept before the first custom hash is written
-        for (const x of b.ahOut || []) { const i = list.findIndex(y => y.part === 'piece' && y.hash === x); if (i >= 0) list.splice(i, 1); }   // the outfit put on before
+        for (const x of b.ahOut || []) { const i = list.findIndex(y => y.part === (b.ahMakeup ? 'overlay' : 'piece') && y.hash === x); if (i >= 0) list.splice(i, 1); }   // the outfit put on before
         for (const e of es) {
           const one = !['overlay', 'tattoo'].includes(e.part) && !(e.part === 'piece' && !e.slot);   // one per part (a piece: per slot)
           for (let i = list.length - 1; i >= 0; i--) if (list[i].hash === e.hash || (one && list[i].part === e.part && (e.part !== 'piece' || list[i].slot === e.slot))) list.splice(i, 1);
@@ -12215,7 +12220,7 @@
       d.charLooks = clEdit(d.charLooks);
       if (v) d.charLooks[who] = v; else delete d.charLooks[who];
       if (!clCount(d.charLooks)) delete d.charLooks;
-      if (a === 'cl-ah-add' && !b.ahEntries) toast(T(b.ahTone ? 'Skin tone picked. It is written when you save.' : 'Custom hash added. It is written when you save.'), 'ok');
+      if (a === 'cl-ah-add' && !b.ahEntries) toast(T(b.ahMakeup ? 'Make-up picked. It is written when you save.' : b.ahTone ? 'Skin tone picked. It is written when you save.' : 'Custom hash added. It is written when you save.'), 'ok');
     }
     else if (a === 'cl-outfit') {                 // the character's outfit, into a free slot through the Outfit editor
       if (!wdExp()) return;
@@ -12921,7 +12926,7 @@
     const from = p.fullBody ? 'Shared by players, with this person’s own body' : p.src === 'save' ? 'From a save players confirmed working' : p.src === 'community' ? 'From a community save' : p.src === 'pick' ? 'From a community outfit file'
       : p.src === 'story' ? (who === 'jason' ? 'A story disguise of Jason’s own pieces' : 'A story disguise of Lucia’s own pieces')
       : p.kind === 'people' ? 'One of the game’s other people' : p.gen ? 'Made from the game’s data for this character' : 'From the game’s data for this character';
-    return esc(from) + (p.faceOnly || p.kind === 'people' ? ` <span aria-hidden="true">·</span> ${esc('Face and hair only')}` : '');
+    return esc(from) + (p.faceOnly || (p.kind === 'people' && !clBody(p)) ? ` <span aria-hidden="true">·</span> ${esc('Face and hair only')}` : '');
   }
   // the look a character has now, in one line: "Lucia now: her own look", "Lucia now: Mandy"
   // 1.60.0 (npcnow, GitHub #337): the save as last written (clNowOf), not as downloaded: after Save edits it says the
@@ -13085,7 +13090,7 @@
   // off where the outfit has one for that part of the body (engine npcoutfits.bare).
   const NSW_KIND = {top: 'top', lower: 'trousers, shorts or skirt', full: 'dress or one-piece', under: 'underwear', feet: 'shoes', other: 'other pieces'};
   const NSW_BARE = {lucia: 'Take off Lucia’s own clothes where the outfit has its own', jason: 'Take off Jason’s own clothes where the outfit has its own'};
-  const NSW_MAX = 12;
+  const NSW_MAX = 24;
   function nsWears(p) {
     if (!Array.isArray(p?.wears)) return [];
     return p.wears.flatMap(t => {
@@ -13094,12 +13099,12 @@
         const m = /^([0-9a-f]{8})(?:\.([0-9a-f]{8}))?(?::([0-9a-f]{8}))?(!)?$/.exec(k);
         return m ? [{part: 'piece', hash: m[1], ...(m[3] ? {slot: m[3]} : {}), ...(m[4] ? {anyway: true} : {}), ...(m[2] ? {state: m[2]} : {})}] : [];
       });
-      return custom.length ? [{key: p.id + '|' + id, p, id, name, by, missing: [...new Set((missing || '').split(',').filter(k => NSW_KIND[k]))], custom}] : [];
+      return custom.length ? [{key: p.id + '|' + id, p, id, name, title: name || (/^\d+$/.test(id) ? `Look ${id}` : 'Usual clothes'), by, missing: [...new Set((missing || '').split(',').filter(k => NSW_KIND[k]))], custom}] : [];
     });
   }
   const nsWearOn = (o, pick) => { const has = new Set((pick?.custom || []).filter(e => e.part === 'piece').map(e => e.hash)); return o.custom.every(e => has.has(e.hash)); };
   function nsWearRow(o, who, pick, on) {
-    const worn = nsWearOn(o, pick), title = o.name || 'Usual clothes';
+    const worn = nsWearOn(o, pick), title = o.title;
     const kinds = o.custom.map(e => AH_SLOTS.find(([k]) => k === e.slot)?.[1]).filter(Boolean), more = o.custom.length - kinds.length;
     const what = [...new Set(kinds)].map(k => esc(T(k))).join(', ') + (more ? (kinds.length ? ', ' : '') + esc(T(more === 1 ? '1 more piece' : `${nf.format(more)} more pieces`)) : '');
     const miss = o.missing.length ? `<span class="ns-wear-miss">${sign('caution')}<span>${esc(T('Not included, Save Garage has no drawing data for it:'))} ${o.missing.map(k => esc(T(NSW_KIND[k]))).join(', ')}</span></span>` : '';
@@ -13110,7 +13115,7 @@
   function nsWearList(list, pick, nowId, q) {
     const words = q.toLowerCase().trim().split(/\s+/).filter(Boolean), all = list.flatMap(nsWears);
     const first = all.filter(o => o.p.id === pick?.preset || nsWearOn(o, pick)), now = all.filter(o => o.p.id === nowId);
-    const hit = words.length ? all.filter(o => { const t = `${o.p.name} ${clAka(o.p)} ${o.name} ${o.name ? T(o.name) : ''}`.toLowerCase(); return words.every(w => t.includes(w)); }) : [...first, ...now, ...all.filter(o => o.name)];
+    const hit = words.length ? all.filter(o => { const t = `${o.p.name} ${clAka(o.p)} ${o.title} ${T(o.title)}`.toLowerCase(); return words.every(w => t.includes(w)); }) : [...first, ...now, ...all.filter(o => o.name)];
     if (words.length) hit.sort((a, b) => a.missing.length - b.missing.length);   // whole outfits first, in the looks' order
     const same = new Set();                        // looks numbered #2, #3 often wear the very same clothes: one row
     return [...new Map(hit.map(o => [o.key, o])).values()].filter(o => { const k = o.custom.map(e => `${e.hash}.${e.state || ''}`).join(' '); return !same.has(k) && same.add(k); });
@@ -13120,6 +13125,7 @@
   function nsWearHtml(who, list, pick, nowId, on) {
     if (!list.some(p => p.wears)) return '';
     const q = S.wd.nsWearQ || '', rows = nsWearList(list, pick, nowId, q), some = (pick?.custom || []).some(e => e.part === 'piece');
+    const most = q ? NSW_MAX : Math.max(NSW_MAX, rows.filter(o => o.p.id === pick?.preset).length);   // the picked character's own are all there (1.70.0: up to 31)
     const open = !!q || some || !!list.find(p => p.id === pick?.preset)?.wears || S.keep.nsWearFold;
     const bare = nsBareOn(pick);
     return `<details class="ns-wear ns-fold" id="ns-wear" data-keep="nsWearFold" ${open ? 'open' : ''}><summary class="ns-fold-h"><span class="icon" aria-hidden="true">${ic('chevron-down')}</span><h3 id="ns-wear-h">${esc('Clothes made for a character')}</h3>${riskTag('experimental')}</summary>
@@ -13128,8 +13134,8 @@
         <div class="finder wd-tools"><span class="search">${ic('search')}<input type="search" placeholder="${esc(T('Search outfits by character, like “Mandy”'))}" aria-label="${esc(T('Search outfits'))}" value="${esc(q)}" id="ns-wear-q" data-ns-wear-q data-who="${who}" autocomplete="off" spellcheck="false"></span></div>
         <label class="check"><input type="checkbox" id="ns-bare" data-ns-bare data-who="${who}" ${bare ? 'checked' : ''} ${on ? '' : 'disabled'} aria-describedby="ns-bare-n"><span>${esc(NSW_BARE[who])}</span></label>
         <p class="note" id="ns-bare-n">${esc('Nothing leaves the wardrobe. A part of the body the outfit has nothing for keeps what it has on.')}</p>
-        ${rows.length ? `<ul class="ns-wear-list" role="list">${rows.slice(0, NSW_MAX).map(o => nsWearRow(o, who, pick, on)).join('')}</ul>` : `<p class="note" role="status">${esc('No outfit matches that search.')}</p>`}
-        ${rows.length > NSW_MAX ? `<p class="note">${esc(T(`${nf.format(rows.length - NSW_MAX)} more outfits match. Type more of the name.`))}</p>` : q ? '' : `<p class="note">${esc('Type a name to find any other character’s clothes.')}</p>`}</div></details>`;
+        ${rows.length ? `<ul class="ns-wear-list" role="list">${rows.slice(0, most).map(o => nsWearRow(o, who, pick, on)).join('')}</ul>` : `<p class="note" role="status">${esc('No outfit matches that search.')}</p>`}
+        ${rows.length > most ? `<p class="note">${esc(T(`${nf.format(rows.length - most)} more outfits match. Type more of the name.`))}</p>` : q ? '' : `<p class="note">${esc('Type a name to find any other character’s clothes.')}</p>`}</div></details>`;
   }
   // put one on, take it off, or change whether the own clothes come off
   async function onNsWear(a, b, who) {

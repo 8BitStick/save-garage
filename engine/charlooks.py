@@ -68,8 +68,9 @@ THE GAME'S OTHER PEOPLE (1.58.0, npcall; tools/gen_charlooksnpc.py, engine/charl
   Every ped model of a PS5 mod menu's ped list (1,664) resolved to the game's ped data; those on Lucia's body (fr1) or
   Jason's (mr1) with a whole look are offered beside the hand-made looks above ('gen': generated, never tried on a
   console; the page says "Not tested yet"). 'cast' looks (one face: the story cast and cameos) are whole looks like
-  Andrea's; 'people' looks (a model of many people: the game's ambient peds) are one face of it, face and hair only
-  (nothing in the data says which of its skin sets goes with which face, so the player's own body stays). A brow or
+  Andrea's; 'people' looks (a model of many people: the game's ambient peds) are one person of it: the face and hair, and
+  since 1.70.0 the skin and body shape an outfit with that face has (npcbodydata.py; until then the player's own body
+  stayed, and it still does for the few the data has nothing for). A brow or
   lash kit a character's data lacks is the player's own, so a face write never leaves them without. They are written
   like every other look (below).
   1.62.0 (gangpeds; Discord: "can you add more ptt youngins and sanfo variants (i need them for they hair)"): a 'people'
@@ -516,6 +517,7 @@ import charlookscache as CC
 import charlookscachex as CCX                              # Boyley1996 (local change): extra Custom-hash drawing data
 import charlooksdata as C
 import charlooksnpc as NPC
+import npcbodydata as NPCB                               # 1.70.0 (npcbody): the crowd people's own body and skin
 import charlooksworn as CW
 import forcelooksdata as FLD
 import featurelib as fl
@@ -701,7 +703,11 @@ def _players(entry, p):
 # 1.58.0 (npcall): the game's other people on the players' bodies, generated from the game's ped data for every ped
 # model of a PS5 mod menu's ped list (tools/gen_charlooksnpc.py, engine/charlooksnpc.py; the hand-made looks of
 # charlooksdata stay as they are and come first). Never tried on a console: 'gen' tells the page so. A 'people' look is
-# one face of a model of many people (the game's ambient peds), face and hair only: the player's own body stays.
+# one face of a model of many people (the game's ambient peds). Until 1.69 it was face and hair only, and the player's own
+# body stayed: the most common complaint about these looks was a face lighter or darker than the body (GitHub #539).
+# 1.70.0 (npcbody): the game's wardrobe files do say which skin and body shape goes with a face (tools/gen_npcbodydata.py),
+# so nearly all bring their own now (npcbodydata.py). It is the look's body part, so it can be left out like any other's,
+# and a save with the face and hair alone is still read as that look. Not tested on a console.
 # 1.59.0 (jasonlook): two kits of Farm Monster Man's (cs_kyle_monster) listed outfit that the game-written Hulk save
 # holds in Jason's look records and the generated look lacked (SAVE_LOOKS): a body decal (layer dca820f7, decorations
 # only), worn and cached; and a skin set kit (tag 179c8d5c), held only
@@ -714,7 +720,8 @@ GROUP.update({'bodydecal': 'body', 'skinset': 'body'})
 # 'shape' puts them in the body group so a body apply replaces the record's copy with the look's once, with no
 # duplicate on a reapply (reskin). Vicki's own shape control 4f23a9d1 is already 'shape' (a bodysliders layer kit).
 VICKI_BODY_ROLES = {'dd500b66': 'shape', '1da907af': 'shape'}
-ROLES = {**{k: 'complexion' for k in skintones.TONES}, **{k: r for r, ks in NPC.ROLES.items() for k in ks.split()},
+ROLES = {**{k: 'complexion' for k in skintones.TONES}, **{k: r for r, ks in NPCB.ROLES.items() for k in ks.split()},
+         **{k: r for r, ks in NPC.ROLES.items() for k in ks.split()},
          **C.ROLES, **SAVE_ROLES, **VICKI_BODY_ROLES}
 # 1.58.0 (playaswrite): every look is written the way the working saves hold one (see "EVERY LOOK THE WORKING SAVES'
 # WAY" above): the drawn pieces of the other character, in this order, also go into the outfit the character wears,
@@ -987,7 +994,7 @@ def _npc():
     for pid, model, who, kind, name, n, face, hair, body, outfit in NPC.LOOKS:
         yield {'id': pid, 'model': model, 'who': who, 'fit': 'fr1' if who == 'lucia' else 'mr1', 'name': name, 'about': '',
                'src': 'gen', 'gen': True, 'kind': kind, 'outfits': n, 'face': _unpack(face), 'hair': _unpack(hair),
-               'body': _unpack(body), 'outfit': _unpack(outfit)}
+               'body': _unpack(body or (NPCB.BODY.get(pid, '') if kind == 'people' else '')), 'outfit': _unpack(outfit)}
 
 
 def worn_candidates(p):
@@ -1006,7 +1013,7 @@ def face_only(p):
     """A story character whose skin in the game's data is the player's own (no hands and feet of its own: Andrea and 8
     generated looks on Lucia): like a 'people' look, only the head, face and hair change (1.58.0; players' reports say
     a swap without a body of its own gives just the head)."""
-    if p.get('kind') == 'people':
+    if p.get('kind') == 'people':                       # (one with the player's own hands and feet has its own shape)
         return False
     own = C.OWN[p['who']]
     return not any(ROLES.get(k) in ('hands', 'feet') and k not in own for k, _ in p.get('body') or [])
@@ -1179,7 +1186,7 @@ EXPERIMENTAL = (
     # where charlooksdata.ROLES knows its role (the upload grouped some garment kits, e.g. bella's afbd04f3 and
     # 3a1dc245, as face; those are dropped, never guessed). bella_npc15 came as a raw hash line
     # (npc.15=0x08DF843E0D78A193|look:11,=KIT:CAT,...); its face kits are a whole head set, its hair a style with a
-    # colour. Like every model of many people, these are face and hair only: no body kit, no skin kit
+    # colour. These are face and hair only: no body kit, no skin kit
     # (complexion, overlay) so the player keeps their own body and skin (skin_unsure stays off), and no outfit (an
     # outfit here would also perturb the npcpieces catalogue). EXPERIMENTAL, never tested on a console; the page says so.
     # SHARED HEAD + EYES, considered and safe (nowshare-160): bella_npc15 shares head 0729c39e AND eyes 3cd8ba84 with
@@ -3311,7 +3318,7 @@ def look_note(p):
         return {'lookNote': d['note'], **({'aka': d['aka']} if d.get('aka') else {})}
     aka = ALSO_NAMED.get((p['who'], p['id']))
     aka = {'aka': aka} if aka else {}
-    if p.get('kind') == 'people' or p.get('faceOnly'):
+    if p.get('faceOnly') or (p.get('kind') == 'people' and not p.get('body')):
         return {'lookNote': FACE_LOOK_NOTE, **aka}
     return aka
 

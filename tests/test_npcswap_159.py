@@ -42,6 +42,7 @@ def block(start, end):
 
 NS = block('  // ---- NPC swap (1.59.0', '  // ---- salon safety')
 NS_CODE = re.sub(r'^\s*//.*$', '', NS, flags=re.M)              # the code, without its comments
+NO_BODY = 'brinley'                                   # one of the few crowd looks the data has no body for (1.70.0)
 
 
 class Engine(unittest.TestCase):
@@ -154,7 +155,7 @@ const chips = h => Object.fromEntries([...h.matchAll(/data-act="ns-f" data-f="([
   await A.onNpcSwap('ns-unpick', {dataset: {who: 'lucia', id: 'andrea'}});
   out.unpicked = JSON.stringify(ctx.D.charLooks || null);
   // 1.69.0: the body box of a face and hair look, and of a whole look players shared
-  for (const id of ['s_f_y_aa_dancernine1ninecuban_00', 'cm_dancer_ninenine_cuban_00']) {
+  for (const id of ['brinley', 'cm_dancer_ninenine_cuban_00']) {
     await A.onNpcSwap('ns-use', {dataset: {who: 'lucia', id}});
     (out.body ||= {})[id] = {html: A.panelNpcSwap({file: 'f', applied: null}), parts: ctx.D.charLooks.lucia.parts};
     await A.onNpcSwap('ns-unpick', {dataset: {who: 'lucia', id}});
@@ -228,7 +229,7 @@ class Page(unittest.TestCase):
         """1.69.0 (kh3ros., Discord: "the body doesnt change it stay lucia's one", with Body and skin shown ticked): a
         part the picked look hasn't got is off and not ticked, and the page says that Lucia's body stays."""
         box = re.compile(r'<label class="check"><input type="checkbox" data-cl-part="body"([^>]*)>.*?</label>')
-        face, whole = self.r['body']['s_f_y_aa_dancernine1ninecuban_00'], self.r['body']['cm_dancer_ninenine_cuban_00']
+        face, whole = self.r['body'][NO_BODY], self.r['body']['cm_dancer_ninenine_cuban_00']
         m = box.search(face['html'])
         self.assertNotIn('checked', m[1])
         self.assertIn('disabled', m[1])
@@ -242,7 +243,7 @@ class Page(unittest.TestCase):
         self.assertEqual(whole['parts'], ['face', 'hair', 'body'])
         got = {c[0] for c in self.r['cards']['body']}
         self.assertIn('cm_dancer_ninenine_cuban_00', got)
-        self.assertNotIn('s_f_y_aa_dancernine1ninecuban_00', got)
+        self.assertNotIn(NO_BODY, got)
 
     def test_filters_and_counts(self):
         lucia = [p for p in self.read['presets']['lucia'] if p['id'] != 'own']
@@ -267,7 +268,7 @@ class Page(unittest.TestCase):
         self.assertIn('data-p="strip" data-who="lucia" aria-pressed="true"', p['strip'])
         self.assertIn('s_f_y_aa_dancernine1nine_00', p['search'])
         self.assertIn('cm_k15', p['stripBody'])                      # Plum, with a body of her own
-        self.assertNotIn('s_f_y_aa_dancernine1nine_00', p['stripBody'])
+        self.assertIn('s_f_y_aa_dancernine1nine_00', p['stripBody'])      # 1.70.0 (npcbody): she has hers now
         self.assertEqual(p['act'], ['police', 48])
         self.assertEqual(p['bad'], 'all')
 

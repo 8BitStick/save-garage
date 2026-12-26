@@ -130,7 +130,7 @@ class Data(unittest.TestCase):
 
     def test_whole_looks(self):
         """Every look has a head set, brows, a hairstyle with a colour (lashes on Lucia's side), and an outfit; a 'cast'
-        look has hands and feet, a 'people' look no body (the player's own stays); one head per look (two head items of
+        look has hands and feet, a 'people' look what the data has for it (1.70.0, npcbodydata: test_npcbody_170); one head per look (two head items of
         one head set at most), every kit in the game's form."""
         for p in GEN_BUILT:                              # 1.64.0: not the hand-added experimental looks (no outfit)
             who = p['who']
@@ -151,7 +151,7 @@ class Data(unittest.TestCase):
                 self.assertTrue(roles['hands'] and roles['feet'], p['id'])
                 self.assertEqual(roles['head'], 1, p['id'])
             else:
-                self.assertEqual(p['body'], [], p['id'])
+                self.assertEqual(bool(p['body']), p['id'] in L.NPCB.BODY, p['id'])
 
     def test_one_face_per_look(self):
         """No two looks of one body share a head, and none is the player's own: the page can tell which look is on.
@@ -207,7 +207,7 @@ class Data(unittest.TestCase):
 class Write(unittest.TestCase):
     def test_round_trip(self):
         """A generated look goes in (the page then says which look is on) and the kept copy puts the save back byte for
-        byte; a 'people' look changes face and hair only, her own body stays."""
+        byte; a 'people' look without its body (the part left out) changes face and hair only, her own body stays."""
         b = CL.save()
         r = L.read(b)
         for p in sample():
@@ -232,6 +232,8 @@ class Write(unittest.TestCase):
             back, _ = L.apply(out, {'experimental': True, who: {'restore': r['characters'][who]['own']}})
             self.assertEqual(back, b, p['id'])
             if p['kind'] == 'people' and who == 'lucia':
+                out, _ = L.apply(b, {'experimental': True, who: {'preset': p['id'], 'parts': ['face', 'hair']}})
+                self.assertEqual(L.read(out)['characters'][who]['now'], p['id'], p['id'])
                 body = [k for k, _ in CL.kits(out, who, CL.LOOK) if L.GROUP.get(role(who, k)) == 'body']
                 self.assertEqual(body, [k for k, _ in CL.kits(b, who, CL.LOOK) if L.GROUP.get(role(who, k)) == 'body'])
 
@@ -291,7 +293,8 @@ class Api(unittest.TestCase):
         # 1.65.0 (cachecover): every look now carries a compact 'coverage' summary ({'full', 'parts'}, coverage_brief),
         # a few KB over the hand-made looks here; budget raised to match.
         # 1.69.0: with the outfits of the looks sent here (npcoutfits); 1.70.0: + Lucia's 82 nails (customnails), 4.5 KB
-        self.assertLess(len(json.dumps(lazy)), 58_000)
+        # and every other outfit of the story characters sent here (npcoutfitsdata), 22 KB
+        self.assertLess(len(json.dumps(lazy)), 84_000)
         g = L.generated()
         for w in L.WHO:
             self.assertEqual([p for p in full['presets'][w] if p.get('gen')], g[w])
@@ -349,7 +352,7 @@ const ids = h => [...h.matchAll(/data-act="cl-use" data-who="(?:lucia|jason)" da
   ctx.S.wd.clQ = '';
   await A.onCharLooks('cl-src', {dataset: {who: 'lucia', src: 'people'}});
   out.people = ids(A.wdCharLooksStage({file: 'f'}, 'lucia'));
-  out.peopleNote = /face and hair only: Lucia’s own body and skin stay\./.test(A.wdCharLooksStage({file: 'f'}, 'lucia'));
+  out.peopleNote = /One person of this kind, with a body and skin that go with the face\./.test(A.wdCharLooksStage({file: 'f'}, 'lucia'));
   await A.onCharLooks('cl-more', {dataset: {who: 'lucia'}});
   out.people2 = ids(A.wdCharLooksStage({file: 'f'}, 'lucia')).length;
   await A.onCharLooks('cl-src', {dataset: {who: 'lucia', src: 'all'}});
@@ -425,7 +428,7 @@ class Picker(unittest.TestCase):
 
     def test_pick_outfit_and_own(self):
         r = self.r
-        self.assertEqual(json.loads(r['picked']), {'lucia': {'preset': r['lastId'], 'parts': ['face', 'hair']}})
+        self.assertEqual(json.loads(r['picked']), {'lucia': {'preset': r['lastId'], 'parts': ['face', 'hair', 'body']}})
         self.assertTrue(r['pickedShown'])
         nicole = L.PRESETS[('lucia', 'nicole')]
         # 1.60.0 (npcslot, GitHub #312): her outfit is all pieces only NPCs can wear, so the free slot isn't offered
