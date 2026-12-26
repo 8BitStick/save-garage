@@ -139,6 +139,12 @@ const chips = h => Object.fromEntries([...h.matchAll(/data-act="ns-f" data-f="([
   out.places.search = ids(A.panelNpcSwap({file: 'f', applied: null})).map(c => c.id);
   await A.onNpcSwap('ns-p', {dataset: {who: 'lucia', p: 'police'}}); out.places.act = [ctx.S.wd.nsP, ctx.S.wd.nsLimit];
   await A.onNpcSwap('ns-p', {dataset: {who: 'lucia', p: 'nowhere'}}); out.places.bad = ctx.S.wd.nsP;
+  // 1.70.0: a character's code pasted into the search is offered to Add a character's box
+  ctx.S.wd.nsQ = 'npc.1=s_f_y_aa_dancernine1nine_00|look:16,=2C95832E:83A664E7,=9A20772D:96EDAE5C';
+  out.code = {page: A.panelNpcSwap({file: 'f', applied: null})};
+  await A.onNpcSwap('ns-code', {dataset: {who: 'lucia'}});
+  Object.assign(out.code, {q: ctx.S.wd.nsQ, text: ctx.S.wd.addc?.text, open: ctx.S.keep.nsAddcFold, after: A.panelNpcSwap({file: 'f', applied: null})});
+  ctx.S.wd.addc = {}; ctx.S.keep.nsAddcFold = false;
   ctx.S.wd.nsF = 'all'; ctx.S.wd.nsQ = 'andrea'; ctx.S.wd.nsLimit = 0;
   out.search = ids(A.panelNpcSwap({file: 'f', applied: null})).map(c => c.id);
   ctx.S.wd.nsQ = ''; ctx.S.wd.nsLimit = 0;
@@ -244,6 +250,17 @@ class Page(unittest.TestCase):
         got = {c[0] for c in self.r['cards']['body']}
         self.assertIn('cm_dancer_ninenine_cuban_00', got)
         self.assertNotIn(NO_BODY, got)
+
+    def test_a_code_in_the_search_goes_to_add_a_character(self):
+        """1.70.0 (myonlyvicee: "in savegarage where do i enter this custom hash?"): players share a character as one
+        npc.1=... line; pasted into the search it found nothing and nothing said where it goes."""
+        c = self.r['code']
+        self.assertIn('data-act="ns-code"', c['page'])
+        self.assertNotIn('No character matches that search.', c['page'])
+        self.assertNotIn('data-act="ns-code"', self.r['on'])          # only for a code, never for a name
+        self.assertEqual((c['q'], c['open']), ('', True))
+        self.assertTrue(c['text'].startswith('npc.1=s_f_y_aa_dancernine1nine_00|look:16,'))
+        self.assertIn('npc.1=s_f_y_aa_dancernine1nine_00|look:16,', c['after'])     # in the box, ready to add
 
     def test_filters_and_counts(self):
         lucia = [p for p in self.read['presets']['lucia'] if p['id'] != 'own']

@@ -13016,6 +13016,9 @@
           ${from1 ? `<span class="ns-card-place">${esc(from1)}</span>` : ''}<span class="ns-card-from">${nsFrom(p, who)}</span><span class="ns-card-tag">${CL_TAG[st](p)}</span>${pc}${clSkinU(p) ? `<span class="ns-card-skin">${esc(CL_SKIN)}</span>` : ''}${clNote(p) ? `<span class="ns-card-note">${esc(clNote(p))}</span>` : ''}${nsCov(p)}</span>
         <span class="ns-card-act">${act}</span></li>`;
   }
+  // 1.70.0: a character's code (npc.1=...|look:2,=KIT:CAT,...) pasted into the search: it belongs in Add a character
+  const nsIsCode = q => /\bnpc\.\d+\s*=/i.test(q) || /=[0-9a-f]{8}:[0-9a-f]{8}/i.test(q);
+  const NS_CODE = 'That’s a character’s code, not a name. It goes in the Add a character box further down this page.';
   // the search, the filters (with their counts) and the cards, a page at a time; a picked look always shows, at the top
   function nsList(s, who, list, pick, nowId, on) {
     const W = S.wd, f = NS_FILTERS.some(([k]) => k === W.nsF) ? W.nsF : 'all', q = W.nsQ || '', lim = W.nsLimit || NS_PAGE;
@@ -13046,8 +13049,9 @@
     const more = total > lim ? `<div class="row"><button type="button" class="btn small quiet" data-act="ns-more" data-who="${who}">${esc(`Show more (${nf.format(total - lim)} left)`)}</button></div>` : '';
     return tools + `<p class="note ns-count" role="status">${esc(`${nf.format(total)} characters`)}</p>`
       + (on || !page.length ? '' : `<p class="ns-off">${sign('caution')}<span>${esc('Turn on Experimental options at the top of this page first.')}</span></p>`)   // 1.70.0: why Select is greyed out
+      + (nsIsCode(q) ? `<div class="callout info bs-link" role="note"><span>${esc(NS_CODE)}</span> <button type="button" class="btn small primary" data-act="ns-code" data-who="${who}">${esc('Put it in Add a character')}</button></div>` : '')
       + npcfNote(page)
-      + (page.length ? `<div class="ns-cards" aria-label="${esc(T('Characters you can play as'))}" role="region">${html}</div>` : `<p class="note">${esc(empty)}</p>`) + more;
+      + (page.length ? `<div class="ns-cards" aria-label="${esc(T('Characters you can play as'))}" role="region">${html}</div>` : nsIsCode(q) ? '' : `<p class="note">${esc(empty)}</p>`) + more;
   }
   // Advanced: the player model swap, Character glitches' own controls, behind the same Experimental gate
   function nsAdvanced(s, who) {
@@ -13298,6 +13302,13 @@
     if (a === 'ns-dress') { if (who) W.who = who; findGo({tab: 'wardrobe', wd: 'editor'}); return; }
     if (!who) return;
     if (a === 'ns-who') { W.who = who; W.nsLimit = NS_PAGE; wdRender(true); $(`[data-act="ns-who"][data-who="${CSS.escape(who)}"]`)?.focus({preventScroll: true}); return; }
+    if (a === 'ns-code') {                           // 1.70.0: the code in the search moves to Add a character's box
+      (S.wd.addc ||= {}).text = S.wd.nsQ || ''; S.wd.addc.r = null;
+      S.wd.nsQ = ''; S.keep.nsAddcFold = true; wdRender(true);
+      const box = $('#ns-addc');
+      if (box) { box.open = true; box.scrollIntoView({block: 'start'}); ($('[data-addc-text]:not([disabled])', box) || $('summary', box))?.focus({preventScroll: true}); }
+      return;
+    }
     if (a === 'ns-f' || a === 'ns-p' || a === 'ns-more') {
       if (a === 'ns-p') { W.nsP = CL_GROUPS.some(([k]) => k === b.dataset.p) ? b.dataset.p : 'all'; W.nsLimit = NS_PAGE; }
       else if (a === 'ns-f') { W.nsF = NS_FILTERS.some(([k]) => k === b.dataset.f) ? b.dataset.f : 'all'; W.nsLimit = NS_PAGE; }
