@@ -953,15 +953,16 @@ export function create(ctx = {}) {
     const open = new Uint8Array(weld.size);
     for (const [k, c] of edges) if (c === 1) { open[Math.floor(k / 4194304)] = 1; open[k % 4194304] = 1; }
     // a wide triangle (a plain sleeve) has no vertex near its middle: points inside it stand in, so skin under it is found
-    const eP = [], eN = [];
+    const eP = [], eN = [], eO = [];
     for (let t = 0; t < all.length; t += 3) {
       const a = all[t] * 3, b = all[t + 1] * 3, c = all[t + 2] * 3, len = (i, j) => Math.hypot(P[i] - P[j], P[i + 1] - P[j + 1], P[i + 2] - P[j + 2]);
       const k = Math.min(6, Math.ceil(Math.max(len(a, b), len(b, c), len(c, a)) / COVER.side));
       if (k < 2) continue;
+      const rim = open[id[all[t]]] || open[id[all[t + 1]]] || open[id[all[t + 2]]] ? 1 : 0;       // beside a hem or an open front
       for (let i = 0; i < k; i++) for (let j = 0; i + j < k; j++) {
         const u = (i + 1 / 3) / k, v = (j + 1 / 3) / k, w = 1 - u - v, mix = (A, x) => A[a + x] * u + A[b + x] * v + A[c + x] * w;
         const q0 = mix(N, 0), q1 = mix(N, 1), q2 = mix(N, 2), l = Math.hypot(q0, q1, q2) || 1;
-        eP.push(mix(P, 0), mix(P, 1), mix(P, 2)); eN.push(q0 / l, q1 / l, q2 / l);
+        eP.push(mix(P, 0), mix(P, 1), mix(P, 2)); eN.push(q0 / l, q1 / l, q2 / l); eO.push(rim);
       }
     }
     const nAll = n + eP.length / 3, PA = new Float32Array(nAll * 3), NA = new Float32Array(nAll * 3);
@@ -973,6 +974,7 @@ export function create(ctx = {}) {
     }
     const edge = new Uint8Array(nAll);
     for (let i = 0; i < n; i++) edge[i] = open[id[i]];
+    edge.set(eO, n);
     return (pa.sgShell = {key, P: PA, N: NA, edge, cells, normals: !!nor});
   }
   // 0: nothing of that garment over this point; 1: under it; 2: poking out of it
