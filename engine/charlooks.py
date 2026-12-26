@@ -927,6 +927,11 @@ MAKEUP_DECALS = frozenset({'bdee046e', 'a28df068'})
 # takes it off with the rest of the body group. The looks still write it unchanged, as the working saves confirmed
 # them; nothing else about the written look changes. (Valentina and Nicole do not carry it.)
 BODY_DECALS = frozenset({'d7ecebfc'})
+# 1.70.0 (Discord: jeejeee., armadillojohn, darkknighttazze, m7girlie: "I replaced Lucia with Nicole and she's full of
+# bruises"): the scars on Nicole's body are one kit of her look. mirai0 took it off by hand together with Mandy's two
+# marks, which her look carries too, and the skin was clean. 'omitScars' leaves the three out; off, the look is written
+# as before. The two other skin kits beside it (814ac328, 862b6327) stay: nobody has shown what they draw.
+SCAR_DECALS = frozenset({'0eddee95'})
 LOOK_TATTOOS = frozenset(k for d in LOOK_NOTES.values() for k in d['tattoos']) | MAKEUP_DECALS | BODY_DECALS
 GEN_CACHE ={k: v.encode() for k, v in CC.entries().items()}
 # 1.59.0 (jasonlook): the game's own entries of a SAVE_LOOKS look's worn pieces, from its working save (charlooksworn
@@ -1447,7 +1452,7 @@ _BRINGS = {}
 
 def _brings(who, p):
     """(kits, roles, barber kinds) a look puts into the look records, for look_group."""
-    key = (who, p.get('id'), bool(p.get('ownSkin')))
+    key = (who, p.get('id'), bool(p.get('ownSkin')), bool(p.get('omitScars')))
     if key not in _BRINGS:
         kits = {k for g in GROUPS for k, _ in p.get(g) or []}
         kinds = {_bkind(who, k) for k in kits} - {None}
@@ -1832,7 +1837,7 @@ def _text(kits):
 
 
 def _choice(who, c):
-    if not isinstance(c, dict) or set(c) - {'preset', 'parts', 'restore', 'shape', 'size', 'ownSkin', 'omitMandyDecals', 'addPieces', 'redraw', 'custom', 'bare', 'hashes', 'resetShape'} or ('preset' in c and 'restore' in c):
+    if not isinstance(c, dict) or set(c) - {'preset', 'parts', 'restore', 'shape', 'size', 'ownSkin', 'omitMandyDecals', 'omitScars', 'addPieces', 'redraw', 'custom', 'bare', 'hashes', 'resetShape'} or ('preset' in c and 'restore' in c):
         raise fl.FeatureError('bad_request', who)
     if 'resetShape' in c:                          # BODY SLIDERS reset (resetsliders-164): take every slider kit out, alone
         if c['resetShape'] is not True or set(c) - {'resetShape'}:
@@ -1852,6 +1857,8 @@ def _choice(who, c):
         raise fl.FeatureError('bad_request', who)
     if 'omitMandyDecals' in c and (not isinstance(c['omitMandyDecals'], bool)
                                     or (who, c.get('preset')) != ('lucia', 'mandy')):
+        raise fl.FeatureError('bad_request', who)
+    if 'omitScars' in c and (not isinstance(c['omitScars'], bool) or (who, c.get('preset')) != ('lucia', 'nicole')):
         raise fl.FeatureError('bad_request', who)
     if 'ownSkin' in c and (not isinstance(c['ownSkin'], bool) or 'preset' not in c):     # 1.60.0 (npcskin)
         raise fl.FeatureError('bad_request', who)
@@ -1928,6 +1935,11 @@ def _choice(who, c):
         if 'face' not in parts:
             raise fl.FeatureError('bad_request', who)
         p = {**p, 'omitMandyDecals': True, 'face': [x for x in p['face'] if x[0] not in MAKEUP_DECALS]}
+    if c.get('omitScars'):            # 1.70.0: Nicole without her scars (SCAR_DECALS), an opt-in like Mandy's marks
+        if 'body' not in parts:
+            raise fl.FeatureError('bad_request', who)
+        off = SCAR_DECALS | MAKEUP_DECALS
+        p = {**p, 'omitScars': True, **{g: [list(x) for x in p[g] if x[0] not in off] for g in ('face', 'body', 'worn')}}
     if c.get('addPieces'):            # 1.62.0 (nikoraid): a recipe look's other pieces too, for a look with them only
         if not recipe_of(p) or (who, pid) not in RECIPE_PIECES:
             raise fl.FeatureError('bad_request', who)
@@ -3778,6 +3790,8 @@ def apply(b, choice):
                                        'it' if len(bare) == 1 else 'them'))
         if kind == 'preset' and arg[0].get('omitMandyDecals'):
             log[-1]['omitMandyDecals'] = True
+        if kind == 'preset' and arg[0].get('omitScars'):
+            log[-1]['omitScars'] = True
         if kind == 'preset' and arg[0].get('ownSkin'):     # 1.60.0 (npcskin): the player's own skin kept
             log[-1]['ownSkin'] = True
         if kind == 'preset' and look_pieces(arg[0], arg[1]):   # 1.60.0 (kodakchain): a look's own pieces worn too

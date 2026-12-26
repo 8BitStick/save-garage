@@ -11337,6 +11337,7 @@
     && Array.isArray(r.row) && r.row.length > 0 && r.row.length < 64 && r.row.every(clTok) && clTok(r.entry) && clHex(r.item)
     && typeof r.guid === 'string' && /^-?\d{1,20}$/.test(r.guid);
   function clMandyOption(who, pick, parts) {
+    if (who === 'lucia' && pick?.preset === 'nicole') return pick.omitScars === true && parts.includes('body') ? {omitScars: true} : {};
     return who === 'lucia' && pick?.preset === 'mandy' && parts.includes('face')
       && pick.omitMandyDecals === true ? {omitMandyDecals: true} : {};
   }
@@ -11358,7 +11359,7 @@
     const had = S.wd.clHad?.[who], g = one || Object.keys(CL_FROM).find(x => only(wanted, x));
     if (g) {
       if (!clHasPart(p, g)) return null;
-      const {custom: _c, bare: _b, hashes: _h, shape: _s, omitMandyDecals: _m, hairFrom: _hf, faceFrom: _ff, ...base} = pk;
+      const {custom: _c, bare: _b, hashes: _h, shape: _s, omitMandyDecals: _m, omitScars: _sc, hairFrom: _hf, faceFrom: _ff, ...base} = pk;
       const parts = (only(pk.parts, g) && had?.preset === pk.preset ? had.parts : pk.parts).filter(x => x !== g);
       if (parts.length) return {...base, parts, ...clMandyOption(who, pk, parts), ...clFroms({...pk, [CL_FROM[g]]: p.id}, parts)};
       wanted = [g];
@@ -11600,7 +11601,12 @@
       ${pick.omitMandyDecals ? 'checked' : ''} ${on && canOmit ? '' : 'disabled'} aria-describedby="cl-mandy-note">
       <span>${esc('Remove the mark on Mandy’s right hand (experimental)')}</span></label>
       <p id="cl-mandy-note" class="note cl-ownskin-note">${esc('This mark isn’t a tattoo Lucia owns, so the tattoo parlour can’t take it off. It comes from two make-up decals in the community Mandy save this look is built on. Tick this to leave both out. Her make-up may look slightly different. Needs Face and make-up.')}</p>` : '';
-    return `<fieldset class="cl-parts"><legend>${esc('What to change')}</legend>${offered.map(p => `<label class="check">${box(p)}<span>${esc(partName(p))}</span>${covMark(p)}</label>`).join('')}${picked && !whole && !clBody(picked) ? `<p class="note cl-nobody-note">${esc(CL_NOBODY[who])}</p>` : ''}${picked && S.tab === 'npcswap' && pick.preset !== 'own' && !whole && !(pick.hairFrom && pick.faceFrom) ? `<p class="note cl-hairmix-note">${esc(CL_HAIR_MIX)}</p>` : ''}${marks}${whyNote}${hairNote}${wholeNote}${clAddPiecesHtml(who, picked, pick, on)}${clOwnSkinHtml(who, list, pick, on)}${clRedrawHtml(who, list, pick, on)}<p class="note cl-pickups-note">${esc(CL_PICKUPS[who])}</p></fieldset>`;
+    // 1.70.0 (Discord: "I replaced Lucia with Nicole and she's full of bruises"): the engine's omitScars
+    const scars = who === 'lucia' && pick?.preset === 'nicole' ? `<label class="check"><input type="checkbox" data-cl-scars
+      ${pick.omitScars ? 'checked' : ''} ${on && pick.parts.includes('body') ? '' : 'disabled'} aria-describedby="cl-scars-note">
+      <span>${esc('Leave out Nicole’s scars and bruises (experimental)')}</span></label>
+      <p id="cl-scars-note" class="note cl-ownskin-note">${esc('They are part of her look, so healing or sleeping doesn’t take them off. This leaves out the scars on her body and the marks on her hand. Needs Body and skin.')}</p>` : '';
+    return `<fieldset class="cl-parts"><legend>${esc('What to change')}</legend>${offered.map(p => `<label class="check">${box(p)}<span>${esc(partName(p))}</span>${covMark(p)}</label>`).join('')}${picked && !whole && !clBody(picked) ? `<p class="note cl-nobody-note">${esc(CL_NOBODY[who])}</p>` : ''}${picked && S.tab === 'npcswap' && pick.preset !== 'own' && !whole && !(pick.hairFrom && pick.faceFrom) ? `<p class="note cl-hairmix-note">${esc(CL_HAIR_MIX)}</p>` : ''}${marks}${scars}${whyNote}${hairNote}${wholeNote}${clAddPiecesHtml(who, picked, pick, on)}${clOwnSkinHtml(who, list, pick, on)}${clRedrawHtml(who, list, pick, on)}<p class="note cl-pickups-note">${esc(CL_PICKUPS[who])}</p></fieldset>`;
   }
   // why a picked look's clothes part is off (kodakoutfit): every generated look's outfit holds pieces only NPCs wear
   // (charlooks.npc_only, 'npcOnly' > 0 for all of them), and the part is only offered where a working save shows how
@@ -35860,6 +35866,14 @@
     if (el.dataset.clPart !== undefined && el.type === 'checkbox') onCharLooksPart(el);   // Character looks: which parts
     if (el.dataset.clOwnskin !== undefined && el.type === 'checkbox') onCharLooksOwnSkin(el);   // Character looks: keep the own skin (1.60.0)
     if (el.dataset.clAddpieces !== undefined && el.type === 'checkbox') onCharLooksAddPieces(el);   // Character looks: a whole look's added pieces (1.62.0)
+    if (el.dataset.clScars !== undefined && el.type === 'checkbox') {
+      const s = slotOf(S.slot), pick = s && draftOf(s.file).charLooks?.lucia;
+      if (pick?.preset !== 'nicole') return;
+      if (el.checked) pick.omitScars = true;
+      else delete pick.omitScars;
+      wdRender(true);
+      $('[data-cl-scars]')?.focus({preventScroll: true});
+    }
     if (el.dataset.clMandyDecals !== undefined && el.type === 'checkbox') {
       const s = slotOf(S.slot);
       if (!s) return;
