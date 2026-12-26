@@ -11361,5 +11361,7 @@
 "Want a hairstyle an NPC wears? Find the person in NPC swap and press Only the hair.": "Tu veux la coiffure d’un PNJ ? Trouve la personne dans Échange de PNJ et appuie sur Seulement les cheveux.",
 "Leave out Nicole’s scars and bruises (experimental)": "Laisser de côté les cicatrices et les bleus de Nicole (expérimental)",
 "They are part of her look, so healing or sleeping doesn’t take them off. This leaves out the scars on her body and the marks on her hand. Needs Body and skin.": "Ils font partie de son look, donc se soigner ou dormir ne les enlève pas. Cette option laisse de côté les cicatrices du corps et les marques de la main. Nécessite Corps et peau.",
-"GarlicSaves counts every new sign-in and takes only four in 24 hours. After that you have to wait, so sign out only to change the account.": "GarlicSaves compte chaque nouvelle connexion et n’en accepte que quatre en 24 heures. Ensuite il faut attendre, alors déconnecte-toi seulement pour changer de compte."
+"GarlicSaves counts every new sign-in and takes only four in 24 hours. After that you have to wait, so sign out only to change the account.": "GarlicSaves compte chaque nouvelle connexion et n’en accepte que quatre en 24 heures. Ensuite il faut attendre, alors déconnecte-toi seulement pour changer de compte.",
+"NPC tattoos": "Tatouages de PNJ",
+"Want a tattoo an NPC wears? Paste its hash under Custom hash in NPC swap.": "Tu veux le tatouage d’un PNJ ? Colle son hash sous Hash personnalisé dans Échange de PNJ."
 }

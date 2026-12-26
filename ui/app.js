@@ -10555,9 +10555,11 @@
     // EXPCODES' FORK: one click for every parlour tattoo (owned + worn), and the "only taken off" ones worn too where they are owned
     const missing = (R.offer || []).filter(o => o.who === who && !ttState(c, draftOf(s.file).tattoos || {}, who, o.id).show.worn).length;
     const picked = Object.values(draftOf(s.file).tattoos || {}).filter(p => p.owner === who).length;
+    // 1.70.0 (lofikiti on Discord: "where do i add npc tattoos?")
+    const npcTt = `<p class="note tt-npc"><span>${esc('Want a tattoo an NPC wears? Paste its hash under Custom hash in NPC swap.')}</span> <button type="button" class="link" data-act="ns-open" data-who="${who}">${esc('Open NPC swap')}</button></p>`;
     const allBar = `<div class="mm-pe-foot tt-all">${ttAllOffBtn(s.file, who)}
         ${picked ? `<button type="button" class="btn small quiet" data-act="wd-tt-all">${esc(`Undo ${nf.format(picked)} tattoo picks`)}</button>` : ''} ${PM_BADGE}</div>`;
-    return head + intro + how + tools + ttLookNote(s.file, who) + allBar + `<div id="tt-items">${ttList(s, who)}</div>` + ttOtherList(s, who);
+    return head + intro + how + tools + ttLookNote(s.file, who) + allBar + npcTt + `<div id="tt-items">${ttList(s, who)}</div>` + ttOtherList(s, who);
   }
   function onTattoo(el) {
     const s = slotOf(S.slot);
@@ -31796,6 +31798,7 @@
     // 1.57.0 (playas): the sheet on the Edit step's main view, under the words players use for it
     ['Play as another character', [W_EDIT], 'play as mandy vicki viki sexyy sexy red valentina npc character swap change character model swap change model become look like another character skin reskin lucia jason', {tab: 'npcswap'}],
     ['NPC swap', [W_EDIT], 'npc swap play as character swap change character look like another character mandy vicki sexyy red valentina cal jason lucia face hair body skin reskin model swap proven confirmed', {tab: 'npcswap'}],
+    ['NPC tattoos', [W_EDIT, 'NPC swap'], 'npc tattoo npc tattoos add tattoo of another character somebody else’s tattoo vicki tattoos kodak tattoos tattoo code tattoo hash', {tab: 'npcswap', find: 'Custom hash'}],
     ['NPC hairstyles', [W_EDIT, 'NPC swap'], 'npc hairstyle npc hairstyles npc hair hair of another character somebody else’s hair vicki hair ponytail long hair hair code hair hash only the hair', {tab: 'npcswap', find: 'Only the hair'}],
     ['Put the own look back', [W_EDIT, 'NPC swap'], 'back to jason back to lucia reset character original look normal jason normal lucia undo npc swap remove npc take off look default face body restore default hair own hair bald no hair get lucia back get jason back default lucia default jason', {tab: 'npcswap'}],
     ['Player model swap', [W_EDIT, 'NPC swap', 'Advanced'], 'model swap player model change model npc character swap', {tab: 'npcswap', find: 'Advanced: Player model swap'}],

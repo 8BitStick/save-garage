@@ -11361,5 +11361,7 @@
 "Want a hairstyle an NPC wears? Find the person in NPC swap and press Only the hair.": "تريد تسريحة يرتديها أحد شخصيات NPC؟ ابحث عن الشخص في تبديل NPC واضغط على الشعر فقط.",
 "Leave out Nicole’s scars and bruises (experimental)": "استبعاد ندوب وكدمات Nicole (تجريبي)",
 "They are part of her look, so healing or sleeping doesn’t take them off. This leaves out the scars on her body and the marks on her hand. Needs Body and skin.": "هي جزء من مظهرها، لذلك لا يزيلها العلاج أو النوم. هذا يستبعد الندوب على جسمها والعلامات على يدها. يتطلب الجسم والبشرة.",
-"GarlicSaves counts every new sign-in and takes only four in 24 hours. After that you have to wait, so sign out only to change the account.": "يحسب GarlicSaves كل تسجيل دخول جديد ولا يقبل سوى أربعة خلال 24 ساعة. بعد ذلك عليك الانتظار، لذا سجّل الخروج فقط لتغيير الحساب."
+"GarlicSaves counts every new sign-in and takes only four in 24 hours. After that you have to wait, so sign out only to change the account.": "يحسب GarlicSaves كل تسجيل دخول جديد ولا يقبل سوى أربعة خلال 24 ساعة. بعد ذلك عليك الانتظار، لذا سجّل الخروج فقط لتغيير الحساب.",
+"NPC tattoos": "أوشام NPC",
+"Want a tattoo an NPC wears? Paste its hash under Custom hash in NPC swap.": "تريد وشمًا يضعه أحد شخصيات NPC؟ الصق رمز التجزئة تحت قيمة تجزئة مخصّصة في تبديل NPC."
 }

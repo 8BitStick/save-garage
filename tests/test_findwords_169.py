@@ -16,7 +16,8 @@ WANT = {'advanced editor': 'Outfit editor', 'where do i put the outfit code': 'O
         'insufficient funds': 'Bank account', 'hair codes': 'Custom hash', 'bigger wheels': 'Car Editor Studio',
         'chains': 'Clothing & style', 'eyelashes': 'Barber', 'unlock whole map': 'Map', 'car code': 'Import a shared car',
         # 1.70.0 (Discord, 26 Dec 2026, dimmeys three times in one hour)
-        'npc hairstyles': 'NPC hairstyles', 'where do i find npc hair': 'NPC hairstyles', 'how do i put npc hairstyles on': 'NPC hairstyles'}
+        'npc hairstyles': 'NPC hairstyles', 'where do i find npc hair': 'NPC hairstyles', 'how do i put npc hairstyles on': 'NPC hairstyles',
+        'npc tattoos': 'NPC tattoos', 'where do i add npc tattoos': 'NPC tattoos', 'tattoos': 'Tattoos'}
 
 
 def between(a, b):
@@ -45,6 +46,11 @@ class PlayersWords(unittest.TestCase):
         i = JS.index('Want a hairstyle an NPC wears?')
         self.assertIn('data-act="ns-open"', JS[i:i + 220])
         self.assertIn("{tab: 'npcswap', find: 'Only the hair'}", JS)
+
+    def test_the_tattoos_list_says_where_npc_tattoos_go(self):
+        i = JS.index('Want a tattoo an NPC wears?')
+        self.assertIn('data-act="ns-open"', JS[i:i + 220])
+        self.assertIn('ttLookNote(s.file, who) + allBar + npcTt', JS)
 
     def test_the_new_entries_open_what_is_on_the_page(self):
         self.assertIn('data-keep="nsAddcFold"', JS)
