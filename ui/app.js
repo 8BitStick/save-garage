@@ -4127,12 +4127,13 @@
   // transfer can't work (it goes through the Xbox app on Windows: state.xboxCloud.supported is false), so Connect is the
   // PS5's and Open a save file's, as before, and one line says why there is no Xbox. A choice of Xbox kept in this
   // browser (SGPlatformChoice.wantedXbox) is not used there: the same line says so, in a callout
+  // 1.70.0 (h3nny0445, brascoo94, sammyc0301 and others: "it only shows find my PS5"): the line opens with their question
   const XBOX_NEEDS_WIN = 'Xbox saves need Save Garage on Windows (it uses the Xbox app).';
   function xboxWinNote() {
     if (!(IS_MAC || IS_LINUX) || window.SGPlatformChoice?.isSupported?.() === true) return '';
     return window.SGPlatformChoice?.wantedXbox?.()
       ? `<div class="callout info xbox-needs-win" role="status"><strong>Xbox isn’t available on this computer.</strong> <span>${XBOX_NEEDS_WIN}</span> <span>Here you can use a PS5, or open a save file from this computer.</span></div>`
-      : `<p class="note xbox-needs-win">${XBOX_NEEDS_WIN}</p>`;
+      : `<p class="note xbox-needs-win"><strong>Playing on an Xbox?</strong> <span>${XBOX_NEEDS_WIN}</span></p>`;
   }
 
   function viewConnect() {

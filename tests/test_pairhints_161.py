@@ -109,6 +109,7 @@ class XboxNeedsWindows(unittest.TestCase):
         for html in (mac, linux):
             self.assertIn(line, html)
             self.assertIn('class="note xbox-needs-win"', html)
+            self.assertIn('<strong>Playing on an Xbox?</strong>', html)     # 1.70.0: players read past the plain line
             self.assertNotIn('data-act', html)                  # a line, nothing to click
         self.assertEqual(self.note(False, False, True, False), '')      # Windows on the PC: the choice screen has Xbox
         self.assertEqual(self.note(False, False, False, False), '')     # a phone or anything else: not this line
