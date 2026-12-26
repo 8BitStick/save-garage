@@ -102,6 +102,58 @@ class PowerResults(unittest.TestCase):
         self.assertTrue(err.startswith('RuntimeError: client rejected Data Transfer with result 0x11 (AUTH_NO_ACCOUNT). Stored pairing'), err)
         self.assertEqual(app.download_error(err, 'connecting', []), 'console_rejected')
 
+    def run_hardware(self, by_id, no_second=False):
+        """The PS5 answers a power request by its hardware ID (by_id: ID -> results). (error, IDs asked, events, open)"""
+        asked, live = [], []
+
+        class Channel(FakeChannel):
+            def __init__(self, *a, **kw):
+                if no_second and live:
+                    raise ConnectionRefusedError(111, 'refused')
+                self.left, self.open = [], True
+                live.append(self)
+
+            def request(self, cmd, body=b''):
+                asked.append(body)
+                self.left = list(by_id[body])
+                return 1
+
+            def close(self):
+                self.open = False
+        real = patch.object
+
+        def swap(target, name, *a, **kw):
+            if name == 'DtChannel':
+                return real(target, name, Channel)
+            if name == 'build_power_request_body':
+                return real(target, name, side_effect=lambda firmware, hardware, *_: hardware)
+            return real(target, name, *a, **kw)
+        with patch.object(patch, 'object', swap):
+            err, events = run_power([])
+        return err, asked, events, sum(c.open for c in live)
+
+    def test_a_refused_hardware_id_is_followed_by_the_others(self):
+        # 1.70.0 (Discord, two PS5s on 14.42, 1.69.1): 0x17 to ID 3, and nothing the player could change
+        err, asked, events, still_open = self.run_hardware({3: [0x17], 1: [33, 0]})
+        self.assertEqual(asked, [3, 1])
+        self.assertIn('approved', err)                       # past the power request
+        self.assertIn('powerRequired', [e['type'] for e in events])
+        self.assertEqual(still_open, 0)
+        self.assertEqual(self.run_hardware({3: [0]})[1], [3])        # accepted: no other one is asked
+        self.assertEqual(self.run_hardware({3: [0x11]})[1], [3])     # another refusal: neither
+
+    def test_every_hardware_id_refused(self):
+        err, asked, _, _ = self.run_hardware({3: [0x17], 1: [0x17], 2: [0x17]})
+        self.assertEqual(asked, [3, 1, 2])
+        self.assertEqual(err, 'RuntimeError: client rejected Data Transfer with a hardware mismatch (0x17). '
+                              'Power request used hardware ID 3, 1, 2.')
+        self.assertEqual(app.download_error(err, 'connecting', []), 'console_rejected')
+
+    def test_no_second_connection_after_the_refusal(self):
+        err, asked, _, _ = self.run_hardware({3: [0x17]}, no_second=True)
+        self.assertEqual(asked, [3])
+        self.assertIn('hardware mismatch (0x17). Power request used hardware ID 3.', err)
+
     def test_an_unknown_result_has_no_name(self):
         err, _ = run_power([0x99])
         self.assertEqual(err, 'RuntimeError: client rejected Data Transfer with result 0x99.')
