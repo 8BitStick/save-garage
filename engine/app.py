@@ -10640,6 +10640,14 @@ class H(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
+    def setup(self):
+        START_SEEN['connections'] += 1                  # start_report
+        super().setup()
+
+    def parse_request(self):
+        START_SEEN['requests'] += 1
+        return super().parse_request()
+
     def _send(self, code, obj=None, raw=None, ctype='application/json; charset=utf-8', headers=None):
         body = raw if raw is not None else json.dumps(obj, ensure_ascii=False).encode('utf-8')
         self.send_response(code); self.send_header('Content-Type', ctype); self.send_header('Content-Length', str(len(body)))
@@ -12103,6 +12111,36 @@ class watch_slow:
         return False
 
 
+# ---------------- a start nobody gets an answer from (1.70.0) ----------------
+# slow_report above only sees a request that has reached this program. One Windows player's app waited four minutes at
+# every start for five days, "connected, but no answer", and the engine's log had only its address (Discord, 26 Dec 2026).
+START_QUIET = 20                                # seconds after the address opened
+START_SEEN = {'connections': 0, 'requests': 0, 'serving': False}
+
+
+def start_report(main_thread=None):
+    """The lines for a start that has read no request yet: where the main thread is when it doesn't serve so far, or that
+    connections come in with nothing in them, or (a desktop app's engine, which is asked at once) that none comes in."""
+    if START_SEEN['requests']:
+        return []
+    if not START_SEEN['serving']:
+        frame = sys._current_frames().get((main_thread or threading.main_thread()).ident)
+        return ['slow start: the address is open, but nothing is answered yet. Where it is:'] + (_stack(frame) if frame else [])
+    if START_SEEN['connections']:
+        return ['slow start: %d connections came in, but no request came through them. A security program, VPN or firewall on '
+                'this computer may be holding them back.' % START_SEEN['connections']]
+    if TOKEN:
+        return ['slow start: ready, but no connection has come in. A security program, VPN or firewall on this computer may '
+                'be holding them back.']
+    return []
+
+
+def start_watch(main_thread):
+    time.sleep(START_QUIET)
+    for line in start_report(main_thread):
+        print(line, flush=True)
+
+
 def already_running(wait=2, port=None):
     """Whether a Save Garage answers on `port` (PORT when None) within `wait` seconds."""
     import urllib.request
@@ -12279,6 +12317,7 @@ def main():
     except Exception:
         pass
     print('Save Garage running: ' + url, flush=True)
+    threading.Thread(target=start_watch, args=(threading.current_thread(),), name='start-watch', daemon=True).start()
     pagecheck.problems(UI, fresh=True, say=say_log)     # the page's own files missing: said in the log at once
     import mmhq
     threading.Thread(target=mmhq.adopt, args=(UI, DATA), name='mmhq-adopt', daemon=True).start()   # 3D car files of an earlier version
@@ -12294,6 +12333,7 @@ def main():
     AWAKE.enable()                              # awake-161: from now on a job keeps the computer from sleeping
     ACCOUNT_INFO['live'] = True
     account_check()                             # the signed-in account's name and Priority (1.59.0), in the background
+    START_SEEN['serving'] = True
     srv.serve_forever()
     if RESTART.is_set():                           # Restart now: free the port, then start again (installs the update)
         srv.server_close()
