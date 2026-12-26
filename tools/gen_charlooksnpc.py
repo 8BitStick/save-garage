@@ -98,9 +98,11 @@ FILL = {'lucia': {'brows': ['2e50b2e8'], 'lashes': ['5305781b']}, 'jason': {'bro
 # Andrews, Mangrove Hunter, the Hitman and the Papa assistants wear a hat or helmet in their outfits (their hair is
 # hidden, not missing); Jasir and Papa Assistant 01 have a hairstyle.
 # 1.70.0 (GitHub #828, molyy2034's mapping of all 23 outfits): pieces _look() leaves out. Bae-Luxe wears a second build
-# preset in every outfit (its own set, included beside the first one's), and a decoration on her head in 12 of the 23,
+# preset in every outfit (its own set, included beside the first one's), and a make-up (makeups.py) in 12 of the 23,
 # her usual clothes among them.
-MORE = {'cs_nastydimez_baelux': {'body': ('f63c6e35', '521ed5d2')}}
+# 1.70.0: a whole make-up is drawn on the body's layer like a tattoo, but it goes with the face
+G.MAKEUPS = frozenset(re.findall(r'\b[0-9a-f]{8}\b', (G.ROOT / 'engine' / 'makeups.py').read_text('utf-8').split('KITS = ')[1]))
+MORE = {'cs_nastydimez_baelux': {'body': ('f63c6e35',), 'face': ('521ed5d2',)}}
 BALD = frozenset({'cs_bones', 'cs_big_mike', 'cs_freddie', 'cs_dardan', 'cs_jermaine_dukes'})
 # 1.62.0 (gangpeds; Discord: "can you add more ptt youngins and sanfo variants (i need them for they hair)").
 # EXTRA: ped models of the game the menu's list lacks, offered like its models. The PTT Youngin$ gang (gangs.py 'ptty')

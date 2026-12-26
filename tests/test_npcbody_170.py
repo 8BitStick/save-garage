@@ -7,6 +7,7 @@ import unittest
 
 import synth  # noqa: F401  (puts engine on sys.path)
 import charlooks as L
+import makeups
 import npcbodydata as B
 import npcoutfits as N
 import npcoutfitsdata as O
@@ -41,8 +42,13 @@ class Data(unittest.TestCase):
         self.assertLessEqual(max(len(p['worn']) for p in PEOPLE.values()), 10)
 
     def test_named(self):
-        bae = {k for k, _ in L.PRESETS[('lucia', 'nastydimez_baelux')]['body']}
-        self.assertLessEqual({'f63c6e35', '521ed5d2'}, bae)
+        bae = L.PRESETS[('lucia', 'nastydimez_baelux')]
+        self.assertIn('f63c6e35', {k for k, _ in bae['body']})
+        # her make-up goes with the face, so "only the body" doesn't bring it and the make-up list counts it
+        self.assertIn('521ed5d2', {k for k, _ in bae['face']})
+        self.assertIn('521ed5d2', makeups.KITS)
+        for p in L.PRESETS.values():
+            self.assertFalse({k for k, _ in p.get('body') or []} & makeups.KITS, p.get('id'))
         sal = L.library()[('lucia', 'salon_belville')]
         self.assertLessEqual({'d8b2c602', '9af18562'}, {k for k, _ in sal['body']})
         self.assertIn('64478c1f', {k for k, _ in sal['hair']})
