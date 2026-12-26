@@ -31481,6 +31481,14 @@
           ['On Windows, turn on Network discovery and File and printer sharing.', esc(WIN_SHARING_HOW)],
           PAIR_NETWORK,
           ['A Chromebook can’t do this.', 'Its Linux runs on a network of its own inside the Chromebook, which the PS5 can’t reach. Use a Windows PC, a Mac or a Linux PC on the same network.']])],
+      // 1.70.0: CE-112026-2, "Can't connect to your other console", after Save Garage was picked in the PS5's list (about nine
+      // players on Discord, 8 to 26 Dec 2026). None of them has said what helped, so these are the ways the connection fails
+      ['ce-112026', 'The PS5 says it can’t connect to the other console (CE-112026-2)',
+        para('The PS5 saw Save Garage on the network, but then couldn’t connect to it. The saves Save Garage has downloaded are safe on this computer. Check these, in this order:')
+        + howList([['Start the step in Save Garage first, then pick it on the PS5.', 'Start pairing on the Pair step, or Send save to PS5 when you send back. The PS5 can connect only while that step waits for it. If the PS5 already shows the error, go back and open Data Transfer again.'],
+          ['Let Save Garage through this computer’s firewall.', 'Windows: set the network to Private, then use Allow Save Garage through Windows Firewall on the Pair step. Mac: see the answer below about the Mac’s firewall and Local Network. Linux: allow TCP ports 1004 and 1005 and UDP port 1006.'],
+          PAIR_NETWORK,
+          ['Pair again from the start.', 'If the Pair step shows Forget pairing, choose it. Restart the PS5 and Save Garage, then click Start pairing.']])],
       ['mac', 'On a Mac, the PS5 doesn’t find Save Garage',
         para('macOS has two settings that can keep the PS5 away from Save Garage. Check both, then click Start pairing again:')
         + howList([['Firewall: open System Settings, then Network, then Firewall.', 'If it is on, click Options. Turn off Block all incoming connections, and set Save Garage to Allow incoming connections. With the zip version, allow Python. If it isn’t listed, add it with the + button. On macOS 12 and older this is in System Preferences, Security & Privacy, Firewall.'],

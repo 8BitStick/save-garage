@@ -11436,5 +11436,9 @@
 "Experimental: placement is not tested on a console yet, so a piece may not show in game.": "Experimental: a posição ainda não foi testada em um console, então uma peça pode não aparecer no jogo.",
 "{0}: {1} also set.": "{0}: {1} também definidas.",
 " and {0} more": " e mais {0}",
-"You can close Save Garage and turn off this computer and the PS5 while you wait. Your saves and the edits you saved stay on this computer.": "Enquanto espera, você pode fechar o Save Garage e desligar este computador e o PS5. Seus saves e as edições que você salvou ficam neste computador."
+"You can close Save Garage and turn off this computer and the PS5 while you wait. Your saves and the edits you saved stay on this computer.": "Enquanto espera, você pode fechar o Save Garage e desligar este computador e o PS5. Seus saves e as edições que você salvou ficam neste computador.",
+"The PS5 says it can’t connect to the other console (CE-112026-2)": "O PS5 diz que não consegue se conectar ao outro console (CE-112026-2)",
+"The PS5 saw Save Garage on the network, but then couldn’t connect to it. The saves Save Garage has downloaded are safe on this computer. Check these, in this order:": "O PS5 viu o Save Garage na rede, mas depois não conseguiu se conectar. Os saves que o Save Garage baixou estão seguros neste computador. Verifique isto, nesta ordem:",
+"Start the step in Save Garage first, then pick it on the PS5.": "Inicie primeiro a etapa no Save Garage e depois escolha-o no PS5.",
+"Start pairing on the Pair step, or Send save to PS5 when you send back. The PS5 can connect only while that step waits for it. If the PS5 already shows the error, go back and open Data Transfer again.": "Iniciar pareamento na etapa Parear, ou Enviar save para o PS5 ao enviar de volta. O PS5 só consegue se conectar enquanto essa etapa espera por ele. Se o PS5 já mostrar o erro, volte e abra o Transferência de dados de novo."
 }

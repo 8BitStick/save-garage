@@ -11436,5 +11436,9 @@
 "Experimental: placement is not tested on a console yet, so a piece may not show in game.": "تجريبي: لم يُختبر الموضع على جهاز ألعاب بعد، لذلك قد لا تظهر قطعة ما في اللعبة.",
 "{0}: {1} also set.": "{0}: عُيّنت أيضًا {1}.",
 " and {0} more": " و{0} أخرى",
-"You can close Save Garage and turn off this computer and the PS5 while you wait. Your saves and the edits you saved stay on this computer.": "يمكنك إغلاق Save Garage وإيقاف تشغيل هذا الحاسوب وجهاز PS5 أثناء الانتظار. ملفات حفظك والتعديلات التي حفظتها تبقى على هذا الحاسوب."
+"You can close Save Garage and turn off this computer and the PS5 while you wait. Your saves and the edits you saved stay on this computer.": "يمكنك إغلاق Save Garage وإيقاف تشغيل هذا الحاسوب وجهاز PS5 أثناء الانتظار. ملفات حفظك والتعديلات التي حفظتها تبقى على هذا الحاسوب.",
+"The PS5 says it can’t connect to the other console (CE-112026-2)": "يقول جهاز PS5 إنه لا يستطيع الاتصال بالجهاز الآخر (CE-112026-2)",
+"The PS5 saw Save Garage on the network, but then couldn’t connect to it. The saves Save Garage has downloaded are safe on this computer. Check these, in this order:": "رأى جهاز PS5 تطبيق Save Garage على الشبكة، لكنه لم يستطع الاتصال به بعد ذلك. ملفات الحفظ التي نزّلها Save Garage في أمان على هذا الحاسوب. تحقق من هذه الأمور، بهذا الترتيب:",
+"Start the step in Save Garage first, then pick it on the PS5.": "ابدأ الخطوة في Save Garage أولًا، ثم اختره على جهاز PS5.",
+"Start pairing on the Pair step, or Send save to PS5 when you send back. The PS5 can connect only while that step waits for it. If the PS5 already shows the error, go back and open Data Transfer again.": "بدء الإقران في خطوة «إقران»، أو إرسال ملف الحفظ إلى PS5 عند الإعادة. لا يستطيع جهاز PS5 الاتصال إلا أثناء انتظار تلك الخطوة له. إذا كان جهاز PS5 يعرض الخطأ بالفعل، فارجع وافتح نقل البيانات مرة أخرى."
 }

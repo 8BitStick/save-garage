@@ -11436,5 +11436,9 @@
 "Experimental: placement is not tested on a console yet, so a piece may not show in game.": "實驗性：位置尚未在主機上測試，所以某件服裝可能不會在遊戲中顯示。",
 "{0}: {1} also set.": "{0}：也已設定 {1} 件。",
 " and {0} more": "，另有 {0} 件",
-"You can close Save Garage and turn off this computer and the PS5 while you wait. Your saves and the edits you saved stay on this computer.": "等待期間，你可以關閉 Save Garage，也可以關掉這台電腦和 PS5。你的存檔和已儲存的修改會留在這台電腦上。"
+"You can close Save Garage and turn off this computer and the PS5 while you wait. Your saves and the edits you saved stay on this computer.": "等待期間，你可以關閉 Save Garage，也可以關掉這台電腦和 PS5。你的存檔和已儲存的修改會留在這台電腦上。",
+"The PS5 says it can’t connect to the other console (CE-112026-2)": "PS5 顯示無法連線到另一台主機（CE-112026-2）",
+"The PS5 saw Save Garage on the network, but then couldn’t connect to it. The saves Save Garage has downloaded are safe on this computer. Check these, in this order:": "PS5 在網路上看到了 Save Garage，但隨後無法連線。Save Garage 已下載的存檔安全地保存在這台電腦上。請依序檢查以下幾點：",
+"Start the step in Save Garage first, then pick it on the PS5.": "先在 Save Garage 中開始該步驟，再在 PS5 上選擇它。",
+"Start pairing on the Pair step, or Send save to PS5 when you send back. The PS5 can connect only while that step waits for it. If the PS5 already shows the error, go back and open Data Transfer again.": "在「配對」步驟點選「開始配對」，傳回時點選「將存檔傳回 PS5」。只有在該步驟等待時，PS5 才能連線。如果 PS5 已經顯示錯誤，請返回並重新開啟資料傳輸。"
 }

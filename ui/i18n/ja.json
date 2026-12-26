@@ -11436,5 +11436,9 @@
 "Experimental: placement is not tested on a console yet, so a piece may not show in game.": "実験的：位置は本体でまだテストしていないため、ゲームに表示されないアイテムがあるかもしれません。",
 "{0}: {1} also set.": "{0}：{1}点も設定済み。",
 " and {0} more": "、ほか{0}点",
-"You can close Save Garage and turn off this computer and the PS5 while you wait. Your saves and the edits you saved stay on this computer.": "待っている間は、Save Garageを閉じて、このコンピューターとPS5の電源を切ってもかまいません。セーブデータと保存した編集内容はこのコンピューターに残ります。"
+"You can close Save Garage and turn off this computer and the PS5 while you wait. Your saves and the edits you saved stay on this computer.": "待っている間は、Save Garageを閉じて、このコンピューターとPS5の電源を切ってもかまいません。セーブデータと保存した編集内容はこのコンピューターに残ります。",
+"The PS5 says it can’t connect to the other console (CE-112026-2)": "PS5に、もう一方の本体に接続できないと表示される（CE-112026-2）",
+"The PS5 saw Save Garage on the network, but then couldn’t connect to it. The saves Save Garage has downloaded are safe on this computer. Check these, in this order:": "PS5はネットワーク上でSave Garageを見つけましたが、そのあと接続できませんでした。Save Garageがダウンロードしたセーブデータは、このコンピューターに安全に残っています。次の点を順に確認してください：",
+"Start the step in Save Garage first, then pick it on the PS5.": "先にSave Garageでステップを開始し、それからPS5で選んでください。",
+"Start pairing on the Pair step, or Send save to PS5 when you send back. The PS5 can connect only while that step waits for it. If the PS5 already shows the error, go back and open Data Transfer again.": "「ペアリング」のステップでは「ペアリングを開始」、送り返すときは「セーブデータをPS5に送る」です。PS5が接続できるのは、そのステップが待機している間だけです。PS5にすでにエラーが表示されている場合は、戻ってもう一度データ転送を開いてください。"
 }

@@ -11436,5 +11436,9 @@
 "Experimental: placement is not tested on a console yet, so a piece may not show in game.": "Экспериментально: посадка ещё не проверена на консоли, поэтому вещь может не появиться в игре.",
 "{0}: {1} also set.": "{0}: также задано {1}.",
 " and {0} more": " и ещё {0}",
-"You can close Save Garage and turn off this computer and the PS5 while you wait. Your saves and the edits you saved stay on this computer.": "Пока ждёшь, можно закрыть Save Garage и выключить этот компьютер и PS5. Твои сохранения и сохранённые изменения останутся на этом компьютере."
+"You can close Save Garage and turn off this computer and the PS5 while you wait. Your saves and the edits you saved stay on this computer.": "Пока ждёшь, можно закрыть Save Garage и выключить этот компьютер и PS5. Твои сохранения и сохранённые изменения останутся на этом компьютере.",
+"The PS5 says it can’t connect to the other console (CE-112026-2)": "PS5 сообщает, что не может подключиться к другой консоли (CE-112026-2)",
+"The PS5 saw Save Garage on the network, but then couldn’t connect to it. The saves Save Garage has downloaded are safe on this computer. Check these, in this order:": "PS5 увидела Save Garage в сети, но потом не смогла подключиться. Сохранения, которые скачал Save Garage, в безопасности на этом компьютере. Проверь это, в таком порядке:",
+"Start the step in Save Garage first, then pick it on the PS5.": "Сначала запусти шаг в Save Garage, а потом выбери его на PS5.",
+"Start pairing on the Pair step, or Send save to PS5 when you send back. The PS5 can connect only while that step waits for it. If the PS5 already shows the error, go back and open Data Transfer again.": "«Начать сопряжение» на шаге «Сопряжение» или «Отправить сохранение на PS5» при отправке обратно. PS5 может подключиться, только пока этот шаг её ждёт. Если PS5 уже показывает ошибку, вернись и снова открой Перенос данных."
 }

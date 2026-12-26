@@ -11436,5 +11436,9 @@
 "Experimental: placement is not tested on a console yet, so a piece may not show in game.": "Thử nghiệm: vị trí chưa được thử trên máy console, nên một món có thể không hiện trong trò chơi.",
 "{0}: {1} also set.": "{0}: cũng đã đặt {1} món.",
 " and {0} more": " và {0} món nữa",
-"You can close Save Garage and turn off this computer and the PS5 while you wait. Your saves and the edits you saved stay on this computer.": "Trong lúc chờ, bạn có thể đóng Save Garage và tắt máy tính này cùng PS5. Các bản lưu và những chỉnh sửa bạn đã lưu vẫn ở trên máy tính này."
+"You can close Save Garage and turn off this computer and the PS5 while you wait. Your saves and the edits you saved stay on this computer.": "Trong lúc chờ, bạn có thể đóng Save Garage và tắt máy tính này cùng PS5. Các bản lưu và những chỉnh sửa bạn đã lưu vẫn ở trên máy tính này.",
+"The PS5 says it can’t connect to the other console (CE-112026-2)": "PS5 báo không thể kết nối với máy chơi game kia (CE-112026-2)",
+"The PS5 saw Save Garage on the network, but then couldn’t connect to it. The saves Save Garage has downloaded are safe on this computer. Check these, in this order:": "PS5 đã thấy Save Garage trên mạng nhưng sau đó không kết nối được. Các bản lưu mà Save Garage đã tải xuống vẫn an toàn trên máy tính này. Hãy kiểm tra những điều sau, theo thứ tự:",
+"Start the step in Save Garage first, then pick it on the PS5.": "Bắt đầu bước trong Save Garage trước, rồi chọn nó trên PS5.",
+"Start pairing on the Pair step, or Send save to PS5 when you send back. The PS5 can connect only while that step waits for it. If the PS5 already shows the error, go back and open Data Transfer again.": "Bắt đầu ghép nối ở bước Ghép nối, hoặc Gửi bản lưu lên PS5 khi gửi lại. PS5 chỉ kết nối được trong khi bước đó chờ nó. Nếu PS5 đã hiển thị lỗi, hãy quay lại và mở lại Truyền dữ liệu."
 }

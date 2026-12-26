@@ -11436,5 +11436,9 @@
 "Experimental: placement is not tested on a console yet, so a piece may not show in game.": "실험적: 위치를 아직 콘솔에서 확인하지 않아 게임에 보이지 않는 아이템이 있을 수 있습니다.",
 "{0}: {1} also set.": "{0}: {1}개도 설정됨.",
 " and {0} more": " 외 {0}개",
-"You can close Save Garage and turn off this computer and the PS5 while you wait. Your saves and the edits you saved stay on this computer.": "기다리는 동안 Save Garage를 닫고 이 컴퓨터와 PS5를 꺼도 괜찮아요. 세이브와 저장한 편집 내용은 이 컴퓨터에 그대로 남아요."
+"You can close Save Garage and turn off this computer and the PS5 while you wait. Your saves and the edits you saved stay on this computer.": "기다리는 동안 Save Garage를 닫고 이 컴퓨터와 PS5를 꺼도 괜찮아요. 세이브와 저장한 편집 내용은 이 컴퓨터에 그대로 남아요.",
+"The PS5 says it can’t connect to the other console (CE-112026-2)": "PS5에 다른 콘솔에 연결할 수 없다고 나와요(CE-112026-2)",
+"The PS5 saw Save Garage on the network, but then couldn’t connect to it. The saves Save Garage has downloaded are safe on this computer. Check these, in this order:": "PS5가 네트워크에서 Save Garage를 찾았지만 그다음 연결하지 못했어요. Save Garage가 내려받은 세이브는 이 컴퓨터에 안전하게 있어요. 다음을 이 순서대로 확인하세요:",
+"Start the step in Save Garage first, then pick it on the PS5.": "먼저 Save Garage에서 단계를 시작한 다음 PS5에서 선택하세요.",
+"Start pairing on the Pair step, or Send save to PS5 when you send back. The PS5 can connect only while that step waits for it. If the PS5 already shows the error, go back and open Data Transfer again.": "‘페어링’ 단계에서는 페어링 시작, 다시 보낼 때는 PS5로 세이브 보내기예요. PS5는 그 단계가 기다리는 동안에만 연결할 수 있어요. PS5에 이미 오류가 표시되어 있다면 뒤로 가서 데이터 전송을 다시 여세요."
 }
