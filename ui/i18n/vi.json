@@ -11371,5 +11371,6 @@
 "That’s a character’s code, not a name. It goes in the Add a character box further down this page.": "Đó là mã của một nhân vật, không phải tên. Mã này thuộc về ô Thêm một nhân vật ở phía dưới trang này.",
 "Put it in Add a character": "Đưa vào Thêm một nhân vật",
 "Got a code like npc.1=... from another player? Open this and paste it here.": "Bạn có mã như npc.1=... từ người chơi khác? Hãy mở mục này và dán vào đây.",
-"Paste the character’s code": "Dán mã của nhân vật"
+"Paste the character’s code": "Dán mã của nhân vật",
+"Players report that some vehicles, motorcycles too, float above the ground or sink into it after this. Change it in small steps, and go back to factory if yours does.": "Người chơi cho biết một số xe, kể cả mô tô, sau đó lơ lửng trên mặt đất hoặc lún xuống. Hãy thay đổi từng chút một và quay về nguyên bản nếu xe của bạn bị như vậy."
 }

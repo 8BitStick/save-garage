@@ -11371,5 +11371,6 @@
 "That’s a character’s code, not a name. It goes in the Add a character box further down this page.": "이름이 아니라 캐릭터 코드입니다. 이 페이지 아래쪽의 캐릭터 추가 칸에 넣으세요.",
 "Put it in Add a character": "캐릭터 추가에 넣기",
 "Got a code like npc.1=... from another player? Open this and paste it here.": "다른 플레이어에게서 npc.1=... 같은 코드를 받았나요? 여기를 열고 붙여넣으세요.",
-"Paste the character’s code": "캐릭터 코드 붙여넣기"
+"Paste the character’s code": "캐릭터 코드 붙여넣기",
+"Players report that some vehicles, motorcycles too, float above the ground or sink into it after this. Change it in small steps, and go back to factory if yours does.": "변경한 뒤 오토바이를 포함한 일부 차량이 땅 위에 뜨거나 땅속으로 가라앉는다는 플레이어 제보가 있습니다. 조금씩 바꾸고, 그런 일이 생기면 순정 상태로 되돌리세요."
 }

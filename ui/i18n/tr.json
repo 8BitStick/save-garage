@@ -11371,5 +11371,6 @@
 "That’s a character’s code, not a name. It goes in the Add a character box further down this page.": "Bu bir ad değil, karakter kodu. Bu sayfanın aşağısındaki Bir karakter ekle kutusuna girilir.",
 "Put it in Add a character": "Bir karakter ekle kutusuna koy",
 "Got a code like npc.1=... from another player? Open this and paste it here.": "Başka bir oyuncudan npc.1=... gibi bir kod mu aldın? Burayı aç ve yapıştır.",
-"Paste the character’s code": "Karakterin kodunu yapıştır"
+"Paste the character’s code": "Karakterin kodunu yapıştır",
+"Players report that some vehicles, motorcycles too, float above the ground or sink into it after this. Change it in small steps, and go back to factory if yours does.": "Oyuncular, motosikletler dahil bazı araçların bundan sonra yerden yüksekte durduğunu veya yere battığını bildiriyor. Küçük adımlarla değiştir ve seninkinde olursa fabrika ayarına dön."
 }
