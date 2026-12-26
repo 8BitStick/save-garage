@@ -65,7 +65,7 @@ class Data(unittest.TestCase):
         for model, (_jo, who, name) in PTT.items():
             p = GEN[model]
             self.assertEqual((p['model'], p['who'], p['kind'], p['name']), (model, who, 'people', name))
-            self.assertEqual(p['body'], [])
+            self.assertTrue(p['body'], model)               # since 1.70.0 with the model's own body (npcbodydata.py)
             self.assertTrue(p['outfit'] and hair(p), model)
             self.assertIn(model, NPC.SHARED)                # every face of theirs is another look's too
             self.assertNotIn(model, NPC.HAIR)
@@ -82,7 +82,7 @@ class Data(unittest.TestCase):
             self.assertTrue(vid.startswith(base + '_hair'), vid)
             self.assertEqual(heads(p), heads(b), vid)
             self.assertTrue(p['name'].startswith(b['name'] + ', '), p['name'])
-            self.assertEqual(p['body'], [], vid)
+            self.assertTrue(p['body'], vid)     # since 1.70.0 the body of the outfit with this head and hairstyle
             self.assertTrue(p['outfit'], vid)
             self.assertIn(vid, NPC.SHARED)
             self.assertNotIn(DASH, p['name'])
