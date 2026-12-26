@@ -9876,7 +9876,7 @@
 "The Xbox app isn’t installed for your Windows account. Install it from the Microsoft Store, open it once and sign in, then try again.": "Ứng dụng Xbox chưa được cài đặt cho tài khoản Windows của bạn. Cài đặt nó từ Microsoft Store, mở nó một lần và đăng nhập, sau đó thử lại.",
 "The Xbox app is installed, but Save Garage’s helper couldn’t start inside it. Security software or a Windows policy most likely blocked it. Allow Save Garage in your antivirus or security app, or start Save Garage once with Run as administrator, then try again.": "Ứng dụng Xbox đã được cài đặt nhưng trình trợ giúp của Save Garage không thể khởi động bên trong ứng dụng đó. Rất có thể phần mềm bảo mật hoặc chính sách Windows đã chặn nó. Cho phép Save Garage trong ứng dụng bảo mật hoặc chống vi-rút của bạn hoặc khởi động Save Garage một lần với Chạy với tư cách quản trị viên, sau đó thử lại.",
 "The percentage in a save’s title in the game’s save list, such as ({0}), comes from the game. It changes only when the game saves again, so check your progress in the pause menu after you load.": "Tỷ lệ phần trăm tiêu đề của tệp lưu trong danh sách tệp lưu của trò chơi, chẳng hạn như ({0}), xuất phát từ trò chơi. Nó chỉ thay đổi khi trò chơi lưu lại, vì vậy hãy kiểm tra tiến trình của bạn trong menu tạm dừng sau khi tải.",
-"That is a code of the high-quality studio. Import it on a car with high-quality 3D models: Import 3D models, at the top, then turn on Use high-quality models.": "Đó là mật mã của studio chất lượng cao. Nhập trên ô tô có mô hình 3D chất lượng cao: Nhập mô hình 3D, ở trên cùng, sau đó bật Sử dụng mô hình chất lượng cao.",
+"That code only works with high-quality 3D car models, and Save Garage doesn’t come with those. Ask for the car’s vehicle code instead (it starts with SGV2): it works for everyone. If you have the models, use Import 3D models at the top.": "Mã đó chỉ dùng được với mô hình xe 3D chất lượng cao, mà Save Garage không kèm theo. Hãy xin mã xe của chiếc xe đó (bắt đầu bằng SGV2): ai cũng dùng được. Nếu bạn có các mô hình, hãy dùng Nhập mô hình 3D ở phía trên.",
 "That isn’t a preset code. Preset codes start with SGP or SGT.": "Đó không phải là mã cài sẵn. Mã đặt trước bắt đầu bằng SGP hoặc SGT.",
 "not in this car’s lists": "không có trong danh sách xe này",
 "in lists this car can’t leave empty": "trong danh sách chiếc xe này không thể để trống",
@@ -11377,5 +11377,7 @@
 "That item code isn’t in this list. You can still add it under Add any item.": "Mã vật phẩm này không có trong danh sách. Bạn vẫn có thể thêm ở mục Thêm vật phẩm bất kỳ.",
 "Put it in Add any item": "Đưa vào Thêm vật phẩm bất kỳ",
 "Look up this code": "Tra cứu mã này",
-"Swap places with": "Đổi chỗ với"
+"Swap places with": "Đổi chỗ với",
+"That is a preset code made with high-quality 3D car models, and Save Garage doesn’t come with those. Ask for the car’s vehicle code instead (it starts with SGV2): it works here for everyone.": "Đó là mã thiết lập sẵn được tạo bằng mô hình xe 3D chất lượng cao, mà Save Garage không kèm theo. Hãy xin mã xe của chiếc xe đó (bắt đầu bằng SGV2): ở đây ai cũng dùng được.",
+"This code only works for players who have the high-quality models. To share the whole car with everyone, use Share, Copy code on the car in the Garage tab.": "Mã này chỉ dùng được với người chơi có mô hình chất lượng cao. Để chia sẻ cả chiếc xe với mọi người, hãy dùng Chia sẻ rồi Sao chép mã ở chiếc xe trong thẻ Gara."
 }

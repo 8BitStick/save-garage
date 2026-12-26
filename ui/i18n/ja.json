@@ -9853,7 +9853,7 @@
 "The Xbox app isn’t installed for your Windows account. Install it from the Microsoft Store, open it once and sign in, then try again.": "この Windows アカウントには Xbox アプリがインストールされていません。Microsoft Store からインストールし、一度開いてサインインしてから、もう一度お試しください。",
 "The Xbox app is installed, but Save Garage’s helper couldn’t start inside it. Security software or a Windows policy most likely blocked it. Allow Save Garage in your antivirus or security app, or start Save Garage once with Run as administrator, then try again.": "Xbox アプリはインストールされていますが、Save Garage のヘルパーをその中で起動できませんでした。セキュリティソフトや Windows のポリシーによってブロックされた可能性が高いです。ウイルス対策ソフトやセキュリティアプリで Save Garage を許可するか、Save Garage を一度「管理者として実行」で起動してから、もう一度お試しください。",
 "The percentage in a save’s title in the game’s save list, such as ({0}), comes from the game. It changes only when the game saves again, so check your progress in the pause menu after you load.": "ゲームのセーブ一覧でセーブのタイトルに表示される ({0}) のようなパーセンテージは、ゲームが付けたものです。ゲームがもう一度セーブするまで変わらないので、ロードした後にポーズメニューで進行状況を確認してください。",
-"That is a code of the high-quality studio. Import it on a car with high-quality 3D models: Import 3D models, at the top, then turn on Use high-quality models.": "これは高品質スタジオのコードです。高品質3Dモデルのある車でインポートしてください：上部の「3Dモデルをインポート」を使い、「高品質モデルを使う」をオンにします。",
+"That code only works with high-quality 3D car models, and Save Garage doesn’t come with those. Ask for the car’s vehicle code instead (it starts with SGV2): it works for everyone. If you have the models, use Import 3D models at the top.": "そのコードは高品質の3D車両モデルがないと使えません。Save Garage にはそのモデルは含まれていません。代わりにその車の車両コード（SGV2 で始まるもの）をもらってください。誰でも使えます。モデルを持っている場合は、上の「3Dモデルをインポート」を使ってください。",
 "That isn’t a preset code. Preset codes start with SGP or SGT.": "プリセットコードではありません。プリセットコードは SGP か SGT で始まります。",
 "not in this car’s lists": "この車のリストにないもの",
 "in lists this car can’t leave empty": "この車で空にできないリストのもの",
@@ -11377,5 +11377,7 @@
 "That item code isn’t in this list. You can still add it under Add any item.": "このアイテムコードはこの一覧にありません。「任意のアイテムを追加」から追加できます。",
 "Put it in Add any item": "「任意のアイテムを追加」に入れる",
 "Look up this code": "このコードを調べる",
-"Swap places with": "場所を入れ替える相手"
+"Swap places with": "場所を入れ替える相手",
+"That is a preset code made with high-quality 3D car models, and Save Garage doesn’t come with those. Ask for the car’s vehicle code instead (it starts with SGV2): it works here for everyone.": "これは高品質の3D車両モデルで作られたプリセットコードです。Save Garage にはそのモデルは含まれていません。代わりにその車の車両コード（SGV2 で始まるもの）をもらってください。ここでは誰でも使えます。",
+"This code only works for players who have the high-quality models. To share the whole car with everyone, use Share, Copy code on the car in the Garage tab.": "このコードは高品質モデルを持っているプレイヤーだけが使えます。車全体を誰とでも共有するには、ガレージタブの車で「共有」、「コードをコピー」を使ってください。"
 }

@@ -9853,7 +9853,7 @@
 "The Xbox app isn’t installed for your Windows account. Install it from the Microsoft Store, open it once and sign in, then try again.": "تطبيق Xbox غير مثبّت لحساب Windows الخاص بك. ثبّته من Microsoft Store، وافتحه مرة واحدة وسجّل الدخول، ثم حاول مرة أخرى.",
 "The Xbox app is installed, but Save Garage’s helper couldn’t start inside it. Security software or a Windows policy most likely blocked it. Allow Save Garage in your antivirus or security app, or start Save Garage once with Run as administrator, then try again.": "تطبيق Xbox مثبّت، لكن مساعد Save Garage تعذّر تشغيله داخله. على الأرجح منعه برنامج حماية أو سياسة في Windows. اسمح لـ Save Garage في برنامج مكافحة الفيروسات أو تطبيق الحماية، أو شغّل Save Garage مرة واحدة بخيار التشغيل كمسؤول، ثم حاول مرة أخرى.",
 "The percentage in a save’s title in the game’s save list, such as ({0}), comes from the game. It changes only when the game saves again, so check your progress in the pause menu after you load.": "النسبة المئوية في عنوان الحفظ في قائمة حفظات اللعبة، مثل ({0})، تأتي من اللعبة. لا تتغير إلا عندما تحفظ اللعبة من جديد، لذا تحقّق من تقدّمك في قائمة الإيقاف المؤقت بعد التحميل.",
-"That is a code of the high-quality studio. Import it on a car with high-quality 3D models: Import 3D models, at the top, then turn on Use high-quality models.": "هذا رمز من الاستوديو عالي الجودة. استورده على سيارة لها نماذج ثلاثية الأبعاد عالية الجودة: «استيراد النماذج ثلاثية الأبعاد» في الأعلى، ثم فعّل «استخدام النماذج عالية الجودة».",
+"That code only works with high-quality 3D car models, and Save Garage doesn’t come with those. Ask for the car’s vehicle code instead (it starts with SGV2): it works for everyone. If you have the models, use Import 3D models at the top.": "هذا الرمز لا يعمل إلا مع نماذج سيارات ثلاثية الأبعاد عالية الجودة، وهي غير مرفقة مع Save Garage. اطلب بدلاً منه رمز مركبة السيارة (يبدأ بـ SGV2): فهو يعمل لدى الجميع. إن كانت النماذج لديك فاستخدم «استيراد النماذج ثلاثية الأبعاد» في الأعلى.",
 "That isn’t a preset code. Preset codes start with SGP or SGT.": "هذا ليس رمز إعداد. رموز الإعدادات تبدأ بـ SGP أو SGT.",
 "not in this car’s lists": "ليست في قوائم هذه السيارة",
 "in lists this car can’t leave empty": "في قوائم لا يمكن لهذه السيارة تركها فارغة",
@@ -11377,5 +11377,7 @@
 "That item code isn’t in this list. You can still add it under Add any item.": "رمز العنصر هذا ليس في هذه القائمة. ما زال بإمكانك إضافته ضمن «أضف أي عنصر».",
 "Put it in Add any item": "ضعه في «أضف أي عنصر»",
 "Look up this code": "ابحث عن هذا الرمز",
-"Swap places with": "تبديل المكان مع"
+"Swap places with": "تبديل المكان مع",
+"That is a preset code made with high-quality 3D car models, and Save Garage doesn’t come with those. Ask for the car’s vehicle code instead (it starts with SGV2): it works here for everyone.": "هذا رمز إعداد مسبق صُنع بنماذج سيارات ثلاثية الأبعاد عالية الجودة، وهي غير مرفقة مع Save Garage. اطلب بدلاً منه رمز مركبة السيارة (يبدأ بـ SGV2): فهو يعمل هنا لدى الجميع.",
+"This code only works for players who have the high-quality models. To share the whole car with everyone, use Share, Copy code on the car in the Garage tab.": "لا يعمل هذا الرمز إلا لدى اللاعبين الذين لديهم النماذج عالية الجودة. لمشاركة السيارة كاملة مع الجميع، استخدم «مشاركة» ثم «نسخ الرمز» عند السيارة في تبويب المرآب."
 }

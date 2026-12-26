@@ -9853,7 +9853,7 @@
 "The Xbox app isn’t installed for your Windows account. Install it from the Microsoft Store, open it once and sign in, then try again.": "Xbox uygulaması Windows hesabın için yüklü değil. Microsoft Store’dan yükle, bir kez açıp oturum aç, sonra tekrar dene.",
 "The Xbox app is installed, but Save Garage’s helper couldn’t start inside it. Security software or a Windows policy most likely blocked it. Allow Save Garage in your antivirus or security app, or start Save Garage once with Run as administrator, then try again.": "Xbox uygulaması yüklü, ancak Save Garage’ın yardımcısı onun içinde başlatılamadı. Büyük olasılıkla bir güvenlik yazılımı veya bir Windows ilkesi onu engelledi. Antivirüs veya güvenlik uygulamanda Save Garage’a izin ver ya da Save Garage’ı bir kez Yönetici olarak çalıştır ile başlat, sonra tekrar dene.",
 "The percentage in a save’s title in the game’s save list, such as ({0}), comes from the game. It changes only when the game saves again, so check your progress in the pause menu after you load.": "Oyunun kayıt listesinde bir kaydın başlığındaki ({0}) gibi yüzde, oyundan gelir. Yalnızca oyun yeniden kaydettiğinde değişir, bu yüzden yükledikten sonra ilerlemeni duraklatma menüsünden kontrol et.",
-"That is a code of the high-quality studio. Import it on a car with high-quality 3D models: Import 3D models, at the top, then turn on Use high-quality models.": "Bu, yüksek kaliteli stüdyonun kodu. Yüksek kaliteli 3B modelleri olan bir arabada içe aktarın: üstteki 3B modelleri içe aktar, ardından Yüksek kaliteli modelleri kullan seçeneğini açın.",
+"That code only works with high-quality 3D car models, and Save Garage doesn’t come with those. Ask for the car’s vehicle code instead (it starts with SGV2): it works for everyone. If you have the models, use Import 3D models at the top.": "Bu kod yalnızca yüksek kaliteli 3D araba modelleriyle çalışır ve bunlar Save Garage ile gelmez. Bunun yerine arabanın araç kodunu iste (SGV2 ile başlar): herkeste çalışır. Modeller sende varsa üstteki 3B modelleri içe aktar seçeneğini kullan.",
 "That isn’t a preset code. Preset codes start with SGP or SGT.": "Bu bir ön ayar kodu değil. Ön ayar kodları SGP ya da SGT ile başlar.",
 "not in this car’s lists": "bu arabanın listelerinde yok",
 "in lists this car can’t leave empty": "bu arabanın boş bırakamayacağı listelerde",
@@ -11377,5 +11377,7 @@
 "That item code isn’t in this list. You can still add it under Add any item.": "Bu eşya kodu bu listede yok. Yine de Herhangi bir öğe ekle bölümünden ekleyebilirsin.",
 "Put it in Add any item": "Herhangi bir öğe ekle bölümüne koy",
 "Look up this code": "Bu kodu ara",
-"Swap places with": "Yer değiştir:"
+"Swap places with": "Yer değiştir:",
+"That is a preset code made with high-quality 3D car models, and Save Garage doesn’t come with those. Ask for the car’s vehicle code instead (it starts with SGV2): it works here for everyone.": "Bu, yüksek kaliteli 3D araba modelleriyle yapılmış bir hazır ayar kodu ve bu modeller Save Garage ile gelmez. Bunun yerine arabanın araç kodunu iste (SGV2 ile başlar): burada herkeste çalışır.",
+"This code only works for players who have the high-quality models. To share the whole car with everyone, use Share, Copy code on the car in the Garage tab.": "Bu kod yalnızca yüksek kaliteli modellere sahip oyuncularda çalışır. Arabanın tamamını herkesle paylaşmak için Garaj sekmesinde arabanın Paylaş ve Kodu kopyala seçeneklerini kullan."
 }

@@ -16805,6 +16805,7 @@
     share_not_code: 'That isn’t a vehicle code. Vehicle codes start with SGV2- or SGV1-.',
     share_outfit_code: 'That is an outfit code. Import it in the Outfit editor, under Wardrobe.',
     // 1.70.0 (Discord, 25 Dec: an SGT3 code tried here): the Car Editor Studio's own preset codes, parts and no car
+    share_hq_code: 'That is a preset code made with high-quality 3D car models, and Save Garage doesn’t come with those. Ask for the car’s vehicle code instead (it starts with SGV2): it works here for everyone.',
     share_preset_code: 'That is a preset code: it holds the parts of a car, not a whole car. Open your car in the Car Editor Studio, click Presets and paste it there.',
     share_version: 'This code or file was made by a newer version of Save Garage. Update Save Garage, then try again.',
     share_checksum: 'This code doesn’t add up: a character is wrong or missing. Copy the whole code again and paste it.',
@@ -16965,7 +16966,7 @@
     Object.assign(VSH, {err: null, detail: '', cars: null, pick: 0, target: '', plate: '', name: null, trial: null, checking: false, added: {}});
     let r;
     try { r = await api('/api/garage/import', kind === 'code' ? {file, code: text} : {file, text}); } catch (e) { r = {refused: e.code || 'request_failed'}; }
-    if (r.refused || !Array.isArray(r.cars) || !r.cars.length) { VSH.err = r.refused === 'share_not_code' && /^SG[PT]\d{1,3}[-.]/i.test(stPreClean(text)) ? 'share_preset_code' : r.refused || 'share_bad_file'; VSH.detail = r.detail || ''; }
+    if (r.refused || !Array.isArray(r.cars) || !r.cars.length) { VSH.err = r.refused === 'share_not_code' && /^SG[PT]\d{1,3}[-.]/i.test(stPreClean(text)) ? (/^SGT/i.test(stPreClean(text)) ? 'share_hq_code' : 'share_preset_code') : r.refused || 'share_bad_file'; VSH.detail = r.detail || ''; }
     else { VSH.cars = r.cars; vshChoose(file, 0); }
     gaRender();
     $('#vsh-msg')?.focus({preventScroll: true});
@@ -21833,7 +21834,9 @@
     version: 'This preset code is from another version of Save Garage. Update Save Garage to read it.', bad: 'This preset code is incomplete or was changed. Copy it again in full.',
     // presetcode-160 (Discord thread 1581183661271678986): a high-quality studio code pasted here, and any other code
     // pasted in the high-quality studio (stPreReadHq)
-    hq: 'That is a code of the high-quality studio. Import it on a car with high-quality 3D models: Import 3D models, at the top, then turn on Use high-quality models.',
+    // 1.70.0 (Discord, 26 Dec: logan_16963, bohdolla, havnsaks): most of such a code's parts (86% in 65 shared codes) are
+    // only in those model files, so it says what to ask for instead
+    hq: 'That code only works with high-quality 3D car models, and Save Garage doesn’t come with those. Ask for the car’s vehicle code instead (it starts with SGV2): it works for everyone. If you have the models, use Import 3D models at the top.',
     notHq: 'That isn’t a preset code. Preset codes start with SGP or SGT.'};
   // a pasted code as a chat leaves it (presetcode-160): spaces and line breaks (a long code wraps), zero-width
   // characters and soft hyphens, a dash made typographic, backticks or quotes (straight or curly) around it
@@ -24419,7 +24422,7 @@
     const nNow = M ? stPreTakeHq(s, car, hq)?.items.length || 0 : 0;
     const my = mine.map(p => `<div class="st-mg-on"><span class="st-row-n" data-no-i18n>${esc(p.name)}<small>${esc(stCarNameHq(X, p.model))} · ${nf.format(p.items.length)} ${esc(T('parts'))}${p.shared ? ` · ${esc(T('from a code'))}` : ''}</small></span>
         <span class="st-pre-b"><button type="button" class="st-chip" data-act="st-pre-apply" data-id="${esc(p.id)}" ${M ? '' : 'disabled'}>${ic('check')}${esc(T('Apply'))}</button><button type="button" class="st-chip" data-act="st-pre-code" data-id="${esc(p.id)}">${ic('tag')}${esc(T('Code'))}</button><button type="button" class="st-chip" data-act="st-pre-del" data-id="${esc(p.id)}" aria-label="${esc(T('Delete'))}">${ic('trash')}</button></span></div>
-        ${ST.preCode?.id === p.id ? `<textarea class="st-pre-code" readonly data-no-i18n style="height:${Math.min(300, Math.ceil(ST.preCode.code.length / 62) * 16 + 30)}px">${esc(ST.preCode.code)}</textarea>` : ''}`).join('')
+        ${ST.preCode?.id === p.id ? `<textarea class="st-pre-code" readonly data-no-i18n style="height:${Math.min(300, Math.ceil(ST.preCode.code.length / 62) * 16 + 30)}px">${esc(ST.preCode.code)}</textarea><p class="st-note">${esc(T('This code only works for players who have the high-quality models. To share the whole car with everyone, use Share, Copy code on the car in the Garage tab.'))}</p>` : ''}`).join('')
       + ST_BUILTIN.filter(p => mmHqCar(p.model)).map(p => `<div class="st-mg-on" title="${esc(p.what)}"><span class="st-row-n" data-no-i18n>${esc(p.name)}<small>${esc(T('Ready-made'))} · ${esc(T('Experimental'))} · ${nf.format(p.items.length)} ${esc(T('parts'))}</small></span>
         <span class="st-pre-b"><button type="button" class="st-chip" data-act="st-pre-apply" data-id="${esc(p.id)}" ${M ? '' : 'disabled'}>${ic('check')}${esc(T('Apply'))}</button></span></div>`).join('');
     const G = pmGarage() || {}, src = geSource(car);

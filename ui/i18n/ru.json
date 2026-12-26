@@ -9853,7 +9853,7 @@
 "The Xbox app isn’t installed for your Windows account. Install it from the Microsoft Store, open it once and sign in, then try again.": "Приложение Xbox не установлено для вашей учётной записи Windows. Установите его из Microsoft Store, откройте один раз и войдите, затем попробуйте снова.",
 "The Xbox app is installed, but Save Garage’s helper couldn’t start inside it. Security software or a Windows policy most likely blocked it. Allow Save Garage in your antivirus or security app, or start Save Garage once with Run as administrator, then try again.": "Приложение Xbox установлено, но помощник Save Garage не смог запуститься внутри него. Скорее всего, его заблокировала защитная программа или политика Windows. Разрешите Save Garage в антивирусе или приложении безопасности либо запустите Save Garage один раз через «Запуск от имени администратора», затем попробуйте снова.",
 "The percentage in a save’s title in the game’s save list, such as ({0}), comes from the game. It changes only when the game saves again, so check your progress in the pause menu after you load.": "Процент в названии сохранения в списке сохранений игры, например ({0}), ставит сама игра. Он меняется только когда игра снова сохраняется, поэтому после загрузки проверяйте прогресс в меню паузы.",
-"That is a code of the high-quality studio. Import it on a car with high-quality 3D models: Import 3D models, at the top, then turn on Use high-quality models.": "Это код студии высокого качества. Импортируйте его на машине с 3D-моделями высокого качества: «Импорт 3D-моделей» вверху, затем включите «Использовать модели высокого качества».",
+"That code only works with high-quality 3D car models, and Save Garage doesn’t come with those. Ask for the car’s vehicle code instead (it starts with SGV2): it works for everyone. If you have the models, use Import 3D models at the top.": "Этот код работает только с 3D-моделями машин высокого качества, а в Save Garage их нет. Попросите вместо него код автомобиля (он начинается с SGV2): он работает у всех. Если модели у вас есть, нажмите «Импорт 3D-моделей» вверху.",
 "That isn’t a preset code. Preset codes start with SGP or SGT.": "Это не код пресета. Коды пресетов начинаются с SGP или SGT.",
 "not in this car’s lists": "нет в списках этой машины",
 "in lists this car can’t leave empty": "в списках, которые у этой машины не могут быть пустыми",
@@ -11377,5 +11377,7 @@
 "That item code isn’t in this list. You can still add it under Add any item.": "Этого кода предмета нет в списке. Его можно добавить в разделе «Добавить любой предмет».",
 "Put it in Add any item": "Вставить в «Добавить любой предмет»",
 "Look up this code": "Найти этот код",
-"Swap places with": "Поменять местами с"
+"Swap places with": "Поменять местами с",
+"That is a preset code made with high-quality 3D car models, and Save Garage doesn’t come with those. Ask for the car’s vehicle code instead (it starts with SGV2): it works here for everyone.": "Это код пресета, сделанный с 3D-моделями машин высокого качества, а в Save Garage их нет. Попросите вместо него код автомобиля (он начинается с SGV2): здесь он работает у всех.",
+"This code only works for players who have the high-quality models. To share the whole car with everyone, use Share, Copy code on the car in the Garage tab.": "Этот код работает только у игроков, у которых есть модели высокого качества. Чтобы поделиться всей машиной со всеми, нажмите у машины на вкладке «Гараж» «Поделиться» и «Скопировать код»."
 }

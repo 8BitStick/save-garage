@@ -9853,7 +9853,7 @@
 "The Xbox app isn’t installed for your Windows account. Install it from the Microsoft Store, open it once and sign in, then try again.": "你的 Windows 帳戶沒有安裝 Xbox 應用程式。請從 Microsoft Store 安裝，開啟一次並登入，然後再試一次。",
 "The Xbox app is installed, but Save Garage’s helper couldn’t start inside it. Security software or a Windows policy most likely blocked it. Allow Save Garage in your antivirus or security app, or start Save Garage once with Run as administrator, then try again.": "Xbox 應用程式已安裝，但 Save Garage 的輔助程式無法在其中啟動。很可能是安全性軟體或 Windows 原則封鎖了它。請在防毒軟體或安全性應用程式中允許 Save Garage，或以系統管理員身分執行 Save Garage 一次，然後再試一次。",
 "The percentage in a save’s title in the game’s save list, such as ({0}), comes from the game. It changes only when the game saves again, so check your progress in the pause menu after you load.": "遊戲存檔清單中存檔標題裡的百分比，例如 ({0})，來自遊戲本身。只有遊戲再次存檔時才會變動，所以載入存檔後請在暫停選單中查看進度。",
-"That is a code of the high-quality studio. Import it on a car with high-quality 3D models: Import 3D models, at the top, then turn on Use high-quality models.": "這是高品質工作室的代碼。請在有高品質 3D 模型的車輛上匯入：使用頂端的「匯入 3D 模型」，然後開啟「使用高品質模型」。",
+"That code only works with high-quality 3D car models, and Save Garage doesn’t come with those. Ask for the car’s vehicle code instead (it starts with SGV2): it works for everyone. If you have the models, use Import 3D models at the top.": "該代碼只能搭配高品質 3D 汽車模型使用，而 Save Garage 不附帶這些模型。請改為索取該車的車輛代碼（以 SGV2 開頭），所有人都能用。如果你有這些模型，請使用上方的「匯入 3D 模型」。",
 "That isn’t a preset code. Preset codes start with SGP or SGT.": "這不是預設代碼。預設代碼以 SGP 或 SGT 開頭。",
 "not in this car’s lists": "不在這輛車的清單中",
 "in lists this car can’t leave empty": "在這輛車不能留空的清單中",
@@ -11377,5 +11377,7 @@
 "That item code isn’t in this list. You can still add it under Add any item.": "此清單中沒有這個物品代碼。你仍可以在「新增任意物品」中新增它。",
 "Put it in Add any item": "放到「新增任意物品」",
 "Look up this code": "查詢此代碼",
-"Swap places with": "與此套裝互換位置"
+"Swap places with": "與此套裝互換位置",
+"That is a preset code made with high-quality 3D car models, and Save Garage doesn’t come with those. Ask for the car’s vehicle code instead (it starts with SGV2): it works here for everyone.": "這是用高品質 3D 汽車模型製作的預設代碼，而 Save Garage 不附帶這些模型。請改為索取該車的車輛代碼（以 SGV2 開頭），在這裡所有人都能用。",
+"This code only works for players who have the high-quality models. To share the whole car with everyone, use Share, Copy code on the car in the Garage tab.": "此代碼只對擁有高品質模型的玩家有效。要與所有人分享整輛車，請在「車庫」分頁中對該車使用「分享」和「複製代碼」。"
 }
