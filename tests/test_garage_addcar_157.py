@@ -303,8 +303,8 @@ NEW_KEYS = [
     'In a garage',
     'A car in a garage shows here when another car holds its spot, or when its spot isn’t one this page lists, so it '
     'can still be removed.',
-    'A player reports that at 40, with every spot full, ScooterBrothers couldn’t deliver cars and the game froze. If '
-    'you call cars, keep a place or two free.',
+    'Some players report that with more than 30 vehicles, ScooterBrothers stops delivering cars, or the game freezes or '
+    'crashes on the call. Others have 40 without trouble. If you call cars, 30 or fewer is safer.',
 ]
 
 

@@ -373,7 +373,9 @@ can add, with how far each part has been tested.
 ### How many vehicles you can add
 
 - **Up to 40 in total.** The game's phone lists 40 vehicles at most, and impounded, stored and undelivered edition cars
-  count towards that. When a save is full, Add is greyed out and the page says why.
+  count towards that. When a save is full, Add is greyed out and the page says why. Some players report that past 30
+  ScooterBrothers stops delivering cars or the game crashes on the call, others have 40 without trouble: from 1.70.0 the
+  tab says so once a save has more than 30.
 - **Add a car:** 163 of the game's cars and bikes with Experimental off, and 328 with Experimental on. A car added with
   a record was tested on a PS5: the game delivered it. **Discover all** also marks every vehicle as found in the
   compendium.

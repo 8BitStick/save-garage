@@ -8633,7 +8633,7 @@
 "Players report the game can crash when ScooterBrothers delivers this car after it was added. Get it from its garage instead of calling it, and keep a backup of your save before you load it.": "追加したこの車をScooterBrothersが届けるとゲームがクラッシュすることがある、と報告しているプレイヤーがいます。呼び出す代わりにガレージから出してください。読み込む前にセーブデータのバックアップを取ってください。",
 "In a garage": "ガレージ内",
 "A car in a garage shows here when another car holds its spot, or when its spot isn’t one this page lists, so it can still be removed.": "ほかの車がスペースを使っている場合や、そのスペースがこのページの一覧にない場合、ガレージ内の車はここに表示されるので、ここから削除できます。",
-"A player reports that at 40, with every spot full, ScooterBrothers couldn’t deliver cars and the game froze. If you call cars, keep a place or two free.": "40台ですべてのスペースが埋まっているとScooterBrothersが車を届けられず、ゲームがフリーズした、と報告したプレイヤーがいます。車を呼び出すなら、1、2台分の空きを残してください。",
+"Some players report that with more than 30 vehicles, ScooterBrothers stops delivering cars, or the game freezes or crashes on the call. Others have 40 without trouble. If you call cars, 30 or fewer is safer.": "車両が30台を超えると、ScooterBrothersが車を届けなくなる、または呼び出し時にゲームがフリーズやクラッシュするという報告が一部のプレイヤーからあります。40台でも問題のない人もいます。車を呼ぶなら、30台以下のほうが安全です。",
 "Every vehicle, Jason’s too, is kept in Lucia’s inventory in the save, so cars count against her items.": "Jasonの分も含め、すべての車両はセーブ内でLuciaのインベントリに入っているため、車は彼女のアイテム数に含まれます。",
 "See what takes the slots": "枠を使っているものを見る",
 "Hair, make-up, tattoos and other wardrobe items": "髪型、メイク、タトゥー、その他のワードローブアイテム",

@@ -18440,7 +18440,7 @@
     const nothingMatched = qWords.length && !garageSections && !looseSection
       ? '<div class="empty"><p>No vehicles match. Clear the search.</p></div>' : '';
     // the phone's 40 vehicles reached: Add a car here is greyed out on the free spots below, and this says why
-    const limit = !room && !qWords.length ? gaBlockNote(s.file, plan, 'limit', true) : '';
+    const limit = !room && !qWords.length ? gaBlockNote(s.file, plan, 'limit', true) : !qWords.length ? gaManyNote(s.file, plan) : '';
     return `${gk !== '__loose' ? gaUpgradeBar(s.file, plan) : ''}${limit}${noGarageEmpty}${garageSections}${looseSection}${nothingMatched}`;
   }
 
@@ -19403,7 +19403,7 @@
       ${expOn
         ? `<div class="callout danger">${esc('With Experimental on, the picker also lists vehicles the game keeps no story-mode way to own: aircraft, boats, construction machines, military and emergency vehicles. A car added from one has no wheels until the game rebuilds it, which it can’t do for these, and adding one can make GTA VI refuse to load the save. Save Garage keeps a backup, but add one at a time and load the game to check before you rely on it.')}</div>`
         : unseenHeld ? ga3Problem(esc('Some vehicles aren’t shown: aircraft, boats, trains, military and emergency vehicles, and other kinds never kept in a game garage. The game has no story-mode way to own them, so a car added from one spawns with no wheels and can stop the save loading.'), esc(T('To add one anyway, turn on Experimental at the top of this tab.')), ga3ExpBtn()) : ''}
-      ${!repFor ? gaBlockNote(s.file, plan) : ''}
+      ${!repFor ? gaBlockNote(s.file, plan) + gaManyNote(s.file, plan) : ''}
       ${repGoes}${goes}${pickList}
       <div class="wd-layout ga-layout"><nav aria-label="Classes"><ul class="wd-cats">${cats}</ul></nav>
         <div class="wd-main" id="ga-main">
@@ -26880,6 +26880,15 @@
     return (G.vehicles || []).filter(v => !rm[v.spotId] && !rm[gaLooseId(v)] && off(v.spotId)).length
       + Object.values(g.add || {}).filter(a => a.spot && String(a.spot).includes(':ambient')).length;
   }
+  // 1.57.0 (addcar-157; Discord, kevin3606_): at 40 with every spot full, ScooterBrothers said it couldn't deliver and
+  // the game froze on the call. 1.70.0 (Discord: mehdiramez, mr_anonymax, beeb.o): the same from about 30 vehicles on,
+  // while machinecuz has 40. Reports that disagree, so a word of advice rather than a lower limit
+  const GA_MANY_TEXT = 'Some players report that with more than 30 vehicles, ScooterBrothers stops delivering cars, or the game freezes or crashes on the call. Others have 40 without trouble. If you call cars, 30 or fewer is safer.';
+  // the advice on its own, for a save past 30 vehicles with room for more (at the limit, the limit card says it)
+  function gaManyNote(file, plan) {
+    const max = S.garage[file].maxVehicles || 40, n = gaVehicles(file, plan);
+    return n > 30 && n < max ? `<p class="note ga-many-note" role="note">${esc(GA_MANY_TEXT)}</p>` : '';
+  }
   // the callout that says so, with the way out: the cars to remove, or Garages and properties. id: the limit card's own
   // id where one page shows it in more than one section (Edition & Special: editions, standouts, special vehicles)
   function gaBlockNote(file, plan, why = gaAddBlock(file, plan), here = false, id = 'ga-block-limit') {
@@ -26894,9 +26903,7 @@
       const off = gaOffSpot(file, plan);
       const offTxt = off ? ` <span>${esc(off === 1 ? `${nf.format(off)} of them takes no garage spot: it is in parking outside, impounded or in storage.`
         : `${nf.format(off)} of them take no garage spot: they are in parking outside, impounded or in storage.`)}</span>` : '';
-      // 1.57.0 (addcar-157; Discord, kevin3606_): at 40 with every spot full, ScooterBrothers said it couldn't deliver
-      // and the game froze on the call. One report, so a word of advice rather than a lower limit
-      const callTxt = ` <span>${esc('A player reports that at 40, with every spot full, ScooterBrothers couldn’t deliver cars and the game froze. If you call cars, keep a place or two free.')}</span>`;
+      const callTxt = ` <span>${esc(GA_MANY_TEXT)}</span>`;
       return card(`<span>${esc(`The phone lists at most ${nf.format(max)} vehicles, and this save has ${nf.format(n)} with your picks.`)}</span> <span>${esc('Impounded cars, cars in storage and edition cars waiting for delivery count too, so no car can be added even with spots free.')}</span>${offTxt}${callTxt}`,
         esc('Remove a car under Your garages to add another.'), here ? '' : '<button type="button" class="btn small" data-act="ga-sub" data-sub="mine">Your garages</button>', id);
     }

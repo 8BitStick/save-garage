@@ -8636,7 +8636,7 @@
 "Players report the game can crash when ScooterBrothers delivers this car after it was added. Get it from its garage instead of calling it, and keep a backup of your save before you load it.": "有玩家报告，这辆添加的车由 ScooterBrothers 交付时游戏可能会崩溃。请从车库取车而不是叫车，并在加载前保留一份存档备份。",
 "In a garage": "在车库中",
 "A car in a garage shows here when another car holds its spot, or when its spot isn’t one this page lists, so it can still be removed.": "当另一辆车占用了它的车位，或它的车位不在此页列出的车位中时，车库中的车会显示在这里，这样仍然可以移除它。",
-"A player reports that at 40, with every spot full, ScooterBrothers couldn’t deliver cars and the game froze. If you call cars, keep a place or two free.": "有玩家报告，在 40 辆且所有车位都满时，ScooterBrothers 无法交付车辆，游戏卡死。如果你要叫车，请留出一两个空位。",
+"Some players report that with more than 30 vehicles, ScooterBrothers stops delivering cars, or the game freezes or crashes on the call. Others have 40 without trouble. If you call cars, 30 or fewer is safer.": "有玩家报告，车辆超过 30 辆后，ScooterBrothers 不再送车，或者叫车时游戏卡死或崩溃。也有玩家有 40 辆而没有问题。如果你要叫车，保持 30 辆或更少会更稳妥。",
 "Every vehicle, Jason’s too, is kept in Lucia’s inventory in the save, so cars count against her items.": "所有载具（包括Jason的）在存档里都放在Lucia的物品栏中，所以汽车会计入她的物品数。",
 "See what takes the slots": "查看占用格子的内容",
 "Hair, make-up, tattoos and other wardrobe items": "发型、妆容、纹身和其他衣橱物品",
