@@ -11435,5 +11435,6 @@
 "These have no drawing data, so they show here but can’t draw in the game on a console:": "이 아이템들은 그리기 데이터가 없어서 여기서는 보이지만 콘솔의 게임에서는 그려지지 않습니다:",
 "Experimental: placement is not tested on a console yet, so a piece may not show in game.": "실험적: 위치를 아직 콘솔에서 확인하지 않아 게임에 보이지 않는 아이템이 있을 수 있습니다.",
 "{0}: {1} also set.": "{0}: {1}개도 설정됨.",
-" and {0} more": " 외 {0}개"
+" and {0} more": " 외 {0}개",
+"You can close Save Garage and turn off this computer and the PS5 while you wait. Your saves and the edits you saved stay on this computer.": "기다리는 동안 Save Garage를 닫고 이 컴퓨터와 PS5를 꺼도 괜찮아요. 세이브와 저장한 편집 내용은 이 컴퓨터에 그대로 남아요."
 }

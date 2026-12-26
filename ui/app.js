@@ -251,6 +251,8 @@
   const RATE_LIMITED = 'GarlicSaves limits how much one sign-in can ask for, and yours reached that limit. The limit lifts by itself, but on a very busy day it can come back for hours. Your saves are safe on this computer.';
   // 1.70.0: the free limit on transfer keys is counted over 12 hours (GarlicSaves, 25 Dec 2026), so a minute doesn't help
   const RATE_LIMITED_AGAIN = 'If you see this again, leave it for a few hours. Every try can use up more of the limit.';
+  // players stayed up for it with everything on (Discord, 26 Dec 2026)
+  const RATE_LIMITED_OFF = 'You can close Save Garage and turn off this computer and the PS5 while you wait. Your saves and the edits you saved stay on this computer.';
   const SAFE_HERE = 'Your saves are safe on this computer.';
   // 1.60.0 (sendkeys-160): about how long a PS5 waits on its Data Transfer screen for its transfer keys (players' reports
   // on 1.59.x, NW-102254-4 after it; not measured). The engine's PS5_KEY_MINUTES
@@ -975,7 +977,7 @@
     key_timeout: {title: 'GarlicSaves is too busy right now', why: 'None of GarlicSaves’ consoles was free in time, so the PS5 stopped waiting for its transfer keys. Nothing changed on your PS5, and your saves are safe on this computer.', steps: ['Wait a minute.', 'Try again.'], fix: {retry: true}},
     key_service_busy: {tone: 'warn', title: 'GarlicSaves is busy right now', why: 'GarlicSaves is too busy to give transfer keys right now, so Save Garage didn’t start the send-back and nothing was sent. Keep the save on your PS5 for now: your edits are safe in Save Garage.',
       steps: ['Don’t delete your PS5 save yet.', 'Wait a few minutes.', 'Try again.'], fix: {retry: true}},
-    key_rate_limited: {tone: 'warn', title: 'Your sign-in reached GarlicSaves’ limit', why: RATE_LIMITED, steps: ['Try again.', RATE_LIMITED_AGAIN], fix: {retry: true}},
+    key_rate_limited: {tone: 'warn', title: 'Your sign-in reached GarlicSaves’ limit', why: RATE_LIMITED, steps: ['Try again.', RATE_LIMITED_AGAIN, RATE_LIMITED_OFF], fix: {retry: true}},
     // 1.60.0 (sendkeys-160): never the bare rate-limit card for a send-back whose PS5 gave up on its keys
     send_keys_late: {tone: 'warn', title: 'GarlicSaves couldn’t send the keys in time', why: null,
       steps: ['Don’t delete anything more on your PS5.', ['Send it again when you’re ready.', 'Save Garage now waits until GarlicSaves can send the keys right away, and only then tells you to start Data Transfer on the PS5.'],
@@ -1533,7 +1535,7 @@
     // 1.70.0 (Discord, thegoobermd: "0 waiting" on the card, "then why is Save Garage lying"): at the sign-in's limit the
     // request never got into the queue, so an open queue's count isn't shown, and a send that got no keys says it was the limit
     const lateLimit = raw === 'send_keys_late' && /rate limited/.test(e.detail || '');
-    if (lateLimit) { p.why = RATE_LIMITED; p.steps = [...p.steps.slice(0, -1), RATE_LIMITED_AGAIN]; }
+    if (lateLimit) { p.why = RATE_LIMITED; p.steps = [...p.steps.slice(0, -1), RATE_LIMITED_AGAIN, RATE_LIMITED_OFF]; }
     if ((lateLimit || LIMIT_CODES_PB.includes(raw)) && !gs?.closed && !gs?.cooldown) p.live = [];
     if (raw === 'garlic_unreachable' && GS_STUCK_RE.test(e.detail || '')) { p.title = GS_STUCK.title; p.why = GS_STUCK.why; p.steps = [...GS_STUCK.steps]; }
     if (LIMIT_CODES_PB.includes(raw) && e.until) {

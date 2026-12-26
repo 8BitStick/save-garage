@@ -11435,5 +11435,6 @@
 "These have no drawing data, so they show here but can’t draw in the game on a console:": "Estas no tienen datos de dibujo: se ven aquí, pero el juego no puede dibujarlas en una consola:",
 "Experimental: placement is not tested on a console yet, so a piece may not show in game.": "Experimental: la colocación aún no se ha probado en una consola, así que una pieza puede no verse en el juego.",
 "{0}: {1} also set.": "{0}: {1} también puestas.",
-" and {0} more": " y {0} más"
+" and {0} more": " y {0} más",
+"You can close Save Garage and turn off this computer and the PS5 while you wait. Your saves and the edits you saved stay on this computer.": "Puedes cerrar Save Garage y apagar este equipo y la PS5 mientras esperas. Tus partidas y los cambios que guardaste se quedan en este equipo."
 }

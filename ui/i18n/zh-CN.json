@@ -11438,5 +11438,6 @@
 "These have no drawing data, so they show here but can’t draw in the game on a console:": "这些没有绘制数据：在这里能看到，但在主机上游戏无法显示：",
 "Experimental: placement is not tested on a console yet, so a piece may not show in game.": "实验性：位置尚未在主机上测试，所以某件服装可能不会在游戏中显示。",
 "{0}: {1} also set.": "{0}：也已设置 {1} 件。",
-" and {0} more": "，另有 {0} 件"
+" and {0} more": "，另有 {0} 件",
+"You can close Save Garage and turn off this computer and the PS5 while you wait. Your saves and the edits you saved stay on this computer.": "等待期间，你可以关闭 Save Garage，也可以关掉这台电脑和 PS5。你的存档和已保存的修改会留在这台电脑上。"
 }

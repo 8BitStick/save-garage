@@ -11435,5 +11435,6 @@
 "These have no drawing data, so they show here but can’t draw in the game on a console:": "Deze stukken hebben geen tekengegevens: hier zijn ze te zien, maar op een console kan het spel ze niet tekenen:",
 "Experimental: placement is not tested on a console yet, so a piece may not show in game.": "Experimenteel: de plaatsing is nog niet op een console getest, dus een stuk is in het spel misschien niet te zien.",
 "{0}: {1} also set.": "{0}: {1} ook ingesteld.",
-" and {0} more": " en nog {0}"
+" and {0} more": " en nog {0}",
+"You can close Save Garage and turn off this computer and the PS5 while you wait. Your saves and the edits you saved stay on this computer.": "Je kunt Save Garage sluiten en deze computer en de PS5 uitzetten terwijl je wacht. Je savegames en de wijzigingen die je hebt opgeslagen blijven op deze computer."
 }

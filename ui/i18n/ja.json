@@ -11435,5 +11435,6 @@
 "These have no drawing data, so they show here but can’t draw in the game on a console:": "これらには描画データがないため、ここでは見えますが、本体ではゲームに表示されません：",
 "Experimental: placement is not tested on a console yet, so a piece may not show in game.": "実験的：位置は本体でまだテストしていないため、ゲームに表示されないアイテムがあるかもしれません。",
 "{0}: {1} also set.": "{0}：{1}点も設定済み。",
-" and {0} more": "、ほか{0}点"
+" and {0} more": "、ほか{0}点",
+"You can close Save Garage and turn off this computer and the PS5 while you wait. Your saves and the edits you saved stay on this computer.": "待っている間は、Save Garageを閉じて、このコンピューターとPS5の電源を切ってもかまいません。セーブデータと保存した編集内容はこのコンピューターに残ります。"
 }

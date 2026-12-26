@@ -11435,5 +11435,6 @@
 "These have no drawing data, so they show here but can’t draw in the game on a console:": "لا توجد بيانات رسم لهذه القطع: تظهر هنا، لكن اللعبة لا تستطيع رسمها على جهاز الألعاب:",
 "Experimental: placement is not tested on a console yet, so a piece may not show in game.": "تجريبي: لم يُختبر الموضع على جهاز ألعاب بعد، لذلك قد لا تظهر قطعة ما في اللعبة.",
 "{0}: {1} also set.": "{0}: عُيّنت أيضًا {1}.",
-" and {0} more": " و{0} أخرى"
+" and {0} more": " و{0} أخرى",
+"You can close Save Garage and turn off this computer and the PS5 while you wait. Your saves and the edits you saved stay on this computer.": "يمكنك إغلاق Save Garage وإيقاف تشغيل هذا الحاسوب وجهاز PS5 أثناء الانتظار. ملفات حفظك والتعديلات التي حفظتها تبقى على هذا الحاسوب."
 }

@@ -11435,5 +11435,6 @@
 "These have no drawing data, so they show here but can’t draw in the game on a console:": "Bu parçaların çizim verisi yok: burada görünürler ama oyun onları konsolda çizemez:",
 "Experimental: placement is not tested on a console yet, so a piece may not show in game.": "Deneysel: yerleşim henüz bir konsolda denenmedi, bu yüzden bir parça oyunda görünmeyebilir.",
 "{0}: {1} also set.": "{0}: {1} parça da ayarlandı.",
-" and {0} more": " ve {0} tane daha"
+" and {0} more": " ve {0} tane daha",
+"You can close Save Garage and turn off this computer and the PS5 while you wait. Your saves and the edits you saved stay on this computer.": "Beklerken Save Garage’ı kapatabilir, bu bilgisayarı ve PS5’i de kapatabilirsiniz. Kayıtlarınız ve kaydettiğiniz düzenlemeler bu bilgisayarda kalır."
 }

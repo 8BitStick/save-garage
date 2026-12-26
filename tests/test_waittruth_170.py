@@ -86,9 +86,11 @@ class Page(unittest.TestCase):
         self.assertEqual((out[0][1], out[1][1]), ([], []))
         self.assertIn('while your PS5 waited', out[2][0])          # not the limit: its own words, and the queue
         for o in (out[0], out[1]):                                 # counted over 12 hours: a minute's wait doesn't help
-            self.assertIn('leave it for a few hours', str(o[2][-1]))
+            self.assertIn('leave it for a few hours', str(o[2][-2]))
+            self.assertIn('turn off this computer and the PS5 while you wait', str(o[2][-1]))    # players stayed up for it
             self.assertNotIn('Wait a minute.', o[2])
         self.assertNotIn('few hours', str(out[2][2]))
+        self.assertNotIn('turn off this computer', str(out[2][2]))
         self.assertIn('0 waiting', out[2][1])
         self.assertIn('free queue closed', out[3][1])              # a closed queue is still worth saying
 

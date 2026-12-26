@@ -11435,5 +11435,6 @@
 "These have no drawing data, so they show here but can’t draw in the game on a console:": "Các món này không có dữ liệu để vẽ: ở đây thì thấy, nhưng trò chơi không vẽ được trên máy console:",
 "Experimental: placement is not tested on a console yet, so a piece may not show in game.": "Thử nghiệm: vị trí chưa được thử trên máy console, nên một món có thể không hiện trong trò chơi.",
 "{0}: {1} also set.": "{0}: cũng đã đặt {1} món.",
-" and {0} more": " và {0} món nữa"
+" and {0} more": " và {0} món nữa",
+"You can close Save Garage and turn off this computer and the PS5 while you wait. Your saves and the edits you saved stay on this computer.": "Trong lúc chờ, bạn có thể đóng Save Garage và tắt máy tính này cùng PS5. Các bản lưu và những chỉnh sửa bạn đã lưu vẫn ở trên máy tính này."
 }
