@@ -20,6 +20,8 @@ export const MODULES = Object.freeze(['bus', 'store', 'data', 'viewer', 'lightin
 // stage is shared: the viewer's canvas first, then lighting's controls and backdrop (CONTRACT.md 8). The overlay is
 // shared too, but only the Share sheet is mounted there; lighting opens its Photo panel in it on demand.
 export const REGIONS = Object.freeze({bar: 'index', looks: 'looks', stage: Object.freeze(['viewer', 'lighting']), browse: 'browse', wearing: 'builder', footer: 'index', overlay: 'share', live: 'index'});
+// 1.70.0: the studio's own first light: a plain dark photo studio, near the page's own surfaces
+export const STUDIO_LIGHT = Object.freeze({backdrop: 'gradient', colour: '#26262e'});
 // the performance budgets (01-ux-spec.md 3.7); lane I measures against these
 export const BUDGETS = Object.freeze({
   frameMs: {desktop: 16.7, phone: 33},          // while interacting; nothing is drawn while idle
@@ -99,6 +101,8 @@ function shellHtml(who, studio = false) {
       <div class="wdx-${name}" data-wdx-region="${name}"></div></section>`;
   // 1.62.0 (wardroberedo): Browse and Looks share one side panel, one tab each (the phone keeps its tab bar and sheet)
   const tab = (name, label, iconId) => `<button type="button" class="wdx-side-t" role="tab" id="wdx-t-${name}" data-wdx-side-tab="${name}" aria-controls="wdx-p-${name}" aria-selected="${name === 'browse'}">${icon(iconId)}<span>${label}</span></button>`;
+  // 1.70.0: what Browse shows besides the wardrobe (browse.js setSource), a tab each in the same row
+  const src = (name, label, iconId) => `<button type="button" class="wdx-side-t" role="tab" id="wdx-t-${name}" data-wdx-side-src="${name}" aria-controls="wdx-p-browse" aria-selected="false">${icon(iconId)}<span>${label}</span></button>`;
   const exp = `<span class="wdx-exp-tag">${icon('flask')}<span>Experimental</span></span>`;
   return `<div class="wdx-shell" data-wdx-shell data-wdx-quick="false" data-wdx-layout="desktop" data-wdx-who-now="${who}" data-wdx-sheet="half" data-wdx-panel="browse" data-wdx-rail="open" data-wdx-drawer="false" data-wdx-full="false" data-wdx-photo="false" data-wdx-studio="${studio}">
     <nav class="wdx-skip" aria-label="Skip to">${AREAS.map(([k, label]) => `<button type="button" class="wdx-skip-b" data-wdx-skip="${k}">${label}</button>`).join('')}</nav>
@@ -131,7 +135,7 @@ function shellHtml(who, studio = false) {
     <div class="wdx-split" data-wdx-split role="separator" tabindex="0" aria-orientation="vertical" aria-controls="wdx-side" aria-label="Resize Browse" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span aria-hidden="true"></span></div>
     <button type="button" class="wdx-grip" data-wdx-grip aria-label="Resize the panel" aria-expanded="true"><span aria-hidden="true"></span></button>
     <div class="wdx-side" id="wdx-side" data-wdx-side>
-      <div class="wdx-side-tabs" role="tablist" aria-label="Wardrobe panels" data-wdx-rove="side">${tab('browse', 'Browse', 'grid')}${tab('looks', 'Looks', 'sparkles')}</div>
+      <div class="wdx-side-tabs" role="tablist" aria-label="Wardrobe panels" data-wdx-rove="side">${tab('browse', 'Browse', 'grid')}${src('other', 'NPC clothes', 'bag')}${src('police', 'Police', 'wanted')}${tab('looks', 'Looks', 'sparkles')}</div>
       ${panel('browse', 'Browse', 'grid')}
       ${panel('looks', 'Looks', 'sparkles')}
     </div>
@@ -405,7 +409,8 @@ function applyUi(ctx) {
   if (stage) stage.setAttribute('aria-busy', String((ui.busy || 0) > 0));
   // the side panel's tabs: Browse unless Looks is picked (the phone's Wearing panel is the strip elsewhere)
   const side = sh.dataset.wdxPanel === 'looks' ? 'looks' : 'browse';
-  for (const b of qa(ctx, '[data-wdx-side-tab]')) b.setAttribute('aria-selected', String(b.dataset.wdxSideTab === side));
+  const from = ctx.browse?.source?.() || 'wardrobe';
+  for (const b of qa(ctx, '[data-wdx-side-tab], [data-wdx-side-src]')) b.setAttribute('aria-selected', String((b.dataset.wdxSideTab || 'browse') === side && (side === 'looks' || (b.dataset.wdxSideSrc || 'wardrobe') === from)));
   const db = q(ctx, '[data-wdx-drawer-toggle]');
   if (db) db.setAttribute('aria-expanded', sh.dataset.wdxDrawer);
   for (const b of qa(ctx, '[data-wdx-tab]')) b.setAttribute('aria-pressed', String(b.dataset.wdxTab === sh.dataset.wdxPanel));
@@ -442,6 +447,12 @@ function setSheet(ctx, sheet, say = true) {
 function openPanel(ctx, panel) {
   const ui = ctx.store.get().ui;
   setUi(ctx, {panel, sheet: ui.sheet === 'peek' ? 'half' : ui.sheet});
+}
+
+// a tab of the side panel: Looks, or Browse with what it shows (the wardrobe, NPC clothes, Police)
+function sideTab(ctx, b) {
+  if (b.dataset.wdxSideTab !== 'looks') ctx.browse?.setSource?.(b.dataset.wdxSideSrc || 'wardrobe');
+  openPanel(ctx, b.dataset.wdxSideTab || 'browse');
 }
 
 // ---- the bar's More menu (1.62.0, wardroberedo): 3D quality, Quick mode, the keyboard shortcuts, the classic editor (and
@@ -961,14 +972,15 @@ export async function mount(root, host = {}) {
     const m = loaded[i];
     if (n === 'store') {
       ctx.store = m.create({bus: ctx.bus, initial: {who: who0, file: host.file?.() || '', quality: host.quality?.() || 'web'}});
-      // 1.70.0 (wdstudio): the light and the backdrop as this browser left them; the studio's first time is in the game's
-      // walk-in wardrobe (lighting.js checks the values)
-      const kept = ctx.prefs.get('lighting', null), first = host.studio ? {backdrop: 'room'} : null;
+      // 1.70.0 (wdstudio): the light and the backdrop as this browser left them; the studio's first time is a
+      // plain dark photo studio, as the rest of the page (lighting.js checks the values)
+      const kept = ctx.prefs.get('lighting', null), first = host.studio ? STUDIO_LIGHT : null;
       if (kept || first) ctx.store.set({lighting: {...ctx.store.get().lighting, ...(kept || first)}});
     }
     else ctx[n] = m.create(ctx);
     me.mods[n] = ctx[n];
   });
+  ctx.sourceChanged = () => { if (current === me) applyUi(ctx); };       // 1.70.0: Browse changed its own source (a search from elsewhere): the tabs follow
   ctx.store.restore();
   // a phone opens on Browse at half height; a desktop with the rail as the person left it
   applyUi(ctx);
@@ -1004,8 +1016,8 @@ export async function mount(root, host = {}) {
     if (t.closest?.('[data-wdx-more]')) { setMore(ctx, q(ctx, '[data-wdx-more-p]')?.hidden); return; }
     // an item of the More menu does its thing and closes the menu (the quality picker keeps it open: change, below)
     if (t.closest?.('.wdx-mi')?.tagName === 'BUTTON') setMore(ctx, false);
-    const st = t.closest?.('[data-wdx-side-tab]');
-    if (st) { openPanel(ctx, st.dataset.wdxSideTab); return; }
+    const st = t.closest?.('[data-wdx-side-tab], [data-wdx-side-src]');
+    if (st) { sideTab(ctx, st); return; }
     if (t.closest?.('button[data-wdx-quick]')) { setQuick(ctx, sh.dataset.wdxQuick !== 'true'); return; }   // (the shell carries data-wdx-quick too)
     if (t.closest?.('[data-wdx-classic]')) { host.close?.(); return; }
     if (t.closest?.('[data-wdx-undo]')) { ctx.builder.undo(); return; }
@@ -1115,8 +1127,8 @@ export async function mount(root, host = {}) {
     const onFocusIn = e => {
       const g = e.target.closest?.('[data-wdx-rove]');
       if (g && e.target.matches?.(ROVE_ITEM)) { me.rove.set(g.dataset.wdxRove, roveKey(e.target)); roveFix(me, g); }
-      const st = e.target.closest?.('[data-wdx-side-tab]');
-      if (st && st.getAttribute('aria-selected') !== 'true') openPanel(ctx, st.dataset.wdxSideTab);
+      const st = e.target.closest?.('[data-wdx-side-tab], [data-wdx-side-src]');
+      if (st && st.getAttribute('aria-selected') !== 'true') sideTab(ctx, st);
     };
     root.addEventListener('focusin', onFocusIn);
     me.offs.push(() => mo.disconnect(), () => root.removeEventListener('focusin', onFocusIn), () => { if (me.roveT) cancelAnimationFrame(me.roveT); });

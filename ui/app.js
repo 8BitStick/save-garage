@@ -7522,7 +7522,7 @@
     el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'wds-h');
     el.innerHTML = `<header class="wds-top"><button type="button" class="wds-x" data-wds-done aria-label="Close the Wardrobe">${ic('x')}</button>
       <h2 id="wds-h">Wardrobe</h2>${s ? `<p class="wds-save" data-no-i18n>${esc(s.name || s.file)}</p>` : ''}
-      <button type="button" class="wds-done" data-wds-done>${ic('check')}<span>Done</span></button></header>`;
+      <button type="button" class="st-done wds-done" data-wds-done>${ic('check')}<span>Done</span></button></header>`;
     el.addEventListener('click', e => { if (e.target.closest('[data-wds-done]')) nw3Shut(); });
     el.addEventListener('keydown', e => {
       if (e.defaultPrevented || e.target.closest?.('dialog')) return;

@@ -571,9 +571,10 @@ export function create(ctx = {}) {
         const seen = new Set(), pieces = [];
         for (const p of x.pieces) if (p && HEX8.test(p.id || '') && !seen.has(p.id)) { seen.add(p.id); pieces.push(normPiece(p)); }
         const flag = Number.isInteger(x.flag) && x.flag >= 0 && x.flag <= 999 ? x.flag : 0;
-        // the outfit's own switch comes with the look; the character's two options stay as they are
+        // the outfit's own switch comes with the look; the character's two options stay as they are, but for a Police
+        // uniform (untested), whose ski mask no save has shown on yet: the uniform goes on whole
         next = {...o, slot: HEX8.test(x.slot || '') ? x.slot : o.slot, label: HEX8.test(x.label || '') ? x.label : null, flag,
-          allowUnwritten: !!x.allowUnwritten, pieces};
+          allowUnwritten: !!x.allowUnwritten, ...(x.untested === true ? {allowUntested: true} : {}), pieces};
         label = a.colour ? 'Changed a colour' : 'Loaded a look'; note = a.colour ? 'Changed a colour.' : 'Loaded a look.';
         break;
       }

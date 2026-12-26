@@ -224,7 +224,9 @@ export function create(ctx = {}) {
   // 1.65.0 (npcclothesui): the source toggle at the top of Browse. 'wardrobe' is this panel; 'other' hands the panel
   // over to NPC clothes (browse-other.js, this lane's private file): the full 3D manifest catalogue (every
   // garment, NPC-only pieces included), with the slot filters and the add-any-hash control.
-  let srcMode = 'wardrobe', other = null, otherPending = null;
+  // 1.70.0: 'police' is the same private file over police-list.js. views: {mode: its instance, or the import on its way}
+  let srcMode = 'wardrobe';
+  const views = {};
 
   const who = () => store?.get().who || host.who?.() || 'lucia';
   const B = () => ({...localB, ...(store?.get().browse || {})});
@@ -687,6 +689,7 @@ export function create(ctx = {}) {
   // scroll an item's tile into view (and focus it unless quiet); widens the choices when it is filtered out
   function reveal(id, {quiet = false} = {}) {
     if (!HEX8.test(id || '')) return;
+    if (!quiet && srcMode !== 'wardrobe') setSource('wardrobe');
     let i = indexOf(id);
     if (i < 0) {
       const it = item(id);
@@ -828,7 +831,7 @@ export function create(ctx = {}) {
     drawHead();
     if (focus) box?.querySelector('[data-wdx-filters-b]')?.focus();
   }
-  function focusSearch() { box?.querySelector('[data-wdx-q]')?.focus(); }
+  function focusSearch() { if (srcMode !== 'wardrobe' && views[srcMode]?.focusSearch) views[srcMode].focusSearch(); else box?.querySelector('[data-wdx-q]')?.focus(); }
   function refresh() {
     favMemo = null;
     local = null;
@@ -846,25 +849,31 @@ export function create(ctx = {}) {
   // lane's private file, imported once the first time it is asked for (dynamic import with the page version, as the
   // contract asks of a private file) and mounted into the panel's own host element.
   function setSource(mode) {
-    mode = mode === 'other' ? 'other' : 'wardrobe';
+    mode = ['other', 'police'].includes(mode) ? mode : 'wardrobe';
     if (!box) { srcMode = mode; return; }
     srcMode = mode;
-    const toOther = mode === 'other';
     for (const b of box.querySelectorAll('[data-wdx-src]')) {
       const on = b.dataset.wdxSrc === mode;
       b.setAttribute('aria-pressed', String(on));
       b.classList.toggle('wdx-is-on', on);
     }
     const wd = box.querySelector('[data-wdx-br-wd]'), ohost = box.querySelector('[data-wdx-br-other-host]');
-    if (wd) { wd.hidden = toOther; wd.inert = toOther; }
-    if (ohost) ohost.hidden = !toOther;
-    if (toOther) {
-      if (!other && !otherPending && ohost) {
-        otherPending = import('./browse-other.js' + (typeof import.meta !== 'undefined' ? new URL(import.meta.url).search : ''))
-          .then(m => { if (!el) return; other = m.create(ctx); other.mount(ohost); return other.activate(); })
-          .catch(err => { try { bus?.emit('error', {module: NAME, code: 'other', detail: String(err?.message || err)}); } catch { /* quiet */ } });
-      } else if (other) { other.activate(); }
-    } else if (other) { other.deactivate(); }
+    try { ctx.sourceChanged?.(); } catch { /* the shell's tabs */ }
+    if (wd) { wd.hidden = mode !== 'wardrobe'; wd.inert = mode !== 'wardrobe'; }
+    if (ohost) ohost.hidden = mode === 'wardrobe';
+    for (const [k, v] of Object.entries(views)) if (k !== mode) v.deactivate?.();
+    if (mode === 'wardrobe') return;
+    if (views[mode]?.activate) { views[mode].activate(); return; }
+    if (views[mode] || !ohost) return;
+    const v = typeof import.meta !== 'undefined' ? new URL(import.meta.url).search : '';
+    views[mode] = Promise.all([import('./browse-other.js' + v), mode === 'police' ? import('./police-list.js' + v) : null])
+      .then(([m, police]) => {
+        if (!el) return;
+        views[mode] = m.create(ctx, police ? {police} : {});
+        views[mode].mount(ohost);
+        if (srcMode === mode) return views[mode].activate();
+      })
+      .catch(err => { delete views[mode]; try { bus?.emit('error', {module: NAME, code: mode, detail: String(err?.message || err)}); } catch { /* quiet */ } });
   }
 
   function onClick(e) {
@@ -1027,6 +1036,7 @@ export function create(ctx = {}) {
       <div class="wdx-br-src" role="group" aria-label="What to browse">
         <button type="button" class="wdx-br-srcb wdx-is-on" data-wdx-src="wardrobe" aria-pressed="true">${icon('hanger')}<span>Your wardrobe</span></button>
         <button type="button" class="wdx-br-srcb" data-wdx-src="other" aria-pressed="false">${icon('bag')}<span>NPC clothes</span></button>
+        <button type="button" class="wdx-br-srcb" data-wdx-src="police" aria-pressed="false">${icon('wanted')}<span>Police</span></button>
       </div>
       <div class="wdx-br-wd" data-wdx-br-wd>
       <div class="wdx-br-search">${icon('search', 'wdx-br-sicon')}
@@ -1134,12 +1144,11 @@ export function create(ctx = {}) {
     raf = 0;
     ro?.disconnect();
     ro = null;
-    try { other?.dispose?.(); } catch { /* gone */ }
-    other = otherPending = null;
+    for (const k of Object.keys(views)) { try { views[k].dispose?.(); } catch { /* gone */ } delete views[k]; }
     for (const f of offs.splice(0)) { try { f(); } catch { /* gone */ } }
     rows.clear();
     box?.remove?.();
     el = box = scroller = space = null;
   }
-  return {mount, refresh, setCategory, focusSearch, reveal, dispose};
+  return {mount, refresh, setCategory, setSource, source: () => srcMode, focusSearch, reveal, dispose};
 }

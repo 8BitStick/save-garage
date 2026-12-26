@@ -314,7 +314,7 @@
 .wds {
   --wds-gap: var(--sg-space-3);
   position: fixed; inset: 0; z-index: 900; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); overflow: hidden;
-  background: var(--sg-bg); color: var(--sg-text-1); outline: none;
+  background: radial-gradient(60rem 22rem at 50% -8rem, rgb(250 40 137 / .10), transparent 70%), var(--sg-bg); color: var(--sg-text-1); outline: none;
 }
 .wds *, .wds *::before, .wds *::after { box-sizing: border-box; }
 .wds > .wdx-root { grid-area: 2 / 1; min-block-size: 0; min-inline-size: 0; }
@@ -324,16 +324,14 @@
 .wds-x { display: inline-grid; place-items: center; flex: none; inline-size: var(--sg-control-h-sm); block-size: var(--sg-control-h-sm); padding: 0; border: 0; border-radius: var(--sg-radius-pill); background: transparent; color: var(--sg-text-2); cursor: pointer; }
 .wds-x:hover { background: rgb(255 255 255 / .09); color: var(--sg-text-1); }
 .wds-x .icon, .wds-done .icon { inline-size: 1.1rem; block-size: 1.1rem; }
-.wds-done {
-  display: inline-flex; align-items: center; gap: .45rem; flex: none; min-block-size: var(--sg-control-h-sm); margin-inline-start: auto; padding: .35rem 1.1rem; cursor: pointer;
-  border: 1px solid var(--sg-line-control); border-radius: var(--sg-radius-pill); background: var(--sg-surface-2); color: var(--sg-text-1); font: 650 var(--sg-text-small)/1 var(--sg-font-text);
-}
-.wds-done:hover { background: var(--sg-surface-3); }
+.wds-done { flex: none; margin-inline-start: auto; font: 650 var(--sg-text-small)/1 var(--sg-font-text); cursor: pointer; }      /* the look is the studios' own .st-done (mm-studio.css) */
+.wds-save { padding-inline-start: var(--sg-space-3); border-inline-start: 1px solid var(--sg-line-2); }
 .wds-top :focus-visible { outline: 2px solid var(--sg-focus); outline-offset: 2px; }
 @media (min-width: 1024px) {
-  /* the room fills the window: the name, the character switch and Done float along its top */
+  /* one bar, as the Map builder's: the name, the save and Done; the editor's own bar (who is dressed, Undo, More) lies in
+     its middle (ui/wardrobe/studio.css, --wds-bar is this height) */
   .wds > .wdx-root { grid-row: 1 / -1; }
-  .wds-top { pointer-events: none; }
+  .wds-top { pointer-events: none; block-size: 3.5rem; margin: var(--wds-gap) var(--wds-gap) 0; padding: 0 var(--sg-space-3); border: 1px solid var(--sg-line-1); border-radius: var(--sg-radius-lg); background: var(--sg-surface-1); box-shadow: var(--sg-elev-1); }
   .wds-top > * { pointer-events: auto; }
   .wds-save { max-inline-size: 11rem; }
 }

@@ -57,7 +57,7 @@ export function toOutfit(x, who) {
   }
   const hex = v => (HEX8.test(String(v || '').toLowerCase()) ? String(v).toLowerCase() : null);
   const flag = Number.isInteger(x?.flag) && x.flag >= 0 && x.flag <= 999 ? x.flag : 0;
-  return {who: WHO.includes(who) ? who : 'lucia', slot: hex(x?.slot), label: hex(x?.label), flag, allowUnwritten: !!x?.allowUnwritten, pieces};
+  return {who: WHO.includes(who) ? who : 'lucia', slot: hex(x?.slot), label: hex(x?.label), flag, allowUnwritten: !!x?.allowUnwritten, ...(x?.untested === true ? {untested: true} : {}), pieces};
 }
 
 // a Look (CONTRACT.md "Data shapes") from what a source gave, or null when it has no garments

@@ -818,3 +818,11 @@ order, each step its own commit, the suite green after each:
    harmless). Bump CONTRACT_VERSION only if a module API changes in the move.
 6. Release notes: the new Wardrobe as the Outfit editor, how to find the classic one during step 2, and the PxrpXO
    thanks at the bottom as usual.
+- 1.70.0, the studio look and Police (additions only): in the page's studio (`host.studio`) the side panel has four tabs,
+  Browse, NPC clothes, Police and Looks. The middle two are browse.js's own views (`ctx.browse.setSource('other' |
+  'police')`, `ctx.browse.source()`), drawn by browse-other.js, one instance each with a root of its own; when Browse
+  changes its source by itself it calls `ctx.sourceChanged()` and the shell marks the tab. police-list.js (SETS, PIECES)
+  is made by tools/gen_policewear.py (`--check`) and is only what the engine writes. A uniform goes on through
+  `look:wear` with `outfit.untested: true`, which turns on the character's `allowUntested` with it. viewer.js keeps a
+  character just made behind the silhouette until its clothes are on, and the old clothes on until the new are drawn
+  (9 s at the latest). viewer3d.js never hides shoes whole.

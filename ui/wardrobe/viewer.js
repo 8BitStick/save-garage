@@ -292,7 +292,16 @@ export function create(ctx = {}) {
     dom.msgText.textContent = text || '';
     dom.retry.hidden = !retry;
   }
-  function ghost(on) { if (dom.ghost) dom.ghost.hidden = !on; }
+  function ghost(on) { if (dom.ghost) dom.ghost.hidden = !on; if (!on) covered3d(false); }
+  // 1.70.0: a character just made stays behind the silhouette until the clothes are on (never stood there undressed),
+  // DRESS_WAIT at the latest, when the pieces that made it are shown
+  const DRESS_WAIT = 9000;
+  let coverT = 0;
+  function covered3d(on) {
+    clearTimeout(coverT); coverT = 0;
+    dom.view?.classList.toggle('wdx-is-dressing', !!on);
+    if (on) coverT = setTimeout(() => ghost(false), DRESS_WAIT);
+  }
 
   // ---- the view
   async function ensureView() {
@@ -679,10 +688,11 @@ export function create(ctx = {}) {
       v.cull(false);
       framed = true;
       camera(cam.preset, {instant: true});
-      ghost(false);
+      if (want.length) covered3d(true); else ghost(false);
       emit('viewer:ready', {who});
       charBusy = 0;
       if (want.length) await dressNow(want, ++dressJob);         // the list as it is now
+      if (cj === charJob) ghost(false);
       requestAnimationFrame(() => requestAnimationFrame(() => done()));
       startHd();
     } catch (e) {
@@ -763,6 +773,7 @@ export function create(ctx = {}) {
     const job = ++dressJob;
     return dressNow(want, job);
   }
+  const TAKE_OFF_WAIT = 9000;
   const loading = new Map();                     // id -> {ctl, promise}: web loads of pieces being put on
   async function dressNow(list, job) {
     const v = view;
@@ -791,8 +802,9 @@ export function create(ctx = {}) {
       afterChange();
     };
     if (!adds.length && !waits.length) { takeOff(); if (job === dressJob) startHd(); busy(); return; }
-    // what comes off goes when the new pieces are drawn, or after a moment at the latest
-    const late = setTimeout(takeOff, 1200);
+    // what comes off goes when the new pieces are drawn; on a slow line after a while at the latest (1.70.0: 1.2 s before,
+    // which left the character undressed when a whole outfit was changed)
+    const late = setTimeout(takeOff, TAKE_OFF_WAIT);
     let done = () => {};
     try { done = (await host.guard?.('wardrobe')) || done; } catch { /* never in the way */ }
     const fresh = adds.map((p, i) => {
@@ -965,14 +977,17 @@ export function create(ctx = {}) {
     const p = new THREE.Vector3(), mm = new THREE.Matrix4();
     let changed = false;
     const put = (m, c) => { if (m.userData.sgCover !== c) { m.userData.sgCover = c; changed = true; } };
+    const there = m => !!m.geometry.getAttribute('position');      // a piece taken off while this ran has no geometry left
     for (const it of inner) {
-      const outers = it.layer ? pieces.filter(pc => pc !== it.self && pc.hides.includes(it.layer)).flatMap(pc => pc.meshes).filter(m => m.visible !== false && !seeThrough(m)) : [];
+      if (!there(it.m)) continue;
+      const outers = it.layer ? pieces.filter(pc => pc !== it.self && pc.hides.includes(it.layer)).flatMap(pc => pc.meshes).filter(m => m.visible !== false && there(m) && !seeThrough(m)) : [];
       if (!outers.length) { put(it.m, null); continue; }
       const g = it.m.geometry, key = `${aid(g.getAttribute('position'))}|${it.body ? 'b' : ''}|${outers.map(m => aid(m.geometry.getAttribute('position'))).sort().join(',')}`;
       let cov = coverCache.get(key);
       if (!cov) {
         const shells = [];
-        for (const m of outers) { shells.push(shellOf(m, Rinv)); await slicer.yield(); if (run !== coverRun || v !== view) return; }
+        for (const m of outers) { if (there(m)) shells.push(shellOf(m, Rinv)); await slicer.yield(); if (run !== coverRun || v !== view) return; }
+        if (!there(it.m)) continue;
         const pos = g.getAttribute('position'), nor = g.getAttribute('normal'), ins = it.body ? g.getAttribute('sginset') : null;
         cov = new Uint8Array(pos.count);
         if (!nor) { put(it.m, null); continue; }

@@ -346,6 +346,7 @@ const sameRest = (a, b) => a.position.distanceTo(b.position) < 1e-3 && a.scale.d
   && Math.abs(a.quaternion.dot(b.quaternion)) > 0.99999;
 const HIGHLIGHT = new THREE.Color(0.22, 0.42, 1);
 
+const SHOE_LAYERS = new Set(['6593dc29', 'bf1f8f5f']);        // the game's layers for shoes and for boots (cull)
 export class Viewer {
   // host: the element the canvas goes in. onChange(): after anything is drawn differently (for the page's status)
   // view: the direction the camera looks from, [x, y, z] (vehicles face -z, so they are looked at from the front)
@@ -717,7 +718,8 @@ export class Viewer {
   }
   // the game's layer rule: a triangle of a mesh on layer L is hidden when its three vertices' regions (COLOR_1's first
   // byte) are all in the masks other worn pieces give for L. An inner garment the outer ones cover mostly goes whole,
-  // so it can't poke through
+  // so it can't poke through; shoes never do: what is left of tall boots under long trousers is the foot (1.70.0, SWAT
+  // boots gone under SWAT trousers)
   cull(draw = true) {
     const owners = [{root: this.base?.root, base: true}, ...[...this.slots.entries()].filter(([, s]) => !s.hidden).map(([k, s]) => ({...s, key: k}))];
     for (const own of owners) {
@@ -752,7 +754,7 @@ export class Viewer {
         g.index.needsUpdate = true;
         g.setDrawRange(0, k);
         U.sgCount = k;
-        if (!own.base && (all.length / 3 - byMask) * 3 < all.length * 0.5) o.visible = false;
+        if (!own.base && !SHOE_LAYERS.has(layer) && (all.length / 3 - byMask) * 3 < all.length * 0.5) o.visible = false;
       }
     }
     if (draw) this.render();

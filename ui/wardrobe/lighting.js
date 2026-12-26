@@ -339,8 +339,7 @@ export function create(ctx = {}) {
     paint();
     const p = ui?.querySelector('[data-wdx-lt-note]');
     if (!p) return;
-    let st = cur().backdrop === 'room' ? roomState() : '';
-    if (['simple', 'none'].includes(st) && !ctx.prefs?.get('lighting', null)) st = '';     // nobody picked it: the studio's own first choice
+    const st = cur().backdrop === 'room' ? roomState() : '';
     const text = st === 'loading' ? 'Loading the walk-in wardrobe…' : st === 'failed' ? 'The walk-in wardrobe couldn’t load. The plain backdrop is shown instead.'
       : st === 'simple' ? 'The walk-in wardrobe needs Normal or High 3D quality.' : st === 'none' ? 'The walk-in wardrobe isn’t available here yet.' : '';
     p.textContent = text;
