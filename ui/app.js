@@ -10659,6 +10659,8 @@
     const extra = (kind === 'beard' ? `<p class="note">${esc(`The barber sells ${nf.format(R.beardsSold || 0)} beards. ${nf.format(R.beardsOffered || 0)} are here: for the others, the piece the game wears in his looks isn’t known yet.`)}</p>` : '')
       // 1.57.0: other characters' long straight hair for Lucia (engine storyhair.NPC_STYLES), and the way in for a code
       + (kind === 'style' && nN && (src === 'all' || src === 'npc') ? `<p class="note">${riskTag('experimental')} ${esc('Other characters: long straight hair other characters wear in the game. No player’s save has held one, so the game may swap it for her own hair after a load. Keep a backup of your save.')}</p>` : '')
+      // 1.70.0 (Discord, dimmeys three times in one hour and others: "where are the npc hairstyles, I only see the barber's")
+      + (kind === 'style' ? `<p class="note bb-npc-hair"><span>${esc('Want a hairstyle an NPC wears? Find the person in NPC swap and press Only the hair.')}</span> <button type="button" class="link" data-act="ns-open" data-who="${who}">${esc('Open NPC swap')}</button></p>` : '')
       + (kind === 'style' ? `<p class="note"><button type="button" class="link" data-act="ic-open">${esc('Have a hair code? Add by item code')}</button></p>` : '');
     return `<section class="group bb-sec" aria-labelledby="bb-h-${kind}"><div class="section-head"><h3 id="bb-h-${kind}">${esc(BB_HEAD[kind])}</h3></div>${now}${tools}${extra}
       <ul class="sh-grid bb-grid" aria-labelledby="bb-h-${kind}">${keep}${shown.slice(0, lim).map(card).join('')}</ul>${more}
@@ -31785,6 +31787,7 @@
     // 1.57.0 (playas): the sheet on the Edit step's main view, under the words players use for it
     ['Play as another character', [W_EDIT], 'play as mandy vicki viki sexyy sexy red valentina npc character swap change character model swap change model become look like another character skin reskin lucia jason', {tab: 'npcswap'}],
     ['NPC swap', [W_EDIT], 'npc swap play as character swap change character look like another character mandy vicki sexyy red valentina cal jason lucia face hair body skin reskin model swap proven confirmed', {tab: 'npcswap'}],
+    ['NPC hairstyles', [W_EDIT, 'NPC swap'], 'npc hairstyle npc hairstyles npc hair hair of another character somebody else’s hair vicki hair ponytail long hair hair code hair hash only the hair', {tab: 'npcswap', find: 'Only the hair'}],
     ['Put the own look back', [W_EDIT, 'NPC swap'], 'back to jason back to lucia reset character original look normal jason normal lucia undo npc swap remove npc take off look default face body restore default hair own hair bald no hair get lucia back get jason back default lucia default jason', {tab: 'npcswap'}],
     ['Player model swap', [W_EDIT, 'NPC swap', 'Advanced'], 'model swap player model change model npc character swap', {tab: 'npcswap', find: 'Advanced: Player model swap'}],
     // 1.62.0 (anyhash-162): any hash on a part of the character's look (nsHashHtml)
@@ -31951,7 +31954,7 @@
     if (!scored.length && some.length && some.length < words.length) scored = run(some);
     return codes.concat(scored.sort((a, b) => a[0] - b[0]).slice(0, 40).map(x => x[1]));
   }
-  const FIND_SMALL = new Set('a an the my your i me it is are was do does did how what where when why which who can could to in on of for from with and or get put make this that there any some please help'.split(' '));
+  const FIND_SMALL = new Set('a an the my your i me it is are was do does did how what where when why which who can could to in on of for from with and or get put make this that there any some please help find see use'.split(' '));
   function findScored(all, words) {
     // the singular only at the start of a word: "hips" is not "memberships" or "Whiplash"
     const has = (hay, w) => hay.includes(w) || w.length > 3 && w.endsWith('s') && ` ${hay}`.includes(' ' + w.slice(0, -1));
@@ -32852,6 +32855,9 @@
     return null;                                // no keys asked for yet
   }
   const KEY_WAIT_STAGES = ['waiting_console', 'console_connected'];
+  // 1.70.0 (Discord, 26 December 2026: savagehulk, victorfromtheblueteam, layzriver): the last request was turned down at the
+  // sign-in's own limit. "Slow or busy, pick Save Garage again" only used up more of it
+  const sendLimited = job => (job?.log || []).map(x => String(x?.m || '')).filter(m => m.startsWith('Key service:')).slice(-2).some(m => m.startsWith('Key service: rate limited by GarlicSaves'));
   // where the keys came from, said plainly: a note while the send waits for the PS5 (backup or pool only: GarlicSaves is
   // the usual source and the user's own PS5 has workerNote), and a line in Show details for every source
   const KEY_SOURCE_NOTE = {backup: 'Keys came from Save Garage’s backup service, so GarlicSaves being busy doesn’t hold up this send.',
@@ -32865,7 +32871,7 @@
     const k = sendKeys(job);
     if (k?.by) return KEY_SOURCE_NOTE[k.by] ? `<p class="note key-from" role="status">${ic('check-circle')}<span>${esc(KEY_SOURCE_NOTE[k.by])}</span></p>` : '';
     return `${sources}
-      ${job.keyBusy ? `<div class="callout key-slow"><div>GarlicSaves’ key service is slow or busy right now, so the PS5 may give up and show NW-102254-4. Nothing is wrong with your PS5 or Save Garage.</div>
+      ${job.keyBusy && sendLimited(job) ? `<div class="callout key-slow"><div>${esc(RATE_LIMITED)}</div><div>${esc(RATE_LIMITED_AGAIN)}</div></div>` : job.keyBusy ? `<div class="callout key-slow"><div>GarlicSaves’ key service is slow or busy right now, so the PS5 may give up and show NW-102254-4. Nothing is wrong with your PS5 or Save Garage.</div>
         <div>Keep this page open, wait a few minutes, then pick Save Garage on the PS5 again. Show details lists each try.</div></div>` : ''}`;
   }
   function keySourceLine(job) {

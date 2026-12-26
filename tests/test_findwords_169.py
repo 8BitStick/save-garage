@@ -14,7 +14,9 @@ WANT = {'advanced editor': 'Outfit editor', 'where do i put the outfit code': 'O
         'how do i move a car to another garage': 'Your garages', 'how to import npc': 'Add a character (Kerosene)',
         'add a character': 'Add a character (Kerosene)', 'eye color': 'Eye colour', 'safe maximum': 'Bank account',
         'insufficient funds': 'Bank account', 'hair codes': 'Custom hash', 'bigger wheels': 'Car Editor Studio',
-        'chains': 'Clothing & style', 'eyelashes': 'Barber', 'unlock whole map': 'Map', 'car code': 'Import a shared car'}
+        'chains': 'Clothing & style', 'eyelashes': 'Barber', 'unlock whole map': 'Map', 'car code': 'Import a shared car',
+        # 1.70.0 (Discord, 26 Dec 2026, dimmeys three times in one hour)
+        'npc hairstyles': 'NPC hairstyles', 'where do i find npc hair': 'NPC hairstyles', 'how do i put npc hairstyles on': 'NPC hairstyles'}
 
 
 def between(a, b):
@@ -38,6 +40,11 @@ class PlayersWords(unittest.TestCase):
     def test_words_that_mean_nothing_still_find_nothing(self):
         got = search(['zzqx', 'how do i zzqx', 'where is the'])
         self.assertEqual((got['zzqx'], got['how do i zzqx']), ([], []))
+
+    def test_the_barber_says_where_npc_hairstyles_are(self):
+        i = JS.index('Want a hairstyle an NPC wears?')
+        self.assertIn('data-act="ns-open"', JS[i:i + 220])
+        self.assertIn("{tab: 'npcswap', find: 'Only the hair'}", JS)
 
     def test_the_new_entries_open_what_is_on_the_page(self):
         self.assertIn('data-keep="nsAddcFold"', JS)
