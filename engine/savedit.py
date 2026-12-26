@@ -461,6 +461,14 @@ def _draws(edits, who):
     return slots if hit or (isinstance(looks, dict) and looks.get(who)) else None
 
 
+def _picked(edits, who):
+    """The hashes this edit writes for the character as custom hashes: they get Save Garage's drawing data as it is."""
+    looks = edits.get('charLooks')
+    mine = looks.get(who) if isinstance(looks, dict) else None
+    cu = mine.get('custom') if isinstance(mine, dict) else None
+    return {str(e.get('hash', '')).lower().removeprefix('0x').zfill(8) for e in cu or [] if isinstance(e, dict)}
+
+
 # ---------------------------------------------------------------- whole-file
 def apply(b, edits):
     """edits: {'money': [...], 'ammo': [...], 'stats': [...], 'guns': {...}, 'items': {...}, 'consumables': {...},
@@ -658,7 +666,8 @@ def _apply(b, edits, items0):
     drawn = {w: x for w in ('lucia', 'jason') for x in [_draws(edits, w)] if x is not None}
     if drawn:                                        # 1.70.0 (GitHub #822): the story characters' clothes in the saved
         import outfitdrawing                         # outfits get their drawing data where the game's list has room; after
-        b, dlog = _step('outfitDrawing', outfitdrawing.apply, b, drawn, before)     # every part that writes an outfit or a look
+        b, dlog = _step('outfitDrawing', outfitdrawing.apply, b, drawn, before,     # every part that writes an outfit or a look
+                        {w: _picked(edits, w) for w in drawn})
         log += dlog
     comp = edits.get('completion') or {}
     if comp:

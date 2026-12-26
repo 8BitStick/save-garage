@@ -58,6 +58,15 @@ def _drawn(t, who):
     return {L._kitid(e) for e in st['cache'][1][:L.CACHE_N]} if st['cache'] else set()
 
 
+def _own(t, who, picked=()):
+    """{kit: entry}: what the save itself holds for garments of this kind where it isn't Save Garage's entry (A GARMENT IN
+    ANOTHER COLOUR), without those the edit picks by hash. The first entry of a kit counts."""
+    st, seen = L.worn_state(t, who), {}
+    for e in st['cache'][1] if st['cache'] else ():
+        seen.setdefault(L._kitid(e), e)
+    return {k: e for k, e in seen.items() if garment(k) and e != L.CUSTOM_CACHE[k] and k not in picked}
+
+
 def _outfits(t, who, first=(), had=()):
     """(the pieces that need drawing data, in the order they get it; every piece an outfit of the character holds). Of the
     outfits the edit doesn't change, one piece of each model comes before the others of that model: players on Discord
@@ -91,8 +100,10 @@ def _outfits(t, who, first=(), had=()):
     return list(dict.fromkeys(mine + again)), held
 
 
-def _plan(t, who, first=(), had=()):
-    """((start, end), new entries, pieces placed, pieces without room) or None when every piece has its entry."""
+def _plan(t, who, first=(), had=(), own=None):
+    """((start, end), new entries, pieces placed, pieces without room) or None when every piece has its entry. own: the
+    save's own entries of garments (_own), which go in place of Save Garage's."""
+    own = own or {}
     st = L.worn_state(t, who)
     if st['cache'] is None or len(st['cache'][1]) < L.CACHE_N:
         return None
@@ -100,7 +111,8 @@ def _plan(t, who, first=(), had=()):
     ids = [L._kitid(e) for e in entries]
     mine, held = _outfits(t, who, first, had)
     need = [k for k in mine if garment(k) and k not in ids[:L.CACHE_N]]
-    if not need:
+    recolour = [i for i, k in enumerate(ids) if k in own and entries[i] == L.CUSTOM_CACHE[k]]
+    if not need and not recolour:
         return None
     end = L.CACHE_A
     while end and entries[end - 1] == L.EMPTY_ENTRY:
@@ -108,27 +120,32 @@ def _plan(t, who, first=(), had=()):
     room = [i for i in range(L.CACHE_A, L.CACHE_A + L.CACHE_B) if entries[i] == L.EMPTY_ENTRY] + list(range(end, L.CACHE_A))
     room += [i for i in range(end) if garment(ids[i]) and ids[i] not in held and entries[i] == L.CUSTOM_CACHE[ids[i]]]
     got = list(entries)
+    for i in recolour:
+        got[i] = own[ids[i]]
     for i, k in zip(room, need):
-        got[i] = L.CUSTOM_CACHE[k]
+        got[i] = own.get(k, L.CUSTOM_CACHE[k])
     return span, got, need[:len(room)], need[len(room):]
 
 
-def apply(b, who=L.WHO, before=None):
-    """who: the characters, or {character: the saved-outfit slots the edit changes}; before: the save before the edit.
+def apply(b, who=L.WHO, before=None, picked=None):
+    """who: the characters, or {character: the saved-outfit slots the edit changes}; before: the save before the edit;
+    picked: {character: the hashes the edit picks}.
     The save with the entries in, and the log. A save it can't read or change safely is given back as it is."""
     log = []
     for w in who:
         try:
             s = fl.Save(b)
             t = s.text(L.LOOKS)
-            had = _drawn(fl.Save(before).text(L.LOOKS), w) if before else ()
-            plan = _plan(t, w, who[w] if isinstance(who, dict) else (), had)
+            was = fl.Save(before).text(L.LOOKS) if before else None
+            had = _drawn(was, w) if before else ()
+            own = _own(was, w, (picked or {}).get(w, ())) if before else {}
+            plan = _plan(t, w, who[w] if isinstance(who, dict) else (), had, own)
         except (fl.FeatureError, KeyError, ValueError, IndexError, TypeError, StopIteration):
             continue
         if plan is None:
             continue
         span, got, placed, left = plan
-        if placed:
+        if got != L.worn_state(t, w)['cache'][1]:
             t2 = bytes(t[:span[0]]) + b'[' + b','.join(got) + b']' + bytes(t[span[1]:])
             want, now = json.loads(bytes(t)), json.loads(t2)
             e = next(x for x in want[fl.CODE][fl.key(L.LOOKS)][L.K_OUTFITS] if x.get('$key') == '0x%08x' % L.P.OUTFIT_KEY[w])
@@ -137,6 +154,8 @@ def apply(b, who=L.WHO, before=None):
                 raise fl.FeatureError('verify_failed', '%s, outfit drawing data' % w)
             s.set_text(L.LOOKS, t2)
             b = s.build()
+        if not placed and not left:                      # only the save's own colours put back: nothing to report
+            continue
         log.append({'what': 'outfits', 'step': 'drawn', 'character': w, 'from': '', 'to': len(placed), 'pieces': placed,
                     'label': 'Drawing data for clothes in saved outfits (%s)' % NAME[w], 'noRoom': left, 'experimental': True})
     return b, log
