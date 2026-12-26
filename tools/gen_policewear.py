@@ -184,7 +184,7 @@ MADE = (
     ('m-l-watson', 'lucia', 'Watson Bay police', ('a7f9a1af', 'b314bd34', 'fd0fe8a4', 'ccffceef', '35b4aff7', '30184e05', '46c38801')),
     ('m-l-trooper', 'lucia', 'State trooper', ('0cb79a3f', '34a2bf28', 'fd0fe8a4', 'ccffceef', '30184e05', 'bc3515b9')),
     ('m-l-sheriff', 'lucia', 'Sheriff', ('79d7b620', '4cbfd37e', 'fd0fe8a4', 'ccffceef', '30184e05', 'bc3515b9', '46c38801')),
-    ('m-l-policeraid', 'lucia', 'Police raid, POLICE vest', ('1b0d5ef6', '9e268724', '86094201', '62aa5568', '13939910', '572496a3', 'a10f972c', '46c38801')),
+    ('m-l-policeraid', 'lucia', 'Police raid, POLICE vest', ('1b0d5ef6', '9e268724', '86094201', 'fd0fe8a4', '13939910', '572496a3', 'a10f972c', '46c38801')),
     ('m-l-sheriffraid', 'lucia', 'Sheriff raid, SHERIFF vest', ('3abcade3', '0f4b5b7b', '86094201', '5071bd4a', '6f3b6b69', '07ade72b', 'a10f972c', '46c38801')),
     ('m-l-raid', 'lucia', 'Police raid, body armor', ('a7f9a1af', 'afd8aa88', '86094201', '62aa5568', '13939910', '572496a3', 'a10f972c', '46c38801')),
     ('m-l-swat-olive', 'lucia', 'SWAT, olive', ('165f6e1d', 'a6e45ac6', 'cba8f54a', '86094201', '5071bd4a', '7e013faf', '07ade72b', 'a10f972c', '46c38801')),

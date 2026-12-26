@@ -979,12 +979,12 @@ export function create(ctx = {}) {
     let best = -1, d2 = COVER.near * COVER.near;
     for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (let k = -1; k <= 1; k++) {
       const l = S.cells.get(hk(cx + i, cy + j, cz + k));
-      if (l) for (const v of l) { const e = (S.P[v * 3] - x) ** 2 + (S.P[v * 3 + 1] - y) ** 2 + (S.P[v * 3 + 2] - z) ** 2; if (e < d2) { d2 = e; best = v; } }
+      // the nearest that faces the same way: a folded hem or a lining in between doesn't count (it let skin through)
+      if (l) for (const v of l) { const e = (S.P[v * 3] - x) ** 2 + (S.P[v * 3 + 1] - y) ** 2 + (S.P[v * 3 + 2] - z) ** 2; if (e < d2 && nx * S.N[v * 3] + ny * S.N[v * 3 + 1] + nz * S.N[v * 3 + 2] >= COVER.facing) { d2 = e; best = v; } }
     }
     if (best < 0 || S.edge[best] || !S.normals) return 0;
     const dx = x - S.P[best * 3], dy = y - S.P[best * 3 + 1], dz = z - S.P[best * 3 + 2];
     const d = dx * S.N[best * 3] + dy * S.N[best * 3 + 1] + dz * S.N[best * 3 + 2];
-    if (nx * S.N[best * 3] + ny * S.N[best * 3 + 1] + nz * S.N[best * 3 + 2] < COVER.facing) return 0;
     return d > -COVER.under && d2 - d * d < COVER.side * COVER.side ? d > 0 ? 2 : 1 : 0;
   }
   // what the game's masks never hide (no regions of its own: badges, some gear). Lying mostly outside the clothes, it is
