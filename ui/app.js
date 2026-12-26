@@ -28935,7 +28935,9 @@
       : l.key === 'racechallenges' ? 'Sets the checklist count. It does not make each challenge show as gold or won in the game: that is read from the game’s own records, which only fill in when you finish the challenge at gold in the game, not from a save edit. Where Save Garage writes a challenge’s gold medal, it can’t write a best time with it, since the gold target times aren’t known. So if you finish that challenge in the game slower than gold, the game sets its medal back down, on the map too. To keep gold, quit or fail the challenge instead of finishing it.'
       : 'Sets the checklist count; the individual results aren’t written, since no save has one played to copy.';
     // more of an activity's help, a sentence of its own (1.69.0: #723 Bret's decks, #278 the red LED headlights)
-    const more = {bret: 'Decks you finish in the game later count on past 15, and Bret’s final reward may not come this way.',
+    // 1.70.0: races (kiranastarr on Discord: Yago's missions opened in chapter 2 instead of 3)
+    const more = {races: 'Early in the story, missions that wait for race wins can open sooner than planned after this. A player got Yago’s missions a chapter early.',
+      bret: 'Decks you finish in the game later count on past 15, and Bret’s final reward may not come this way.',
       racechallenges: 'It also unlocks the reward for gold on all of them, the red LED headlights. Players saw them unlock and stay unlocked on an Xbox.'};
     // 1.57.0 (#251): Bret's decks count the Total, what the game's progress menu shows; where his contact page's own
     // counter differs (as Save Garage 1.56.0 left it), both are shown
