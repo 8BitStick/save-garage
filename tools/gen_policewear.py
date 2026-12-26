@@ -82,7 +82,7 @@ EXTRA = {
         'ad72fb7e': ('Tactical gilet, black',),
         'c3b1f79f': ('Sheriff star badge, gold',), 'f922673b': ('Police badge on a neck chain',), '3a50b78d': ('Vice City Police belt badge',), '554f9cd0': ('Ocean Beach Police badge, for a T-shirt',), '1aca4373': ('Leg holster, black',), 'c19f12f7': ('Leg holster, gray',),
         '92a95c79': ('Military belt, black',), 'e116b50c': ('Military belt',), '54c397b0': ('Belt pouches', 'fa6fcbe5'),
-        'c9aa6045': ('Duty shirt, black',), '9319f3ea': ('Duty shirt, gray green', '591b8574'), 'd8f19181': ('Tactical shirt, gray', '055e0d5d'),
+        'c9aa6045': ('Duty shirt, black',), '9319f3ea': ('Duty shirt, gray green', '591b8574'), '975df912': ('T-shirt, black', 'cf0f312f'),
         'cf130210': ('Sheriff pants, green',), '914da121': ('Duty pants, navy',), '9dcf3364': ('Tactical pants, navy',), '20ae5c35': ('Tactical pants, green',),
         '13ec8c02': ('Tactical pants, dark brown',), '6b6e1203': ('Tactical pants, black',), '55006528': ('Tactical pants, charcoal',),
         '2341b9a8': ('Tactical pants, olive',), '9e2ff786': ('Tactical pants, khaki',), '984fa1ba': ('Tactical pants, brown',), 'a47d53fa': ('Tactical pants, stone',),
@@ -154,27 +154,27 @@ SETS = (('j-ca6379ea-ps5', 'Police, cap and vest'), ('j-fd375f91', 'Police, unif
 TEE = {'jason': ('dd1de611', 'cf0f312f'), 'lucia': ('0ce3804e', 'f8a80346')}      # the shirt under each one's Police vest
 # what an officer wears in the game, plus what is part of the officer there and so has to come from somewhere (a shirt, trousers)
 NPC_SETS = (('jason', 's_m_x_aa_lightarmoredswat_00', 'SWAT, light gear', (TEE['jason'],)),
-            ('jason', 'deputy_giordano', 'Deputy', (('24323a74', BASE), ('37afc76e', BASE))),
+            ('jason', 'deputy_giordano', 'Deputy', (('9319f3ea', '591b8574'), ('37afc76e', BASE))),
             ('jason', 's_m_m_dirtycops_01', 'Plain clothes, vest with pouches', ()),
             ('jason', 's_m_m_dirtycops_00', 'Plain clothes, badge and vest', (TEE['jason'],)),
             ('lucia', 's_f_m_dirtycops_00', 'Plain clothes, vest and belt', (TEE['lucia'],)),
             ('lucia', 's_f_x_aa_parkranger_00', 'Park ranger', (('62aa5568', BASE), ('013863ac', BASE))))
 # whole uniforms put together here, from the pieces above: [id, who, name, pieces]
 MADE = (
-    ('m-j-patrol', 'jason', 'Patrol officer', ('ac6b0b9b', '24323a74', '65ae6a98', '03b49e0f', '4efa7dce', '7714ce5e', '3023c5cd')),
+    ('m-j-patrol', 'jason', 'Patrol officer', ('ac6b0b9b', 'c1596508', '831304ac', '03b49e0f', '4efa7dce', '7714ce5e', '3023c5cd')),
     ('m-j-vicecity', 'jason', 'Vice City police', ('33a3f100', '05253b9f', '831304ac', '03b49e0f', 'c20b4f33', '4efa7dce', '7714ce5e', '3023c5cd')),
     ('m-j-vicebeach', 'jason', 'Vice Beach police', ('cdf30e8a', '994e63ef', 'b52c68de', '03b49e0f', '4efa7dce', '7714ce5e', '3023c5cd')),
     ('m-j-vicedale', 'jason', 'Vice-Dale police', ('22a02f86', '2c6c5b9e', '5d908c8e', '03b49e0f', '4dffa674', '7714ce5e', '3023c5cd')),
     ('m-j-trooper', 'jason', 'State trooper', ('1e3bce88', 'c1596508', 'b52c68de', '03b49e0f', '4efa7dce', '7714ce5e')),
     ('m-j-sheriff', 'jason', 'Sheriff', ('37afc76e', '9319f3ea', 'cf130210', '03b49e0f', 'c3b1f79f', '4dffa674', '7714ce5e')),
-    ('m-j-raid', 'jason', 'Police raid, POLICE vest', ('04e13c86', '0054d0a6', 'dd1de611', '65ae6a98', '1aca4373', 'c7b6bb9c', '7b3dc03d', '3023c5cd')),
-    ('m-j-sheriffraid', 'jason', 'Sheriff raid, SHERIFF vest', ('d846f9e9', 'e5eb1363', 'd8f19181', '20ae5c35', 'b6040d4f', '32603a66', '39b90033', '3023c5cd')),
-    ('m-j-stf', 'jason', 'Police STF', ('524db099', '457baaa0', '36f93df2', 'd8f19181', '6b6e1203', '1aca4373', 'fcba3b82', '7b3dc03d')),
-    ('m-j-heavy', 'jason', 'SWAT, heavy armor', ('378c3772', '199a2846', 'e6dbb01b', 'd8f19181', '0028929b', '2341b9a8', '762c7338', '39b90033', '75a0666c')),
-    ('m-j-swat-olive', 'jason', 'SWAT, olive', ('6eb54563', '199a2846', '03fc7fc1', 'd8f19181', '2341b9a8', '39b90033', '75a0666c', '1aca4373', '3023c5cd')),
-    ('m-j-swat-tan', 'jason', 'SWAT, desert', ('7f0107e5', '86a8f594', '7be93d71', 'd8f19181', 'e636a054', 'cb6f3efa', 'bd0b1d92', '1aca4373', '3023c5cd')),
-    ('m-j-swat-gas', 'jason', 'SWAT, gas mask', ('098e4f2d', 'c961c1de', '5599fb5b', 'f6343f87', '7824ca27', 'd8f19181', 'fffc9516', '7b3dc03d', '4efa7dce')),
-    ('m-j-guard', 'jason', 'Security guard', ('7660646d', '24323a74', '1d320b58', '03b49e0f', '4efa7dce', '3023c5cd')),
+    ('m-j-raid', 'jason', 'Police raid, POLICE vest', ('04e13c86', '0054d0a6', '975df912', '65ae6a98', '1aca4373', 'c7b6bb9c', '7b3dc03d', '3023c5cd')),
+    ('m-j-sheriffraid', 'jason', 'Sheriff raid, SHERIFF vest', ('d846f9e9', 'e5eb1363', 'f7c1f31b', '20ae5c35', 'b6040d4f', '32603a66', '39b90033', '3023c5cd')),
+    ('m-j-stf', 'jason', 'Police STF', ('524db099', '457baaa0', '36f93df2', 'f7c1f31b', '6b6e1203', '1aca4373', 'fcba3b82', '7b3dc03d')),
+    ('m-j-heavy', 'jason', 'SWAT, heavy armor', ('378c3772', '199a2846', 'e6dbb01b', 'c3cfb786', '0028929b', '2341b9a8', '39b90033', '75a0666c')),
+    ('m-j-swat-olive', 'jason', 'SWAT, olive', ('6eb54563', '199a2846', '03fc7fc1', 'f7c1f31b', '2341b9a8', '39b90033', '75a0666c', '1aca4373', '3023c5cd')),
+    ('m-j-swat-tan', 'jason', 'SWAT, desert', ('7f0107e5', '86a8f594', '7be93d71', 'f7c1f31b', 'e636a054', 'cb6f3efa', 'bd0b1d92', '1aca4373', '3023c5cd')),
+    ('m-j-swat-gas', 'jason', 'SWAT, gas mask', ('098e4f2d', 'c961c1de', '5599fb5b', 'f6343f87', '7824ca27', 'c3cfb786', 'fffc9516', '7b3dc03d', '4efa7dce')),
+    ('m-j-guard', 'jason', 'Security guard', ('7660646d', 'c1596508', '1d320b58', '03b49e0f', '4efa7dce', '3023c5cd')),
     ('m-l-patrol', 'lucia', 'Patrol officer', ('a7f9a1af', 'acc840bd', '6e1c6e9c', 'ccffceef', '30184e05', 'bc3515b9', '46c38801')),
     ('m-l-vicecity', 'lucia', 'Vice City police', ('1b0d5ef6', 'd91f5274', '6e1c6e9c', 'ccffceef', '68125c25', '30184e05', 'bc3515b9', '46c38801')),
     ('m-l-vicebeach', 'lucia', 'Vice Beach police', ('1b0d5ef6', '280cc795', '6e1c6e9c', 'ccffceef', '30184e05', 'bc3515b9', '46c38801')),
@@ -247,7 +247,7 @@ def build():
         for h, (_, *state) in more.items():
             add(who, h, fit(who, h, state[0] if state else BASE), '')
     for sid, who, name, kits in MADE:
-        sets.append((sid, who, name, [(h, got[who, h]['state']) for h in kits]))
+        sets.append((sid, who, name, [(h, got[who, h]['state'] if (who, h) in got else fit(who, h, BASE)) for h in kits]))
     rows = []
     for (who, h), g in got.items():
         label = (W.WEAR_PIECES.get(h) or {}).get('label') or ''

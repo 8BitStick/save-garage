@@ -952,6 +952,7 @@ export function create(ctx = {}) {
     for (let i = 0; i < n; i++) edge[i] = open[id[i]];
     return (pa.sgShell = {key, P, N, edge, cells, normals: !!nor});
   }
+  // 0: nothing of that garment over this point; 1: under it; 2: poking out of it
   function covered(S, x, y, z, nx, ny, nz) {
     const C = COVER.cell, cx = Math.floor(x / C), cy = Math.floor(y / C), cz = Math.floor(z / C);
     let best = -1, d2 = COVER.near * COVER.near;
@@ -959,11 +960,18 @@ export function create(ctx = {}) {
       const l = S.cells.get(hk(cx + i, cy + j, cz + k));
       if (l) for (const v of l) { const e = (S.P[v * 3] - x) ** 2 + (S.P[v * 3 + 1] - y) ** 2 + (S.P[v * 3 + 2] - z) ** 2; if (e < d2) { d2 = e; best = v; } }
     }
-    if (best < 0 || S.edge[best] || !S.normals) return false;
+    if (best < 0 || S.edge[best] || !S.normals) return 0;
     const dx = x - S.P[best * 3], dy = y - S.P[best * 3 + 1], dz = z - S.P[best * 3 + 2];
     const d = dx * S.N[best * 3] + dy * S.N[best * 3 + 1] + dz * S.N[best * 3 + 2];
-    if (nx * S.N[best * 3] + ny * S.N[best * 3 + 1] + nz * S.N[best * 3 + 2] < COVER.facing) return false;
-    return d > -COVER.under && d2 - d * d < COVER.side * COVER.side;
+    if (nx * S.N[best * 3] + ny * S.N[best * 3 + 1] + nz * S.N[best * 3 + 2] < COVER.facing) return 0;
+    return d > -COVER.under && d2 - d * d < COVER.side * COVER.side ? d > 0 ? 2 : 1 : 0;
+  }
+  // what the game's masks never hide (no regions of its own: badges, some gear). Lying mostly outside the clothes, it is
+  // worn on them, not poking through (1.70.0, police badges gone on a shirt)
+  function noRegions(g) {
+    const a = g.getAttribute('color_1');
+    if (a) for (let i = 0; i < a.count; i++) if (a.getX(i) > 0.002) return false;
+    return true;
   }
   async function coverAll() {
     const v = view, run = ++coverRun;
@@ -972,10 +980,11 @@ export function create(ctx = {}) {
     const {THREE} = M, roots = new Set([...v.slots.values()].map(x => x.root));
     v.base.root.updateMatrixWorld(true);
     const Rinv = v.base.root.matrixWorld.clone().invert();
-    const pieces = [...v.slots.values()].filter(x => !x.hidden && x.layer).map(x => ({layer: x.layer, hides: (x.hides || []).filter(h => Array.isArray(h) && /[1-9a-f]/i.test(h[1] || '')).map(h => h[0]), meshes: meshesUnder(x.root, roots)}));
+    const pieces = [...v.slots.values()].filter(x => !x.hidden && x.layer).map(x => ({layer: x.layer, hides: (x.hides || []).filter(h => Array.isArray(h) && /[1-9a-f]/i.test(h[1] || '')).map(h => h[0]), root: x.root, meshes: meshesUnder(x.root, roots)}));
     const inner = [...pieces.flatMap(pc => pc.meshes.map(m => ({m, layer: pc.layer, self: pc}))), ...meshesUnder(v.base.root, roots).map(m => ({m, layer: m.userData.sgLayer, self: null, body: true}))];
     const p = new THREE.Vector3(), mm = new THREE.Matrix4();
     let changed = false;
+    const onTop = new Set();
     const put = (m, c) => { if (m.userData.sgCover !== c) { m.userData.sgCover = c; changed = true; } };
     const there = m => !!m.geometry.getAttribute('position');      // a piece taken off while this ran has no geometry left
     for (const it of inner) {
@@ -993,20 +1002,26 @@ export function create(ctx = {}) {
         if (!nor) { put(it.m, null); continue; }
         mm.multiplyMatrices(Rinv, it.m.matrixWorld);
         const nm = new THREE.Matrix3().getNormalMatrix(mm), nv = new THREE.Vector3();
+        let under = 0, out = 0;
         for (let i = 0; i < pos.count; i++) {
           if (ins && ins.getX(i) < 0.5) continue;
           p.fromBufferAttribute(pos, i).applyMatrix4(mm);
           nv.fromBufferAttribute(nor, i).applyMatrix3(nm).normalize();
-          for (const S of shells) if (covered(S, p.x, p.y, p.z, nv.x, nv.y, nv.z)) { cov[i] = 1; break; }
+          for (const S of shells) { const c = covered(S, p.x, p.y, p.z, nv.x, nv.y, nv.z); if (c) { cov[i] = 1; if (c === 2) out++; else under++; break; } }
           if ((i & 2047) === 2047) { await slicer.yield(); if (run !== coverRun || v !== view) return; }
         }
+        if (!it.body && out > under && noRegions(g)) { cov.fill(0); cov.onTop = true; }
         if (coverCache.size > 64) coverCache.delete(coverCache.keys().next().value);
         coverCache.set(key, cov);
       }
       put(it.m, cov);
+      if (cov.onTop) onTop.add(it.self.root);
     }
     if (run !== coverRun || v !== view) return;
     coverBusy = false;
+    let moved = false;
+    for (const pc of pieces) if ((pc.root.userData.sgOnTop === true) !== onTop.has(pc.root)) { pc.root.userData.sgOnTop = onTop.has(pc.root); moved = true; }
+    if (moved) { layering(); changed = true; }
     // drawn again only when what is covered changed (nothing moves otherwise)
     if (changed) { v.cull(false); v.render(); }
   }
@@ -1018,11 +1033,11 @@ export function create(ctx = {}) {
     const v = view;
     if (!v?.base) return;
     const list = [];
-    for (const s of v.slots.values()) if (!s.hidden && s.layer && s.root.userData.sgU) list.push({layer: s.layer, hides: (s.hides || []).filter(h => Array.isArray(h) && /[1-9a-f]/i.test(h[1] || '')).map(h => h[0]), U: s.root.userData.sgU, up: 0});
+    for (const s of v.slots.values()) if (!s.hidden && s.layer && s.root.userData.sgU) list.push({layer: s.layer, hides: (s.hides || []).filter(h => Array.isArray(h) && /[1-9a-f]/i.test(h[1] || '')).map(h => h[0]), U: s.root.userData.sgU, top: s.root.userData.sgOnTop === true, up: 0});
     const covers = (a, layer) => a.hides.includes(layer);
     for (let n = 0; n < list.length; n++) {
       let moved = false;
-      for (const a of list) for (const b of list) if (a !== b && covers(a, b.layer) && b.up < a.up + 1) { b.up = Math.min(a.up + 1, 3); moved = true; }
+      for (const a of list) for (const b of list) if (a !== b && !b.top && covers(a, b.layer) && b.up < a.up + 1) { b.up = Math.min(a.up + 1, 3); moved = true; }
       if (!moved) break;
     }
     for (const x of list) x.U.sgInset.value = Math.min(INSET_MAX, x.up * INSET);
