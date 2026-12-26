@@ -1164,7 +1164,7 @@
     data_path_missing: {title: 'A folder Save Garage uses wasn’t there', why: null,
       steps: ['Don’t move, rename or delete files in Save Garage’s data folder while it is working.',
         ['If an antivirus or a cleanup tool removed files from it, allow Save Garage there.', 'Add Save Garage’s data folder as an exception in that program.'],
-        'Try again.'], fix: {act: 'open-folder', label: 'Open the folder', data: {id: 'data'}, here: true}},
+        'Try again.', 'If that fails too, wait a minute and download again.'], fix: {act: 'open-folder', label: 'Open the folder', data: {id: 'data'}, here: true}},
     // vodkawrite-162: a write VODKA's save folder refused, or a VODKA save that doesn't read. The folder (error.vodka) is
     // shown under Why (pbWhere); the original save is never touched by a write that stops
     vodka_write_denied: {title: 'Windows didn’t let Save Garage write to VODKA’s save folder', why: null,

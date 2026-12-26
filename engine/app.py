@@ -2015,12 +2015,13 @@ def os_fail(e):
 # (garlic.curl_file). What is left ends with data_path_missing, not internal: path_fail names the folder (as scrub
 # shows it: no user name) and how long the path was, and the page's card says what to do (a shorter data folder for a
 # long one). It is never a GarlicSaves code: no service took part. In a download, a decrypt in the background or an
-# encrypted save opened (PATH_JOBS) any such error in the data folder or the temp folder counts; in any other job only
+# encrypted save opened or a file put into a save (recover, 1.70.0: the save's own copy was gone, Discord, Windows)
+# (PATH_JOBS) any such error in the data folder or the temp folder counts; in any other job only
 # curl's own (garlic.LocalFileError: it couldn't read the save it was to send or write the answer it got), which
 # before ended as garlic_unreachable.
 PATH_ERRNO = {errno.ENOENT, errno.ENAMETOOLONG}
 PATH_WINERROR = {3, 206}                        # ERROR_PATH_NOT_FOUND, ERROR_FILENAME_EXCED_RANGE
-PATH_JOBS = ('download', 'enc-open', 'redecrypt')
+PATH_JOBS = ('download', 'enc-open', 'redecrypt', 'recover')
 
 
 def path_error(e, broad=True):
