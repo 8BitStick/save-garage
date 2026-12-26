@@ -11677,6 +11677,8 @@
   // it may change nothing in game; the note says to keep a backup.
   const CL_REDRAW = 'Redraw the hair colour and body (experimental)';
   const CL_REDRAW_NOTE = 'Experimental and not tested on a console. It copies this look’s own hair colour and body into empty render slots the game may read, so the colour can come out right instead of black. It only fills empty slots and never changes anything the game already wrote, so it is safe to try. It may do nothing in game, so keep a backup of your save.';
+  // 1.70.0 (snixko: "fix the color of the body to match the head?"): what it is for, before how it works
+  const CL_REDRAW_FOR = 'This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.';
   const CL_REDRAW_OFF = 'Only for a look confirmed by a working save, which carries the drawing data for this.';
   const clRedrawOn = (who, pick) => !!(S.wd.clRedraw?.[who] ?? pick?.redraw);
   const clRedrawAvail = p => p?.redraw === true;   // the engine offers the box for this look (charlooks.REDRAW_ZONE1)
@@ -11685,7 +11687,7 @@
     const picked = pick?.preset ? list.find(p => p.id === pick.preset) : null, off = !!picked && !clRedrawAvail(picked);
     const note = off ? CL_REDRAW_OFF : CL_REDRAW_NOTE;
     return `<label class="check cl-redraw"><input type="checkbox" data-cl-redraw data-who="${who}" ${clRedrawOn(who, pick) && !off ? 'checked' : ''} ${on && !off ? '' : 'disabled'} aria-describedby="cl-redraw-n-${who}"><span>${esc(CL_REDRAW)}</span></label>
-      <p class="note cl-redraw-note${off ? ' cl-redraw-why' : ''}" id="cl-redraw-n-${who}">${esc(note)}</p>`;
+      <p class="note cl-redraw-note${off ? ' cl-redraw-why' : ''}" id="cl-redraw-n-${who}">${off ? '' : `<span>${esc(CL_REDRAW_FOR)}</span> `}<span>${esc(note)}</span></p>`;
   }
   // 1.60.0 (piercings; vitherenegade, Discord: full face piercings and a ponytail after NPC swaps and hairstyle changes):
   // more of the shop's face piercings than a player buys (the engine's 'piercingRows', past charlooks.PIERCINGS_MAX: an
