@@ -11372,5 +11372,9 @@
 "Put it in Add a character": "放到「新增角色」",
 "Got a code like npc.1=... from another player? Open this and paste it here.": "其他玩家給了你像 npc.1=... 這樣的代碼？打開這裡並貼上。",
 "Paste the character’s code": "貼上角色代碼",
-"Players report that some vehicles, motorcycles too, float above the ground or sink into it after this. Change it in small steps, and go back to factory if yours does.": "有玩家反映，改動後部分載具（包括機車）會懸浮在地面上方或陷入地面。請小幅調整，如果出現這種情況，請恢復原廠設定。"
+"Players report that some vehicles, motorcycles too, float above the ground or sink into it after this. Change it in small steps, and go back to factory if yours does.": "有玩家反映，改動後部分載具（包括機車）會懸浮在地面上方或陷入地面。請小幅調整，如果出現這種情況，請恢復原廠設定。",
+"That item code isn’t in this list. Save Garage can still look it up.": "此清單中沒有這個物品代碼。Save Garage 仍可以查詢它。",
+"That item code isn’t in this list. You can still add it under Add any item.": "此清單中沒有這個物品代碼。你仍可以在「新增任意物品」中新增它。",
+"Put it in Add any item": "放到「新增任意物品」",
+"Look up this code": "查詢此代碼"
 }

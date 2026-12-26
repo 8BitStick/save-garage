@@ -11372,5 +11372,9 @@
 "Put it in Add a character": "Bir karakter ekle kutusuna koy",
 "Got a code like npc.1=... from another player? Open this and paste it here.": "Başka bir oyuncudan npc.1=... gibi bir kod mu aldın? Burayı aç ve yapıştır.",
 "Paste the character’s code": "Karakterin kodunu yapıştır",
-"Players report that some vehicles, motorcycles too, float above the ground or sink into it after this. Change it in small steps, and go back to factory if yours does.": "Oyuncular, motosikletler dahil bazı araçların bundan sonra yerden yüksekte durduğunu veya yere battığını bildiriyor. Küçük adımlarla değiştir ve seninkinde olursa fabrika ayarına dön."
+"Players report that some vehicles, motorcycles too, float above the ground or sink into it after this. Change it in small steps, and go back to factory if yours does.": "Oyuncular, motosikletler dahil bazı araçların bundan sonra yerden yüksekte durduğunu veya yere battığını bildiriyor. Küçük adımlarla değiştir ve seninkinde olursa fabrika ayarına dön.",
+"That item code isn’t in this list. Save Garage can still look it up.": "Bu eşya kodu bu listede yok. Save Garage yine de arayabilir.",
+"That item code isn’t in this list. You can still add it under Add any item.": "Bu eşya kodu bu listede yok. Yine de Herhangi bir öğe ekle bölümünden ekleyebilirsin.",
+"Put it in Add any item": "Herhangi bir öğe ekle bölümüne koy",
+"Look up this code": "Bu kodu ara"
 }

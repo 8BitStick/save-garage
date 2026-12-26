@@ -11372,5 +11372,9 @@
 "Put it in Add a character": "Colocar em Adicionar um personagem",
 "Got a code like npc.1=... from another player? Open this and paste it here.": "Tem um código como npc.1=... de outro jogador? Abra isto e cole aqui.",
 "Paste the character’s code": "Cole o código do personagem",
-"Players report that some vehicles, motorcycles too, float above the ground or sink into it after this. Change it in small steps, and go back to factory if yours does.": "Jogadores relatam que alguns veículos, inclusive motos, flutuam acima do chão ou afundam nele depois disso. Mude aos poucos e volte ao padrão de fábrica se acontecer com o seu."
+"Players report that some vehicles, motorcycles too, float above the ground or sink into it after this. Change it in small steps, and go back to factory if yours does.": "Jogadores relatam que alguns veículos, inclusive motos, flutuam acima do chão ou afundam nele depois disso. Mude aos poucos e volte ao padrão de fábrica se acontecer com o seu.",
+"That item code isn’t in this list. Save Garage can still look it up.": "Esse código de item não está nesta lista. O Save Garage ainda pode procurá-lo.",
+"That item code isn’t in this list. You can still add it under Add any item.": "Esse código de item não está nesta lista. Você ainda pode adicioná-lo em Adicionar qualquer item.",
+"Put it in Add any item": "Colocar em Adicionar qualquer item",
+"Look up this code": "Procurar este código"
 }

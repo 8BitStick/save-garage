@@ -11372,5 +11372,9 @@
 "Put it in Add a character": "「キャラクターを追加」に入れる",
 "Got a code like npc.1=... from another player? Open this and paste it here.": "ほかのプレイヤーから npc.1=... のようなコードをもらいましたか？ここを開いて貼り付けてください。",
 "Paste the character’s code": "キャラクターのコードを貼り付け",
-"Players report that some vehicles, motorcycles too, float above the ground or sink into it after this. Change it in small steps, and go back to factory if yours does.": "変更後に、バイクを含む一部の車両が地面から浮いたり沈んだりするという報告があります。少しずつ変え、そうなった場合は工場出荷時の設定に戻してください。"
+"Players report that some vehicles, motorcycles too, float above the ground or sink into it after this. Change it in small steps, and go back to factory if yours does.": "変更後に、バイクを含む一部の車両が地面から浮いたり沈んだりするという報告があります。少しずつ変え、そうなった場合は工場出荷時の設定に戻してください。",
+"That item code isn’t in this list. Save Garage can still look it up.": "このアイテムコードはこの一覧にありません。Save Garage で調べることはできます。",
+"That item code isn’t in this list. You can still add it under Add any item.": "このアイテムコードはこの一覧にありません。「任意のアイテムを追加」から追加できます。",
+"Put it in Add any item": "「任意のアイテムを追加」に入れる",
+"Look up this code": "このコードを調べる"
 }

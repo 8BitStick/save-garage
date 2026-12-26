@@ -8200,6 +8200,10 @@
   // a colour word of the 3D models ("black"), in the page's language where it has it
   const w3eTag = t => (t ? T(t.charAt(0).toUpperCase() + t.slice(1)) : '');
   // what the search looks through: the name in both languages, the colour, the type word and the categories, the code
+  // 1.70.0 (keisubi: "I type the code in the search bar but it doesn't work"): an item code no list holds, typed into a
+  // clothes search: the page says so and takes it to the place that reads codes
+  const codeInQ = q => /^\s*(?:0x)?([0-9a-f]{8})\s*$/i.exec(String(q ?? ''))?.[1]?.toLowerCase() || '';
+  const CODE_NOT_LISTED = 'That item code isn’t in this list. Save Garage can still look it up.';
   const w3eHay = x => (x.hay ||= window.SGSearch?.prep([x.name, x.en, x.tag, w3eTag(x.tag), x.type, w3eTopName(x.top), T(w3eTopName(x.top)),
     W3E_SUB_NAME[x.sub] || '', W3E_SUB_NAME[x.sub] ? T(W3E_SUB_NAME[x.sub]) : '', x.id, ...gg3Hay(x.id), ...(tryOnOf(x.id)?.words || [])]) || null);
   // ---- 1.53.1 (tb3): garment pictures zoomed to what they show. The renders frame a ring or a glove with a lot of empty
@@ -8632,8 +8636,8 @@
     const empty = W3E.fav && !words.length ? `<div class="w3e-empty" role="status">${ic('heart')}<div><p>${esc('No favourites here yet. Press the heart on a piece to keep it here.')}</p>
       <div class="w3e-empty-acts"><button type="button" class="btn small" data-act="w3e-favs" data-k="off">${ic('grid')}<span>Show everything</span></button></div></div></div>`
       : `<div class="w3e-empty" role="status">${ic(words.length ? 'search' : 'hanger')}<div><p>${esc(!words.length ? 'Nothing in this category.'
-        : elsewhere ? `No matches in this category. ${elsewhere === 1 ? '1 match' : `${nf.format(elsewhere)} matches`} in Everything.` : 'Nothing matches your search. Try fewer words, or another spelling.')}</p>
-      <div class="w3e-empty-acts">${elsewhere ? `<button type="button" class="btn small" data-act="w3e-cat" data-k="all">${ic('grid')}<span>Search everything</span></button>` : ''}${words.length ? `<button type="button" class="btn small quiet" data-act="w3e-clear"><span>Clear the search</span></button>` : ''}</div></div></div>`;
+        : elsewhere ? `No matches in this category. ${elsewhere === 1 ? '1 match' : `${nf.format(elsewhere)} matches`} in Everything.` : codeInQ(W3E.q) && !readOnly ? 'That item code isn’t in this list. You can still add it under Add any item.' : 'Nothing matches your search. Try fewer words, or another spelling.')}</p>
+      <div class="w3e-empty-acts">${!elsewhere && codeInQ(W3E.q) && !readOnly ? `<button type="button" class="btn small" data-act="oe-code-go" data-code="${esc(codeInQ(W3E.q))}">${ic('plus')}<span>Put it in Add any item</span></button>` : ''}${elsewhere ? `<button type="button" class="btn small" data-act="w3e-cat" data-k="all">${ic('grid')}<span>Search everything</span></button>` : ''}${words.length ? `<button type="button" class="btn small quiet" data-act="w3e-clear"><span>Clear the search</span></button>` : ''}</div></div></div>`;
     // the Favourites chip, and with it on, how to keep or move them (they stay in this browser)
     const favChip = favOk ? `<div class="w3e-favrow"><button type="button" class="w3e-chip w3e-favb${W3E.fav ? ' is-on' : ''}" data-act="w3e-favs" data-k="${W3E.fav ? 'off' : 'on'}" aria-pressed="${W3E.fav}" title="${esc(T('Show only your favourites'))}">${ic('heart')}<span>Favourites</span> ${count(favN)}</button></div>` : '';
     const favBk = favOk && W3E.fav ? `<details class="w3e-favbk"${W3E.favBk ? ' open' : ''}><summary data-act="w3e-favbk">${ic('download')}<span>Back up or move favourites</span></summary>
@@ -13546,6 +13550,7 @@
       if (!list.length) return also || `<div class="empty"><p>No items match. Clear the search.</p></div>`;
       return also + wdListBody(s, list);
     }
+    if (!list.length && codeInQ(W.q)) return `<div class="empty"><p>${esc(T(CODE_NOT_LISTED))}</p><div class="row"><button type="button" class="btn small" data-act="ic-open" data-code="${esc(codeInQ(W.q))}">${ic('search')}<span>Look up this code</span></button></div></div>`;
     if (!list.length) return `<div class="empty"><p>No items match. Clear the search.</p></div>`;
     return wdListBody(s, list);
   }
@@ -13700,6 +13705,7 @@
     }
     found.sort((a, b) => (m.full(b.sc) - m.full(a.sc)) || (b.f.who === who) - (a.f.who === who) || b.sc - a.sc
       || gg3Name(a.f, '').localeCompare(gg3Name(b.f, '')));
+    if (!found.length && codeInQ(W.q)) return `<div class="empty"><p>${esc(T(CODE_NOT_LISTED))}</p><div class="row"><button type="button" class="btn small" data-act="ic-open" data-code="${esc(codeInQ(W.q))}">${ic('search')}<span>Look up this code</span></button></div></div>`;
     if (!found.length) return `<div class="empty"><p>${esc(T('Nothing matches your search. Try fewer words, or another spelling.'))}</p></div>`;
     const shown = found.slice(0, Math.max(12, Math.round(W.limit / 2))), d = draftOf(s.file), c = wdChar(s.file, who);
     const code = who === 'jason' ? 'J' : 'L', firstPart = found.findIndex(x => !m.full(x.sc));
@@ -14142,6 +14148,7 @@
     const W = S.wd, who = W.who, r = IC.r;
     if (a === 'ic-open') {                                     // the links to it from the other parts of Wardrobe and gear
       W.sub = 'tools'; wdRender(true);
+      if (b?.dataset?.code) { await icLook(b.dataset.code); $('#ic-sec')?.scrollIntoView({block: 'start', behavior: motionOK() ? 'smooth' : 'auto'}); return; }
       const inp = $('[data-ic-code]');
       if (inp) { inp.scrollIntoView({block: 'center', behavior: motionOK() ? 'smooth' : 'auto'}); inp.focus({preventScroll: true}); }
       return;
@@ -14834,6 +14841,13 @@
       const kits = [...t.kits.filter(([g]) => !taken.has(slotOf3(g)) || miss.includes(g)), ...miss.map(g => [g, c.shown?.[g]?.[0] || '44e21c90'])];
       oeSet(s.file, who, sel, {...t, kits});
       wdRender(true); toast(miss.length === 1 ? 'Added the other piece of its outfit.' : `Added the ${nf.format(miss.length)} other pieces of its outfit.`, 'info', {act: 'oe-undo', label: T('Undo')});
+      return;
+    }
+    else if (a === 'oe-code-go') {                            // 1.70.0: a code in the clothes search, into Add any item
+      const code = '0x' + String(b.dataset.code || '').toUpperCase();
+      W3E.adv = true; W3E.code = code; w3eSearch(''); wdRender(true);
+      const inp = $('[data-oe="hash"]');
+      if (inp) { inp.value = code; inp.scrollIntoView({block: 'center', behavior: motionOK() ? 'smooth' : 'auto'}); inp.focus({preventScroll: true}); oeAnyInfo(); }
       return;
     }
     else if (a === 'oe-layer-code') {                         // the layering line: the piece back off, its code copied and

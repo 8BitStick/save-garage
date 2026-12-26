@@ -11372,5 +11372,9 @@
 "Put it in Add a character": "In Een personage toevoegen zetten",
 "Got a code like npc.1=... from another player? Open this and paste it here.": "Heb je een code zoals npc.1=... van een andere speler? Open dit en plak hem hier.",
 "Paste the character’s code": "Plak de code van het personage",
-"Players report that some vehicles, motorcycles too, float above the ground or sink into it after this. Change it in small steps, and go back to factory if yours does.": "Spelers melden dat sommige voertuigen, ook motoren, hierna boven de grond zweven of erin wegzakken. Verander het in kleine stappen en ga terug naar fabrieksinstelling als dat bij jou gebeurt."
+"Players report that some vehicles, motorcycles too, float above the ground or sink into it after this. Change it in small steps, and go back to factory if yours does.": "Spelers melden dat sommige voertuigen, ook motoren, hierna boven de grond zweven of erin wegzakken. Verander het in kleine stappen en ga terug naar fabrieksinstelling als dat bij jou gebeurt.",
+"That item code isn’t in this list. Save Garage can still look it up.": "Die itemcode staat niet in deze lijst. Save Garage kan hem wel opzoeken.",
+"That item code isn’t in this list. You can still add it under Add any item.": "Die itemcode staat niet in deze lijst. Je kunt hem wel toevoegen onder Een willekeurig item toevoegen.",
+"Put it in Add any item": "In Een willekeurig item toevoegen zetten",
+"Look up this code": "Deze code opzoeken"
 }

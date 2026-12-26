@@ -11372,5 +11372,9 @@
 "Put it in Add a character": "Đưa vào Thêm một nhân vật",
 "Got a code like npc.1=... from another player? Open this and paste it here.": "Bạn có mã như npc.1=... từ người chơi khác? Hãy mở mục này và dán vào đây.",
 "Paste the character’s code": "Dán mã của nhân vật",
-"Players report that some vehicles, motorcycles too, float above the ground or sink into it after this. Change it in small steps, and go back to factory if yours does.": "Người chơi cho biết một số xe, kể cả mô tô, sau đó lơ lửng trên mặt đất hoặc lún xuống. Hãy thay đổi từng chút một và quay về nguyên bản nếu xe của bạn bị như vậy."
+"Players report that some vehicles, motorcycles too, float above the ground or sink into it after this. Change it in small steps, and go back to factory if yours does.": "Người chơi cho biết một số xe, kể cả mô tô, sau đó lơ lửng trên mặt đất hoặc lún xuống. Hãy thay đổi từng chút một và quay về nguyên bản nếu xe của bạn bị như vậy.",
+"That item code isn’t in this list. Save Garage can still look it up.": "Mã vật phẩm này không có trong danh sách. Save Garage vẫn có thể tra cứu.",
+"That item code isn’t in this list. You can still add it under Add any item.": "Mã vật phẩm này không có trong danh sách. Bạn vẫn có thể thêm ở mục Thêm vật phẩm bất kỳ.",
+"Put it in Add any item": "Đưa vào Thêm vật phẩm bất kỳ",
+"Look up this code": "Tra cứu mã này"
 }

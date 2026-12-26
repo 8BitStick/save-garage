@@ -11372,5 +11372,9 @@
 "Put it in Add a character": "Вставить в «Добавить персонажа»",
 "Got a code like npc.1=... from another player? Open this and paste it here.": "Другой игрок дал вам код вида npc.1=...? Откройте этот раздел и вставьте его сюда.",
 "Paste the character’s code": "Вставьте код персонажа",
-"Players report that some vehicles, motorcycles too, float above the ground or sink into it after this. Change it in small steps, and go back to factory if yours does.": "Игроки сообщают, что некоторые машины, в том числе мотоциклы, после этого парят над землёй или проваливаются в неё. Меняйте понемногу и вернитесь к заводской настройке, если так случится с вашей."
+"Players report that some vehicles, motorcycles too, float above the ground or sink into it after this. Change it in small steps, and go back to factory if yours does.": "Игроки сообщают, что некоторые машины, в том числе мотоциклы, после этого парят над землёй или проваливаются в неё. Меняйте понемногу и вернитесь к заводской настройке, если так случится с вашей.",
+"That item code isn’t in this list. Save Garage can still look it up.": "Этого кода предмета нет в списке. Save Garage всё равно может его найти.",
+"That item code isn’t in this list. You can still add it under Add any item.": "Этого кода предмета нет в списке. Его можно добавить в разделе «Добавить любой предмет».",
+"Put it in Add any item": "Вставить в «Добавить любой предмет»",
+"Look up this code": "Найти этот код"
 }
