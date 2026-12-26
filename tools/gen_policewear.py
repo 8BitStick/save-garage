@@ -127,7 +127,8 @@ EXTRA = {
         '7563e648': ('Military belt, olive',), 'bad36614': ('Military belt, black',),
         'acc840bd': ('Duty shirt, gray', '2b21d9eb'), '748741a0': ('Duty shirt, white', 'e1fc3200'), '4a0dde66': ('Duty shirt, long sleeves',),
         '65601d69': ('Security guard polo shirt, navy', 'c312983a'), '2c462b1b': ('Security guard polo shirt, yellow', 'c312983a'),
-        '6e1c6e9c': ('Duty pants, black',), '5071bd4a': ('Tactical pants, olive',),
+        '6e1c6e9c': ('Duty pants, black, cropped',), 'fd0fe8a4': ('Uniform pants, black',), '41bf8869': ('Uniform pants, navy',), '38168864': ('Uniform pants, gray',),
+        'ee6b82ca': ('Uniform pants, brown', '0ca9532a'), '86094201': ('Long sleeve shirt, black', 'f8a80346'), '5071bd4a': ('Tactical pants, olive',),
         '30184e05': ('Tactical boots, black', '1e2f0834'), '07ade72b': ('Tactical boots, brown', '1e2f0834'), '572496a3': ('Combat boots, black',),
         'b9871841': ('Combat boots, high heel',), 'f4bd71f1': ('Tactical shoes, navy',),
         'a10f972c': ('Tactical gloves, black',), '78a5aa26': ('Tactical gloves',),
@@ -151,7 +152,7 @@ EXTRA = {
         '4d64dcd4': ('Police badge on a neck chain',), '6f3b6b69': ('Leg holster, olive',), '4eb6ce4d': ('Leg holster, brown',)}}
 SETS = (('j-ca6379ea-ps5', 'Police, cap and vest'), ('j-fd375f91', 'Police, uniform hat'), ('j-b8a05664', 'SWAT'),
         ('l-police-ps5', 'Police, cap and vest'), ('l-fefd631d', 'Police, uniform hat'), ('j-a1205245', 'Soldier'), ('j-9c0b9d3b', 'Officer XXX'))
-TEE = {'jason': ('975df912', 'cf0f312f'), 'lucia': ('0ce3804e', 'f8a80346')}      # the T-shirt under each one's vest
+TEE = {'jason': ('975df912', 'cf0f312f'), 'lucia': ('86094201', 'f8a80346')}      # the T-shirt under each one's vest
 # what an officer wears in the game, plus what is part of the officer there and so has to come from somewhere (a shirt, trousers)
 NPC_SETS = (('jason', 's_m_x_aa_lightarmoredswat_00', 'SWAT, light gear', (TEE['jason'],)),
             ('jason', 'deputy_giordano', 'Deputy', (('9319f3ea', '591b8574'), ('37afc76e', BASE))),
@@ -175,19 +176,19 @@ MADE = (
     ('m-j-swat-tan', 'jason', 'SWAT, desert', ('7f0107e5', '86a8f594', '7be93d71', 'f7c1f31b', 'e636a054', 'cb6f3efa', 'bd0b1d92', '1aca4373', '3023c5cd')),
     ('m-j-swat-gas', 'jason', 'SWAT, gas mask', ('098e4f2d', 'c961c1de', '5599fb5b', 'f6343f87', '7824ca27', 'c3cfb786', 'fffc9516', '7b3dc03d', '4efa7dce')),
     ('m-j-guard', 'jason', 'Security guard', ('7660646d', 'c1596508', '1d320b58', '03b49e0f', '4efa7dce', '3023c5cd')),
-    ('m-l-patrol', 'lucia', 'Patrol officer', ('a7f9a1af', 'acc840bd', '6e1c6e9c', 'ccffceef', '30184e05', 'bc3515b9', '46c38801')),
-    ('m-l-vicecity', 'lucia', 'Vice City police', ('1b0d5ef6', 'd91f5274', '6e1c6e9c', 'ccffceef', '68125c25', '30184e05', 'bc3515b9', '46c38801')),
-    ('m-l-vicebeach', 'lucia', 'Vice Beach police', ('1b0d5ef6', '280cc795', '6e1c6e9c', 'ccffceef', '30184e05', 'bc3515b9', '46c38801')),
-    ('m-l-gellhorn', 'lucia', 'Port Gellhorn police', ('72e81543', 'ebf7a50c', '6e1c6e9c', 'ccffceef', '30184e05', '46c38801')),
-    ('m-l-vicedale', 'lucia', 'Vice-Dale police', ('d11617b2', '62f4395a', '6e1c6e9c', 'ccffceef', '6efb7834', '07ade72b', 'bc3515b9', '46c38801')),
-    ('m-l-watson', 'lucia', 'Watson Bay police', ('a7f9a1af', 'b314bd34', '6e1c6e9c', 'ccffceef', '35b4aff7', '30184e05', '46c38801')),
-    ('m-l-trooper', 'lucia', 'State trooper', ('0cb79a3f', '34a2bf28', '6e1c6e9c', 'ccffceef', '30184e05', 'bc3515b9')),
-    ('m-l-sheriff', 'lucia', 'Sheriff', ('79d7b620', '4cbfd37e', '6e1c6e9c', 'ccffceef', '30184e05', 'bc3515b9', '46c38801')),
-    ('m-l-policeraid', 'lucia', 'Police raid, POLICE vest', ('1b0d5ef6', '9e268724', '0ce3804e', '62aa5568', '13939910', '572496a3', 'a10f972c', '46c38801')),
-    ('m-l-sheriffraid', 'lucia', 'Sheriff raid, SHERIFF vest', ('3abcade3', '0f4b5b7b', '0ce3804e', '5071bd4a', '6f3b6b69', '07ade72b', 'a10f972c', '46c38801')),
-    ('m-l-raid', 'lucia', 'Police raid, body armor', ('a7f9a1af', 'afd8aa88', '0ce3804e', '62aa5568', '13939910', '572496a3', 'a10f972c', '46c38801')),
-    ('m-l-swat-olive', 'lucia', 'SWAT, olive', ('165f6e1d', 'a6e45ac6', 'cba8f54a', '0ce3804e', '5071bd4a', '7e013faf', '07ade72b', 'a10f972c', '46c38801')),
-    ('m-l-swat-gas', 'lucia', 'SWAT, gas mask', ('f402de5f', 'aa9decef', '0ce3804e', '62aa5568', '13939910', '572496a3', 'a10f972c', '46c38801')),
+    ('m-l-patrol', 'lucia', 'Patrol officer', ('a7f9a1af', 'acc840bd', 'fd0fe8a4', 'ccffceef', '30184e05', 'bc3515b9', '46c38801')),
+    ('m-l-vicecity', 'lucia', 'Vice City police', ('1b0d5ef6', 'd91f5274', '41bf8869', 'ccffceef', '68125c25', '30184e05', 'bc3515b9', '46c38801')),
+    ('m-l-vicebeach', 'lucia', 'Vice Beach police', ('1b0d5ef6', '280cc795', '41bf8869', 'ccffceef', '30184e05', 'bc3515b9', '46c38801')),
+    ('m-l-gellhorn', 'lucia', 'Port Gellhorn police', ('1b0d5ef6', 'ebf7a50c', '41bf8869', 'ccffceef', '30184e05', '46c38801')),
+    ('m-l-vicedale', 'lucia', 'Vice-Dale police', ('d11617b2', '62f4395a', 'ee6b82ca', 'ccffceef', '6efb7834', '07ade72b', 'bc3515b9', '46c38801')),
+    ('m-l-watson', 'lucia', 'Watson Bay police', ('a7f9a1af', 'b314bd34', 'fd0fe8a4', 'ccffceef', '35b4aff7', '30184e05', '46c38801')),
+    ('m-l-trooper', 'lucia', 'State trooper', ('0cb79a3f', '34a2bf28', 'fd0fe8a4', 'ccffceef', '30184e05', 'bc3515b9')),
+    ('m-l-sheriff', 'lucia', 'Sheriff', ('79d7b620', '4cbfd37e', 'fd0fe8a4', 'ccffceef', '30184e05', 'bc3515b9', '46c38801')),
+    ('m-l-policeraid', 'lucia', 'Police raid, POLICE vest', ('1b0d5ef6', '9e268724', '86094201', '62aa5568', '13939910', '572496a3', 'a10f972c', '46c38801')),
+    ('m-l-sheriffraid', 'lucia', 'Sheriff raid, SHERIFF vest', ('3abcade3', '0f4b5b7b', '86094201', '5071bd4a', '6f3b6b69', '07ade72b', 'a10f972c', '46c38801')),
+    ('m-l-raid', 'lucia', 'Police raid, body armor', ('a7f9a1af', 'afd8aa88', '86094201', '62aa5568', '13939910', '572496a3', 'a10f972c', '46c38801')),
+    ('m-l-swat-olive', 'lucia', 'SWAT, olive', ('165f6e1d', 'a6e45ac6', 'cba8f54a', '86094201', '5071bd4a', '7e013faf', '07ade72b', 'a10f972c', '46c38801')),
+    ('m-l-swat-gas', 'lucia', 'SWAT, gas mask', ('f402de5f', 'aa9decef', '86094201', '62aa5568', '13939910', '572496a3', 'a10f972c', '46c38801')),
     ('m-l-guard', 'lucia', 'Security guard', ('8820ed70', '65601d69', '62aa5568', '1cd3b40f', '30184e05', '46c38801')))
 KIT_SETS = (('j-md-swat-tactical', 'SWAT, full gear'), ('l-md-swat-tactical', 'SWAT, full gear'))      # Save Garage's own (moddedlooks.py)
 FIRST = ['Vice City police', 'Vice Beach police', 'Vice-Dale police', 'Port Gellhorn police', 'Watson Bay police', 'State trooper', 'Sheriff', 'Patrol officer',

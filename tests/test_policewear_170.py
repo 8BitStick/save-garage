@@ -65,11 +65,11 @@ class List(unittest.TestCase):
                 self.assertFalse(set(codes) - {'unwritten_garment', 'untested_state'}, codes)
 
     def test_pieces_come_with_drawing_data(self):
-        """Save places a piece's own drawing data (npcwear.py) for all but the few of the game's Police outfit that have none."""
+        """Save places a piece's own drawing data (npcwear.py) for all but the few that are Lucia's and Jason's own clothes."""
         import npcwear
         _, pieces = lists()
         without = {p[0] for p in pieces if p[0] not in npcwear.PIECES and npcwear._entry(p[0]) is None}
-        self.assertLessEqual(len(without), 12)
+        self.assertLessEqual(len(without), 13)
         self.assertEqual({h: npcwear.PIECES[h]['who'] for h, who, *_ in pieces if h in npcwear.PIECES},
                          {h: who for h, who, *_ in pieces if h in npcwear.PIECES})
 

@@ -295,7 +295,7 @@ export function create(ctx = {}) {
   function ghost(on) { if (dom.ghost) dom.ghost.hidden = !on; if (!on) covered3d(false); }
   // 1.70.0: a character just made stays behind the silhouette until the clothes are on (never stood there undressed),
   // DRESS_WAIT at the latest, when the pieces that made it are shown
-  const DRESS_WAIT = 9000;
+  const DRESS_WAIT = 20000;
   let coverT = 0;
   function covered3d(on) {
     clearTimeout(coverT); coverT = 0;
@@ -773,7 +773,7 @@ export function create(ctx = {}) {
     const job = ++dressJob;
     return dressNow(want, job);
   }
-  const TAKE_OFF_WAIT = 9000;
+  const TAKE_OFF_WAIT = 9000, TAKE_OFF_LAST = 45000;
   const loading = new Map();                     // id -> {ctl, promise}: web loads of pieces being put on
   async function dressNow(list, job) {
     const v = view;
@@ -793,18 +793,25 @@ export function create(ctx = {}) {
     const prog = progress = {loaded: 0, total: adds.length + waits.length};
     emitProgress();
     busy();
-    const takeOff = () => {
+    const takeOff = (which = null) => {
       // only what nobody wants now: a newer dress() may want a piece this one was replacing (stillGone)
       const off = new Set(stillGone(gone.map(([id]) => id), want));
-      for (const [k, sl] of gone) { if (!off.has(k) || slots.get(k) !== sl) continue; v.removeSlot(k, false); slots.delete(k); unpin(sl.key); if (lit === sl.id) lit = null; }
-      gone.length = 0;
+      const now = which ? gone.filter(([id]) => which(id)) : gone.slice();
+      if (which && !now.length) return;
+      for (const [k, sl] of now) { if (!off.has(k) || slots.get(k) !== sl) continue; v.removeSlot(k, false); slots.delete(k); unpin(sl.key); if (lit === sl.id) lit = null; }
+      for (const x of now) gone.splice(gone.indexOf(x), 1);
       handoffDone();
       afterChange();
     };
     if (!adds.length && !waits.length) { takeOff(); if (job === dressJob) startHd(); busy(); return; }
     // what comes off goes when the new pieces are drawn; on a slow line after a while at the latest (1.70.0: 1.2 s before,
     // which left the character undressed when a whole outfit was changed)
-    const late = setTimeout(takeOff, TAKE_OFF_WAIT);
+    // and only what has its replacement drawn, the rest TAKE_OFF_LAST at the latest: old clothes are better than none
+    const since = Date.now(), partOf = id => itemOf(id)?.part || '';
+    const instead = id => adds.some(a => slots.has(a.id) && a.item.part === partOf(id));
+    let late = 0;
+    const lateOff = () => { const last = Date.now() - since >= TAKE_OFF_LAST; takeOff(last ? null : instead); if (!last && gone.length) late = setTimeout(lateOff, 2000); };
+    late = setTimeout(lateOff, TAKE_OFF_WAIT);
     let done = () => {};
     try { done = (await host.guard?.('wardrobe')) || done; } catch { /* never in the way */ }
     const fresh = adds.map((p, i) => {
@@ -943,14 +950,28 @@ export function create(ctx = {}) {
     }
     const open = new Uint8Array(weld.size);
     for (const [k, c] of edges) if (c === 1) { open[Math.floor(k / 4194304)] = 1; open[k % 4194304] = 1; }
+    // a wide triangle (a plain sleeve) has no vertex near its middle: points inside it stand in, so skin under it is found
+    const eP = [], eN = [];
+    for (let t = 0; t < all.length; t += 3) {
+      const a = all[t] * 3, b = all[t + 1] * 3, c = all[t + 2] * 3, len = (i, j) => Math.hypot(P[i] - P[j], P[i + 1] - P[j + 1], P[i + 2] - P[j + 2]);
+      const k = Math.min(6, Math.ceil(Math.max(len(a, b), len(b, c), len(c, a)) / COVER.side));
+      if (k < 2) continue;
+      for (let i = 0; i < k; i++) for (let j = 0; i + j < k; j++) {
+        const u = (i + 1 / 3) / k, v = (j + 1 / 3) / k, w = 1 - u - v, mix = (A, x) => A[a + x] * u + A[b + x] * v + A[c + x] * w;
+        const q0 = mix(N, 0), q1 = mix(N, 1), q2 = mix(N, 2), l = Math.hypot(q0, q1, q2) || 1;
+        eP.push(mix(P, 0), mix(P, 1), mix(P, 2)); eN.push(q0 / l, q1 / l, q2 / l);
+      }
+    }
+    const nAll = n + eP.length / 3, PA = new Float32Array(nAll * 3), NA = new Float32Array(nAll * 3);
+    PA.set(P); PA.set(eP, n * 3); NA.set(N); NA.set(eN, n * 3);
     const cells = new Map(), C = COVER.cell;
-    for (let i = 0; i < n; i++) {
-      const h = hk(Math.floor(P[i * 3] / C), Math.floor(P[i * 3 + 1] / C), Math.floor(P[i * 3 + 2] / C));
+    for (let i = 0; i < nAll; i++) {
+      const h = hk(Math.floor(PA[i * 3] / C), Math.floor(PA[i * 3 + 1] / C), Math.floor(PA[i * 3 + 2] / C));
       let l = cells.get(h); if (!l) cells.set(h, l = []); l.push(i);
     }
-    const edge = new Uint8Array(n);
+    const edge = new Uint8Array(nAll);
     for (let i = 0; i < n; i++) edge[i] = open[id[i]];
-    return (pa.sgShell = {key, P, N, edge, cells, normals: !!nor});
+    return (pa.sgShell = {key, P: PA, N: NA, edge, cells, normals: !!nor});
   }
   // 0: nothing of that garment over this point; 1: under it; 2: poking out of it
   function covered(S, x, y, z, nx, ny, nz) {

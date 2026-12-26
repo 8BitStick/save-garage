@@ -134,7 +134,8 @@ export function patchMaterial(THREE, m, U, {skin = false, base = false, face = n
 // the body's vertices that may be drawn inset under clothes: all but those of the hands and the face (their main bone),
 // which sit in front of clothes (a hand against a jacket) and are never covered. A per-vertex attribute, sginset (0 or
 // 1), made once per kept body
-const NO_INSET = /hand|finger|head|facial|^fb_|jaw|lip|eye|brow|lid|tongue|cheek|nose/i;
+// "_head": not the upper arm's MH_L_HumerusHead, whose skin came through short sleeves (1.70.0)
+const NO_INSET = /hand|finger|_head|facial|^fb_|jaw|lip|eye|brow|lid|tongue|cheek|nose/i;
 export function markInset(THREE, root) {
   let n = 0;
   root.traverse(o => {
