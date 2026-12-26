@@ -11421,5 +11421,19 @@
 "Sheriff raid, SHERIFF vest": "Cảnh sát trưởng đột kích, áo SHERIFF",
 "Police STF": "Cảnh sát STF",
 "SWAT, heavy armor": "SWAT, giáp nặng",
-"Some officers in the game wear a shirt that is part of their body. That one can’t be taken over, so the uniforms here use the closest real shirt.": "Một số cảnh sát trong game mặc áo sơ mi là một phần cơ thể của họ. Áo đó không lấy được, nên đồng phục ở đây dùng chiếc áo thật giống nhất."
+"Some officers in the game wear a shirt that is part of their body. That one can’t be taken over, so the uniforms here use the closest real shirt.": "Một số cảnh sát trong game mặc áo sơ mi là một phần cơ thể của họ. Áo đó không lấy được, nên đồng phục ở đây dùng chiếc áo thật giống nhất.",
+"Wear NPC pieces for real": "Mặc đồ NPC thật sự",
+"Turn on Experimental options to write worn NPC pieces with their render data, so the game can draw them.": "Bật tùy chọn Thử nghiệm để ghi các món NPC đang mặc kèm dữ liệu hiển thị, để trò chơi vẽ được chúng.",
+"{0} is wearing a saved outfit. NPC pieces can be written with render data only onto the outfit the character has on.": "{0} đang mặc một bộ trang phục đã lưu. Các món NPC chỉ ghi được kèm dữ liệu hiển thị vào bộ mà nhân vật đang mặc.",
+"{0} NPC piece will be written with its render data": "{0} món NPC sẽ được ghi kèm dữ liệu hiển thị",
+"{0} NPC pieces will be written with their render data": "{0} món NPC sẽ được ghi kèm dữ liệu hiển thị",
+"Tap NPC pieces to wear them on {0} for real": "Chạm vào các món NPC để {0} mặc chúng thật sự",
+"{0} can hold about {1} more.": "{0} còn chỗ cho khoảng {1} món nữa.",
+"The render cache is full, so this one is not written (take one off to fit it):": "Bộ nhớ đệm hiển thị đã đầy nên món này không được ghi (cởi bớt một món để vừa):",
+"The render cache is full, so these are not written (take some off to fit them):": "Bộ nhớ đệm hiển thị đã đầy nên các món này không được ghi (cởi bớt vài món để vừa):",
+"This one has no drawing data, so it shows here but can’t draw in the game on a console:": "Món này không có dữ liệu để vẽ: ở đây thì thấy, nhưng trò chơi không vẽ được trên máy console:",
+"These have no drawing data, so they show here but can’t draw in the game on a console:": "Các món này không có dữ liệu để vẽ: ở đây thì thấy, nhưng trò chơi không vẽ được trên máy console:",
+"Experimental: placement is not tested on a console yet, so a piece may not show in game.": "Thử nghiệm: vị trí chưa được thử trên máy console, nên một món có thể không hiện trong trò chơi.",
+"{0}: {1} also set.": "{0}: cũng đã đặt {1} món.",
+" and {0} more": " và {0} món nữa"
 }

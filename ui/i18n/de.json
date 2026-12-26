@@ -11421,5 +11421,19 @@
 "Sheriff raid, SHERIFF vest": "Sheriff-Einsatz, SHERIFF-Weste",
 "Police STF": "Polizei STF",
 "SWAT, heavy armor": "SWAT, schwere Schutzweste",
-"Some officers in the game wear a shirt that is part of their body. That one can’t be taken over, so the uniforms here use the closest real shirt.": "Manche Polizisten im Spiel tragen ein Hemd, das fest zu ihrem Körper gehört. Das lässt sich nicht übernehmen, deshalb nehmen die Uniformen hier das ähnlichste echte Hemd."
+"Some officers in the game wear a shirt that is part of their body. That one can’t be taken over, so the uniforms here use the closest real shirt.": "Manche Polizisten im Spiel tragen ein Hemd, das fest zu ihrem Körper gehört. Das lässt sich nicht übernehmen, deshalb nehmen die Uniformen hier das ähnlichste echte Hemd.",
+"Wear NPC pieces for real": "NPC-Teile wirklich tragen",
+"Turn on Experimental options to write worn NPC pieces with their render data, so the game can draw them.": "Schalte die experimentellen Optionen ein, um getragene NPC-Teile mit ihren Renderdaten zu schreiben, damit das Spiel sie zeichnen kann.",
+"{0} is wearing a saved outfit. NPC pieces can be written with render data only onto the outfit the character has on.": "{0} trägt ein gespeichertes Outfit. NPC-Teile lassen sich mit Renderdaten nur in das Outfit schreiben, das die Figur gerade anhat.",
+"{0} NPC piece will be written with its render data": "{0} NPC-Teil wird mit seinen Renderdaten geschrieben",
+"{0} NPC pieces will be written with their render data": "{0} NPC-Teile werden mit ihren Renderdaten geschrieben",
+"Tap NPC pieces to wear them on {0} for real": "Tippe auf NPC-Teile, damit {0} sie wirklich trägt",
+"{0} can hold about {1} more.": "Bei {0} passen noch etwa {1} dazu.",
+"The render cache is full, so this one is not written (take one off to fit it):": "Der Render-Cache ist voll, daher wird dieses Teil nicht geschrieben (zieh eins aus, damit es passt):",
+"The render cache is full, so these are not written (take some off to fit them):": "Der Render-Cache ist voll, daher werden diese Teile nicht geschrieben (zieh einige aus, damit sie passen):",
+"This one has no drawing data, so it shows here but can’t draw in the game on a console:": "Dieses Teil hat keine Zeichendaten: Hier ist es zu sehen, aber auf einer Konsole kann das Spiel es nicht zeichnen:",
+"These have no drawing data, so they show here but can’t draw in the game on a console:": "Diese Teile haben keine Zeichendaten: Hier sind sie zu sehen, aber auf einer Konsole kann das Spiel sie nicht zeichnen:",
+"Experimental: placement is not tested on a console yet, so a piece may not show in game.": "Experimentell: Der Sitz ist noch auf keiner Konsole getestet, ein Teil kann im Spiel also fehlen.",
+"{0}: {1} also set.": "{0}: {1} ebenfalls gesetzt.",
+" and {0} more": " und {0} weitere"
 }

@@ -11421,5 +11421,19 @@
 "Sheriff raid, SHERIFF vest": "Retata dello sceriffo, giubbotto SHERIFF",
 "Police STF": "Polizia STF",
 "SWAT, heavy armor": "SWAT, protezione pesante",
-"Some officers in the game wear a shirt that is part of their body. That one can’t be taken over, so the uniforms here use the closest real shirt.": "Alcuni agenti del gioco indossano una camicia che fa parte del loro corpo. Quella non si può prendere, quindi le uniformi qui usano la camicia vera più simile."
+"Some officers in the game wear a shirt that is part of their body. That one can’t be taken over, so the uniforms here use the closest real shirt.": "Alcuni agenti del gioco indossano una camicia che fa parte del loro corpo. Quella non si può prendere, quindi le uniformi qui usano la camicia vera più simile.",
+"Wear NPC pieces for real": "Indossare davvero i pezzi NPC",
+"Turn on Experimental options to write worn NPC pieces with their render data, so the game can draw them.": "Attiva le opzioni sperimentali per scrivere i pezzi NPC indossati con i loro dati di rendering, così il gioco può disegnarli.",
+"{0} is wearing a saved outfit. NPC pieces can be written with render data only onto the outfit the character has on.": "{0} indossa un outfit salvato. I pezzi NPC si possono scrivere con i dati di rendering solo sull’outfit che il personaggio ha addosso.",
+"{0} NPC piece will be written with its render data": "{0} pezzo NPC verrà scritto con i suoi dati di rendering",
+"{0} NPC pieces will be written with their render data": "{0} pezzi NPC verranno scritti con i loro dati di rendering",
+"Tap NPC pieces to wear them on {0} for real": "Tocca i pezzi NPC per farli indossare davvero a {0}",
+"{0} can hold about {1} more.": "{0} può averne ancora circa {1}.",
+"The render cache is full, so this one is not written (take one off to fit it):": "La cache di rendering è piena, quindi questo non viene scritto (togline uno per farlo entrare):",
+"The render cache is full, so these are not written (take some off to fit them):": "La cache di rendering è piena, quindi questi non vengono scritti (togline alcuni per farli entrare):",
+"This one has no drawing data, so it shows here but can’t draw in the game on a console:": "Questo non ha dati di disegno: qui si vede, ma su console il gioco non può disegnarlo:",
+"These have no drawing data, so they show here but can’t draw in the game on a console:": "Questi non hanno dati di disegno: qui si vedono, ma su console il gioco non può disegnarli:",
+"Experimental: placement is not tested on a console yet, so a piece may not show in game.": "Sperimentale: la posizione non è ancora stata provata su console, quindi un pezzo potrebbe non vedersi nel gioco.",
+"{0}: {1} also set.": "{0}: anche {1} impostati.",
+" and {0} more": " e altri {0}"
 }

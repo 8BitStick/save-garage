@@ -11421,5 +11421,19 @@
 "Sheriff raid, SHERIFF vest": "保安官の突入、SHERIFFベスト",
 "Police STF": "警察STF",
 "SWAT, heavy armor": "SWAT、重装備",
-"Some officers in the game wear a shirt that is part of their body. That one can’t be taken over, so the uniforms here use the closest real shirt.": "ゲームの一部の警官のシャツは体の一部になっていて、着せることができません。そのため、ここの制服では一番近い本物のシャツを使っています。"
+"Some officers in the game wear a shirt that is part of their body. That one can’t be taken over, so the uniforms here use the closest real shirt.": "ゲームの一部の警官のシャツは体の一部になっていて、着せることができません。そのため、ここの制服では一番近い本物のシャツを使っています。",
+"Wear NPC pieces for real": "NPCのアイテムを実際に着る",
+"Turn on Experimental options to write worn NPC pieces with their render data, so the game can draw them.": "着ているNPCのアイテムを描画データ付きで書き込み、ゲームで表示できるようにするには、実験的オプションを有効にしてください。",
+"{0} is wearing a saved outfit. NPC pieces can be written with render data only onto the outfit the character has on.": "{0}は保存した衣装を着ています。NPCのアイテムを描画データ付きで書き込めるのは、キャラクターが今着ている衣装だけです。",
+"{0} NPC piece will be written with its render data": "NPCのアイテム{0}点を描画データ付きで書き込みます",
+"{0} NPC pieces will be written with their render data": "NPCのアイテム{0}点を描画データ付きで書き込みます",
+"Tap NPC pieces to wear them on {0} for real": "NPCのアイテムをタップすると、{0}が実際に着ます",
+"{0} can hold about {1} more.": "{0}にはあと約{1}点入ります。",
+"The render cache is full, so this one is not written (take one off to fit it):": "描画キャッシュがいっぱいのため、これは書き込まれません（1点外すと入ります）：",
+"The render cache is full, so these are not written (take some off to fit them):": "描画キャッシュがいっぱいのため、これらは書き込まれません（何点か外すと入ります）：",
+"This one has no drawing data, so it shows here but can’t draw in the game on a console:": "これには描画データがないため、ここでは見えますが、本体ではゲームに表示されません：",
+"These have no drawing data, so they show here but can’t draw in the game on a console:": "これらには描画データがないため、ここでは見えますが、本体ではゲームに表示されません：",
+"Experimental: placement is not tested on a console yet, so a piece may not show in game.": "実験的：位置は本体でまだテストしていないため、ゲームに表示されないアイテムがあるかもしれません。",
+"{0}: {1} also set.": "{0}：{1}点も設定済み。",
+" and {0} more": "、ほか{0}点"
 }

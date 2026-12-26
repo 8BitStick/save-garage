@@ -11421,5 +11421,19 @@
 "Sheriff raid, SHERIFF vest": "Descente du shérif, gilet SHERIFF",
 "Police STF": "Police STF",
 "SWAT, heavy armor": "SWAT, protection lourde",
-"Some officers in the game wear a shirt that is part of their body. That one can’t be taken over, so the uniforms here use the closest real shirt.": "Certains policiers du jeu portent une chemise qui fait partie de leur corps. Elle ne peut pas être reprise : les uniformes d’ici utilisent donc la vraie chemise la plus proche."
+"Some officers in the game wear a shirt that is part of their body. That one can’t be taken over, so the uniforms here use the closest real shirt.": "Certains policiers du jeu portent une chemise qui fait partie de leur corps. Elle ne peut pas être reprise : les uniformes d’ici utilisent donc la vraie chemise la plus proche.",
+"Wear NPC pieces for real": "Porter vraiment des pièces de PNJ",
+"Turn on Experimental options to write worn NPC pieces with their render data, so the game can draw them.": "Active les options expérimentales pour écrire les pièces de PNJ portées avec leurs données de rendu, afin que le jeu puisse les dessiner.",
+"{0} is wearing a saved outfit. NPC pieces can be written with render data only onto the outfit the character has on.": "{0} porte une tenue enregistrée. Les pièces de PNJ ne peuvent être écrites avec leurs données de rendu que sur la tenue que le personnage a sur lui.",
+"{0} NPC piece will be written with its render data": "{0} pièce de PNJ sera écrite avec ses données de rendu",
+"{0} NPC pieces will be written with their render data": "{0} pièces de PNJ seront écrites avec leurs données de rendu",
+"Tap NPC pieces to wear them on {0} for real": "Touche des pièces de PNJ pour que {0} les porte vraiment",
+"{0} can hold about {1} more.": "{0} peut encore en porter environ {1}.",
+"The render cache is full, so this one is not written (take one off to fit it):": "Le cache de rendu est plein, celle-ci n’est donc pas écrite (retires-en une pour faire de la place) :",
+"The render cache is full, so these are not written (take some off to fit them):": "Le cache de rendu est plein, celles-ci ne sont donc pas écrites (retires-en quelques-unes pour faire de la place) :",
+"This one has no drawing data, so it shows here but can’t draw in the game on a console:": "Celle-ci n’a pas de données de dessin : elle s’affiche ici, mais le jeu ne peut pas la dessiner sur console :",
+"These have no drawing data, so they show here but can’t draw in the game on a console:": "Celles-ci n’ont pas de données de dessin : elles s’affichent ici, mais le jeu ne peut pas les dessiner sur console :",
+"Experimental: placement is not tested on a console yet, so a piece may not show in game.": "Expérimental : le placement n’a pas encore été testé sur console, une pièce peut donc ne pas apparaître en jeu.",
+"{0}: {1} also set.": "{0} : {1} aussi en place.",
+" and {0} more": " et {0} de plus"
 }

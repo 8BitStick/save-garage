@@ -11421,5 +11421,19 @@
 "Sheriff raid, SHERIFF vest": "Şerif baskını, SHERIFF yeleği",
 "Police STF": "Polis STF",
 "SWAT, heavy armor": "SWAT, ağır zırh",
-"Some officers in the game wear a shirt that is part of their body. That one can’t be taken over, so the uniforms here use the closest real shirt.": "Oyundaki bazı polislerin gömleği vücutlarının bir parçası. O gömlek alınamaz, bu yüzden buradaki üniformalar en yakın gerçek gömleği kullanır."
+"Some officers in the game wear a shirt that is part of their body. That one can’t be taken over, so the uniforms here use the closest real shirt.": "Oyundaki bazı polislerin gömleği vücutlarının bir parçası. O gömlek alınamaz, bu yüzden buradaki üniformalar en yakın gerçek gömleği kullanır.",
+"Wear NPC pieces for real": "NPC parçalarını gerçekten giy",
+"Turn on Experimental options to write worn NPC pieces with their render data, so the game can draw them.": "Giyilen NPC parçalarını çizim verileriyle birlikte yazmak ve oyunun onları çizebilmesi için Deneysel seçenekleri aç.",
+"{0} is wearing a saved outfit. NPC pieces can be written with render data only onto the outfit the character has on.": "{0} kayıtlı bir kıyafet giyiyor. NPC parçaları çizim verileriyle yalnızca karakterin üzerindeki kıyafete yazılabilir.",
+"{0} NPC piece will be written with its render data": "{0} NPC parçası çizim verileriyle yazılacak",
+"{0} NPC pieces will be written with their render data": "{0} NPC parçası çizim verileriyle yazılacak",
+"Tap NPC pieces to wear them on {0} for real": "{0} gerçekten giysin diye NPC parçalarına dokun",
+"{0} can hold about {1} more.": "{0} için yaklaşık {1} parçalık daha yer var.",
+"The render cache is full, so this one is not written (take one off to fit it):": "Çizim önbelleği dolu, bu yüzden bu parça yazılmıyor (sığması için birini çıkar):",
+"The render cache is full, so these are not written (take some off to fit them):": "Çizim önbelleği dolu, bu yüzden bu parçalar yazılmıyor (sığmaları için birkaçını çıkar):",
+"This one has no drawing data, so it shows here but can’t draw in the game on a console:": "Bu parçanın çizim verisi yok: burada görünür ama oyun onu konsolda çizemez:",
+"These have no drawing data, so they show here but can’t draw in the game on a console:": "Bu parçaların çizim verisi yok: burada görünürler ama oyun onları konsolda çizemez:",
+"Experimental: placement is not tested on a console yet, so a piece may not show in game.": "Deneysel: yerleşim henüz bir konsolda denenmedi, bu yüzden bir parça oyunda görünmeyebilir.",
+"{0}: {1} also set.": "{0}: {1} parça da ayarlandı.",
+" and {0} more": " ve {0} tane daha"
 }

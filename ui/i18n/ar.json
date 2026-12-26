@@ -11421,5 +11421,19 @@
 "Sheriff raid, SHERIFF vest": "مداهمة الشريف، سترة SHERIFF",
 "Police STF": "شرطة STF",
 "SWAT, heavy armor": "SWAT، درع ثقيل",
-"Some officers in the game wear a shirt that is part of their body. That one can’t be taken over, so the uniforms here use the closest real shirt.": "بعض رجال الشرطة في اللعبة يرتدون قميصًا هو جزء من أجسامهم. لا يمكن أخذ ذلك القميص، لذلك تستخدم الأزياء هنا أقرب قميص حقيقي."
+"Some officers in the game wear a shirt that is part of their body. That one can’t be taken over, so the uniforms here use the closest real shirt.": "بعض رجال الشرطة في اللعبة يرتدون قميصًا هو جزء من أجسامهم. لا يمكن أخذ ذلك القميص، لذلك تستخدم الأزياء هنا أقرب قميص حقيقي.",
+"Wear NPC pieces for real": "ارتداء قطع NPC فعليًا",
+"Turn on Experimental options to write worn NPC pieces with their render data, so the game can draw them.": "فعّل الخيارات التجريبية لكتابة قطع NPC المرتداة مع بيانات عرضها، كي تتمكن اللعبة من رسمها.",
+"{0} is wearing a saved outfit. NPC pieces can be written with render data only onto the outfit the character has on.": "{0}: الزي الحالي زي محفوظ. لا يمكن كتابة قطع NPC مع بيانات العرض إلا على الزي الذي ترتديه الشخصية الآن.",
+"{0} NPC piece will be written with its render data": "عدد قطع NPC التي ستُكتب مع بيانات عرضها: {0}",
+"{0} NPC pieces will be written with their render data": "عدد قطع NPC التي ستُكتب مع بيانات عرضها: {0}",
+"Tap NPC pieces to wear them on {0} for real": "اضغط على قطع NPC لارتدائها فعليًا ({0})",
+"{0} can hold about {1} more.": "{0}: يتسع لنحو {1} أخرى.",
+"The render cache is full, so this one is not written (take one off to fit it):": "ذاكرة العرض المؤقتة ممتلئة، لذلك لن تُكتب هذه القطعة (انزع قطعة لتتسع لها):",
+"The render cache is full, so these are not written (take some off to fit them):": "ذاكرة العرض المؤقتة ممتلئة، لذلك لن تُكتب هذه القطع (انزع بعض القطع لتتسع لها):",
+"This one has no drawing data, so it shows here but can’t draw in the game on a console:": "لا توجد بيانات رسم لهذه القطعة: تظهر هنا، لكن اللعبة لا تستطيع رسمها على جهاز الألعاب:",
+"These have no drawing data, so they show here but can’t draw in the game on a console:": "لا توجد بيانات رسم لهذه القطع: تظهر هنا، لكن اللعبة لا تستطيع رسمها على جهاز الألعاب:",
+"Experimental: placement is not tested on a console yet, so a piece may not show in game.": "تجريبي: لم يُختبر الموضع على جهاز ألعاب بعد، لذلك قد لا تظهر قطعة ما في اللعبة.",
+"{0}: {1} also set.": "{0}: عُيّنت أيضًا {1}.",
+" and {0} more": " و{0} أخرى"
 }

@@ -11421,5 +11421,19 @@
 "Sheriff raid, SHERIFF vest": "Sheriff-inval, SHERIFF-vest",
 "Police STF": "Politie STF",
 "SWAT, heavy armor": "SWAT, zware bepantsering",
-"Some officers in the game wear a shirt that is part of their body. That one can’t be taken over, so the uniforms here use the closest real shirt.": "Sommige agenten in het spel dragen een overhemd dat bij hun lichaam hoort. Dat kun je niet overnemen, dus gebruiken de uniformen hier het echte overhemd dat er het meest op lijkt."
+"Some officers in the game wear a shirt that is part of their body. That one can’t be taken over, so the uniforms here use the closest real shirt.": "Sommige agenten in het spel dragen een overhemd dat bij hun lichaam hoort. Dat kun je niet overnemen, dus gebruiken de uniformen hier het echte overhemd dat er het meest op lijkt.",
+"Wear NPC pieces for real": "NPC-stukken echt dragen",
+"Turn on Experimental options to write worn NPC pieces with their render data, so the game can draw them.": "Schakel de experimentele opties in om gedragen NPC-stukken met hun rendergegevens weg te schrijven, zodat het spel ze kan tekenen.",
+"{0} is wearing a saved outfit. NPC pieces can be written with render data only onto the outfit the character has on.": "{0} draagt een opgeslagen outfit. NPC-stukken kunnen alleen met rendergegevens worden weggeschreven naar de outfit die het personage aanheeft.",
+"{0} NPC piece will be written with its render data": "{0} NPC-stuk wordt met zijn rendergegevens weggeschreven",
+"{0} NPC pieces will be written with their render data": "{0} NPC-stukken worden met hun rendergegevens weggeschreven",
+"Tap NPC pieces to wear them on {0} for real": "Tik op NPC-stukken om ze {0} echt te laten dragen",
+"{0} can hold about {1} more.": "Bij {0} passen er nog ongeveer {1} bij.",
+"The render cache is full, so this one is not written (take one off to fit it):": "De rendercache is vol, dus dit stuk wordt niet weggeschreven (trek er een uit om plaats te maken):",
+"The render cache is full, so these are not written (take some off to fit them):": "De rendercache is vol, dus deze stukken worden niet weggeschreven (trek er een paar uit om plaats te maken):",
+"This one has no drawing data, so it shows here but can’t draw in the game on a console:": "Dit stuk heeft geen tekengegevens: hier is het te zien, maar op een console kan het spel het niet tekenen:",
+"These have no drawing data, so they show here but can’t draw in the game on a console:": "Deze stukken hebben geen tekengegevens: hier zijn ze te zien, maar op een console kan het spel ze niet tekenen:",
+"Experimental: placement is not tested on a console yet, so a piece may not show in game.": "Experimenteel: de plaatsing is nog niet op een console getest, dus een stuk is in het spel misschien niet te zien.",
+"{0}: {1} also set.": "{0}: {1} ook ingesteld.",
+" and {0} more": " en nog {0}"
 }

@@ -11421,5 +11421,19 @@
 "Sheriff raid, SHERIFF vest": "보안관 급습, SHERIFF 조끼",
 "Police STF": "경찰 STF",
 "SWAT, heavy armor": "SWAT, 중장갑",
-"Some officers in the game wear a shirt that is part of their body. That one can’t be taken over, so the uniforms here use the closest real shirt.": "게임 속 일부 경찰관의 셔츠는 몸의 일부라서 가져올 수 없습니다. 그래서 여기 제복은 가장 비슷한 실제 셔츠를 사용합니다."
+"Some officers in the game wear a shirt that is part of their body. That one can’t be taken over, so the uniforms here use the closest real shirt.": "게임 속 일부 경찰관의 셔츠는 몸의 일부라서 가져올 수 없습니다. 그래서 여기 제복은 가장 비슷한 실제 셔츠를 사용합니다.",
+"Wear NPC pieces for real": "NPC 아이템 실제로 입기",
+"Turn on Experimental options to write worn NPC pieces with their render data, so the game can draw them.": "입고 있는 NPC 아이템을 렌더링 데이터와 함께 저장해 게임이 그릴 수 있게 하려면 실험적 옵션을 켜세요.",
+"{0} is wearing a saved outfit. NPC pieces can be written with render data only onto the outfit the character has on.": "{0}: 저장된 의상을 입고 있습니다. NPC 아이템은 캐릭터가 지금 입고 있는 의상에만 렌더링 데이터와 함께 저장할 수 있습니다.",
+"{0} NPC piece will be written with its render data": "NPC 아이템 {0}개를 렌더링 데이터와 함께 저장합니다",
+"{0} NPC pieces will be written with their render data": "NPC 아이템 {0}개를 렌더링 데이터와 함께 저장합니다",
+"Tap NPC pieces to wear them on {0} for real": "NPC 아이템을 눌러 실제로 입히세요({0})",
+"{0} can hold about {1} more.": "{0}: 약 {1}개 더 들어갑니다.",
+"The render cache is full, so this one is not written (take one off to fit it):": "렌더링 캐시가 가득 차서 이 아이템은 저장되지 않습니다(하나를 벗으면 들어갑니다):",
+"The render cache is full, so these are not written (take some off to fit them):": "렌더링 캐시가 가득 차서 이 아이템들은 저장되지 않습니다(몇 개를 벗으면 들어갑니다):",
+"This one has no drawing data, so it shows here but can’t draw in the game on a console:": "이 아이템은 그리기 데이터가 없어서 여기서는 보이지만 콘솔의 게임에서는 그려지지 않습니다:",
+"These have no drawing data, so they show here but can’t draw in the game on a console:": "이 아이템들은 그리기 데이터가 없어서 여기서는 보이지만 콘솔의 게임에서는 그려지지 않습니다:",
+"Experimental: placement is not tested on a console yet, so a piece may not show in game.": "실험적: 위치를 아직 콘솔에서 확인하지 않아 게임에 보이지 않는 아이템이 있을 수 있습니다.",
+"{0}: {1} also set.": "{0}: {1}개도 설정됨.",
+" and {0} more": " 외 {0}개"
 }

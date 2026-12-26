@@ -11421,5 +11421,19 @@
 "Sheriff raid, SHERIFF vest": "Рейд шерифа, жилет SHERIFF",
 "Police STF": "Полиция STF",
 "SWAT, heavy armor": "SWAT, тяжёлая броня",
-"Some officers in the game wear a shirt that is part of their body. That one can’t be taken over, so the uniforms here use the closest real shirt.": "У некоторых полицейских в игре рубашка — часть тела. Её нельзя взять себе, поэтому в форме здесь используется самая похожая настоящая рубашка."
+"Some officers in the game wear a shirt that is part of their body. That one can’t be taken over, so the uniforms here use the closest real shirt.": "У некоторых полицейских в игре рубашка — часть тела. Её нельзя взять себе, поэтому в форме здесь используется самая похожая настоящая рубашка.",
+"Wear NPC pieces for real": "Надеть вещи NPC по-настоящему",
+"Turn on Experimental options to write worn NPC pieces with their render data, so the game can draw them.": "Включите экспериментальные параметры, чтобы записать надетые вещи NPC с их данными отрисовки и игра могла их показать.",
+"{0} is wearing a saved outfit. NPC pieces can be written with render data only onto the outfit the character has on.": "{0}: надет сохранённый наряд. Вещи NPC с данными отрисовки можно записать только в наряд, который сейчас на персонаже.",
+"{0} NPC piece will be written with its render data": "Вещей NPC будет записано с данными отрисовки: {0}",
+"{0} NPC pieces will be written with their render data": "Вещей NPC будет записано с данными отрисовки: {0}",
+"Tap NPC pieces to wear them on {0} for real": "Нажимайте на вещи NPC, чтобы надеть их по-настоящему ({0})",
+"{0} can hold about {1} more.": "{0}: поместится ещё примерно {1}.",
+"The render cache is full, so this one is not written (take one off to fit it):": "Кэш отрисовки заполнен, поэтому эта вещь не записывается (снимите одну, чтобы она поместилась):",
+"The render cache is full, so these are not written (take some off to fit them):": "Кэш отрисовки заполнен, поэтому эти вещи не записываются (снимите несколько, чтобы они поместились):",
+"This one has no drawing data, so it shows here but can’t draw in the game on a console:": "У этой вещи нет данных для отрисовки: здесь она видна, но на консоли игра её не покажет:",
+"These have no drawing data, so they show here but can’t draw in the game on a console:": "У этих вещей нет данных для отрисовки: здесь они видны, но на консоли игра их не покажет:",
+"Experimental: placement is not tested on a console yet, so a piece may not show in game.": "Экспериментально: посадка ещё не проверена на консоли, поэтому вещь может не появиться в игре.",
+"{0}: {1} also set.": "{0}: также задано {1}.",
+" and {0} more": " и ещё {0}"
 }

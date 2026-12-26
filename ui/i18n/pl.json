@@ -11421,5 +11421,19 @@
 "Sheriff raid, SHERIFF vest": "Nalot szeryfa, kamizelka SHERIFF",
 "Police STF": "Policja STF",
 "SWAT, heavy armor": "SWAT, ciężki pancerz",
-"Some officers in the game wear a shirt that is part of their body. That one can’t be taken over, so the uniforms here use the closest real shirt.": "Niektórzy policjanci w grze noszą koszulę, która jest częścią ich ciała. Nie da się jej przejąć, więc mundury tutaj używają najbardziej podobnej prawdziwej koszuli."
+"Some officers in the game wear a shirt that is part of their body. That one can’t be taken over, so the uniforms here use the closest real shirt.": "Niektórzy policjanci w grze noszą koszulę, która jest częścią ich ciała. Nie da się jej przejąć, więc mundury tutaj używają najbardziej podobnej prawdziwej koszuli.",
+"Wear NPC pieces for real": "Noszenie części NPC naprawdę",
+"Turn on Experimental options to write worn NPC pieces with their render data, so the game can draw them.": "Włącz opcje eksperymentalne, aby zapisać założone części NPC z ich danymi renderowania, żeby gra mogła je narysować.",
+"{0} is wearing a saved outfit. NPC pieces can be written with render data only onto the outfit the character has on.": "{0} ma na sobie zapisany strój. Części NPC można zapisać z danymi renderowania tylko w stroju, który postać ma na sobie.",
+"{0} NPC piece will be written with its render data": "Części NPC do zapisania z danymi renderowania: {0}",
+"{0} NPC pieces will be written with their render data": "Części NPC do zapisania z danymi renderowania: {0}",
+"Tap NPC pieces to wear them on {0} for real": "Dotknij części NPC, aby naprawdę je założyć ({0})",
+"{0} can hold about {1} more.": "{0}: zmieści się jeszcze około {1}.",
+"The render cache is full, so this one is not written (take one off to fit it):": "Pamięć podręczna renderowania jest pełna, więc ta część nie zostanie zapisana (zdejmij jedną, aby się zmieściła):",
+"The render cache is full, so these are not written (take some off to fit them):": "Pamięć podręczna renderowania jest pełna, więc te części nie zostaną zapisane (zdejmij kilka, aby się zmieściły):",
+"This one has no drawing data, so it shows here but can’t draw in the game on a console:": "Ta część nie ma danych do rysowania: tu ją widać, ale na konsoli gra jej nie narysuje:",
+"These have no drawing data, so they show here but can’t draw in the game on a console:": "Te części nie mają danych do rysowania: tu je widać, ale na konsoli gra ich nie narysuje:",
+"Experimental: placement is not tested on a console yet, so a piece may not show in game.": "Eksperymentalne: ułożenie nie było jeszcze sprawdzone na konsoli, więc część może się nie pokazać w grze.",
+"{0}: {1} also set.": "{0}: ustawiono też {1}.",
+" and {0} more": " i jeszcze {0}"
 }

@@ -11421,5 +11421,19 @@
 "Sheriff raid, SHERIFF vest": "治安官突襲，SHERIFF 背心",
 "Police STF": "警方 STF",
 "SWAT, heavy armor": "SWAT，重型護甲",
-"Some officers in the game wear a shirt that is part of their body. That one can’t be taken over, so the uniforms here use the closest real shirt.": "遊戲裡有些警察的襯衫是身體的一部分，無法取用，所以這裡的制服用的是最接近的真實襯衫。"
+"Some officers in the game wear a shirt that is part of their body. That one can’t be taken over, so the uniforms here use the closest real shirt.": "遊戲裡有些警察的襯衫是身體的一部分，無法取用，所以這裡的制服用的是最接近的真實襯衫。",
+"Wear NPC pieces for real": "真正穿上 NPC 服裝",
+"Turn on Experimental options to write worn NPC pieces with their render data, so the game can draw them.": "開啟實驗性選項，把穿上的 NPC 服裝連同算繪資料一起寫入，這樣遊戲才能顯示它們。",
+"{0} is wearing a saved outfit. NPC pieces can be written with render data only onto the outfit the character has on.": "{0}正穿著一套已儲存的服裝。NPC 服裝只能連同算繪資料寫入角色目前穿著的那套服裝。",
+"{0} NPC piece will be written with its render data": "將寫入 {0} 件 NPC 服裝及其算繪資料",
+"{0} NPC pieces will be written with their render data": "將寫入 {0} 件 NPC 服裝及其算繪資料",
+"Tap NPC pieces to wear them on {0} for real": "點按 NPC 服裝，讓{0}真正穿上",
+"{0} can hold about {1} more.": "{0}大約還能再放 {1} 件。",
+"The render cache is full, so this one is not written (take one off to fit it):": "算繪快取已滿，所以這一件不會寫入（脫下一件即可放下）：",
+"The render cache is full, so these are not written (take some off to fit them):": "算繪快取已滿，所以這些不會寫入（脫下幾件即可放下）：",
+"This one has no drawing data, so it shows here but can’t draw in the game on a console:": "這一件沒有繪製資料：在這裡看得到，但在主機上遊戲無法顯示：",
+"These have no drawing data, so they show here but can’t draw in the game on a console:": "這些沒有繪製資料：在這裡看得到，但在主機上遊戲無法顯示：",
+"Experimental: placement is not tested on a console yet, so a piece may not show in game.": "實驗性：位置尚未在主機上測試，所以某件服裝可能不會在遊戲中顯示。",
+"{0}: {1} also set.": "{0}：也已設定 {1} 件。",
+" and {0} more": "，另有 {0} 件"
 }

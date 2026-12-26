@@ -11421,5 +11421,19 @@
 "Sheriff raid, SHERIFF vest": "Batida do xerife, colete SHERIFF",
 "Police STF": "Polícia STF",
 "SWAT, heavy armor": "SWAT, blindagem pesada",
-"Some officers in the game wear a shirt that is part of their body. That one can’t be taken over, so the uniforms here use the closest real shirt.": "Alguns policiais do jogo usam uma camisa que faz parte do corpo deles. Essa não dá para copiar, então os uniformes daqui usam a camisa de verdade mais parecida."
+"Some officers in the game wear a shirt that is part of their body. That one can’t be taken over, so the uniforms here use the closest real shirt.": "Alguns policiais do jogo usam uma camisa que faz parte do corpo deles. Essa não dá para copiar, então os uniformes daqui usam a camisa de verdade mais parecida.",
+"Wear NPC pieces for real": "Usar peças de NPC de verdade",
+"Turn on Experimental options to write worn NPC pieces with their render data, so the game can draw them.": "Ative as opções experimentais para gravar as peças de NPC vestidas com os dados de renderização, para o jogo poder desenhá-las.",
+"{0} is wearing a saved outfit. NPC pieces can be written with render data only onto the outfit the character has on.": "{0} está com um traje salvo. As peças de NPC só podem ser gravadas com dados de renderização no traje que o personagem está vestindo.",
+"{0} NPC piece will be written with its render data": "{0} peça de NPC será gravada com seus dados de renderização",
+"{0} NPC pieces will be written with their render data": "{0} peças de NPC serão gravadas com seus dados de renderização",
+"Tap NPC pieces to wear them on {0} for real": "Toque nas peças de NPC para {0} usá-las de verdade",
+"{0} can hold about {1} more.": "{0} comporta mais umas {1}.",
+"The render cache is full, so this one is not written (take one off to fit it):": "O cache de renderização está cheio, então esta não será gravada (tire uma para caber):",
+"The render cache is full, so these are not written (take some off to fit them):": "O cache de renderização está cheio, então estas não serão gravadas (tire algumas para caberem):",
+"This one has no drawing data, so it shows here but can’t draw in the game on a console:": "Esta não tem dados de desenho: ela aparece aqui, mas o jogo não consegue desenhá-la em um console:",
+"These have no drawing data, so they show here but can’t draw in the game on a console:": "Estas não têm dados de desenho: elas aparecem aqui, mas o jogo não consegue desenhá-las em um console:",
+"Experimental: placement is not tested on a console yet, so a piece may not show in game.": "Experimental: a posição ainda não foi testada em um console, então uma peça pode não aparecer no jogo.",
+"{0}: {1} also set.": "{0}: {1} também definidas.",
+" and {0} more": " e mais {0}"
 }
