@@ -7383,7 +7383,8 @@
   // element is made once and moved into each drawing (as the 3D outfit view's is), and let go when the part isn't
   // shown. nw3Host is the one bridge it has to the page; everything else about it lives in ui/wardrobe/.
   const NW3_KEY = 'sg-wdx-preview';
-  const NW3 = {on: null, root: null, run: null, inst: null, failed: '', reveal: false, again: false, edit: null};   // edit: oeOpen's request (1.60.0)
+  // open: the studio is over the window (1.70.0, wdstudio); box: its element; edit: oeOpen's request (1.60.0)
+  const NW3 = {on: null, root: null, run: null, inst: null, failed: '', open: false, box: null, back: null, again: false, edit: null};
   function nw3On() {
     if (NW3.on == null) { try { NW3.on = localStorage.getItem(NW3_KEY) === '1'; } catch { NW3.on = false; } }
     return NW3.on;
@@ -7394,11 +7395,16 @@
   }
   const nw3Switch = () => `<div class="nw3-switch"><label class="toggle"><input type="checkbox" role="switch" data-wdx-preview aria-describedby="nw3-help" ${nw3On() ? 'checked' : ''}><span class="track" aria-hidden="true"></span> <strong>Try the new Wardrobe (preview)</strong></label>
       <p class="note" id="nw3-help">An early look at the new 3D Wardrobe. It isn’t finished yet. Turn this off to go back to the Outfit editor you know.</p></div>`;
+  // 1.70.0 (wdstudio): the new Wardrobe is a studio over the window, as the Car Editor Studio and the Map builder are. The
+  // Outfit editor's part shows a card that opens it; [data-wdx-host] marks that the part is shown (nw3Mount)
   const nw3Html = () => NW3.failed ? `<div class="callout warn" role="alert"><p>The new Wardrobe couldn’t load. Turn the preview off to use the Outfit editor.</p></div>`
-    : '<div class="wdx-host" data-wdx-host></div>';
+    : `<section class="wds-open" data-wdx-host aria-labelledby="wds-open-h"><div><h3 id="wds-open-h">Dress Lucia and Jason in 3D</h3>
+        <p>Try on every piece, mix colours, save looks and take photos, in a studio of its own.</p>
+        <button type="button" class="btn primary" data-act="nw-open">${ic('shirt')}<span>Open the Wardrobe</span></button></div>
+        <div class="wds-pair" aria-hidden="true">${['lucia', 'jason'].map(w => `<img src="art/${w}-avatar-256.webp" alt="" width="256" height="256" decoding="async">`).join('')}</div></section>`;
   function nw3Host() {
     const file = () => slotOf(S.slot)?.file || '';
-    return {contract: 1, version: PAGE_VERSION || '', demo: !!window.SG_DEMO, file, who: () => (S.wd.who === 'jason' ? 'jason' : 'lucia'),
+    return {contract: 1, studio: true, done: () => nw3Shut(), version: PAGE_VERSION || '', demo: !!window.SG_DEMO, file, who: () => (S.wd.who === 'jason' ? 'jason' : 'lucia'),
       api, T, esc, lang: () => document.documentElement.lang || 'en', experimental: () => wdExp(),
       // 1.64.0 (xboxwarn): the platform this save is for. 'xbox' when it was opened as an Xbox save (state.platform.source),
       // or the Xbox cloud console was chosen on Windows (SGPlatformChoice); else the save's own source, 'ps5' by default.
@@ -7459,7 +7465,7 @@
       npcWearInfo: () => { const R = S.items[file()]; return R && typeof R.npcWear === 'object' ? R.npcWear : null; },
       npcWearStage: (who, kits) => { const f = file(); if (!f) return []; const kept = nwStage(f, who, kits); dkSchedule(); wdRender(false); return kept; },
       npcWearGet: who => nwGet(file(), who),
-      close: () => { nw3Set(false); wdRender(true); }};
+      close: () => { nw3Shut(true); nw3Set(false); wdRender(true); }};
   }
   function nw3CharLooks(f) {
     const R = f && S.items[f]?.charLooks;
@@ -7477,41 +7483,69 @@
     return out;
   }
   function nw3GoTo(place, who) {
+    nw3Shut(true);
     if (['lucia', 'jason'].includes(who)) S.wd.who = who;
     if (place === 'charlooks' || place === 'modelswap') nsOpen(who, place === 'modelswap');   // 1.59.0: NPC swap, where every look swap is
     else if (place === 'experimental') findGo({tab: 'wardrobe', find: 'Experimental options'});
   }
-  // after every drawing: the editor into its place, or closed when the place isn't drawn
+  // after every drawing: the open studio hears of it, or closes when its part isn't shown any more (another tab, save
+  // or page)
   function nw3Mount() {
-    const ph = main.querySelector('[data-wdx-host]');
-    if (!ph) { nw3Close(); return; }
+    if (!NW3.open) return;
+    if (!main.querySelector('[data-wdx-host]')) { nw3Close(); return; }
     if (!NW3.root) { NW3.root = document.createElement('div'); NW3.root.className = 'wdx-root'; }
-    if (NW3.root.parentNode !== ph) ph.append(NW3.root);
+    if (!NW3.box) nw3Box();
+    if (NW3.root.parentNode !== NW3.box) NW3.box.append(NW3.root);
     if (NW3.inst) { NW3.inst.update?.(); return; }
     // a drawing while the editor is still mounting (the save's outfits arrived meanwhile, say): it hears it once mounted
     if (NW3.run) { NW3.again = true; return; }
     const root = NW3.root;
     NW3.again = false;
     NW3.run = import('./wardrobe/index.js' + m3dVer()).then(m => m.mount(root, nw3Host()))
-      .then(inst => { if (NW3.root === root) { NW3.inst = inst; nw3Reveal(); if (NW3.again) { NW3.again = false; inst?.update?.(); } } else inst?.unmount?.(); })
+      .then(inst => { if (NW3.root === root) { NW3.inst = inst; root.classList.add('is-ready'); if (NW3.again) { NW3.again = false; inst?.update?.(); } } else inst?.unmount?.(); })
       .catch(e => { console.error('New Wardrobe:', e); if (NW3.root === root) { nw3Close(); NW3.failed = String(e?.message || 'module'); S.mainKey = ''; renderMain(); } })
       .finally(() => { NW3.run = null; if (NW3.root && !NW3.inst && !NW3.failed) nw3Mount(); });
   }
-  // just switched on: the editor's card to the top of the window, so the 3D stage fills it (the page's head stays above)
-  function nw3Reveal() {
-    if (!NW3.reveal) return;
-    NW3.reveal = false;
-    const card = NW3.root?.closest('.wd-stage-card');
-    if (!card) return;
-    // under the page's sticky head (Edit's section bar), so the editor's own bar (Lucia, Jason, Undo) stays in view
-    const nav = document.querySelector('.edit-nav'), head = nav && getComputedStyle(nav).position === 'sticky' ? nav.getBoundingClientRect().height : 0;
-    card.style.scrollMarginBlockStart = `${Math.round(head) + 8}px`;
-    card?.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  // the studio's frame: its bar (the name, the save, Done) over the editor; the keyboard stays in it
+  function nw3Box() {
+    const s = slotOf(S.slot), el = document.createElement('div');
+    el.className = 'wds'; el.tabIndex = -1;
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'wds-h');
+    el.innerHTML = `<header class="wds-top"><button type="button" class="wds-x" data-wds-done aria-label="Close the Wardrobe">${ic('x')}</button>
+      <h2 id="wds-h">Wardrobe</h2>${s ? `<p class="wds-save" data-no-i18n>${esc(s.name || s.file)}</p>` : ''}
+      <button type="button" class="wds-done" data-wds-done>${ic('check')}<span>Done</span></button></header>`;
+    el.addEventListener('click', e => { if (e.target.closest('[data-wds-done]')) nw3Shut(); });
+    el.addEventListener('keydown', e => {
+      if (e.defaultPrevented || e.target.closest?.('dialog')) return;
+      if (e.key === 'Escape' && !e.target.closest?.('.wdx-root, input, textarea, select')) { e.preventDefault(); nw3Shut(); }
+      if (e.key !== 'Tab') return;
+      const f = [...el.querySelectorAll('button, input, select, textarea, summary, [href], [tabindex]')].filter(x => x.tabIndex >= 0 && !x.disabled && !x.closest('[hidden], [inert]') && x.getClientRects().length), i = f.indexOf(document.activeElement);
+      if (f.length && (e.shiftKey ? i <= 0 : i === f.length - 1)) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+    });
+    NW3.back = document.activeElement;
+    NW3.box = el;
+    document.body.append(el); document.body.classList.add('st-open');
+    el.focus({preventScroll: true});
+  }
+  // open it on the part that is shown (the button, the preview switched on, a shared look's link, Change it in the
+  // Outfit editor)
+  function nw3Open() { NW3.open = true; NW3.failed = ''; nw3Mount(); }
+  // Done: back to the page, which says when changes wait to be saved. The outfits on it are kept for the session
+  // (ui/wardrobe/store.js), so opening it again goes on where it was. quiet: the page moves on by itself
+  function nw3Shut(quiet = false) {
+    if (!NW3.open) return;
+    nw3Close();
+    if (quiet) return;
+    S.mainKey = ''; renderMain();
+    $('[data-act="nw-open"]')?.focus({preventScroll: true});
+    const s = slotOf(S.slot);
+    if (s && dirty(s)) toast(`${T('Changes not saved yet')}. ${T('Save edits, at the bottom of the page, writes them.')}`, 'info', {act: 'save', label: T('Save')});
   }
   function nw3Close() {
     try { NW3.inst?.unmount?.(); } catch (e) { console.error('New Wardrobe:', e); }
     NW3.root?.remove();
-    NW3.root = null; NW3.inst = null;
+    if (NW3.box) { NW3.box.remove(); document.body.classList.remove('st-open'); }
+    NW3.root = null; NW3.inst = null; NW3.box = null; NW3.open = false;
   }
 
   // ---- The Fursuit part (engine/fursuit.py, ui/fursuit.js, experimental): Jason's fursuit in the player's own colours.
@@ -14346,7 +14380,7 @@
     if (!oeChar(file, who)) await oeLoad(file);
     S.wd.who = who; S.wd.sub = 'editor'; S.wd.limit = WD_PAGE;
     (OE.sel[file] ||= {})[who] = slot; OE.q = ''; W3.hidden.clear();
-    if (nw3On()) NW3.edit = {file, who, slot};
+    if (nw3On()) { NW3.edit = {file, who, slot}; NW3.open = true; }
     wdRender(true);
     const at = nw3On() ? null : $(`[data-act="oe-pick"][data-slot="${CSS.escape(slot)}"]`);
     at?.scrollIntoView({block: 'center', behavior: motionOK() ? 'smooth' : 'auto'});
@@ -35145,6 +35179,7 @@
     if (a === 'sd-open') { sdOpen(S.slot, b.dataset.section, JSON.parse(b.dataset.path), b.dataset.label, false); return; }
     if (a === 'sd-more') { const c = S.sd[S.slot].cur; sdOpen(S.slot, c.section, c.path, null, true); return; }
     if (a === 'mb-open') { mbOpen(); return; }
+    if (a === 'nw-open') { nw3Open(); return; }     // the new Wardrobe's studio
     if (a === 'tp-fill') {                          // Teleport: the custom fields start from the marker or the save's position
       const s = slotOf(S.slot), P = s && S.world[s.file]?.teleport, st = s && tpx(s.file);
       if (!P || P.problem) return;
@@ -35818,9 +35853,9 @@
     }
     if (el.dataset.wdxPreview !== undefined) {     // Try the new Wardrobe (preview), this browser: ui/wardrobe/ in the Outfit editor's place
       nw3Set(el.checked);
-      NW3.reveal = el.checked;
+      NW3.open = el.checked;
       wdRender(true);
-      $('[data-wdx-preview]')?.focus();
+      if (!NW3.open) $('[data-wdx-preview]')?.focus();
       return;
     }
     if (el.dataset.wdExp !== undefined) {          // Experimental options (this browser): show the wardrobe's unconfirmed options
@@ -35970,7 +36005,7 @@
     // and puts the look on
     const m = /^#wdx=(?:SG[12]-([LJ])-)?/i.exec(location.hash);
     if (!m) return;
-    NW3.on = true; NW3.failed = ''; NW3.reveal = true;
+    NW3.on = true; NW3.failed = ''; NW3.open = true;
     if (m[1]) S.wd.who = m[1].toUpperCase() === 'J' ? 'jason' : 'lucia';
     S.wd.sub = 'editor'; S.tab = 'wardrobe'; S.mainKey = ''; renderMain();
   };

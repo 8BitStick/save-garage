@@ -561,7 +561,7 @@ export function create(ctx = {}) {
         // the outfit's own switch comes with the look; the character's two options stay as they are
         next = {...o, slot: HEX8.test(x.slot || '') ? x.slot : o.slot, label: HEX8.test(x.label || '') ? x.label : null, flag,
           allowUnwritten: !!x.allowUnwritten, pieces};
-        label = 'Loaded a look'; note = 'Loaded a look.';
+        label = a.colour ? 'Changed a colour' : 'Loaded a look'; note = a.colour ? 'Changed a colour.' : 'Loaded a look.';
         break;
       }
       case 'slot':
@@ -695,7 +695,7 @@ export function create(ctx = {}) {
     if (!canFav()) return '';
     const on = isFav(id, w), words = on ? 'Remove from favourites' : 'Add to favourites';
     return k === 'fav' ? `<button type="button" class="wdx-ib wdx-fav${on ? ' wdx-is-on' : ''}" data-wdx-b="fav" data-wdx-id="${id}" aria-pressed="${on}" title="${words}">${ic('heart')}<span class="vh">Favourite</span></button>`
-      : `<button type="button" class="btn small quiet wdx-fav${on ? ' wdx-is-on' : ''}" data-wdx-b="fav-sel" data-wdx-id="${id}" aria-pressed="${on}">${ic('heart')}<span>Favourite</span></button>`;
+      : `<button type="button" class="btn small quiet wdx-fav${on ? ' wdx-is-on' : ''}" title="${words}" data-wdx-b="fav-sel" data-wdx-id="${id}" aria-pressed="${on}">${ic('heart')}<span>Favourite</span></button>`;
   }
   function toggleFav(id) {
     const w = store.get().who, on = !isFav(id, w);
@@ -708,14 +708,42 @@ export function create(ctx = {}) {
   // one chip (1.60.0: one low row, about 56 px): picture, name on one line, status and way of wearing under it, marks;
   // the piece's buttons are in the details under the strip. Only one chip is in the Tab order (tab); the cross is for a
   // pointer (the keyboard has Delete on the chip and "Take it off" in the details)
+  // 1.70.0 (wdstudio): in the studio the Wearing list stands beside the stage, one piece a row, with room for the piece's
+  // other colours: a press puts that colour on in the same place, in one undo step (the pieces worn with it stay)
+  const ROW_COLOURS = 6;
+  const studio = () => ctx.host?.studio === true;
+  function colours(p, w) {
+    const it = item(p.id, w), cs = (it?.colours || []).filter(c => HEX8.test(c));
+    if (cs.length < 2) return '';
+    let list = cs.slice(0, ROW_COLOURS);
+    if (!list.includes(p.id)) list = [...list.slice(0, ROW_COLOURS - 1), p.id];
+    return `<span class="wdx-sw wdx-chip-sw" role="group" aria-label="Colours">${list.map(c => {
+      const x = item(c, w) || it, rgb = x.colour?.rgb || '', name = x.colour?.name || nameOf(c, w);
+      return `<button type="button" class="wdx-sw-b${c === p.id ? ' wdx-is-on' : ''}" data-wdx-b="colour" data-wdx-id="${p.id}" data-wdx-to="${c}" aria-pressed="${c === p.id}" aria-label="${esc(name)}" title="${esc(name)}" data-no-i18n${rgb ? ` style="--wdx-c: ${esc(rgb)}"` : ''}></button>`;
+    }).join('')}${cs.length > list.length ? `<button type="button" class="wdx-sw-more" data-wdx-b="select" data-wdx-id="${p.id}" tabindex="-1" aria-hidden="true">+${cs.length - list.length}</button>` : ''}</span>`;
+  }
+  // "Tops · Black" on a row of the studio's list (a piece that is fine needs no more words)
+  function kindHtml(id, w) {
+    const it = item(id, w), cat = (ctx.exports?.data?.CATEGORIES || []).find(c => c[0] === it?.cat)?.[1] || '', col = it?.colour?.name || '';
+    return cat || col ? `<span class="wdx-chip-kind">${cat ? `<span>${esc(cat)}</span>` : ''}${cat && col ? '<span aria-hidden="true"> · </span>' : ''}${col ? `<span data-no-i18n>${esc(col)}</span>` : ''}</span>` : '';
+  }
+  function recolour(id, to) {
+    const o = now(), i = o.pieces.findIndex(p => p.id === id);
+    if (i < 0 || id === to || !HEX8.test(to || '')) return;
+    if (o.pieces.some(p => p.id === to)) return;                  // that colour is on already (worn twice in one outfit)
+    if (store.get().selected === id) store.set({selected: to});
+    focusId = to;
+    apply({type: 'load', colour: true, outfit: {...o, pieces: o.pieces.map((p, k) => (k === i ? {...p, id: to, state: gameState(to, store.get().who) || null} : p))}});
+    el?.querySelector(`[data-wdx-b="colour"][data-wdx-id="${to}"][data-wdx-to="${to}"]`)?.focus({preventScroll: true});
+  }
   function chip(p, w, sel, tab) {
     const d = detailOf(p.id, w), nm = esc(nameOf(p.id, w)), list = ways(p, w), cur = stateOf(p, w);
     const way = list.length > 1 ? list.find(x => x.h === cur) : null;
     const flags = (p.pinned ? flag('pin', 'Kept when you randomise or clear') : '') + (p.hidden ? flag('eyeoff', 'Hidden in the 3D view') : '')
       + (shownUsual(p, w) ? flag('info', 'Usual way in 3D') : '');
     return `<li class="wdx-chip wdx-is-${d.s}${sel ? ' wdx-is-sel' : ''}${p.hidden ? ' wdx-is-hidden' : ''}" data-wdx-piece="${p.id}">
-      <button type="button" class="wdx-chip-main" data-wdx-b="select" data-wdx-id="${p.id}" aria-pressed="${sel}" aria-keyshortcuts="Delete" tabindex="${tab ? 0 : -1}">${pic(p.id, w)}<span class="wdx-chip-txt">${nameHtml(p.id, w, 'wdx-chip-name')}<span class="wdx-chip-sub">${badge(d.s)}${way ? `<span class="wdx-chip-way">${wayHtml(way, w)}</span>` : ''}${flags}</span></span></button>
-      <button type="button" class="wdx-chip-x" data-wdx-b="off" data-wdx-id="${p.id}" tabindex="-1" title="Take it off">${ic('x')}<span class="vh">Take it off</span> ${named(p.id, w) ? `<span class="vh" data-no-i18n>${nm}</span>` : `<span class="vh">${NONAME}</span>`}</button></li>`;
+      <button type="button" class="wdx-chip-main" data-wdx-b="select" data-wdx-id="${p.id}" aria-pressed="${sel}" aria-keyshortcuts="Delete" tabindex="${tab ? 0 : -1}">${pic(p.id, w)}<span class="wdx-chip-txt">${nameHtml(p.id, w, 'wdx-chip-name')}<span class="wdx-chip-sub">${studio() ? kindHtml(p.id, w) : ''}${studio() && d.s === 'safe' ? '' : badge(d.s)}${way ? `<span class="wdx-chip-way">${wayHtml(way, w)}</span>` : ''}${flags}</span></span></button>
+      <button type="button" class="wdx-chip-x" data-wdx-b="off" data-wdx-id="${p.id}" tabindex="-1" title="Take it off">${ic('x')}<span class="vh">Take it off</span> ${named(p.id, w) ? `<span class="vh" data-no-i18n>${nm}</span>` : `<span class="vh">${NONAME}</span>`}</button>${studio() ? colours(p, w) : ''}</li>`;
   }
   // the selected piece's details under the strip: its whole name, kind, colour (and its code when it has no name), how
   // it's worn, its buttons (favourite, hide in the 3D view, keep through Randomise and Clear, take off) and what needs doing
@@ -726,7 +754,7 @@ export function create(ctx = {}) {
     const cat = (ctx.exports?.data?.CATEGORIES || []).find(c => c[0] === it?.cat)?.[1] || '', col = it?.colour?.name || '';
     const code = named(id, w) ? '' : `<span class="wdx-chip-code" data-no-i18n>0x${esc(id.toUpperCase())}</span>`;
     const meta = cat || col || code ? `<span class="wdx-prob-meta">${cat ? `<span>${esc(cat)}</span>` : ''}${col ? `<span data-no-i18n>${esc(col)}</span>` : ''}${code}</span>` : '';
-    const tog = (k, on, icon, words) => `<button type="button" class="btn small quiet wdx-insp-b" data-wdx-b="${k}" data-wdx-id="${id}" aria-pressed="${on}">${ic(icon)}<span>${words}</span></button>`;
+    const tog = (k, on, icon, words) => `<button type="button" class="btn small quiet wdx-insp-b" title="${words}" data-wdx-b="${k}" data-wdx-id="${id}" aria-pressed="${on}">${ic(icon)}<span>${words}</span></button>`;
     const acts = favBtn(id, w, 'fav-sel') + tog('hide', !!p.hidden, p.hidden ? 'eyeoff' : 'eye', 'Hide in the 3D view')
       + tog('pin', !!p.pinned, 'pin', 'Keep it when you randomise or clear') + (d.s === 'refused' ? '' : btn('off', id, 'minus', 'Take it off'));
     // one wrapping row on a wide screen (name, how it's worn, buttons), so the strip grows by about one line
@@ -895,7 +923,7 @@ export function create(ctx = {}) {
     const box = el.querySelector('[data-wdx-wear]');
     if (!box) return;
     const a = typeof document !== 'undefined' ? document.activeElement : null;
-    const keep = a && box.contains(a) ? {b: a.dataset?.wdxB, id: a.dataset?.wdxId || '', s: a.dataset?.wdxState || ''} : null;
+    const keep = a && box.contains(a) ? {b: a.dataset?.wdxB, id: a.dataset?.wdxId || '', s: a.dataset?.wdxState || '', to: a.dataset?.wdxTo || ''} : null;
     langWas = lang();
     // the chips' pictures are kept across drawings (a new <img> can flash empty for a frame while it decodes)
     const all = sel => (typeof box.querySelectorAll === 'function' ? [...box.querySelectorAll(sel)] : []);
@@ -906,7 +934,7 @@ export function create(ctx = {}) {
       if (o && n && typeof n.replaceWith === 'function' && o.outerHTML === n.outerHTML) n.replaceWith(o);
     }
     if (keep?.b) {
-      const q = `[data-wdx-b="${keep.b}"]${keep.id ? `[data-wdx-id="${keep.id}"]` : ''}${keep.s ? `[data-wdx-state="${keep.s}"]` : ''}`;
+      const q = `[data-wdx-b="${keep.b}"]${keep.id ? `[data-wdx-id="${keep.id}"]` : ''}${keep.s ? `[data-wdx-state="${keep.s}"]` : ''}${keep.to ? `[data-wdx-to="${keep.to}"]` : ''}`;
       (box.querySelector(q) || (keep.id ? box.querySelector(`[data-wdx-b="select"][data-wdx-id="${keep.id}"]`) : null) || (keep.b === 'off' ? box.querySelector('[data-wdx-b="select"]') : null))?.focus({preventScroll: true});
     }
   }
@@ -923,6 +951,7 @@ export function create(ctx = {}) {
     if (k === 'diff') { diffOpen = !diffOpen; render(); return; }
     if (k === 'unselect') { focusId = id || focusId; select(null); return; }
     if (k === 'select') { focusId = id; select(id); }
+    else if (k === 'colour') recolour(id, b.dataset.wdxTo);
     else if (k === 'fav' || k === 'fav-sel') toggleFav(id);
     else if (k === 'off') apply({type: 'remove', id});
     else if (k === 'hide') apply({type: 'hide', id, hidden: !o.pieces.find(p => p.id === id)?.hidden});
@@ -960,7 +989,8 @@ export function create(ctx = {}) {
     const all = [...el.querySelectorAll('[data-wdx-b="select"]')], i = all.indexOf(b);
     const rtl = typeof getComputedStyle === 'function' && getComputedStyle(b).direction === 'rtl';
     let to = -1;
-    if (e.key === 'ArrowRight') to = rtl ? i - 1 : i + 1;
+    if (studio() && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) to = e.key === 'ArrowDown' ? i + 1 : i - 1;   // a list there
+    else if (e.key === 'ArrowRight') to = rtl ? i - 1 : i + 1;
     else if (e.key === 'ArrowLeft') to = rtl ? i + 1 : i - 1;
     else if (e.key === 'Home') to = 0;
     else if (e.key === 'End') to = all.length - 1;

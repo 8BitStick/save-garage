@@ -304,13 +304,17 @@ export function create(ctx = {}) {
       if (rig.renderer?.domElement?.style) rig.renderer.domElement.style.filter = R.mono ? 'grayscale(1) contrast(1.08)' : rig.prev.filter;
       if (s.backdrop === 'room') wantRoom();
     }
-    if (bd) {
-      const p = backdropPaint(s);
-      bd.style.background = cssBackground(p);
-      bd.dataset.wdxLtKind = p.kind;
-    }
+    paint();
     syncUi();
     redraw();
+  }
+  // behind the canvas: the backdrop, and the gradient of its colour where the walk-in wardrobe can't be drawn
+  function paint() {
+    if (!bd) return;
+    const s = cur(), no = s.backdrop === 'room' && ['simple', 'failed', 'none'].includes(roomState());
+    const p = backdropPaint(no ? {...s, backdrop: 'gradient'} : s);
+    bd.style.background = cssBackground(p);
+    bd.dataset.wdxLtKind = p.kind;
   }
   // the walk-in wardrobe: the viewer's game room (ui/viewer3d.js), shown and remembered as the player's choice
   function roomState() {
@@ -332,9 +336,11 @@ export function create(ctx = {}) {
   }
   // a short line under the controls: the room loading or not available
   function note() {
+    paint();
     const p = ui?.querySelector('[data-wdx-lt-note]');
     if (!p) return;
-    const st = cur().backdrop === 'room' ? roomState() : '';
+    let st = cur().backdrop === 'room' ? roomState() : '';
+    if (['simple', 'none'].includes(st) && !ctx.prefs?.get('lighting', null)) st = '';     // nobody picked it: the studio's own first choice
     const text = st === 'loading' ? 'Loading the walk-in wardrobe…' : st === 'failed' ? 'The walk-in wardrobe couldn’t load. The plain backdrop is shown instead.'
       : st === 'simple' ? 'The walk-in wardrobe needs Normal or High 3D quality.' : st === 'none' ? 'The walk-in wardrobe isn’t available here yet.' : '';
     p.textContent = text;

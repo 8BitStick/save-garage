@@ -1,0 +1,107 @@
+/* Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+   1.70.0 (wdstudio): the new Wardrobe over the whole window (index.js host.studio; the frame around it is .wds in
+   ui/redesign/wardrobe.css). From 1024 px the 3D room fills the window and the parts stand on it: Browse and Looks at
+   the start side, what is worn and Write to save at the end side, the character switch along the top. A tablet keeps
+   shell.css's stage with a drawer, a phone its full screen with the sheet; both fill the frame. Loaded after shell.css.
+   Logical properties only, so Arabic mirrors the sides. */
+.wds .wdx-shell[data-wdx-studio="true"] { block-size: 100%; }
+
+.wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) {
+  --wds-l: clamp(29.75rem, 28vw, 35rem);
+  --wds-r: clamp(19.5rem, 20vw, 23rem);
+  --wds-bar: 3.25rem;
+  position: relative; inset: auto; z-index: auto; padding: var(--wdx-gap); background: transparent;
+  grid-template-columns: var(--wds-l) minmax(0, 1fr) var(--wds-r); grid-template-rows: var(--wds-bar) minmax(0, 1fr) auto;
+  grid-template-areas: "bar bar bar" "side . wear" "side . foot";
+}
+.wds .wdx-shell[data-wdx-layout="compact"] { --wds-l: 21.5rem; --wds-r: 17.5rem; }
+.wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) :is(.wdx-split, .wdx-back, .wdx-full-b, .wdx-grip) { display: none; }
+
+/* the room: the whole window, its top a little darker so the names on it read over any backdrop */
+.wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) .wdx-stage { position: absolute; inset: 0; grid-area: auto; border-radius: 0; box-shadow: none; }
+.wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) .wdx-view::before {
+  content: ""; position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 7rem; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgb(9 8 27 / .72), transparent);
+}
+/* what floats on the room keeps clear of the sides */
+.wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) {
+  & .wdx-lt { inset-block-start: calc(var(--wds-bar) + 2 * var(--wdx-gap)); inset-inline-start: calc(var(--wds-l) + 2 * var(--wdx-gap)); }
+  & .wdx-cams { inset-inline: calc(var(--wds-l) + 2 * var(--wdx-gap)) calc(var(--wds-r) + 2 * var(--wdx-gap)); padding-block-end: var(--wdx-gap); }
+  & .wdx-view > .wdx-pill, & .wdx-hd, & .wdx-busy { inset-block-start: calc(var(--wds-bar) + 2 * var(--wdx-gap)); z-index: 2; }
+  & .wdx-hd, & .wdx-busy { inset-inline-end: calc(var(--wds-r) + 2 * var(--wdx-gap)); }
+  & .wdx-view:has(> .wdx-busy:not([hidden])) > .wdx-hd { inset-inline-end: calc(var(--wds-r) + 2 * var(--wdx-gap) + 2.6rem); }
+}
+
+/* the character switch, Undo and Redo and More: the middle of the top */
+.wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) .wdx-bar { z-index: 7; justify-self: center; flex-wrap: nowrap; gap: var(--sg-space-2); }
+.wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) .wdx-bar-end { flex-wrap: nowrap; margin-inline-start: 0; }
+.wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) :is(.wdx-who, .wdx-bar-end, .wdx-chars-b) { background: rgb(17 15 43 / .88); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); border-radius: var(--sg-radius-pill); }
+.wds .wdx-shell[data-wdx-layout="compact"] :is(.wdx-chars-b, .wdx-npc-tag) { display: none; }
+.wds .wdx-shell[data-wdx-layout="compact"] .wdx-mi-chars { display: flex; }
+
+/* a smaller window: the light buttons as icons (the character's head needs their place), the categories on one line */
+.wds .wdx-shell[data-wdx-layout="compact"] {
+  & .wdx-lt-btn { inline-size: 36px; justify-content: center; padding-inline: .5rem; }
+  & .wdx-lt-t { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  & .wdx-br-cats { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-block-end: .35rem; }
+  & .wdx-br-cats .wdx-br-chip { flex: none; }
+  & .wdx-acts .btn.primary { padding-inline: .8rem; }
+}
+
+/* the two sides: solid enough to read on, whatever stands behind */
+.wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) :is(.wdx-side, .wdx-wearbox, .wdx-foot) {
+  z-index: 3; position: relative; inset: auto; margin: 0; border: 1px solid var(--sg-line-1); border-radius: var(--sg-radius-lg);
+  background: color-mix(in srgb, var(--sg-surface-1) 95%, transparent); box-shadow: 0 18px 44px -20px rgb(3 2 14 / .9);
+}
+.wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) .wdx-side { padding: var(--wdx-gap); }
+.wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) .wdx-wearbox { display: block; min-block-size: 0; max-block-size: none; align-self: start; max-block-size: 100%; padding: var(--wdx-gap); scrollbar-width: thin; scrollbar-color: var(--sg-night-700) transparent; }
+.wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) .wdx-foot { flex-direction: column; flex-wrap: nowrap; align-items: stretch; padding: var(--wdx-gap); }
+.wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) .wdx-foot .wdx-sum { flex: none; }
+.wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) .wdx-acts { margin: 0; }
+.wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) .wdx-acts .btn.primary { flex: 1; justify-content: center; min-block-size: 3rem; white-space: nowrap; }
+.wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) .wdx-snack { inset-inline: 0; max-inline-size: none; inline-size: auto; }
+
+/* what is worn: one piece a row, its picture large, its colours under its name */
+.wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) {
+  & .wdx-wear-end { margin-inline-start: auto; }
+  & .wdx-acts .btn { padding-inline: 1rem; min-inline-size: 0; }
+  & .wdx-chips { flex-direction: column; align-items: stretch; gap: .35rem; padding: .25rem 0; overflow: visible; }
+  & .wdx-chip { flex-wrap: wrap; inline-size: 100%; min-inline-size: 0; max-inline-size: none; box-shadow: none; }
+  & .wdx-chip.wdx-is-sel { box-shadow: 0 0 0 1px var(--sg-accent-solid); }
+  & .wdx-chip-main { padding: .4rem .2rem .4rem .45rem; gap: .7rem; }
+  & .wdx-wear-end { order: 1; }
+  & .wdx-wear-tog, & .wdx-diff { order: 2; }
+  & .wdx-chip-sub { flex-wrap: wrap; row-gap: 0; white-space: normal; }
+  & .wdx-chip-kind { flex-basis: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  & .wdx-chip-pic { inline-size: 56px; block-size: 56px; }
+  & .wdx-chip-sw { flex-basis: 100%; gap: 9px; margin-block-start: -.35rem; padding: 0 .5rem .55rem calc(56px + 1.25rem); }
+  & .wdx-chip-sw .wdx-sw-b { inline-size: 18px; block-size: 18px; }
+  & .wdx-chip-sw .wdx-sw-more { padding: 0 .2rem; border: 0; background: none; cursor: pointer; font: 600 var(--sg-text-label)/1 var(--sg-font-text); }
+  & .wdx-chip-sw .wdx-sw-more:hover { color: var(--sg-text-1); }
+  /* the picked piece's details: a sheet at the list's foot, its buttons as icons (their words are read out and in the tooltip) */
+  & .wdx-insp-h { flex: 1 1 100%; padding-inline-end: 2.4rem; }
+  & .wdx-insp-x { position: absolute; inset-block-start: .4rem; inset-inline-end: .4rem; margin: 0; background: transparent; }
+  & .wdx-insp-b, & .wdx-insp-acts .wdx-fav { inline-size: 40px; min-block-size: 40px; padding: 0; justify-content: center; }
+  & .wdx-insp-b > span, & .wdx-insp-acts .wdx-fav > span { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  & .wdx-insp { position: sticky; inset-block-end: calc(-1 * var(--wdx-gap)); z-index: 2; background: var(--sg-surface-3); box-shadow: 0 -10px 24px -10px rgb(3 2 14 / .8); }
+}
+@media (pointer: coarse) { .wds .wdx-chip-sw .wdx-sw-b { inline-size: 26px; block-size: 26px; } }
+
+/* Photo mode: the room alone */
+.wds .wdx-shell[data-wdx-photo="true"]:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) { --wds-l: 0rem; --wds-r: 0rem; grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--wds-bar) minmax(0, 1fr); grid-template-areas: "bar" "."; & :is(.wdx-side, .wdx-wearbox, .wdx-foot) { display: none; } }
+/* Quick mode: no room; Browse takes its place */
+.wds .wdx-shell[data-wdx-quick="true"]:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) { grid-template-areas: "bar bar bar" "side side wear" "side side foot"; }
+
+/* a tablet: the stage fills what the frame leaves */
+.wds .wdx-shell[data-wdx-layout="tablet"] {
+  position: relative; inset: auto; z-index: auto; padding: 0 var(--wdx-gap) var(--wdx-gap); background: transparent;
+  grid-template-areas: "bar" "stage" "wear" "foot"; grid-template-rows: auto minmax(0, 1fr) auto auto;
+  & :is(.wdx-back, .wdx-full-b, .wdx-grip) { display: none; }
+  & .wdx-wearbox { display: flex; }
+  & .wdx-chip { flex-wrap: wrap; }
+  & .wdx-chip-sw { flex-basis: 100%; padding: 0 .5rem .4rem 3.4rem; }
+}
+.wds .wdx-shell[data-wdx-layout="tablet"][data-wdx-quick="true"] { grid-template-areas: "bar" "side" "wear" "foot"; }
+.wds .wdx-shell[data-wdx-layout="tablet"][data-wdx-photo="true"] { grid-template-areas: "bar" "stage"; grid-template-rows: auto minmax(0, 1fr); & .wdx-wearbox { display: none; } }
+.wds .wdx-shell[data-wdx-layout="phone"] { & .wdx-chip { flex-wrap: wrap; } & .wdx-chip-sw { flex-basis: 100%; padding: 0 .5rem .5rem 3.4rem; } }
+.wds .wdx-shell[data-wdx-layout="phone"] { & .wdx-bar { gap: .25rem; } & .wdx-who-b { padding-inline-end: .6rem; } }

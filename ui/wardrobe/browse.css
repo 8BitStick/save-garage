@@ -103,6 +103,7 @@
 .wdx .wdx-br-n { font-variant-numeric: tabular-nums; font-size: var(--sg-text-label); font-weight: 400; color: var(--sg-text-3); }
 .wdx .wdx-br-chip.wdx-is-on .wdx-br-n { color: var(--sg-night-700); }
 .wdx .wdx-br-subs .wdx-br-chip { min-block-size: 1.85rem; padding-inline: .6rem .65rem; gap: .3rem; background: transparent; font-size: var(--sg-text-label); }
+.wdx .wdx-br-subs .wdx-br-chip.wdx-is-on, .wdx .wdx-br-subs .wdx-br-chip.wdx-is-on:hover:not(:disabled) { background: var(--sg-text-1); color: var(--sg-night-950); }
 
 /* tools: filters, count, sort, grid or list */
 /* the tools wrap (longer words in other languages never push the panel wider); the count ends the last line */

@@ -428,7 +428,7 @@ export function createBuilder(o) {
       const car = S.tab === 'vehicles', groups = car ? C.kinds : C.groups, q = S.q.trim().toLowerCase();
       if (!groups.some(([k]) => k === S.group)) S.group = groups[0][0];
       box.innerHTML = `<label class="st-search mb-find">${ic('search')}<input type="search" placeholder="Search" aria-label="Search" autocomplete="off" value="${esc(S.q)}" data-mb-q></label>
-        <div class="mb-groups">${groups.map(([k, n]) => `<button type="button" data-mb-group="${k}" aria-pressed="${!q && k === S.group}">${n}</button>`).join('')}</div><div class="mb-cards" data-mb-found></div>`;
+        <label class="mb-kind"${q ? ' hidden' : ''}><span>Kind</span><select data-mb-group>${groups.map(([k, n]) => `<option value="${k}"${k === S.group ? ' selected' : ''}>${n}</option>`).join('')}</select></label><p class="mb-n" data-mb-n aria-live="polite"></p><div class="mb-cards" data-mb-found></div>`;
       drawFound();
     }
     box.scrollTop = at;
@@ -443,7 +443,8 @@ export function createBuilder(o) {
     const car = S.tab === 'vehicles', q = S.q.trim().toLowerCase(), tr = t => (window.SGI18N?.tr(t) || t);
     const L = (car ? C.vehicles : C.objects).filter(x => q ? `${x.name} ${x.make || ''} ${car ? '' : tr(x.name)}`.toLowerCase().includes(q) : (x.kind || x.group) === S.group);
     const size = b => `${nf.format(Math.round((b[3] - b[0]) * 10) / 10)} × ${nf.format(Math.round((b[4] - b[1]) * 10) / 10)} × ${nf.format(Math.round((b[5] - b[2]) * 10) / 10)} m`;
-    const f = $('[data-mb-found]');
+    const f = $('[data-mb-found]'), n = $('[data-mb-n]');
+    if (n) n.textContent = car ? (L.length === 1 ? '1 vehicle' : `${nf.format(L.length)} vehicles`) : L.length === 1 ? '1 object' : `${nf.format(L.length)} objects`;
     if (f) f.innerHTML = L.length ? L.map(x => `<button type="button" class="mb-tile" data-mb="add" data-k="${esc(x.k)}"><span class="mb-pic${car ? ' is-car' : ''}">${car ? o.carPic(x.k.slice(2)) : propPic(x.k)}</span><b${car ? ' data-no-i18n' : ''}>${esc(x.name)}</b><small data-no-i18n>${car ? esc(x.make) : size(x.box)}</small></button>`).join('') : `<p class="st-note">Nothing found.</p>`;
   }
   function drawSel() {
@@ -484,7 +485,6 @@ export function createBuilder(o) {
     if (carried) { carried = false; e.preventDefault(); return; }            // the end of a drag, not a click
     const sc = e.target.closest('[data-mb-sec]'); if (sc) { S.sec = sc.dataset.mbSec; drawRest(); return; }
     const t = e.target.closest('[data-mb-tab]'); if (t) { S.tab = t.dataset.mbTab; S.q = ''; drawLib(); return; }
-    const g = e.target.closest('[data-mb-group]'); if (g) { S.group = g.dataset.mbGroup; S.q = ''; drawLib(); el.querySelector(`[data-mb-group="${S.group}"]`)?.focus(); return; }
     const pc = e.target.closest('[data-mb-piece]'); if (pc) { S.piece = S.piece === pc.dataset.mbPiece ? '' : pc.dataset.mbPiece; drawLib(); el.querySelector(`[data-mb-piece="${pc.dataset.mbPiece}"]`)?.focus(); return; }
     const b = e.target.closest('[data-mb]');
     if (!b || b.disabled) return;
@@ -494,13 +494,14 @@ export function createBuilder(o) {
   });
   el.addEventListener('input', e => {
     const t = e.target;
-    if (t.matches('[data-mb-q]')) { S.q = t.value; for (const b of el.querySelectorAll('[data-mb-group]')) b.setAttribute('aria-pressed', String(!S.q.trim() && b.dataset.mbGroup === S.group)); drawFound(); }
+    if (t.matches('[data-mb-q]')) { S.q = t.value; $('.mb-kind').hidden = !!S.q.trim(); drawFound(); }
     else if (t.matches('[data-mb-val]')) S.vals[t.dataset.mbVal] = t.value;
   });
   el.addEventListener('change', e => {
     const t = e.target;
     e.stopPropagation();
     if (t.matches('[data-mb-goto]')) { if (t.value) go(t.value); t.value = ''; view?.canvas.focus({preventScroll: true}); }
+    else if (t.matches('[data-mb-group]')) { S.group = t.value; drawFound(); $('[data-mb-lib]')?.scrollTo?.(0, 0); }
     else if (t.matches('[data-mb-step]')) S.step = Number(t.value);
     else if (t.matches('[data-mb-turn]')) S.turn = Number(t.value);
     else if (t.matches('[data-mb-stick]')) S.stick = t.checked;

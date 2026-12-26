@@ -341,9 +341,24 @@ class App(unittest.TestCase):
         self.assertIn('outfitSlots: who => {', body)
         self.assertIn('free: oeFree(f, who, c, sl)', body)
         self.assertIn("staged: oeStaged(f, who, sl.slot)?.by || null", body)
-        self.assertIn('NW3.reveal = el.checked;', APP)
-        self.assertIn("NW3.inst = inst; nw3Reveal();", APP)
-        self.assertIn("card?.scrollIntoView({block: 'start'", cut(APP, '  function nw3Reveal() {', '\n  }\n'))
+        # 1.70.0 (wdstudio): a studio over the window: the page's card opens it, the preview switched on and a link too
+        self.assertIn('NW3.open = el.checked;', APP)
+        self.assertIn('NW3.inst = inst;', APP)
+        self.assertIn("if (a === 'nw-open') { nw3Open(); return; }", APP)
+        self.assertIn('studio: true, done: () => nw3Shut()', APP)
+        self.assertIn("el.setAttribute('aria-modal', 'true')", cut(APP, '  function nw3Box() {', '\n  }\n'))
+        self.assertIn('nw3Close(); return;', cut(APP, '  function nw3Mount() {', '\n  }\n'))         # another page closes it
+        self.assertIn("toast(", cut(APP, '  function nw3Shut(quiet = false) {', '\n  }\n'))
+
+    def test_studio(self):
+        # its own stylesheet, only for the studio; the parts it moves are the shell's, none hidden for good
+        css = (WD / 'studio.css').read_text(encoding='utf-8')
+        self.assertIn("if (host.studio) ctx.css('studio.css');", INDEX)
+        self.assertIn('data-wdx-studio="${studio}"', INDEX)
+        self.assertNotRegex(css, r'(?<![\w-])(left|right|top|bottom|margin-left|margin-right|padding-left|padding-right|width|height)\s*:')
+        builder = (WD / 'builder.js').read_text(encoding='utf-8')
+        self.assertIn('data-wdx-b="colour"', builder)
+        self.assertIn('if (o.pieces.some(p => p.id === to)) return;', builder)          # never the same piece twice
 
     @unittest.skipUnless(NODE, 'Node.js is not installed')
     def test_hdplus_tier_read_only_in_its_format(self):

@@ -375,6 +375,10 @@
 .wdx-fine, .wdx-warn { display: flex; gap: .5rem; align-items: flex-start; font-size: var(--sg-text-small); }
 .wdx-fine .icon, .wdx-warn .icon { flex: none; inline-size: 1.05rem; block-size: 1.05rem; margin-block-start: .1rem; }
 .wdx-dlg .wdx-warn { color: var(--sg-sign-red-text); }
+/* a notice of several lines and a button: one under the other, its icon beside the first line */
+.wdx-dlg div.wdx-warn { display: grid; justify-items: start; }
+.wdx-dlg div.wdx-warn > p { margin: 0; }
+.wdx-dlg div.wdx-warn > p > .icon { vertical-align: -.2em; margin-inline-end: .4rem; }
 .wdx-keys-l { display: grid; gap: .35rem; margin: 0; }
 .wdx-keys-l > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: .3rem; border-block-end: 1px solid var(--sg-line-1); }
 .wdx-keys-l dt { display: flex; gap: .3rem; flex: none; }

@@ -91,7 +91,7 @@ export function xboxDropWarning(platform, counts) {
   return `<p class="wdx-warn" role="note">${icon('sign-caution')}<span>${XBOX_DROP_WARN}</span></p>`;
 }
 
-function shellHtml(who) {
+function shellHtml(who, studio = false) {
   // 1.61.0 (wdxui): each button carries the character's portrait in its tube ring (the page's own avatar art)
   const b = w => `<button type="button" class="wdx-who-b" data-wdx-who="${w}" aria-pressed="${who === w}"><span class="wdx-tube" aria-hidden="true"><img src="art/${w}-avatar-256.webp" alt="" width="34" height="34" decoding="async"></span><span data-no-i18n>${WHO_NAME[w]}</span></button>`;
   const panel = (name, label, iconId) => `<section class="wdx-panel wdx-p-${name}" id="wdx-p-${name}" data-wdx-panel-of="${name}" aria-labelledby="wdx-h-${name}">
@@ -100,7 +100,7 @@ function shellHtml(who) {
   // 1.62.0 (wardroberedo): Browse and Looks share one side panel, one tab each (the phone keeps its tab bar and sheet)
   const tab = (name, label, iconId) => `<button type="button" class="wdx-side-t" role="tab" id="wdx-t-${name}" data-wdx-side-tab="${name}" aria-controls="wdx-p-${name}" aria-selected="${name === 'browse'}">${icon(iconId)}<span>${label}</span></button>`;
   const exp = `<span class="wdx-exp-tag">${icon('flask')}<span>Experimental</span></span>`;
-  return `<div class="wdx-shell" data-wdx-shell data-wdx-quick="false" data-wdx-layout="desktop" data-wdx-who-now="${who}" data-wdx-sheet="half" data-wdx-panel="browse" data-wdx-rail="open" data-wdx-drawer="false" data-wdx-full="false" data-wdx-photo="false">
+  return `<div class="wdx-shell" data-wdx-shell data-wdx-quick="false" data-wdx-layout="desktop" data-wdx-who-now="${who}" data-wdx-sheet="half" data-wdx-panel="browse" data-wdx-rail="open" data-wdx-drawer="false" data-wdx-full="false" data-wdx-photo="false" data-wdx-studio="${studio}">
     <nav class="wdx-skip" aria-label="Skip to">${AREAS.map(([k, label]) => `<button type="button" class="wdx-skip-b" data-wdx-skip="${k}">${label}</button>`).join('')}</nav>
     <header class="wdx-bar" data-wdx-region="bar">
       <button type="button" class="wdx-sb wdx-back" data-wdx-full-off aria-label="Back to the page">${icon('chevron-right')}</button>
@@ -607,9 +607,10 @@ async function writeGo(ctx) {
   const r = await done;
   if (current !== me) return;
   dlg.close?.();
-  if (r.ok && me.ui.full && shell(ctx)?.dataset.wdxLayout === 'phone') { me.ui.full = false; applyUi(ctx); }   // the page's Save edits bar shows again
+  if (r.ok && me.ui.full && !ctx.host.studio && shell(ctx)?.dataset.wdxLayout === 'phone') { me.ui.full = false; applyUi(ctx); }   // the page's Save edits bar shows again
   if (r.ok) {
-    const text = ctx.t('It’s in outfit {0} now. Press Save edits to this save to write it.', number);
+    const text = ctx.host.studio ? ctx.t('It’s in outfit {0} now. Select Done, then save your edits.', number)
+      : ctx.t('It’s in outfit {0} now. Press Save edits to this save to write it.', number);
     ctx.announce(text);
     ctx.host.toast?.(text, 'ok');
   } else {
@@ -936,10 +937,11 @@ export async function mount(root, host = {}) {
   const abort = new AbortController(), v = query();
   const who0 = typeof host.who === 'function' ? host.who() : 'lucia';
   root.classList.add('wdx');
-  root.innerHTML = shellHtml(who0);
+  root.innerHTML = shellHtml(who0, !!host.studio);
   const ctx = makeCtx(root, host, v, abort.signal);
-  const me = current = {root, ctx, mods: {}, abort, offs: [], rove: new Map(), roveT: 0, ui: {drawer: false, full: ctx.prefs.get('full', true) !== false, check: {}, touched: false}};
+  const me = current = {root, ctx, mods: {}, abort, offs: [], rove: new Map(), roveT: 0, ui: {drawer: false, full: !!host.studio || ctx.prefs.get('full', true) !== false, check: {}, touched: false}};
   ctx.css('shell.css');
+  if (host.studio) ctx.css('studio.css');
   const sh = shell(ctx);
   if (sh && typeof window !== 'undefined') sh.dataset.wdxLayout = layoutFor(window.innerWidth || 1280);
   const loaded = await Promise.all(MODULES.map(n => import(`./${n}.js${v}`)));
@@ -948,7 +950,13 @@ export async function mount(root, host = {}) {
   ctx.exports = Object.freeze(Object.fromEntries(MODULES.map((n, i) => [n, loaded[i]])));
   MODULES.forEach((n, i) => {
     const m = loaded[i];
-    if (n === 'store') ctx.store = m.create({bus: ctx.bus, initial: {who: who0, file: host.file?.() || '', quality: host.quality?.() || 'web'}});
+    if (n === 'store') {
+      ctx.store = m.create({bus: ctx.bus, initial: {who: who0, file: host.file?.() || '', quality: host.quality?.() || 'web'}});
+      // 1.70.0 (wdstudio): the light and the backdrop as this browser left them; the studio's first time is in the game's
+      // walk-in wardrobe (lighting.js checks the values)
+      const kept = ctx.prefs.get('lighting', null), first = host.studio ? {backdrop: 'room'} : null;
+      if (kept || first) ctx.store.set({lighting: {...ctx.store.get().lighting, ...(kept || first)}});
+    }
     else ctx[n] = m.create(ctx);
     me.mods[n] = ctx[n];
   });
@@ -1016,6 +1024,7 @@ export async function mount(root, host = {}) {
     if (cg) { q(ctx, '[data-wdx-chars-dlg]')?.close(); ctx.host.goTo?.(cg.dataset.wdxCharsGo, ctx.store.get().who); return; }
     if (t.closest?.('[data-wdx-drawer-toggle]')) { me.ui.drawer = !me.ui.drawer; applyUi(ctx); if (me.ui.drawer) ctx.browse.focusSearch?.(); return; }
     if (t.closest?.('[data-wdx-full-on]')) { me.ui.full = true; ctx.prefs.set('full', true); applyUi(ctx); q(ctx, '[data-wdx-full-off]')?.focus(); return; }
+    if (host.studio && t.closest?.('[data-wdx-full-off]')) { host.done?.(); return; }      // the studio is the full screen there
     if (t.closest?.('[data-wdx-full-off]')) { me.ui.full = false; ctx.prefs.set('full', false); applyUi(ctx); q(ctx, '[data-wdx-full-on]')?.focus(); return; }
     const tab = t.closest?.('[data-wdx-tab]');
     if (tab) {                                                   // a phone's Looks or Browse: the sheet, full screen
@@ -1064,6 +1073,7 @@ export async function mount(root, host = {}) {
       if (ui.photo) { e.preventDefault(); ctx.lighting.closePhoto(); }
       else if (me.ui.drawer) { e.preventDefault(); me.ui.drawer = false; applyUi(ctx); q(ctx, '[data-wdx-drawer-toggle]')?.focus(); }
       else if (sh.dataset.wdxLayout === 'phone' && ui.sheet === 'full') { e.preventDefault(); setSheet(ctx, 'half'); }
+      else if (host.studio && !typing) { e.preventDefault(); host.done?.(); }
       return;
     }
     if (typing) return;

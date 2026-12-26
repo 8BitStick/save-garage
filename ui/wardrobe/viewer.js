@@ -1509,7 +1509,7 @@ export function create(ctx = {}) {
     const H = dom.canvas?.clientHeight || 0;
     if (!H) return {bottom: 0, top: 0};
     const bar = dom.view?.querySelector('.wdx-cams')?.offsetHeight || 0;
-    return {bottom: Math.min(0.3, bar / H), top: Math.min(0.08, (H < 440 ? 24 : 40) / H)};
+    return {bottom: Math.min(0.3, bar / H), top: Math.min(ctx.host?.studio && dom.canvas.clientWidth >= 1024 ? 0.14 : 0.08, (H < 440 ? 24 : ctx.host?.studio ? 76 : 40) / H)};
   }
   function viewOf(name) {
     const {THREE, C: Cm} = M;
