@@ -60,11 +60,11 @@ def _drawn(t, who):
 
 def _own(t, who, picked=()):
     """{kit: entry}: what the save itself holds for garments of this kind where it isn't Save Garage's entry (A GARMENT IN
-    ANOTHER COLOUR), without those the edit picks by hash. The first entry of a kit counts."""
+    ANOTHER COLOUR) and for an eye colour (eyecolour.py EYEBALL), without those the edit picks by hash. The first entry of a kit counts."""
     st, seen = L.worn_state(t, who), {}
     for e in st['cache'][1] if st['cache'] else ():
         seen.setdefault(L._kitid(e), e)
-    return {k: e for k, e in seen.items() if garment(k) and e != L.CUSTOM_CACHE[k] and k not in picked}
+    return {k: e for k, e in seen.items() if (garment(k) or k in L.EYE_COLOUR_KITS) and e != L.CUSTOM_CACHE[k] and k not in picked}
 
 
 def _outfits(t, who, first=(), had=()):
