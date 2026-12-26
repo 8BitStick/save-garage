@@ -296,7 +296,7 @@ const W3E = {cat: 'all', sub: 'all', q: '', limit: 36, sheet: false, adv: false,
 const ctx = {
   window: {SGFavPieces: FP, SGSearch: null}, localStorage, W3E, S: {models3d: {manifest: {web3d: true}}, wd: {who: 'lucia'}}, GNL: {lang: 'en'},
   WDX: null, OE: {hist: {}}, w3eItems: who => (who === 'lucia' ? LUCIA : []), w3dWritable: () => true, w3eIn: (x, k) => x.top === k,
-  w3eHay: x => [x.name], W3E_SUB_NAME: {tshirts: 'T-Shirts', boots: 'Boots', jeans: 'Jeans'}, w3eStatus: () => ({k: 'ok'}),
+  w3eHay: x => [x.name], codeInQ: () => "", W3E_SUB_NAME: {tshirts: 'T-Shirts', boots: 'Boots', jeans: 'Jeans'}, w3eStatus: () => ({k: 'ok'}),
   gg3Of: () => null, gg3Name: (f, n) => n, gg3ColourLabel: id => 'Colour ' + id.slice(-1), w3eTag: () => '', gg3Rgb: () => '#808080', gg3Words: () => [],
   w3eThumb: () => '', w3ePic: () => '<img>', w3eKindName: () => 'Kind', tryOnOf: () => null, tryOnLine: () => '', w3eChip: () => '',
   W3E_TOP: [['tops', 'Tops', 'shirt'], ['bottoms', 'Bottoms', 'pants'], ['shoes', 'Shoes', 'shoe']], w3eTopName: k => k,
