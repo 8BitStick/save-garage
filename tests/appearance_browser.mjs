@@ -586,6 +586,44 @@ for (const [width, size] of [[320, '100'], [390, '150'], [1280, '100']]) {
   await ctx.close();
 }
 
+// Compact editor sections: the current tab stays in reach and the arrows can still reach the others.
+{
+  const { ctx, pg } = await newPage({ synthetic: true, width: 1024, height: 768, size: '150' });
+  await pg.route('**/api/slot?*', r => r.fulfill({ json: STATE.slots[0] }));
+  await open(pg);
+  await pg.locator('[data-act="slot"][data-file="sdimg_SAVEDATASARC0001"]').press('Enter');
+  await pg.locator('[data-tab="money"]').first().press('Enter');
+  const nav = pg.locator('[data-edit-nav]'), toggle = nav.locator('[data-act="section-list"]');
+  const tabs = nav.getByRole('tab');
+  const result = out.sections = { compact: await tabs.count(), total: await nav.locator('[role="tab"]').count() };
+  if (await toggle.isVisible()) {
+    const reachable = el => {
+      const r = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+    };
+    result.reachable = await toggle.evaluate(reachable);
+    await toggle.press('Enter');
+    result.open = await tabs.count();
+    await toggle.press('Space');
+    result.closed = await tabs.count();
+    await nav.locator('#tab-money').press('ArrowRight');
+    result.arrows = await toggle.getAttribute('aria-expanded');
+    result.focus = await pg.evaluate(() => document.activeElement.id);
+    await pg.keyboard.press('Enter');
+    result.selected = await nav.locator('[aria-selected="true"]').getAttribute('data-tab');
+    result.picked = await tabs.count();
+    // In a short window the last tab is below the fold. Picking it should bring it back into view.
+    await pg.setViewportSize({ width: 640, height: 480 });
+    await pg.keyboard.press('End');
+    await pg.keyboard.press('Enter');
+    result.returned = await nav.locator('#tab-fix').evaluate(reachable);
+    await pg.setViewportSize({ width: 1440, height: 900 });
+    result.wide = await tabs.count();
+    result.button = await toggle.isVisible();
+  }
+  await ctx.close();
+}
+
 // Fold the pending edits on a short screen without losing the edit or hiding an open review.
 {
   const { ctx, pg } = await newPage({ synthetic: true, width: 320, height: 560 });

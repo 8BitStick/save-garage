@@ -21,7 +21,7 @@
 .edit-nav .en-back:hover { color: var(--sg-text-1); }
 .edit-nav .en-t { font-size: 1.0625rem; }
 
-/* the tabs WRAP to as many rows as needed so every task is always visible. Console players on a TV
+/* When shown, tabs wrap to as many rows as needed. Console players on a TV
    cannot drag-scroll a hidden-scrollbar rail, so no horizontal scrolling and no cut-off tabs. */
 .edit-nav .sections {
   display: flex;
@@ -31,6 +31,23 @@
   overflow: visible;
   -webkit-mask-image: none;
   mask-image: none;
+}
+
+/* Compact editors keep the selected section in view. Let both headers scroll away so the
+   button is reachable and even a list taller than the window can be read top to bottom. */
+body:has([data-edit-nav]) { container: editor / inline-size; }
+.en-switch { display: contents; }
+.en-switch > button { display: none; }
+@container editor (max-width: 44rem) {
+  .mast, .edit-nav { position: relative; }
+  .en-switch { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sg-space-2); min-width: 0; }
+  .en-switch > button { display: inline-flex; }
+  .edit-nav .btn { max-width: 100%; overflow-wrap: anywhere; }
+  #main .edit-nav button { scroll-margin-block: .5rem calc(var(--bar-h, 0px) + .5rem); }
+  .en-switch > [aria-expanded="true"] .icon { transform: rotate(180deg); }
+  .en-switch > [aria-expanded="false"] + .sections [aria-selected="false"] { display: none; }
+  .edit-nav .sections, .edit-nav .round { min-width: 0; max-width: 100%; }
+  .edit-nav .round .lbl { white-space: normal; overflow-wrap: anywhere; }
 }
 
 /* quiet pill chips, coral only on the active one, no dated glow */

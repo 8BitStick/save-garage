@@ -5147,15 +5147,21 @@
           <li><button type="button" class="chip-btn" data-act="tab" data-tab="${id}">${ic(icon)}<span>${name}</span><span class="tag" data-count="${id}"></span></button></li>`; }).join('')}</ul></div>
       </section>`;
   }
-  // inside a section: back to the tasks, and every section as a chip (the same tabs as before, smaller); the bar stays at
-  // the top of the window while the section scrolls, with the save's slot and mission, so the save is always in view
+  // Inside a section: back to the tasks, the save and the section tabs. In tight spaces only the active tab
+  // is shown until Sections is opened or the keyboard moves to another tab.
   function sectionNav(sel) {
     const s = slotOf(S.slot);
     return `<div class="edit-nav" data-edit-nav>
         <div class="en-row"><button type="button" class="btn small quiet en-back" data-act="tab" data-tab="overview">${ic('chevron-right')}All tasks</button>
           <span class="en-save">${slotTag(s)}${pendingDec(s) ? `<h1 class="en-t" id="save-h">${esc(label(s))}</h1>` : `<h1 class="en-t" id="save-h" data-no-i18n>${esc(missionName(s))}</h1>`}${noteTag(s)}${saved(s.savedAt)}</span></div>
-        <div class="sections" role="tablist" aria-label="What to edit">${SECTIONS.filter(([id]) => id !== 'overview').map(([id, name, icon]) => `
-          <button class="round" role="tab" id="tab-${id}" aria-selected="${sel === id}" aria-controls="panel" tabindex="${sel === id ? 0 : -1}" data-act="tab" data-tab="${id}"><span class="disc">${ic(icon)}<span class="tag" data-count="${id}"></span></span><span class="lbl">${name}</span></button>`).join('')}</div></div>`;
+        <div class="en-switch">
+          <button type="button" class="btn small quiet" data-act="section-list" aria-expanded="false" aria-controls="editor-sections">Sections${ic('chevron-down')}</button>
+          <div id="editor-sections" class="sections" role="tablist" aria-label="What to edit">${SECTIONS.filter(([id]) => id !== 'overview').map(([id, name, icon]) => `
+            <button class="round" role="tab" id="tab-${id}" aria-selected="${sel === id}" aria-controls="panel" tabindex="${sel === id ? 0 : -1}" data-act="tab" data-tab="${id}"><span class="disc">${ic(icon)}<span class="tag" data-count="${id}"></span></span><span class="lbl">${name}</span></button>`).join('')}</div></div></div>`;
+  }
+
+  function sectionToggle(tab) {
+    return tab.closest('.en-switch')?.querySelector('[data-act="section-list"]');
   }
 
   // reading part of the save: what is happening, then the shape of what is coming
@@ -33683,8 +33689,12 @@
     if (a === 'vodka-refresh') { vodkaErr = null; vodkaLoad(true); return; }
     if (a === 'vodka-forget') { vodkaChoose(true); return; }
     if (a === 'fix-go') { const f = FIXES[Number(b.dataset.i)]; if (f) findGo(f[2]); return; }
+    if (a === 'section-list') {
+      b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true'));
+      return;
+    }
     if (a === 'tab') {                         // a section, from its chip, a task card on the Edit home or a card's Edit
-      const was = S.tab;
+      const was = S.tab, fromCompactList = sectionToggle(b)?.offsetWidth;
       S.tab = b.dataset.tab;
       if (was !== S.tab && S.tab === 'teleport') S.tpReveal = true;     // the map's own bar shown (tpReveal)
       if (b.dataset.who) { S.scrollTo = 'who-' + b.dataset.who; S.pp3Who = b.dataset.who; }   // and on a phone, that character's column
@@ -33696,7 +33706,8 @@
       if (was !== S.tab) ignite($(`.round[data-tab="${S.tab}"]`));
       // from the tasks into a section: the section starts at the top of the window, its chip focused; back to the tasks:
       // the task card of the section left, so the keyboard picks up where it was
-      if (fromHome && !b.dataset.who) {
+      // Picking a low tab in a tall list folds the list. Bring the selected tab back into view.
+      if ((fromHome && !b.dataset.who) || fromCompactList) {
         const nav = $('[data-edit-nav]');
         if (nav) window.scrollTo({top: Math.max(0, nav.getBoundingClientRect().top + window.scrollY - 8), behavior: 'auto'});
         $('.round[aria-selected="true"]')?.focus({preventScroll: true});
@@ -34862,6 +34873,8 @@
     const list = t.closest('[role="tablist"]');
     const tabs = list ? $$('[role="tab"]', list) : $$('.round[role="tab"]'), i = tabs.indexOf(t), back = (e.key === 'ArrowLeft') !== (document.documentElement.dir === 'rtl');
     const next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (i + (back ? -1 : 1) + tabs.length) % tabs.length;
+    // Reveal the other editor tabs before trying to focus one.
+    sectionToggle(t)?.setAttribute('aria-expanded', 'true');
     e.preventDefault(); tabs[next].focus();
   });
   // pointer light: the bank card's sheen and the masthead's art follow a mouse (not touch, not under reduced motion)

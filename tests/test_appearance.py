@@ -683,6 +683,20 @@ class InTheBrowser(unittest.TestCase):
         self.assertLess(self.M['switching']['p95'], 100)            # ms from a choice to the page drawn with it
         self.assertEqual(self.M['dialogs'], {'opened': [1] * 12, 'left': 0})
 
+    def test_compact_editor_sections(self):
+        sections = self.M['sections']
+        self.assertEqual(sections['compact'], 1)
+        self.assertTrue(sections['reachable'])
+        self.assertEqual(sections['open'], sections['total'])
+        self.assertEqual(sections['closed'], 1)
+        self.assertEqual(sections['arrows'], 'true')
+        self.assertEqual(sections['focus'], 'tab-ammo')
+        self.assertEqual(sections['selected'], 'ammo')
+        self.assertEqual(sections['picked'], 1)
+        self.assertTrue(sections['returned'])
+        self.assertEqual(sections['wide'], sections['total'])
+        self.assertFalse(sections['button'])
+
     def test_fold_pending_edits(self):
         bar = self.M['pending']
         self.assertEqual(bar['open']['expanded'], 'true')
