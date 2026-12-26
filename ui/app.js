@@ -13008,7 +13008,8 @@
   function nsCard(p, who, pick, nowId, on) {
     const picked = pick?.preset === p.id, st = clStatus(p), gives = Object.keys(CL_FROM).filter(g => pick?.[CL_FROM[g]] === p.id);
     // 1.69.0: with another look picked, this one can give its face or its hair alone (clCombine)
-    const can = !picked && pick?.preset && pick.preset !== 'own' && !clWhole(p) && !p.rawworn ? Object.keys(CL_FROM).filter(g => !gives.includes(g) && clHasPart(p, g) && p.coverage?.parts?.[g] !== 'none') : [];   // 1.70.0: nor a part the game can’t draw
+    // 1.70.0 (highkeyred, Discord: "i only want to change her hair"): Only the hair from the first look on, not only next to a pick
+    const can = !picked && pick?.preset !== 'own' && !pick?.restore && !clWhole(p) && !p.rawworn ? Object.keys(CL_FROM).filter(g => (pick?.preset || g === 'hair') && !gives.includes(g) && clHasPart(p, g) && p.coverage?.parts?.[g] !== 'none') : [];   // 1.70.0: nor a part the game can’t draw
     const ones = can.map(g => { const l = g === 'face' ? 'Only the face' : 'Only the hair'; return `<button type="button" class="btn small quiet" data-act="ns-use" data-one="${g}" data-who="${who}" data-id="${esc(p.id)}" aria-label="${esc(T(l))}: ${esc(p.name)}" ${on ? '' : 'disabled'}>${esc(l)}</button>`; }).join('');
     const from1 = p.custom ? '' : NPL.label(clGroup(p));                      // 1.70.0: where the person is from
     const pc = st === 'players' && (p.playerConfirmed.platform || p.playerConfirmed.note)
