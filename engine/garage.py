@@ -1696,6 +1696,9 @@ def edition_copy(mh, row=None, rec_model=None, items=()):
 # (dev_scratch/research/trunkgap-157.md). Never written on an add (untested classes); only so game_trunk doesn't call
 # them trunkless.
 GAME_TRUNK_OTHER = {'stockade': 10, 'guardiantx2': 6, 'bison4': 6, 'patriot3': 6}
+# the one of them an add writes: players add the '92 Patriot (a special vehicle, delivered on a PS5), and a trunk row the
+# Trunk Editor put under a Patriot worked on a PS5 (GitHub #327). The add's own row isn't tested on a console yet.
+PATRIOT_TRUNK = {J('patriot3'): GAME_TRUNK_OTHER['patriot3']}
 
 
 def game_trunk(mh):
@@ -4861,7 +4864,7 @@ def _choice(choice):
                 raise fl.FeatureError('bad_spot')     # an edition car takes spot 0 of its own garage, as the game parks it
             own = EDITIONS[mh]['trunk']
         else:
-            own = MODELS[mh]['trunk'] or None
+            own = MODELS[mh]['trunk'] or PATRIOT_TRUNK.get(mh)
         if trunk is not None and trunk != own:
             raise fl.FeatureError('not_supported_yet')  # a trunk size the game never gave the model
         if not edition and MODELS[mh]['tag'] == 'garage_unseen' and mh not in SPECIAL_VEHICLES and not exp and not police \
@@ -5274,7 +5277,9 @@ def _vehicle_child_rows(mh, police=False, variant=None):
                 rows.append((item, J('slotid_vmod_%s_base_wear_%s' % (m['name'], kind)), False))
     # the model's own trunk, a police look's and variant's too (TRUNKS OF ADDED CARS, POLICE TRUNKS: 1.57.0 to 1.59.0 kept
     # a police look on garagedata's trunk alone, so a police '19 Buffalo, Lowline, Coquette D10 ... couldn't stow a bag)
-    trunk = m['trunk'] or None
+    # and the '92 Patriot's, a Military model outside the car classes (PATRIOT_TRUNK): 1.69.1 and earlier added it with no
+    # trunk row, so a bag put in the back came straight out again (as GitHub #136)
+    trunk = m['trunk'] or PATRIOT_TRUNK.get(mh)
     if trunk:
         rows.append((TRUNK_ITEM[trunk], S_TRUNK, False))
     return rows
@@ -8064,7 +8069,7 @@ def _apply_main(b, req):
                             property_label(g['pid']),
                             ', parking' if g['ambient'] else '', a['k'] + 1, g['capacity']),
                         'from': '', 'to': 'added', 'spot': o['spot'], 'property': fl.hexid(g['pid']), 'record': a['mode'],
-                        'donor': rec, 'plate': plate, 'plateWordDropped': word, 'trunk': m['trunk'] or None,
+                        'donor': rec, 'plate': plate, 'plateWordDropped': word, 'trunk': m['trunk'] or PATRIOT_TRUNK.get(mh),
                         'rows': len(o['rows']), 'police': bool(a.get('police')),
                         'variant': fl.hexid(a['variant']) if a.get('variant') else None,
                         'mods': {sl: fl.hexid(w) if w is not None else None for sl, w in a['mods']} if a.get('mods') else None,

@@ -6,6 +6,8 @@ order; the player imported both files into his save and saw both cars keep their
 REPLACED: the Charred Toros (ba5334ac / 842a9a8f). The recipe of the research collection (standoutdata.py) carries nitrous, a
 turbo and a level 3 transmission and lacks the livery 23c81d59, so it came from a car somebody had already changed, and the
 car it adds is a plain dark Toros. The table there stays as it is: share codes count on its order (vehicleshare.py).
+REPLACED too: the Endurance Mamba GT (63171d46 / 9703cc21). The research recipe carries nitrous, a turbo, engine stage 4, a level
+3 transmission and the Chalk livery; this one is the car as Wyman's scrapyard gives it, with the 36 Retro livery.
 ADDED: Rosebud's Speedo (cfb3870c / bf9d1439), given after Sisters of the Sea, in no table so far.
 """
 
@@ -61,6 +63,42 @@ REPLACED = {
             (0xf976a238, 0x9ada83e6, False), (0x7521f812, 0x9f21d78d, False),
             (0xf3907540, 0xc23512c1, False), (0xa4036a52, 0xf6ac48c0, False),
             (0xc4e8af8f, 0xb07dcae1, False),
+        ),
+    },
+    (0x63171d46, 0x9703cc21): {
+        'name': 'Endurance Mamba GT',
+        'source': "A player's own car, collected from Wyman and unchanged",
+        'spec': 0xfa774d41,
+        'item': 0x629d02cc,
+        'saved_preset': 0x9703cc21,
+        'checksum': 0x3acb992c,
+        'parts': (
+            0xdb34b889, 0x2b2c47f5, 0xe04db9f2, 0x16f1ee64, 0x9aa0f688, 0x73070847, 0x6f2fdc35, 0xf3228b66,
+            0x696c69b3, 0x11682522, 0x0ec04ad2, 0x36b5aa68, 0x618c954f, 0xe65d7e8e, 0x80e23d10, 0x232be68a,
+            0xb2bfa7a8, 0x1a0723f2, 0x003bb86c, 0xaa662af1, 0x07dce204, 0x32303747, 0xebd83d67, 0x13910c13,
+            0x3dfd7f5a, 0x750f4083, 0x8d97e2c5, 0x1f96ae2f, 0xa2857da4, 0xdde9aa2c, 0x1ea9e437, 0xbaf76a30,
+            0xa54ac4e8, 0x5b4da05c, 0x2ea443fe, 0xb2d99133, 0x0da44f21, 0xb8539b74, 0x21cf6442, 0x2dfd4d5a,
+            0xa6d967d0, 0x02d41a6b, 0xb8a8476e, 0x1fd97ccb, 0xfc2cc028, 0x80a43924, 0xcc910427, 0x70e4d4cf,
+            0x7e5864dd, 0x4ea635db, 0xd24f3819, 0x6fdfbf3f, 0xf33fd98e, 0x94c04466, 0x77f205b7, 0x42f9fbfd,
+            0x240dea09, 0x6e9df9e4, 0x86dc1a2a, 0x8f6c99f0, 0xa86b1720, 0xc59a03ab, 0x0d4b6f95, 0xa4075776,
+            0x3bb5c845, 0x16a89d3c, 0x21e48fe9, 0xdc67eca1, 0x01a23786, 0x1f73b2e9, 0x64129682, 0x640f2dfe,
+            0x6a8052c9, 0xfc5dd4bb, 0x19f49b7b, 0x83f17461, 0xde6c6db6, 0x3d6b5b2b, 0x951d9c0c, 0x7b78f5f4,
+            0x117a52a4, 0xa86b4966, 0xfa315f54, 0x39c92275, 0x2150cddc, 0x2b2811f6, 0x7aded864, 0xebb563de,
+            0xd492a28b, 0xf3dd47ef, 0xe638f793, 0xb53c3796, 0xb55b92f2, 0x1c06d296, 0xd2a86560, 0xa63d93e7,
+            0x7062ded2, 0xd8f61c7f, 0xfdc9d78a, 0x683f9392, 0x288ac35c, 0x670f8d4c, 0xf8273c61, 0x4d938eda,
+            0xa5bd4c5d, 0xabafccff, 0x9b0d2c20, 0xfb34bc59, 0x3feff3e4, 0x34d218d4, 0xc65b24b0, 0x158f6880,
+            0x6c59d549, 0x8f2bf856, 0xe135d040, 0xe03cd06b, 0xe40462d3, 0x52f047fe, 0x052ab420, 0x81c0c69b,
+            0x754630e6, 0x24a4d1d4, 0x65d2bc40, 0xac16fae8, 0xc446a843, 0xb55f027f, 0xbeb0aeeb,
+        ),
+        'children': (
+            (0xf32f510a, 0x0caae479, False), (0xe7481c10, 0x4cfafd88, False),
+            (0x96b1dd1e, 0x37aaa120, False), (0xe3e36685, 0x255c1ce2, False),
+            (0xf9ab60d7, 0xc9597d3b, False), (0xbd46f5dd, 0x01c3c740, False),
+            (0xf38ff810, 0x4e660595, False), (0x07953abf, 0xdcd27b84, False),
+            (0x82f8d467, 0x00661426, False), (0x7f02c2a4, 0x99c409dd, False),
+            (0x2ab90bcf, 0x5debdc3e, False), (0x5ba4a1b7, 0xec0d01b8, False),
+            (0xa6dcc57b, 0x81bf2684, False), (0x8ed9370e, 0xefe676c0, False),
+            (0x1a1b511c, 0x4271fedd, False), (0x99d6475a, 0xc3e602bf, False),
         ),
     },
 }
