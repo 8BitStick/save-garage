@@ -21,6 +21,13 @@ LOOKS = (
      '0247d7bb 9a20772d adb206b7 edd4ee2e ed030e9a b5d23a86 64478c1f 72c83830 af5a96eb d8b2c602 9af18562 '
      '36fad0fe cd14d2ba 8989f992 b5256ed9 cb07daea d5020a69 531a7496.07b2e66b 56c86deb 96a42eda.f94ab2b3 '
      '0a8c4227 5e66e5fe d60acfec'),
+    # 1.70.0 (GitHub #833, asked for by pon05016): a guest of the club party in Headliners, look 21 of the mission's guest model.
+    # The line holds every drawn piece the game's own ped data gives that look; her eyes are light brown there too
+    ('clb_party_21', 'Party guest, Headliners (look 21)', "KD's companion", 'm_clb_party_f_00',
+     'a6506f23 9489247f 9a20772d adb206b7 a392aad2 e8f0c5e0 a03949f3 d1478b4f 88eb74e6 da4d2c04 '
+     '614a8cef 68c25d4c 256dba71 ba93c965 0f43aca0 83785df6 ae6a496f bc186131 55bc168d 4f49ac80 '
+     '01f83d44 78dbdd55 e2cf81e3 3c70ef3c a5ae809c e98904df 9cea2dd4 a968f6c6 03266a09 1283a1ae '
+     'd7a20425 72c83830 e6756d72 f18296ff e77a427d cb5ba5db c8446963'),
     ('cm_k13', 'Baddie (look 0)', '', '0x08b175ef516db719',
      '73de0afc 9a20772d adb206b7 5258c32f 81ba8d7b b233fc57 9b192bf8 25931df4 465e2f0d 72c83830 6675a3a8 '
      '06bed6f8 c8679107 d101d677 c275d7b4 0ff1d707 76dc7729 e0ca00f5 78dbdd55 110cd8f4 a1c5ccdd 1dbc4ba4 '

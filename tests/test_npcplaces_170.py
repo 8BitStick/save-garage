@@ -43,7 +43,7 @@ class Places(unittest.TestCase):
         want = {'strip': ('Dancer Nine1Nine (F, young)', 'Dancer Nine1Nine Cuban (F, young) #3', 'Plum', 'Serena', 'JOH Hostess (look 4)',
                           'Strip Club Dancers PG (F)', 'Lucky the Dancer', 'Delights Bouncer', 'Bartender Nine1Nine (F, young)'),
                 'story': ('Mandy', 'Vicki', 'Roxy Rashad (look 1)', 'Frankie Delight', 'Kordell'),
-                'night': ('Bouncer High (M)', 'Promoter Girl (look 2)', 'Tourist Nightlife (F)'),
+                'night': ('Bouncer High (M)', 'Promoter Girl (look 2)', 'Tourist Nightlife (F)', 'Party guest, Headliners (look 21)'),
                 'gangs': ('San4San - guard (M)', 'PTT Youngin$ (F)', 'Criminal Rural (F)'),
                 'police': ('Police Beach VB (F)', 'Dirty Cops (F)', 'Penthouse Security (M)'),
                 'ink': ('Tattoo Artist PG (F)', 'Tattoo Patron KL (M)', 'Kurts Barber HA (F)'),

@@ -53,6 +53,15 @@ class Data(unittest.TestCase):
         self.assertLessEqual({'d8b2c602', '9af18562'}, {k for k, _ in sal['body']})
         self.assertIn('64478c1f', {k for k, _ in sal['hair']})
 
+    def test_the_headliners_guest(self):
+        """GitHub #833: look 21 of the club party's guest model, with everything the outfit part can draw."""
+        p = L.library()[('lucia', 'clb_party_21')]
+        self.assertLessEqual({'a392aad2', '9489247f'}, {k for k, _ in p['face']})
+        self.assertLessEqual({k for k, _ in p['worn']}, set(L.ALL_CACHE))
+        own, = N.of(p)
+        self.assertEqual(own['missing'], ['lower'])            # the skirt: its drawing data is made by the game only
+        self.assertIn('e8f0c5e0', {e['hash'] for e in own['custom']})
+
 
 class Write(unittest.TestCase):
     def test_on_off_and_the_old_way(self):

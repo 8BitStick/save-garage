@@ -40,7 +40,7 @@
     ['food', /\bburgershot|\bbarista|\bdeli (cafe|staff)|\bfast food|\bwaffles|\bkitchen ?staff|\bwait(ing )?staff|\bwaiting|\brestaurant|\btaco|\bpollodiablo|\bhome slice|\bfood truck|\bmilk king|\bconcession|\bwinery|\bpeewees|\bchaceys|\balderney joes/],
     ['shops', /\bshopkeeper|\bshop (liquor|electronic)|\bgen ?shopkeeper|\bpawnshop|\bclothing ?sho|\bjewelry|\bammu ?nation|\bbank ?teller|\bgas station|\bcarr? ?(r?ental)|\bart buyer/],
     ['leisure', /\bhotel|\bcountry club staff|\bhousekeeper|\byacht (staff|crew|captain)|\bmarina|\battractions? ?staff|\boceanarium|\bgym staff|\bart museum|\bgolfer caddy|\bequestrian|\bspeedway staff|\bshooting (lodge staff|range)|\bvalet\b|\bbarnacle beauties|\bflight school/],
-    ['night', /nightlife|\bnight ?club|\bclub (dj|gay)|\bdj\b|\bbouncer|\bbar ?(staff|hipster)|\bbartender|\braver\b|\bpromoter|\bdisco/],
+    ['night', /nightlife|\bparty guest\b|\bnight ?club|\bclub (dj|gay)|\bdj\b|\bbouncer|\bbar ?(staff|hipster)|\bbartender|\braver\b|\bpromoter|\bdisco/],
     ['rural', /\bmud ?park/],
     ['beach', /\bbeach|\bswim|\bnud(e|ist)\b|\bscuba|\bwatersports|\bsurf\b|\bboat ?(pop|owner)|\byachtwear/],
     ['tourist', /\btourist|\bsnowbird/],
