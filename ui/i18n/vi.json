@@ -11176,7 +11176,7 @@
 "The saves on this page are from an earlier download.": "Các bản lưu trên trang này là từ một lần tải xuống trước đó.",
 "Downloaded save waiting to be decrypted": "Bản lưu đã tải xuống đang chờ giải mã",
 "This download is already on this computer. Retry decrypting it here without connecting to the PS5 again.": "Bản tải xuống này đã có trên máy tính này. Hãy thử giải mã lại tại đây mà không cần kết nối lại với PS5.",
-"One player reports that Lucia no longer does things on her own around the homes, and that the Workout Wear and Swimwear outfits can’t be changed in the wardrobe anymore.": "Một người chơi cho biết Lucia không còn tự làm gì quanh các ngôi nhà, và không thể thay đổi trang phục Workout Wear và Swimwear trong tủ quần áo nữa.",
+"Some players report that Lucia no longer does things on her own around the homes, and that the Workout Wear and Swimwear outfits can’t be changed in the wardrobe anymore.": "Một số người chơi cho biết Lucia không còn tự làm gì quanh các ngôi nhà, và không thể thay đổi trang phục Workout Wear và Swimwear trong tủ quần áo nữa.",
 "A PS Plus cloud copy of a save you already edited may not download again (CE-107174-0). Don’t make it your only backup.": "Bản sao trên đám mây PS Plus của một bản lưu bạn đã chỉnh sửa có thể không tải lại được (CE-107174-0). Đừng để đó là bản sao lưu duy nhất của bạn.",
 "The PS Plus cloud copy won’t download (CE-107174-0)": "Bản sao trên đám mây PS Plus không tải xuống được (CE-107174-0)",
 "PS Plus cloud storage sometimes refuses to give back a copy of an edited save. The save on the PS5 itself can still be fine and load in the game, so don’t delete it.": "Bộ nhớ đám mây PS Plus đôi khi từ chối trả lại bản sao của một bản lưu đã chỉnh sửa. Bản lưu trên chính PS5 vẫn có thể ổn và tải được trong game, nên đừng xóa nó.",
@@ -11360,5 +11360,6 @@
 "NPC hairstyles": "Kiểu tóc của NPC",
 "Want a hairstyle an NPC wears? Find the person in NPC swap and press Only the hair.": "Muốn kiểu tóc của một NPC? Tìm nhân vật đó trong Đổi nhân vật NPC rồi bấm Chỉ lấy tóc.",
 "Leave out Nicole’s scars and bruises (experimental)": "Bỏ sẹo và vết bầm của Nicole (thử nghiệm)",
-"They are part of her look, so healing or sleeping doesn’t take them off. This leaves out the scars on her body and the marks on her hand. Needs Body and skin.": "Chúng là một phần ngoại hình của cô ấy nên hồi máu hay ngủ đều không làm mất. Tùy chọn này bỏ sẹo trên cơ thể và các dấu trên tay. Cần có Cơ thể và làn da."
+"They are part of her look, so healing or sleeping doesn’t take them off. This leaves out the scars on her body and the marks on her hand. Needs Body and skin.": "Chúng là một phần ngoại hình của cô ấy nên hồi máu hay ngủ đều không làm mất. Tùy chọn này bỏ sẹo trên cơ thể và các dấu trên tay. Cần có Cơ thể và làn da.",
+"GarlicSaves counts every new sign-in and takes only four in 24 hours. After that you have to wait, so sign out only to change the account.": "GarlicSaves đếm mỗi lần đăng nhập mới và chỉ nhận bốn lần trong 24 giờ. Sau đó bạn phải chờ, vì vậy chỉ đăng xuất khi muốn đổi tài khoản."
 }

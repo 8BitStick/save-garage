@@ -11176,7 +11176,7 @@
 "The saves on this page are from an earlier download.": "이 페이지의 세이브는 이전 다운로드에서 가져온 것입니다.",
 "Downloaded save waiting to be decrypted": "다운로드한 세이브가 복호화를 기다리는 중",
 "This download is already on this computer. Retry decrypting it here without connecting to the PS5 again.": "이 다운로드는 이미 이 컴퓨터에 있습니다. PS5에 다시 연결하지 않고 여기에서 복호화를 다시 시도하세요.",
-"One player reports that Lucia no longer does things on her own around the homes, and that the Workout Wear and Swimwear outfits can’t be changed in the wardrobe anymore.": "한 플레이어에 따르면 Lucia가 집에서 더 이상 스스로 활동하지 않으며, 옷장에서 Workout Wear와 Swimwear 의상을 더 이상 바꿀 수 없다고 합니다.",
+"Some players report that Lucia no longer does things on her own around the homes, and that the Workout Wear and Swimwear outfits can’t be changed in the wardrobe anymore.": "일부 플레이어에 따르면 Lucia가 집에서 더 이상 스스로 활동하지 않으며, 옷장에서 Workout Wear와 Swimwear 의상을 더 이상 바꿀 수 없다고 합니다.",
 "A PS Plus cloud copy of a save you already edited may not download again (CE-107174-0). Don’t make it your only backup.": "이미 편집한 세이브의 PS Plus 클라우드 사본은 다시 다운로드되지 않을 수 있습니다(CE-107174-0). 유일한 백업으로 삼지 마세요.",
 "The PS Plus cloud copy won’t download (CE-107174-0)": "PS Plus 클라우드 사본이 다운로드되지 않음(CE-107174-0)",
 "PS Plus cloud storage sometimes refuses to give back a copy of an edited save. The save on the PS5 itself can still be fine and load in the game, so don’t delete it.": "PS Plus 클라우드 저장소가 편집한 세이브의 사본을 돌려주지 않을 때가 있습니다. PS5에 있는 세이브 자체는 문제없이 게임에서 불러와질 수 있으니 삭제하지 마세요.",
@@ -11360,5 +11360,6 @@
 "NPC hairstyles": "NPC 헤어스타일",
 "Want a hairstyle an NPC wears? Find the person in NPC swap and press Only the hair.": "NPC의 헤어스타일을 원하나요? NPC 교체에서 그 인물을 찾아 머리만을 누르세요.",
 "Leave out Nicole’s scars and bruises (experimental)": "Nicole의 흉터와 멍 제외 (실험적)",
-"They are part of her look, so healing or sleeping doesn’t take them off. This leaves out the scars on her body and the marks on her hand. Needs Body and skin.": "그녀 외형의 일부라서 치료하거나 잠을 자도 사라지지 않습니다. 몸의 흉터와 손의 자국을 제외합니다. 몸과 피부 항목이 필요합니다."
+"They are part of her look, so healing or sleeping doesn’t take them off. This leaves out the scars on her body and the marks on her hand. Needs Body and skin.": "그녀 외형의 일부라서 치료하거나 잠을 자도 사라지지 않습니다. 몸의 흉터와 손의 자국을 제외합니다. 몸과 피부 항목이 필요합니다.",
+"GarlicSaves counts every new sign-in and takes only four in 24 hours. After that you have to wait, so sign out only to change the account.": "GarlicSaves는 새 로그인을 모두 세며 24시간에 네 번만 받습니다. 그 뒤에는 기다려야 하니 계정을 바꿀 때만 로그아웃하세요."
 }

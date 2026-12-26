@@ -11176,7 +11176,7 @@
 "The saves on this page are from an earlier download.": "Las partidas de esta página son de una descarga anterior.",
 "Downloaded save waiting to be decrypted": "Partida descargada pendiente de descifrar",
 "This download is already on this computer. Retry decrypting it here without connecting to the PS5 again.": "Esta descarga ya está en este ordenador. Reintenta descifrarla aquí sin volver a conectar con la PS5.",
-"One player reports that Lucia no longer does things on her own around the homes, and that the Workout Wear and Swimwear outfits can’t be changed in the wardrobe anymore.": "Un jugador cuenta que Lucia ya no hace cosas por su cuenta en las casas y que los conjuntos Workout Wear y Swimwear ya no se pueden cambiar en el armario.",
+"Some players report that Lucia no longer does things on her own around the homes, and that the Workout Wear and Swimwear outfits can’t be changed in the wardrobe anymore.": "Algunos jugadores cuentan que Lucia ya no hace cosas por su cuenta en las casas y que los conjuntos Workout Wear y Swimwear ya no se pueden cambiar en el armario.",
 "A PS Plus cloud copy of a save you already edited may not download again (CE-107174-0). Don’t make it your only backup.": "Puede que una copia en la nube de PS Plus de una partida ya editada no se pueda volver a descargar (CE-107174-0). No la conviertas en tu única copia de seguridad.",
 "The PS Plus cloud copy won’t download (CE-107174-0)": "La copia en la nube de PS Plus no se descarga (CE-107174-0)",
 "PS Plus cloud storage sometimes refuses to give back a copy of an edited save. The save on the PS5 itself can still be fine and load in the game, so don’t delete it.": "A veces el almacenamiento en la nube de PS Plus se niega a devolver la copia de una partida editada. La partida de la propia PS5 puede seguir bien y cargarse en el juego, así que no la borres.",
@@ -11360,5 +11360,6 @@
 "NPC hairstyles": "Peinados de NPC",
 "Want a hairstyle an NPC wears? Find the person in NPC swap and press Only the hair.": "¿Quieres un peinado que lleva un NPC? Busca a la persona en Cambio de NPC y pulsa Solo el pelo.",
 "Leave out Nicole’s scars and bruises (experimental)": "Dejar fuera las cicatrices y los moratones de Nicole (experimental)",
-"They are part of her look, so healing or sleeping doesn’t take them off. This leaves out the scars on her body and the marks on her hand. Needs Body and skin.": "Son parte de su aspecto, así que curarse o dormir no los quita. Esto deja fuera las cicatrices del cuerpo y las marcas de la mano. Necesita Cuerpo y piel."
+"They are part of her look, so healing or sleeping doesn’t take them off. This leaves out the scars on her body and the marks on her hand. Needs Body and skin.": "Son parte de su aspecto, así que curarse o dormir no los quita. Esto deja fuera las cicatrices del cuerpo y las marcas de la mano. Necesita Cuerpo y piel.",
+"GarlicSaves counts every new sign-in and takes only four in 24 hours. After that you have to wait, so sign out only to change the account.": "GarlicSaves cuenta cada inicio de sesión nuevo y solo acepta cuatro en 24 horas. Después tienes que esperar, así que cierra sesión solo para cambiar de cuenta."
 }

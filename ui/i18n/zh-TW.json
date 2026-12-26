@@ -11176,7 +11176,7 @@
 "The saves on this page are from an earlier download.": "此頁面上的存檔來自較早的一次下載。",
 "Downloaded save waiting to be decrypted": "已下載的存檔正在等待解密",
 "This download is already on this computer. Retry decrypting it here without connecting to the PS5 again.": "這次下載已經在這台電腦上了。不必再次連接 PS5，在這裡重新嘗試解密即可。",
-"One player reports that Lucia no longer does things on her own around the homes, and that the Workout Wear and Swimwear outfits can’t be changed in the wardrobe anymore.": "有一位玩家反映，Lucia 不再在住處自己活動，而且衣櫃裡的 Workout Wear 和 Swimwear 服裝也無法再更改。",
+"Some players report that Lucia no longer does things on her own around the homes, and that the Workout Wear and Swimwear outfits can’t be changed in the wardrobe anymore.": "有幾位玩家反映，Lucia 不再在住處自己活動，而且衣櫃裡的 Workout Wear 和 Swimwear 服裝也無法再更改。",
 "A PS Plus cloud copy of a save you already edited may not download again (CE-107174-0). Don’t make it your only backup.": "已編輯過的存檔，其 PS Plus 雲端副本可能無法再次下載（CE-107174-0）。不要把它當作唯一的備份。",
 "The PS Plus cloud copy won’t download (CE-107174-0)": "PS Plus 雲端副本無法下載（CE-107174-0）",
 "PS Plus cloud storage sometimes refuses to give back a copy of an edited save. The save on the PS5 itself can still be fine and load in the game, so don’t delete it.": "PS Plus 雲端儲存空間有時會拒絕交還已編輯存檔的副本。PS5 本機上的存檔可能仍然正常，也能在遊戲中讀取，所以不要刪除它。",
@@ -11360,5 +11360,6 @@
 "NPC hairstyles": "NPC 髮型",
 "Want a hairstyle an NPC wears? Find the person in NPC swap and press Only the hair.": "想要某個 NPC 的髮型？在 NPC 換裝中找到這個人，然後點選「僅頭髮」。",
 "Leave out Nicole’s scars and bruises (experimental)": "去掉 Nicole 的傷疤和瘀青（實驗性）",
-"They are part of her look, so healing or sleeping doesn’t take them off. This leaves out the scars on her body and the marks on her hand. Needs Body and skin.": "它們是她外觀的一部分，治療或睡覺都不會消失。此選項會去掉她身上的傷疤和手上的印記。需要勾選「身體和皮膚」。"
+"They are part of her look, so healing or sleeping doesn’t take them off. This leaves out the scars on her body and the marks on her hand. Needs Body and skin.": "它們是她外觀的一部分，治療或睡覺都不會消失。此選項會去掉她身上的傷疤和手上的印記。需要勾選「身體和皮膚」。",
+"GarlicSaves counts every new sign-in and takes only four in 24 hours. After that you have to wait, so sign out only to change the account.": "GarlicSaves 會統計每次新的登入，24 小時內只接受四次。之後就得等待，所以只在更換帳號時才登出。"
 }

@@ -11176,7 +11176,7 @@
 "The saves on this page are from an earlier download.": "Сохранения на этой странице взяты из более ранней загрузки.",
 "Downloaded save waiting to be decrypted": "Загруженное сохранение ждёт расшифровки",
 "This download is already on this computer. Retry decrypting it here without connecting to the PS5 again.": "Эта загрузка уже есть на этом компьютере. Повторите расшифровку здесь, не подключаясь к PS5 снова.",
-"One player reports that Lucia no longer does things on her own around the homes, and that the Workout Wear and Swimwear outfits can’t be changed in the wardrobe anymore.": "Один игрок сообщает, что Lucia больше ничего не делает сама в домах, а наряды Workout Wear и Swimwear больше нельзя изменить в гардеробе.",
+"Some players report that Lucia no longer does things on her own around the homes, and that the Workout Wear and Swimwear outfits can’t be changed in the wardrobe anymore.": "Некоторые игроки сообщают, что Lucia больше ничего не делает сама в домах, а наряды Workout Wear и Swimwear больше нельзя изменить в гардеробе.",
 "A PS Plus cloud copy of a save you already edited may not download again (CE-107174-0). Don’t make it your only backup.": "Облачную копию PS Plus уже изменённого сохранения, возможно, не удастся скачать снова (CE-107174-0). Не делайте её единственной резервной копией.",
 "The PS Plus cloud copy won’t download (CE-107174-0)": "Облачная копия PS Plus не скачивается (CE-107174-0)",
 "PS Plus cloud storage sometimes refuses to give back a copy of an edited save. The save on the PS5 itself can still be fine and load in the game, so don’t delete it.": "Облако PS Plus иногда отказывается возвращать копию изменённого сохранения. Само сохранение на PS5 при этом может быть в порядке и загружаться в игре, поэтому не удаляйте его.",
@@ -11360,5 +11360,6 @@
 "NPC hairstyles": "Причёски NPC",
 "Want a hairstyle an NPC wears? Find the person in NPC swap and press Only the hair.": "Хочешь причёску, которую носит NPC? Найди этого персонажа в разделе «Замена на NPC» и нажми «Только волосы».",
 "Leave out Nicole’s scars and bruises (experimental)": "Убрать шрамы и синяки Nicole (экспериментально)",
-"They are part of her look, so healing or sleeping doesn’t take them off. This leaves out the scars on her body and the marks on her hand. Needs Body and skin.": "Они часть её облика, поэтому лечение и сон их не убирают. Эта опция не переносит шрамы на теле и отметины на руке. Нужен пункт «Тело и кожа»."
+"They are part of her look, so healing or sleeping doesn’t take them off. This leaves out the scars on her body and the marks on her hand. Needs Body and skin.": "Они часть её облика, поэтому лечение и сон их не убирают. Эта опция не переносит шрамы на теле и отметины на руке. Нужен пункт «Тело и кожа».",
+"GarlicSaves counts every new sign-in and takes only four in 24 hours. After that you have to wait, so sign out only to change the account.": "GarlicSaves считает каждый новый вход и принимает только четыре за 24 часа. Потом придётся ждать, поэтому выходите только для смены аккаунта."
 }

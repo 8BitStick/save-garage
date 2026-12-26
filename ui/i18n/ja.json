@@ -11176,7 +11176,7 @@
 "The saves on this page are from an earlier download.": "このページのセーブは、以前のダウンロードのものです。",
 "Downloaded save waiting to be decrypted": "ダウンロードしたセーブが復号を待っています",
 "This download is already on this computer. Retry decrypting it here without connecting to the PS5 again.": "このダウンロードはすでにこのパソコンにあります。PS5に接続し直さずに、ここで復号を再試行できます。",
-"One player reports that Lucia no longer does things on her own around the homes, and that the Workout Wear and Swimwear outfits can’t be changed in the wardrobe anymore.": "あるプレイヤーの報告では、Luciaが家の中で自分から行動しなくなり、ワードローブで Workout Wear と Swimwear の衣装を変更できなくなりました。",
+"Some players report that Lucia no longer does things on her own around the homes, and that the Workout Wear and Swimwear outfits can’t be changed in the wardrobe anymore.": "何人かのプレイヤーの報告では、Luciaが家の中で自分から行動しなくなり、ワードローブで Workout Wear と Swimwear の衣装を変更できなくなりました。",
 "A PS Plus cloud copy of a save you already edited may not download again (CE-107174-0). Don’t make it your only backup.": "編集済みのセーブをPS Plusクラウドにコピーしても、再びダウンロードできないことがあります（CE-107174-0）。それを唯一のバックアップにしないでください。",
 "The PS Plus cloud copy won’t download (CE-107174-0)": "PS Plusクラウドのコピーをダウンロードできない（CE-107174-0）",
 "PS Plus cloud storage sometimes refuses to give back a copy of an edited save. The save on the PS5 itself can still be fine and load in the game, so don’t delete it.": "PS Plusのクラウドストレージは、編集済みセーブのコピーを返さないことがあります。PS5本体のセーブは問題なくゲームで読み込める場合があるので、削除しないでください。",
@@ -11360,5 +11360,6 @@
 "NPC hairstyles": "NPCの髪型",
 "Want a hairstyle an NPC wears? Find the person in NPC swap and press Only the hair.": "NPCの髪型にしたいときは、NPCスワップでその人物を探して「髪だけ」を押してください。",
 "Leave out Nicole’s scars and bruises (experimental)": "Nicole の傷跡とあざを付けない（実験的）",
-"They are part of her look, so healing or sleeping doesn’t take them off. This leaves out the scars on her body and the marks on her hand. Needs Body and skin.": "彼女の見た目の一部なので、回復しても眠っても消えません。体の傷跡と手の跡を付けないようにします。「体と肌」が必要です。"
+"They are part of her look, so healing or sleeping doesn’t take them off. This leaves out the scars on her body and the marks on her hand. Needs Body and skin.": "彼女の見た目の一部なので、回復しても眠っても消えません。体の傷跡と手の跡を付けないようにします。「体と肌」が必要です。",
+"GarlicSaves counts every new sign-in and takes only four in 24 hours. After that you have to wait, so sign out only to change the account.": "GarlicSaves は新しいサインインを毎回数え、24時間に4回までしか受け付けません。それを超えると待つ必要があるため、サインアウトはアカウントを変えるときだけにしてください。"
 }

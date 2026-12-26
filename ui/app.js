@@ -4481,6 +4481,9 @@
       <button type="button" class="btn small" data-act="signout-keep">Stay signed in</button></div>` : '',
     g.here === false ? '<p class="note">You can sign out on the computer Save Garage runs on.</p>' : '',
     '<p class="note">Signing out forgets the key on this computer, so you can sign in with another GarlicSaves account. GarlicSaves gives apps no way to cancel a key, so Save Garage only forgets it.</p>',
+    // 1.70.0 (lgz0831 on Discord, one computer: "Too many installations were used in the last 24 hours"): every sign-in is a
+    // new installation to GarlicSaves, which takes four of them in 24 hours (garlicsaves.com/api/docs)
+    '<p class="note">GarlicSaves counts every new sign-in and takes only four in 24 hours. After that you have to wait, so sign out only to change the account.</p>',
     '<p class="note">Priority comes with the GarlicSaves account you sign in with.</p>'].join('');
 
   // the minutes left to enter the code, and the seconds GarlicSaves asked Save Garage to wait, updated in place (the
@@ -26569,7 +26572,7 @@
         <li>Leave the home before you switch to the other character. For one Xbox player the game froze when the other one was in the penthouse.</li>
         <li>If a character is stuck after you switch, load the save again. That fixed it for the player who had it.</li>
         <li>Don’t leave money in the bedroom stash there. One player lost it when switching characters.</li>
-        <li>One player reports that Lucia no longer does things on her own around the homes, and that the Workout Wear and Swimwear outfits can’t be changed in the wardrobe anymore.</li>
+        <li>Some players report that Lucia no longer does things on her own around the homes, and that the Workout Wear and Swimwear outfits can’t be changed in the wardrobe anymore.</li>
         <li>It closes a step of Chapter 5 that the game keeps open. If a game update adds more story, it may not start on this save.</li>
         <li>Only the save from before this edit brings the old state back, so keep that download.</li></ul>` : ''}
       ${state}
