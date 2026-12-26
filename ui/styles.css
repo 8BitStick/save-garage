@@ -3049,6 +3049,10 @@ button.w3e-wpic { cursor: pointer; }
 .ns-tone-own, .ns-tone-now { display: flex; align-items: center; gap: .5rem; }
 .ns-tone-chip { inline-size: 1.5rem; block-size: 1.5rem; border-radius: 50%; background: var(--tone); border: 1px solid var(--sg-line-2); }
 .ah-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sg-space-2) var(--sg-space-3); }
+.ns-addc-t { flex: 1 1 0; min-width: 0; display: grid; gap: .2rem; }
+.ns-addc-t h3 { margin: 0; font: 600 1rem/1.3 var(--sg-font-text); letter-spacing: -.005em; }
+@media (max-width: 40rem) { .ns-addc-t { flex-basis: 55%; } .ns-addc > summary > :not(.ns-addc-t, .icon) { flex: 0 1 auto; min-width: 0; white-space: normal; } }
+.ns-addc-t .note { margin: 0; font-weight: 400; }
 /* 1.70.0: NPC swap's Add a character box, a full-width field for the code with the name and button under it */
 .addc-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sg-space-3); }
 .addc-f { display: grid; gap: .35rem; flex: 1 1 14rem; min-width: 0; font-size: var(--sg-text-small); font-weight: 600; }

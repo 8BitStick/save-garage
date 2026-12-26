@@ -10557,7 +10557,6 @@
 "Paste the line Kerosene saves under Model Changer, Saved NPCs (npc.1=cs_vicki|look:2,=...). A SixNG or Vice Outfit JSON dump works too. Save Garage reads only the face, hair and body kits it knows.": "Dán dòng mà Kerosene lưu trong Model Changer, Saved NPCs (npc.1=cs_vicki|look:2,=...). Bản JSON của SixNG hoặc Vice Outfit cũng được. Save Garage chỉ đọc các kit mặt, tóc và cơ thể mà nó biết.",
 "Clothing and outfit pieces from the paste are not applied, only the face, hair and body: a look’s clothes are written only for looks confirmed on a console. Make-up and kits Save Garage doesn’t know are also left out and listed.": "Quần áo và các món trang phục trong nội dung dán sẽ không được áp dụng, chỉ áp dụng mặt, tóc và cơ thể: quần áo của một tạo hình chỉ được ghi cho các tạo hình đã được xác nhận trên máy chơi game. Trang điểm và các kit mà Save Garage không biết cũng bị bỏ ra và liệt kê.",
 "Turn on Experimental options at the top of this page to add a character.": "Bật Tùy chọn thử nghiệm ở đầu trang này để thêm một nhân vật.",
-"Paste the line Kerosene saves": "Dán dòng mà Kerosene lưu",
 "Name (optional)": "Tên (tùy chọn)",
 "A name for the list": "Tên hiển thị trong danh sách",
 "Add this character": "Thêm nhân vật này",
@@ -11370,5 +11369,7 @@
 "This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.": "Tùy chọn này dành cho ngoại hình có tóc bị đen. Nó không làm da mặt và da người giống nhau: hãy dùng Màu da cho việc đó.",
 "To take a piece off this one, change clothes in the game and save there, then open that save here.": "Để bỏ một món khỏi bộ này, hãy thay đồ trong game và lưu ở đó, rồi mở bản lưu ấy tại đây.",
 "That’s a character’s code, not a name. It goes in the Add a character box further down this page.": "Đó là mã của một nhân vật, không phải tên. Mã này thuộc về ô Thêm một nhân vật ở phía dưới trang này.",
-"Put it in Add a character": "Đưa vào Thêm một nhân vật"
+"Put it in Add a character": "Đưa vào Thêm một nhân vật",
+"Got a code like npc.1=... from another player? Open this and paste it here.": "Bạn có mã như npc.1=... từ người chơi khác? Hãy mở mục này và dán vào đây.",
+"Paste the character’s code": "Dán mã của nhân vật"
 }

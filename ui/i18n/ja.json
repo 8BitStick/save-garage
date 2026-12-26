@@ -10557,7 +10557,6 @@
 "Paste the line Kerosene saves under Model Changer, Saved NPCs (npc.1=cs_vicki|look:2,=...). A SixNG or Vice Outfit JSON dump works too. Save Garage reads only the face, hair and body kits it knows.": "Kerosene が Model Changer の Saved NPCs に保存する行を貼り付けてください（npc.1=cs_vicki|look:2,=...）。SixNG や Vice Outfit の JSON ダンプでも使えます。Save Garage は知っている顔・髪・体のキットだけを読み取ります。",
 "Clothing and outfit pieces from the paste are not applied, only the face, hair and body: a look’s clothes are written only for looks confirmed on a console. Make-up and kits Save Garage doesn’t know are also left out and listed.": "貼り付けた服や衣装のパーツは適用されず、顔・髪・体だけが適用されます。ルックの服はコンソールで確認済みのルックにのみ書き込まれます。メイクや Save Garage が知らないキットも除外され、一覧に表示されます。",
 "Turn on Experimental options at the top of this page to add a character.": "キャラクターを追加するには、このページ上部の実験的なオプションをオンにしてください。",
-"Paste the line Kerosene saves": "Kerosene が保存した行を貼り付け",
 "Name (optional)": "名前（任意）",
 "A name for the list": "一覧用の名前",
 "Add this character": "このキャラクターを追加",
@@ -11370,5 +11369,7 @@
 "This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.": "髪が黒く表示されるルック用です。顔と体の肌の色は合わせません。それには「肌の色」を使ってください。",
 "To take a piece off this one, change clothes in the game and save there, then open that save here.": "この衣装からアイテムを外すには、ゲーム内で着替えてセーブし、そのセーブをここで開いてください。",
 "That’s a character’s code, not a name. It goes in the Add a character box further down this page.": "これは名前ではなくキャラクターのコードです。このページの下にある「キャラクターを追加」の欄に入れてください。",
-"Put it in Add a character": "「キャラクターを追加」に入れる"
+"Put it in Add a character": "「キャラクターを追加」に入れる",
+"Got a code like npc.1=... from another player? Open this and paste it here.": "ほかのプレイヤーから npc.1=... のようなコードをもらいましたか？ここを開いて貼り付けてください。",
+"Paste the character’s code": "キャラクターのコードを貼り付け"
 }

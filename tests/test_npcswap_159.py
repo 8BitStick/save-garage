@@ -256,6 +256,7 @@ class Page(unittest.TestCase):
         npc.1=... line; pasted into the search it found nothing and nothing said where it goes."""
         c = self.r['code']
         self.assertIn('data-act="ns-code"', c['page'])
+        self.assertIn('Got a code like npc.1=... from another player? Open this and paste it here.', self.r['on'])   # the closed row says so
         self.assertNotIn('No character matches that search.', c['page'])
         self.assertNotIn('data-act="ns-code"', self.r['on'])          # only for a code, never for a name
         self.assertEqual((c['q'], c['open']), ('', True))

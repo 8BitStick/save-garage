@@ -10557,7 +10557,6 @@
 "Paste the line Kerosene saves under Model Changer, Saved NPCs (npc.1=cs_vicki|look:2,=...). A SixNG or Vice Outfit JSON dump works too. Save Garage reads only the face, hair and body kits it knows.": "貼上 Kerosene 在 Model Changer 的 Saved NPCs 中儲存的那一行（npc.1=cs_vicki|look:2,=...）。SixNG 或 Vice Outfit 的 JSON 匯出同樣可用。Save Garage 只讀取它認得的臉部、頭髮和身體套件。",
 "Clothing and outfit pieces from the paste are not applied, only the face, hair and body: a look’s clothes are written only for looks confirmed on a console. Make-up and kits Save Garage doesn’t know are also left out and listed.": "貼上內容中的衣服和服裝部件不會被套用，只套用臉部、頭髮和身體：造型的衣服只會為在主機上確認過的造型寫入。Save Garage 不認得的化妝和套件也會被略去並列出。",
 "Turn on Experimental options at the top of this page to add a character.": "在此頁面頂端開啟實驗性選項，即可新增角色。",
-"Paste the line Kerosene saves": "貼上 Kerosene 儲存的那一行",
 "Name (optional)": "名稱（選填）",
 "A name for the list": "清單中顯示的名稱",
 "Add this character": "新增此角色",
@@ -11370,5 +11369,7 @@
 "This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.": "這是給頭髮變成黑色的外觀用的。它不會讓臉和身體的膚色一致：請用「膚色」。",
 "To take a piece off this one, change clothes in the game and save there, then open that save here.": "要從這套裡取下一件，請在遊戲裡換衣服並儲存，然後在這裡開啟那個存檔。",
 "That’s a character’s code, not a name. It goes in the Add a character box further down this page.": "這是角色代碼，不是名字。請把它放到本頁下方的「新增角色」欄位中。",
-"Put it in Add a character": "放到「新增角色」"
+"Put it in Add a character": "放到「新增角色」",
+"Got a code like npc.1=... from another player? Open this and paste it here.": "其他玩家給了你像 npc.1=... 這樣的代碼？打開這裡並貼上。",
+"Paste the character’s code": "貼上角色代碼"
 }

@@ -10557,7 +10557,6 @@
 "Paste the line Kerosene saves under Model Changer, Saved NPCs (npc.1=cs_vicki|look:2,=...). A SixNG or Vice Outfit JSON dump works too. Save Garage reads only the face, hair and body kits it knows.": "Kerosene가 Model Changer의 Saved NPCs에 저장하는 줄을 붙여넣으세요 (npc.1=cs_vicki|look:2,=...). SixNG나 Vice Outfit JSON 덤프도 됩니다. Save Garage는 아는 얼굴, 머리, 몸 키트만 읽습니다.",
 "Clothing and outfit pieces from the paste are not applied, only the face, hair and body: a look’s clothes are written only for looks confirmed on a console. Make-up and kits Save Garage doesn’t know are also left out and listed.": "붙여넣은 의상과 복장 조각은 적용되지 않고 얼굴, 머리, 몸만 적용됩니다. 룩의 의상은 콘솔에서 확인된 룩에만 기록됩니다. 메이크업과 Save Garage가 모르는 키트도 제외되어 목록에 표시됩니다.",
 "Turn on Experimental options at the top of this page to add a character.": "캐릭터를 추가하려면 이 페이지 맨 위에서 실험적 옵션을 켜세요.",
-"Paste the line Kerosene saves": "Kerosene가 저장한 줄 붙여넣기",
 "Name (optional)": "이름 (선택)",
 "A name for the list": "목록에 표시할 이름",
 "Add this character": "이 캐릭터 추가",
@@ -11370,5 +11369,7 @@
 "This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.": "머리카락이 검게 나오는 룩을 위한 옵션입니다. 얼굴과 몸의 피부색을 맞추지는 않습니다. 그럴 때는 피부 톤을 사용하세요.",
 "To take a piece off this one, change clothes in the game and save there, then open that save here.": "이 의상에서 아이템을 빼려면 게임에서 옷을 갈아입고 저장한 다음, 그 세이브를 여기서 여세요.",
 "That’s a character’s code, not a name. It goes in the Add a character box further down this page.": "이름이 아니라 캐릭터 코드입니다. 이 페이지 아래쪽의 캐릭터 추가 칸에 넣으세요.",
-"Put it in Add a character": "캐릭터 추가에 넣기"
+"Put it in Add a character": "캐릭터 추가에 넣기",
+"Got a code like npc.1=... from another player? Open this and paste it here.": "다른 플레이어에게서 npc.1=... 같은 코드를 받았나요? 여기를 열고 붙여넣으세요.",
+"Paste the character’s code": "캐릭터 코드 붙여넣기"
 }

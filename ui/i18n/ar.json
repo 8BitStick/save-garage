@@ -10557,7 +10557,6 @@
 "Paste the line Kerosene saves under Model Changer, Saved NPCs (npc.1=cs_vicki|look:2,=...). A SixNG or Vice Outfit JSON dump works too. Save Garage reads only the face, hair and body kits it knows.": "الصق السطر الذي يحفظه Kerosene ضمن Model Changer وSaved NPCs ‏(npc.1=cs_vicki|look:2,=...). كما يعمل ملف JSON من SixNG أو Vice Outfit. يقرأ Save Garage فقط أدوات الوجه والشعر والجسم التي يعرفها.",
 "Clothing and outfit pieces from the paste are not applied, only the face, hair and body: a look’s clothes are written only for looks confirmed on a console. Make-up and kits Save Garage doesn’t know are also left out and listed.": "لا تُطبَّق الملابس وقطع الزي من النص، بل الوجه والشعر والجسم فقط: تُكتب ملابس المظهر فقط للمظاهر المؤكَّدة على الجهاز. كما يُستبعَد المكياج والأدوات التي لا يعرفها Save Garage وتُدرَج في القائمة.",
 "Turn on Experimental options at the top of this page to add a character.": "فعّل الخيارات التجريبية في أعلى هذه الصفحة لإضافة شخصية.",
-"Paste the line Kerosene saves": "الصق السطر الذي يحفظه Kerosene",
 "Name (optional)": "الاسم (اختياري)",
 "A name for the list": "اسم للقائمة",
 "Add this character": "إضافة هذه الشخصية",
@@ -11370,5 +11369,7 @@
 "This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.": "هذا الخيار لمظهر يظهر شعره أسود. وهو لا يوحّد لون بشرة الوجه والجسم: استخدم «لون البشرة» لذلك.",
 "To take a piece off this one, change clothes in the game and save there, then open that save here.": "لإزالة قطعة من هذا الزي، غيّر الملابس داخل اللعبة واحفظ هناك، ثم افتح ذلك الحفظ هنا.",
 "That’s a character’s code, not a name. It goes in the Add a character box further down this page.": "هذا رمز شخصية وليس اسمًا. مكانه مربع إضافة شخصية في أسفل هذه الصفحة.",
-"Put it in Add a character": "ضعه في إضافة شخصية"
+"Put it in Add a character": "ضعه في إضافة شخصية",
+"Got a code like npc.1=... from another player? Open this and paste it here.": "هل لديك رمز مثل npc.1=... من لاعب آخر؟ افتح هذا والصقه هنا.",
+"Paste the character’s code": "الصق رمز الشخصية"
 }

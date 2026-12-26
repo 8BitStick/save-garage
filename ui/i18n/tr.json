@@ -10557,7 +10557,6 @@
 "Paste the line Kerosene saves under Model Changer, Saved NPCs (npc.1=cs_vicki|look:2,=...). A SixNG or Vice Outfit JSON dump works too. Save Garage reads only the face, hair and body kits it knows.": "Kerosene’in Model Changer, Saved NPCs altında kaydettiği satırı yapıştır (npc.1=cs_vicki|look:2,=...). SixNG veya Vice Outfit JSON dökümü de olur. Save Garage yalnızca bildiği yüz, saç ve vücut kitlerini okur.",
 "Clothing and outfit pieces from the paste are not applied, only the face, hair and body: a look’s clothes are written only for looks confirmed on a console. Make-up and kits Save Garage doesn’t know are also left out and listed.": "Yapıştırılan kıyafet ve kombin parçaları uygulanmaz, yalnızca yüz, saç ve vücut: bir görünümün kıyafeti yalnızca bir konsolda doğrulanmış görünümler için yazılır. Save Garage’ın bilmediği makyaj ve kitler de dışarıda bırakılır ve listelenir.",
 "Turn on Experimental options at the top of this page to add a character.": "Bir karakter eklemek için bu sayfanın üstündeki Deneysel seçenekleri açın.",
-"Paste the line Kerosene saves": "Kerosene’in kaydettiği satırı yapıştır",
 "Name (optional)": "Ad (isteğe bağlı)",
 "A name for the list": "Liste için bir ad",
 "Add this character": "Bu karakteri ekle",
@@ -11370,5 +11369,7 @@
 "This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.": "Bu, saçı siyah çıkan bir görünüm içindir. Yüz ve vücut tenini eşitlemez: bunun için Ten rengi seçeneğini kullan.",
 "To take a piece off this one, change clothes in the game and save there, then open that save here.": "Bundan bir parça çıkarmak için oyunda kıyafet değiştirip orada kaydet, sonra o kaydı burada aç.",
 "That’s a character’s code, not a name. It goes in the Add a character box further down this page.": "Bu bir ad değil, karakter kodu. Bu sayfanın aşağısındaki Bir karakter ekle kutusuna girilir.",
-"Put it in Add a character": "Bir karakter ekle kutusuna koy"
+"Put it in Add a character": "Bir karakter ekle kutusuna koy",
+"Got a code like npc.1=... from another player? Open this and paste it here.": "Başka bir oyuncudan npc.1=... gibi bir kod mu aldın? Burayı aç ve yapıştır.",
+"Paste the character’s code": "Karakterin kodunu yapıştır"
 }

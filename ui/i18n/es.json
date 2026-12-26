@@ -10557,7 +10557,6 @@
 "Paste the line Kerosene saves under Model Changer, Saved NPCs (npc.1=cs_vicki|look:2,=...). A SixNG or Vice Outfit JSON dump works too. Save Garage reads only the face, hair and body kits it knows.": "Pega la línea que Kerosene guarda en Model Changer, Saved NPCs (npc.1=cs_vicki|look:2,=...). También sirve un volcado JSON de SixNG o Vice Outfit. Save Garage solo lee los kits de cara, pelo y cuerpo que conoce.",
 "Clothing and outfit pieces from the paste are not applied, only the face, hair and body: a look’s clothes are written only for looks confirmed on a console. Make-up and kits Save Garage doesn’t know are also left out and listed.": "La ropa y las prendas del texto no se aplican, solo la cara, el pelo y el cuerpo: la ropa de un look solo se escribe en looks confirmados en una consola. El maquillaje y los kits que Save Garage no conoce también se omiten y se enumeran.",
 "Turn on Experimental options at the top of this page to add a character.": "Activa las Opciones experimentales arriba en esta página para añadir un personaje.",
-"Paste the line Kerosene saves": "Pega la línea que guarda Kerosene",
 "Name (optional)": "Nombre (opcional)",
 "A name for the list": "Un nombre para la lista",
 "Add this character": "Añadir este personaje",
@@ -11370,5 +11369,7 @@
 "This is for a look whose hair comes out black. It doesn’t match the skin of face and body: use Skin tone for that.": "Es para un aspecto cuyo pelo sale negro. No iguala la piel de la cara y del cuerpo: para eso usa Tono de piel.",
 "To take a piece off this one, change clothes in the game and save there, then open that save here.": "Para quitar una pieza de este, cámbiate de ropa en el juego y guarda allí. Después abre esa partida aquí.",
 "That’s a character’s code, not a name. It goes in the Add a character box further down this page.": "Eso es el código de un personaje, no un nombre. Va en el cuadro Añadir un personaje, más abajo en esta página.",
-"Put it in Add a character": "Ponerlo en Añadir un personaje"
+"Put it in Add a character": "Ponerlo en Añadir un personaje",
+"Got a code like npc.1=... from another player? Open this and paste it here.": "¿Otro jugador te dio un código como npc.1=...? Abre esto y pégalo aquí.",
+"Paste the character’s code": "Pega el código del personaje"
 }
