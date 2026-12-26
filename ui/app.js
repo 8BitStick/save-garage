@@ -12584,8 +12584,11 @@
       if (!pick.preset && !pick.restore && pick.custom) return who === 'jason' ? 'Custom hashes go on Jason’s look when you save.' : 'Custom hashes go on Lucia’s look when you save.';   // 1.62.0 (anyhash-162)
       if (!pick.preset || pick.preset === 'own') return who === 'jason' ? 'Jason’s own look goes back when you save.' : 'Lucia’s own look goes back when you save.';
       const name = who === 'lucia' ? paName(file, pick.preset) : (S.items[file]?.charLooks?.presets?.jason || []).find(p => p.id === pick.preset)?.name || pick.preset;
+      const one = clOnePart(pick);
+      if (one) return one(who, name);
       return `${whoName(who)} will look like ${name} when you save your edits.`; };
-    return [line('lucia'), line('jason')].filter(Boolean).join(' ');
+    const lines = [line('lucia'), line('jason')].filter(Boolean);
+    return lines.join(Object.values(all).some(clOnePart) ? ' · ' : ' ');
   }
   // the card on the Edit step's main view: who is on offer, one button to NPC swap, and what is picked
   function paCard(s) {
@@ -12611,6 +12614,8 @@
   // A look not proven on a console says so there too (clProven).
   const clHairLine = (who, name) => T(`${whoName(who)} gets the hair of ${name}`);   // 1.69.0: the second look's hair
   const clFaceLine = (who, name) => T(`${whoName(who)} gets the face of ${name}`);
+  // 1.70.0 (highkeyred): a look picked for its hair or its face alone says so before the save too, as the sent list does
+  const clOnePart = v => v?.preset && v.preset !== 'own' && v.parts?.length === 1 && !v.hairFrom && !v.faceFrom ? {hair: clHairLine, face: clFaceLine}[v.parts[0]] : undefined;
   function clReview(x, file) {
     // BODY SLIDERS: a slider pick is a line of its own, with or without a look; tested on PS5 by players (1.60.0)
     return Object.entries(clEdit(x)).flatMap(([who, v]) => [...(v.preset || v.restore ? [v] : []), ...(v.faceFrom ? [{faceOf: v.faceFrom}] : []), ...(v.hairFrom ? [{hairOf: v.hairFrom}] : []), ...(v.shape ? [{sliders: Object.keys(v.shape).length}] : []), ...(v.resetShape ? [{reset: true}] : []), ...(v.custom ? [{hashCount: v.custom.length}] : [])].map(v => {
@@ -12622,8 +12627,9 @@
       if (of) return {label: (v.hairOf ? clHairLine : clFaceLine)(who, (S.items[file]?.charLooks?.presets?.[who] || []).find(q => q.id === of)?.name || of), plain: T('Experimental, not tested yet')};
       const own = v.restore || v.preset === 'own';
       const p = own ? null : (S.items[file]?.charLooks?.presets?.[who] || []).find(q => q.id === v.preset);
+      const one = clOnePart(v), name = p?.name || (who === 'lucia' ? paName(file, v.preset) : v.preset);
       return {label: own ? T(who === 'jason' ? 'Jason’s own look goes back' : 'Lucia’s own look goes back')
-        : T(`${whoName(who)} will look like ${p?.name || (who === 'lucia' ? paName(file, v.preset) : v.preset)}`), plain: T(own || clProven(p) ? 'Experimental' : clPlayers(p) ? 'Experimental, confirmed by players' : 'Experimental, not tested yet')}; }));
+        : one ? one(who, name) : T(`${whoName(who)} will look like ${name}`), plain: T(own || clProven(p) ? 'Experimental' : clPlayers(p) ? 'Experimental, confirmed by players' : 'Experimental, not tested yet')}; }));
   }
   const clSentSl = (who, n) => ({label: T(`${whoName(who)}: ${nf.format(n)} body ${n === 1 ? 'slider' : 'sliders'}`), value: T(CL_SL_STATUS)});
   function clSent(c) {

@@ -351,7 +351,7 @@ class Page(unittest.TestCase):
         # GitHub #754 (1.69.0): the Review list said "Lucia: NaN custom hashes" and left the look out
         labels = [x['label'] for x in self.r['reviewHashes']]
         self.assertEqual(len(labels), 1)
-        self.assertTrue(labels[0].startswith('Lucia will look like '), labels)
+        self.assertTrue(labels[0].startswith('Lucia gets the face of '), labels)
 
     def test_in_their_section_and_linked(self):
         for k in ('ns', 'cl'):                                                    # 1.62.0: the old places link there
