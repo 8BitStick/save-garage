@@ -11343,5 +11343,18 @@
 "This save is stuck here: a vehicle Moses asked for was lost, and his job can’t come back.": "Bu kayıt burada takılı: Moses’ın istediği bir araç kayboldu ve işi geri gelemiyor.",
 "This save doesn’t show the exact sign of a lost job, so the fix isn’t offered.": "Bu kayıtta kaybolan bir işin kesin belirtisi yok, bu yüzden düzeltme sunulmuyor.",
 "Moses hasn’t asked for a vehicle in this save yet.": "Moses bu kayıtta henüz bir araç istemedi.",
-"Not stuck: Moses’ jobs are still open in this save.": "Takılı değil: Moses’ın işleri bu kayıtta hâlâ açık."
+"Not stuck: Moses’ jobs are still open in this save.": "Takılı değil: Moses’ın işleri bu kayıtta hâlâ açık.",
+"Wyman never finishes his other cars": "Wyman diğer arabalarını hiç bitirmiyor",
+"All 15 shells are scanned in this save, but some of the cars never came.": "Bu kayıtta 15 kabuğun hepsi tarandı, ama bazı arabalar hiç gelmedi.",
+"Some of Wyman’s shells aren’t scanned yet in this save.": "Bu kayıtta Wyman’ın bazı kabukları henüz taranmadı.",
+"Scan them all first, then he can finish the cars.": "Önce hepsini tara, sonra arabaları bitirebilir.",
+"No car is missing in this save.": "Bu kayıtta eksik araba yok.",
+"Wyman’s Classic Car Collection can stop at “Building the …” and “Wait for a message”, and the cars he still owes you never come.": "Wyman’ın klasik araba koleksiyonu “Building the …” ve “Wait for a message” adımında kalabilir ve sana borçlu olduğu arabalar hiç gelmez.",
+"What it changes: every missing car is put in Wyman’s yard and ticked on the Collections page.": "Ne değişir: eksik her araba Wyman’ın hurdalığına konur ve Koleksiyonlar sayfasında işaretlenir.",
+"The map can still say that he is building one.": "Harita hâlâ bir araba yaptığını söyleyebilir.",
+"He needs a few days in the game for each car, so sleep a few times first.": "Her araba için oyunda birkaç güne ihtiyacı var, bu yüzden önce birkaç kez uyu.",
+"Use this only if no message comes.": "Bunu yalnızca mesaj gelmezse kullan.",
+"Then drive the cars out of his yard.": "Sonra arabaları hurdalığından çıkar.",
+"Experimental: zondazar got three missing cars this way on one PS5.": "Deneysel: zondazar bir PS5’te bu yolla eksik üç arabayı aldı.",
+"Missing:": "Eksik:"
 }

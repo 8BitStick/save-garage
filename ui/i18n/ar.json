@@ -11343,5 +11343,18 @@
 "This save is stuck here: a vehicle Moses asked for was lost, and his job can’t come back.": "هذا الحفظ عالق هنا: فُقدت مركبة طلبها Moses، ولا يمكن أن تعود مهمته.",
 "This save doesn’t show the exact sign of a lost job, so the fix isn’t offered.": "لا يُظهر هذا الحفظ العلامة الدقيقة لمهمة مفقودة، لذلك لا يُعرض الإصلاح.",
 "Moses hasn’t asked for a vehicle in this save yet.": "لم يطلب Moses أي مركبة في هذا الحفظ بعد.",
-"Not stuck: Moses’ jobs are still open in this save.": "ليس عالقًا: ما زالت مهام Moses مفتوحة في هذا الحفظ."
+"Not stuck: Moses’ jobs are still open in this save.": "ليس عالقًا: ما زالت مهام Moses مفتوحة في هذا الحفظ.",
+"Wyman never finishes his other cars": "لا يُنهي Wyman سياراته الأخرى أبدًا",
+"All 15 shells are scanned in this save, but some of the cars never came.": "تم مسح كل الهياكل الـ15 في هذا الحفظ، لكن بعض السيارات لم تصل أبدًا.",
+"Some of Wyman’s shells aren’t scanned yet in this save.": "بعض هياكل Wyman لم تُمسح بعد في هذا الحفظ.",
+"Scan them all first, then he can finish the cars.": "امسحها كلها أولًا، ثم يمكنه إنهاء السيارات.",
+"No car is missing in this save.": "لا توجد سيارة ناقصة في هذا الحفظ.",
+"Wyman’s Classic Car Collection can stop at “Building the …” and “Wait for a message”, and the cars he still owes you never come.": "يمكن أن تتوقف مجموعة سيارات Wyman الكلاسيكية عند “Building the …” و“Wait for a message”، ولا تصل السيارات التي ما زال مدينًا لك بها أبدًا.",
+"What it changes: every missing car is put in Wyman’s yard and ticked on the Collections page.": "ما الذي يغيّره: توضع كل سيارة ناقصة في ساحة Wyman وتُعلَّم في صفحة المجموعات.",
+"The map can still say that he is building one.": "قد تظل الخريطة تقول إنه يصنع سيارة.",
+"He needs a few days in the game for each car, so sleep a few times first.": "يحتاج إلى بضعة أيام داخل اللعبة لكل سيارة، لذا نَم عدة مرات أولًا.",
+"Use this only if no message comes.": "استخدم هذا فقط إذا لم تصل أي رسالة.",
+"Then drive the cars out of his yard.": "ثم أخرج السيارات من ساحته.",
+"Experimental: zondazar got three missing cars this way on one PS5.": "تجريبي: حصل zondazar على ثلاث سيارات ناقصة بهذه الطريقة على جهاز PS5 واحد.",
+"Missing:": "الناقصة:"
 }

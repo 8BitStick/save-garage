@@ -11343,5 +11343,18 @@
 "This save is stuck here: a vehicle Moses asked for was lost, and his job can’t come back.": "Это сохранение застряло здесь: машина, которую просил Мозес, потеряна, и его задание не может вернуться.",
 "This save doesn’t show the exact sign of a lost job, so the fix isn’t offered.": "В этом сохранении нет точного признака потерянного задания, поэтому исправление не предлагается.",
 "Moses hasn’t asked for a vehicle in this save yet.": "В этом сохранении Мозес ещё не просил машину.",
-"Not stuck: Moses’ jobs are still open in this save.": "Не застряло: задания Мозеса в этом сохранении ещё открыты."
+"Not stuck: Moses’ jobs are still open in this save.": "Не застряло: задания Мозеса в этом сохранении ещё открыты.",
+"Wyman never finishes his other cars": "Wyman так и не заканчивает остальные машины",
+"All 15 shells are scanned in this save, but some of the cars never came.": "В этом сохранении просканированы все 15 кузовов, но некоторые машины так и не появились.",
+"Some of Wyman’s shells aren’t scanned yet in this save.": "В этом сохранении просканированы ещё не все кузова Wyman.",
+"Scan them all first, then he can finish the cars.": "Сначала просканируй их все, тогда он сможет закончить машины.",
+"No car is missing in this save.": "В этом сохранении все машины на месте.",
+"Wyman’s Classic Car Collection can stop at “Building the …” and “Wait for a message”, and the cars he still owes you never come.": "Коллекция классических машин Wyman может застрять на «Building the …» и «Wait for a message», и машины, которые он тебе ещё должен, не появляются.",
+"What it changes: every missing car is put in Wyman’s yard and ticked on the Collections page.": "Что меняется: каждая недостающая машина ставится во двор Wyman и отмечается на странице коллекций.",
+"The map can still say that he is building one.": "На карте всё ещё может быть написано, что он строит машину.",
+"He needs a few days in the game for each car, so sleep a few times first.": "На каждую машину ему нужно несколько дней в игре, поэтому сначала поспи несколько раз.",
+"Use this only if no message comes.": "Используй это, только если сообщение не приходит.",
+"Then drive the cars out of his yard.": "Потом выведи машины с его двора.",
+"Experimental: zondazar got three missing cars this way on one PS5.": "Экспериментально: zondazar получил так три недостающие машины на одной PS5.",
+"Missing:": "Не хватает:"
 }

@@ -1,7 +1,8 @@
 # Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Experimental "Story fixes": repair a known story softlock in the save's story flow (Save Garage feature module, shown
 in the Completion tab next to Missed events). Story mode only. Besides this fix: Moses' car list (moseslist.py), a lost Moses
-vehicle job (moseslost.py) and Wyman's cars back in his scrapyard (wymancars.py).
+vehicle job (moseslost.py), Wyman's cars back in his scrapyard (wymancars.py) and the ones he never finished
+(wymanmissing.py).
 
 RAUL WON'T CALL LUCIA (Chapter 4, 'raulCall')
   After Heavy Lifting (and Photo/Shoot, with Abe's $75,000 fee paid) the story list says "Raul will call Lucia" under
@@ -64,6 +65,7 @@ import featurelib as fl
 import moseslist
 import moseslost
 import wymancars
+import wymanmissing
 import socialposts
 
 FEATURE = 'storyFixes'
@@ -194,7 +196,7 @@ def read(b):
                       'heavyLifting': None if records is None else f['after'] in records,
                       'photoShoot': None if records is None else PHOTO_SHOOT in records,
                       'makingGainz': None if records is None else f['until'] in records})
-    fixes += [f for f in (moseslist.read_fix(s), moseslost.read_fix(s), wymancars.read_fix(s)) if f]
+    fixes += [f for f in (moseslist.read_fix(s), moseslost.read_fix(s), wymancars.read_fix(s), wymanmissing.read_fix(s)) if f]
     return {'feature': FEATURE, 'fixes': fixes, 'risk': 'experimental', 'chapter': list(ch) if ch else None}
 
 
@@ -244,7 +246,7 @@ def apply(b, choice):
             continue
         if val is not True:
             raise fl.FeatureError('bad_request')
-        other = {m.KEY: m for m in (moseslist, moseslost, wymancars)}.get(key)
+        other = {m.KEY: m for m in (moseslist, moseslost, wymancars, wymanmissing)}.get(key)
         if other:
             b, done = other.apply(b)
             first += done

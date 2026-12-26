@@ -11343,5 +11343,18 @@
 "This save is stuck here: a vehicle Moses asked for was lost, and his job can’t come back.": "このセーブはここで止まっています: Moses が求めた車両が失われ、仕事が戻りません。",
 "This save doesn’t show the exact sign of a lost job, so the fix isn’t offered.": "このセーブには失われた仕事の正確な特徴がないため、この修正は表示されません。",
 "Moses hasn’t asked for a vehicle in this save yet.": "このセーブでは Moses はまだ車両を求めていません。",
-"Not stuck: Moses’ jobs are still open in this save.": "止まっていません: このセーブでは Moses の仕事はまだ開いています。"
+"Not stuck: Moses’ jobs are still open in this save.": "止まっていません: このセーブでは Moses の仕事はまだ開いています。",
+"Wyman never finishes his other cars": "Wymanが残りの車を仕上げない",
+"All 15 shells are scanned in this save, but some of the cars never came.": "このセーブでは15個の車体がすべてスキャン済みですが、届かなかった車があります。",
+"Some of Wyman’s shells aren’t scanned yet in this save.": "このセーブでは、まだスキャンしていないWymanの車体があります。",
+"Scan them all first, then he can finish the cars.": "先にすべてスキャンすると、車を仕上げられるようになります。",
+"No car is missing in this save.": "このセーブで足りない車はありません。",
+"Wyman’s Classic Car Collection can stop at “Building the …” and “Wait for a message”, and the cars he still owes you never come.": "Wymanのクラシックカーコレクションは「Building the …」と「Wait for a message」で止まることがあり、残りの車が届かなくなります。",
+"What it changes: every missing car is put in Wyman’s yard and ticked on the Collections page.": "変更内容: 足りない車をすべてWymanのヤードに置き、コレクションのページで達成済みにします。",
+"The map can still say that he is building one.": "マップには、まだ車を製作中と表示されることがあります。",
+"He needs a few days in the game for each car, so sleep a few times first.": "1台ごとにゲーム内で数日かかるので、まず何度か眠ってください。",
+"Use this only if no message comes.": "メッセージが来ない場合にだけ使ってください。",
+"Then drive the cars out of his yard.": "そのあと、ヤードから車を運転して出してください。",
+"Experimental: zondazar got three missing cars this way on one PS5.": "実験的: zondazar はPS5 1台で、この方法で足りない車を3台手に入れました。",
+"Missing:": "足りない車:"
 }
