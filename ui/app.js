@@ -21394,7 +21394,7 @@
     const tyres = src.gv ? mmGlPresets().filter(p => p.from === '97e55d11') : [];
     const looks = src.gv ? MM_CATS.filter(c => !['all', 'on', 'wheels'].includes(c[0])).map(([k, label]) => {
       const ps = PM_PRESETS.filter(p => !p.combo && MM_CAT_OF[p.id] === k && G[p.from]);
-      return ps.length ? `<h4 class="st-gh">${esc(T(label))} <span class="st-only">${nf.format(ps.length)}</span></h4>${ps.map(btn).join('')}` : '';
+      return ps.length ? `<h4 class="st-gh">${esc(T(label))} <span class="st-only">${nf.format(ps.length)}</span></h4>${k === 'police' ? `<p class="st-note">${esc(T(PM_POLICE_NOTE))}</p>` : ''}${ps.map(btn).join('')}` : '';
     }).join('') + (tyres.length ? `<h4 class="st-gh">${esc(T('Glitched tires'))} ${riskTag('experimental')}</h4><p class="st-note">${esc(T('This livery makes the whole tires white on some vehicles.'))} ${esc(T(MM_X_NOTE))}</p>${tyres.map(btn).join('')}` : '') : '';
     return `<h4 class="st-gh">${PM_BADGE} ${esc(T('One-click looks'))} ${riskTag('experimental')}</h4>
       <p class="st-note">${esc(T('A click puts a look on, another click takes it off. They add up. Parts from other cars are written even with Experimental off, the same as in Merge Cars.'))}</p>
@@ -24713,7 +24713,7 @@
       // the livery glitches: only the Mammatus ones stay, as "Glitched tires"
       const tyre = k === 'glitch';
       const ps = PM_PRESETS.filter(p => !p.combo && MM_CAT_OF[p.id] === k && G[p.from] && (!tyre || /mammatus/i.test(p.name)));
-      return ps.length ? `<h4 class="st-gh">${esc(T(tyre ? 'Glitched tires' : label))} <span class="st-only">${nf.format(ps.length)}</span></h4>${tyre ? `<p class="st-note">${esc(T('This livery makes the whole tires white on some vehicles.'))}</p>` : ''}${ps.map(p => { const on = pmPresetOn(set, p) || pmPresetSaved(set, car, p);
+      return ps.length ? `<h4 class="st-gh">${esc(T(tyre ? 'Glitched tires' : label))} <span class="st-only">${nf.format(ps.length)}</span></h4>${tyre ? `<p class="st-note">${esc(T('This livery makes the whole tires white on some vehicles.'))}</p>` : k === 'police' ? `<p class="st-note">${esc(T(PM_POLICE_NOTE))}</p>` : ''}${ps.map(p => { const on = pmPresetOn(set, p) || pmPresetSaved(set, car, p);
         return `<button type="button" class="st-opt${on ? ' is-on' : ''}" data-act="st-preset" data-id="${esc(p.id)}" aria-pressed="${on}" title="${esc(p.what || '')}"><span class="st-opt-n">${esc(p.name)}</span>${on ? `<span class="st-check">${ic('check')}</span>` : ''}</button>`; }).join('')}` : '';
     }).join('') : '';
     return `<h4 class="st-gh">${PM_BADGE} ${esc(T('My presets'))} <span class="st-only">${esc(T('Experimental'))}</span></h4>
@@ -25585,6 +25585,9 @@
     return `<p class="ge-fine">${esc(T('Pick a car to take parts from (type in the search box above to find one):'))}</p><ul class="pm-cars">${ids.map(card).join('')}</ul>
       ${donor ? `<button type="button" class="btn small quiet" data-act="pm-pickcar">${ic('restore')}Keep ${esc(nm(donor))}</button>` : ''}`;
   }
+  // silver.chariott (Discord) and mattia39casti (GitHub #859), 27 Dec 2026: the police looks put on in 3D, and "a normal
+  // car" in the game. A look writes parts; the police spec is the car's own switch (gaSpecCtl), and nothing here said so
+  const PM_POLICE_NOTE = 'The police looks only add parts. The siren sound comes with the police spec: once the car is in the save, turn on Police spec for it in Customize, if its model has one.';
   // one-click looks: a donor's parts by slot name and/or its lights-and-extras kits; presets add up (monster + police)
   const PM_PRESETS = [
     // EXPCODES' FORK 1.57.0 (my-mods branch): WHEEL AND WINDOW GLITCHES, found by him with the glitch roulette
@@ -25837,7 +25840,7 @@
     const chips = MM_CATS.map(([c, l]) => { const n = list.filter(p => inCat(p, c)).length; return n || c === 'on' ? `<button type="button" class="mm-cat${c === cat ? ' is-on' : ''}" data-act="pm-cat" data-cat="${c}" aria-pressed="${c === cat}">${esc(l)} <span>${n}</span></button>` : ''; }).join('');
     const onNow = list.filter(p => !p.combo && !p.perf && on(p));
     const editor = onNow.length ? `<section class="mm-edit"><h5 class="ga3-pgroup-h">${ic('check')}<span>On this car (${onNow.length}): open one to see and change its parts</span></h5>${onNow.map(p => mmPresetEditor(set, p)).join('')}</section>` : '';
-    return `${editor}<div class="mm-cats" role="group" aria-label="Kinds of looks">${chips}</div>
+    return `${editor}<div class="mm-cats" role="group" aria-label="Kinds of looks">${chips}</div>${cat === 'police' || onNow.some(p => p.id === 'police' || p.id === 'slicktop') ? `<p class="ge-fine">${esc(T(PM_POLICE_NOTE))}</p>` : ''}
       ${shown.length ? `<ul class="mm-qgrid">${shown.map(p => { const o = on(p), m = X.byId.get(p.from);
         return `<li><button type="button" class="mm-qtile${o ? ' is-on' : ''}" data-act="pm-preset" data-id="${p.id}" aria-pressed="${o}" title="${esc(p.what + (o ? ' (on: click to take it off)' : ''))}">${gaArt(m) ? gaPicImg(m) : MM_CAT_OF[p.id] === 'glitch' ? '' : `<img class="ge-card-pic" data-pm-thumb="${p.from}:body:body" alt="" width="120" height="68">`}<b>${esc(p.name)}</b>${o ? '<i aria-hidden="true">✓</i>' : ''}</button></li>`; }).join('')}</ul>`
         : '<p class="ge-fine">Nothing on this car yet. Pick a look from All, or press 🎲 Randomize above the 3D view.</p>'}`;
