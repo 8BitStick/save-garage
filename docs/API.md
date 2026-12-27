@@ -1973,6 +1973,19 @@ holding garments without a name), `not_offered` (not one of that character's out
 and the items' refusals for the garments it adds (`item_limit`, `items_layout`, `inventory_damaged`, `guid_overflow`).
 In the job's error they carry the `save_` prefix.
 
+### Outfits in the car trunk (Wardrobe and gear, experimental, 1.70.0, GitHub #645)
+
+```jsonc
+"trunkOutfits": {"experimental": true, "clear": ["lucia", "jason"]}
+```
+
+`trunkOutfits` in GET /api/items: `characters` per character with `places` (the five places, `[]` in a save that has none
+yet), `used`, `empty` (places that point at an outfit slot with no clothes in it, which the game doesn't show) and
+`canClear`; or `problem`. A place has `kind`: `free`, `saved` (`slot`, `number` as in the Outfit editor, `name`), `empty`
+(`slot`, `number`) or `game` (one of the game's own outfits, with a `name` when it has one), and `ref`, the outfit row's
+item hash. The edit sets the five references of each character named to 0 and changes nothing else: the saved outfits
+stay. Without `"experimental": true` it is refused with `experimental_off`.
+
 ### Hoops and extra collectibles (Completion tab)
 
 ```jsonc

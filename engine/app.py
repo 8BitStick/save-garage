@@ -4551,6 +4551,11 @@ def slot_items(slot):
             out['slots'] = invslots.status(b)
         except Exception:                       # a save this can't read leaves the rest of the section working
             out['slots'] = {'lucia': {'problem': 'items_layout'}, 'jason': {'problem': 'items_layout'}}
+        try:                                    # 1.70.0: the five outfits in each character's car trunk (trunkoutfits.py, GitHub #645)
+            import trunkoutfits
+            out['trunkOutfits'] = trunkoutfits.read(b)
+        except Exception:                       # a save this can't read leaves the rest of the section working
+            out['trunkOutfits'] = None
         try:                                    # what each gun holds, for its Remove buttons and Reset (gungear.py, GitHub #199)
             import gungear
             out['gunGear'] = gungear.read(b)
@@ -6365,6 +6370,10 @@ def patch_edits(body):
         if not isinstance(body['slotsCleanup'], dict):
             raise ValueError('slotsCleanup must be an object')
         edits['slotsCleanup'] = body['slotsCleanup']
+    if body.get('trunkOutfits'):                # the outfits in a character's car trunk, taken out (trunkoutfits.py, 1.70.0, experimental)
+        if not isinstance(body['trunkOutfits'], dict):
+            raise ValueError('trunkOutfits must be an object')
+        edits['trunkOutfits'] = body['trunkOutfits']
     if body.get('fixVariants') is not None:     # owned weapon variants made equippable (weaponunlocks.py)
         if body['fixVariants'] is not True and body['fixVariants'] is not False:
             raise ValueError('fixVariants must be true or false')

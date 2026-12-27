@@ -578,6 +578,10 @@ def _apply(b, edits, items0):
         import invslots
         b, rlog = _step('slotsCleanup', invslots.apply, b, edits['slotsCleanup'])
         log += rlog
+    if edits.get('trunkOutfits'):                     # the outfits in a car trunk (trunkoutfits.py, 1.70.0, #645, experimental)
+        import trunkoutfits
+        b, rlog = _step('trunkOutfits', trunkoutfits.apply, b, edits['trunkOutfits'])
+        log += rlog
     if edits.get('garage'):                          # vehicles and properties, garage.py's choice ({'add': [...], 'properties':
         import garage                                # {'give': [...]}, 'remove': [...], 'replace': [...], 'experimental': bool}); before Completion
         b, glog = _step('garage', garage.apply, b, edits['garage'])

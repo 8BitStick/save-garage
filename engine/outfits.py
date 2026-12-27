@@ -218,11 +218,10 @@ KEY_LEN = len(b'{"$key":"0x00000000"')                          # a record's tex
 # when the outfit is worn from a car trunk instead (the game's own text: "add them to your trunk from your wardrobe",
 # up to five a character). A player (Discord, 6 Dec 2026) found a mascot costume's head came off even from the trunk,
 # so full-head costume pieces get no trunk tip (TRUNK_COSTUME below).
-# WHERE THE GAME KEEPS A TRUNK OUTFIT IS NOT KNOWN: no game-written save on hand (72, the owner's console backups from
-# 2 to 6 Dec included) holds one. Every save has the ten character_player_outfit_saved_001..010 rows in each
-# character's wardrobe (slotid_loadout_0_kit_looks, never anywhere else, the same columns in every save), nothing
-# references their GUIDs, no other section holds outfit kits and no list of up to five appears anywhere. So Save
-# Garage can't put an outfit in a trunk: it says which pieces need one, and the player adds it in the game.
+# WHERE THE GAME KEEPS A TRUNK OUTFIT (GitHub #645, jaymoneyz23): five references a character in section e20d2759, to the
+# character_player_outfit_saved_001..010 rows of its wardrobe or to one of the game's own outfits (trunkoutfits.py, 1.70.0,
+# which shows and empties them). Save Garage doesn't put an outfit in a trunk: it says which pieces need one, and the
+# player adds it in the game.
 TRUNK_SLOT = 0x31ef8d0c                                         # slotid_wardrobe_headwear_03: masks and face covers
 TRUNK_KINDS = re.compile(r'masks[a-z]*|wrapbalaclava|wrapneckgaiter|wrapbandana|backpacktank')   # internal name kinds
 # costume pieces with no internal name known: the black surgical mask (PS5: taken off) and the two Cartel Heist neck

@@ -150,7 +150,8 @@ detail for each area is in [What you can change](#what-you-can-change).
 - **Clothing in every colour**, underwear and swimwear, make-up, hair, tattoos, piercings, nails, watches, hats and
   neckwear, from a catalogue of every item seen in a save, with **Unlock all clothing for both**.
 - **Saved outfits** dropped into each character's outfit slots, the **Outfit editor**, and outfit share codes
-  (`SG2-`, [docs/outfit-share.md](docs/outfit-share.md)).
+  (`SG2-`, [docs/outfit-share.md](docs/outfit-share.md)). **Outfits in the car trunk** (experimental) shows and empties the
+  five places each character has there.
 - **[Play as another character](#play-as-mandy-vicki-and-other-characters-in-gta-6)** (experimental): Mandy, Vicki,
   Sexyy Red or Valentina on Lucia, other characters' looks on Lucia or Jason, and Lucia's or Jason's own look back.
 - Barber, Story hairstyles, Tattoos and the nail salon; **Fix Lucia's look** after a story hairstyle; **Add by item
