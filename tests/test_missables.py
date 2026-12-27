@@ -216,7 +216,7 @@ class RealSaves(unittest.TestCase):
     def test_playthrough_a_across_the_chapter_3_boundary(self):
         a0, a1, a2, a5 = (real(A % (i, i)) for i in (0, 1, 2, 5))
         self.assertEqual([a0[k]['state'] for k in ('collab1010', 'noPawsClause', 'badDriver')], ['not_reached'] * 3)
-        self.assertEqual((a1['collab1010']['state'], a1['noPawsClause']['state']), ('unopened', 'open'))
+        self.assertEqual((a1['collab1010']['state'], a1['noPawsClause']['state']), ('unopened', 'missed'))
         self.assertEqual((a2['collab1010']['state'], a2['noPawsClause']['state'], a2['badDriver']['state']), ('missed', 'missed', 'done'))
         self.assertEqual((a5['collab1010']['state'], a5['collab1010']['canReoffer']), ('missed', True))
 

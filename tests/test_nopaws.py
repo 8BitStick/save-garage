@@ -482,7 +482,7 @@ class TheWords(unittest.TestCase):
 
     def test_readme(self):
         readme = (self.REPO / 'README.md').read_text(encoding='utf-8')
-        self.assertIn('can re-offer it (experimental; one player tried it on a PS5 and the encounter didn, readme)
+        self.assertIn("can re-offer it (experimental; one player tried it on a PS5 and the encounter didn't come back)", readme)
         self.assertIn("1.52.0's re-offer clears that too; it needs a PS5 test", readme)
         self.assertNotIn('its re-offer is withdrawn', readme)
 
