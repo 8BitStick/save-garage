@@ -11538,5 +11538,13 @@
 "After loading the save: start VCIA Takedown again from the beginning. Keep the save from before.": "セーブをロードしたら、VCIA Takedown を最初からもう一度始めてください。前のセーブは残しておいてください。",
 "Experimental: xPiwi found it, and the mission runs again with it on one PS5.": "試験的: xPiwi が見つけた方法で、1台の PS5 でミッションが再び進むようになりました。",
 "If it stays like this and garlicsaves.com doesn’t open in your browser either, your internet provider may be blocking it, as some in Russia do. Another network or a VPN can help then.": "この状態が続き、ブラウザでも garlicsaves.com が開かない場合は、ロシアの一部のプロバイダーのように、インターネットプロバイダーがブロックしている可能性があります。その場合は、別のネットワークか VPN で解決することがあります。",
-"A player sent VODKA saves to a normal PS5 with Data Transfer, and they loaded.": "あるプレイヤーがVODKAのセーブをData Transferで通常のPS5に送り、読み込めました。"
+"A player sent VODKA saves to a normal PS5 with Data Transfer, and they loaded.": "あるプレイヤーがVODKAのセーブをData Transferで通常のPS5に送り、読み込めました。",
+"Kirk’s Skunk Apeology 101 closed after three attempts": "カークのSkunk Apeology 101が3回の挑戦で閉じた",
+"This save is stuck here: all three attempts are used up and the mission isn’t done.": "このセーブはここで止まっています：3回の挑戦を使い切り、ミッションは完了していません。",
+"Not stuck: Kirk’s next steps are already waiting on the map.": "止まっていません：カークの次のステップがすでにマップで待っています。",
+"Not stuck: Kirk’s mission is done in this save.": "止まっていません：カークのミッションはこのセーブで完了しています。",
+"Skunk Apeology 101 can end without finishing. After the third try its marker is gone, Kirk only answers with voicemail and Advanced Skunk Apeonomics never opens.": "Skunk Apeology 101は、完了しないまま終わることがあります。3回目のあとはマーカーが消え、カークに電話しても留守番電話になり、Advanced Skunk Apeonomicsは開きません。",
+"What it changes: the story steps of this mission get the state the game gives them when you pass it. Missions, money and everything else stay as they are.": "変更内容：このミッションのストーリーのステップが、クリアしたときにゲームが付ける状態になります。ミッション、お金、その他はすべてそのままです。",
+"After loading the save: look for “Help Kirk find Mr. Mangrove” on the map and visit the effigies. Keep the save from before.": "セーブを読み込んだあと：マップで「Help Kirk find Mr. Mangrove」を探し、像を訪れてください。変更前のセーブは残しておいてください。",
+"Experimental: PedroFMBranco worked it out, and played on to the end of the next mission with it on one PS5.": "実験的機能：PedroFMBrancoが見つけ、1台のPS5で次のミッションの最後まで進めました。"
 }

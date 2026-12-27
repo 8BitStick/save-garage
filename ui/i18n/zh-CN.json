@@ -11541,5 +11541,13 @@
 "After loading the save: start VCIA Takedown again from the beginning. Keep the save from before.": "加载存档后：从头重新开始 VCIA Takedown。请保留之前的存档。",
 "Experimental: xPiwi found it, and the mission runs again with it on one PS5.": "实验性：由 xPiwi 发现，在一台 PS5 上任务用它又能正常进行了。",
 "If it stays like this and garlicsaves.com doesn’t open in your browser either, your internet provider may be blocking it, as some in Russia do. Another network or a VPN can help then.": "如果一直这样，而且浏览器也打不开 garlicsaves.com，可能是你的网络运营商屏蔽了它，俄罗斯的一些运营商就是如此。这时换一个网络或使用 VPN 可能有用。",
-"A player sent VODKA saves to a normal PS5 with Data Transfer, and they loaded.": "有玩家用 Data Transfer 把 VODKA 存档发送到普通 PS5，并成功加载。"
+"A player sent VODKA saves to a normal PS5 with Data Transfer, and they loaded.": "有玩家用 Data Transfer 把 VODKA 存档发送到普通 PS5，并成功加载。",
+"Kirk’s Skunk Apeology 101 closed after three attempts": "Kirk 的 Skunk Apeology 101 在三次尝试后关闭",
+"This save is stuck here: all three attempts are used up and the mission isn’t done.": "此存档卡在这里：三次机会都已用完，任务仍未完成。",
+"Not stuck: Kirk’s next steps are already waiting on the map.": "没有卡住：Kirk 的后续步骤已经在地图上等着了。",
+"Not stuck: Kirk’s mission is done in this save.": "没有卡住：此存档中 Kirk 的任务已完成。",
+"Skunk Apeology 101 can end without finishing. After the third try its marker is gone, Kirk only answers with voicemail and Advanced Skunk Apeonomics never opens.": "Skunk Apeology 101 可能会在未完成的情况下结束。第三次之后标记消失，打给 Kirk 只有语音信箱，Advanced Skunk Apeonomics 也永远不会开启。",
+"What it changes: the story steps of this mission get the state the game gives them when you pass it. Missions, money and everything else stay as they are.": "更改内容：此任务的剧情步骤会变成你通过任务时游戏给它们的状态。任务、金钱和其他一切保持不变。",
+"After loading the save: look for “Help Kirk find Mr. Mangrove” on the map and visit the effigies. Keep the save from before.": "加载存档后：在地图上寻找“Help Kirk find Mr. Mangrove”，并前往那些雕像。请保留之前的存档。",
+"Experimental: PedroFMBranco worked it out, and played on to the end of the next mission with it on one PS5.": "实验性：由 PedroFMBranco 找到，他用它在一台 PS5 上一直玩到了下一个任务结束。"
 }
