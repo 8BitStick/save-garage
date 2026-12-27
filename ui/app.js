@@ -2746,6 +2746,25 @@
         if (n) { const dy = n.getBoundingClientRect().top - y; if (dy) scrollBy(0, dy); n.querySelector('summary')?.focus({preventScroll: true}); } }
     }
   }, true);
+  // Keep all the tabs on a phone at normal text size. Fold for a very low window or when
+  // enlarged text leaves at most 44 rem across. Measure the viewport without containing the page.
+  function fitSections() {
+    const nav = $('[data-edit-nav]', main);
+    if (!nav) return;
+    const root = document.documentElement;
+    const narrow = innerWidth <= 44 * parseFloat(getComputedStyle(root).fontSize);
+    const fold = innerHeight <= 440 || (narrow && root.hasAttribute('data-text-size'));
+    const layout = fold ? 'compact' : narrow ? 'wrap' : 'wide';
+    if (layout === nav.dataset.editNav) return;
+    // Resizing must not hide the focused tab or leave focus on a disappearing button.
+    const toggle = $('[data-act="section-list"]', nav);
+    if (layout === 'compact') toggle.setAttribute('aria-expanded', String(!!$('[role="tab"][aria-selected="false"]:focus', nav)));
+    else if (document.activeElement === toggle) $('[aria-selected="true"]', nav).focus();
+    nav.dataset.editNav = layout;
+  }
+  addEventListener('resize', fitSections);
+  new MutationObserver(fitSections).observe(document.documentElement, {attributes: true, attributeFilter: ['data-text-size']});
+
   addEventListener('resize', () => { for (const el of $$('[data-clamp]', main)) if (!el.classList.contains('is-long')) delete el.dataset.clamp; declutter(); });
   // another language: the texts change length, so they are measured again
   new MutationObserver(() => {
@@ -2806,6 +2825,7 @@
     S.mainKey = key; S.shownView = view;
     const scroll = window.scrollY, inner = keepScrolls(), editor = view === 'edit' ? keepEditor(newView) : null;
     main.innerHTML = (xboxUI() && view === 'edit' ? window.SGXboxFlow.editorNav() : '') + ({connect: viewConnect, signin: viewSignin, pair: viewPair, download: viewDownload, edit: viewEdit, send: viewSend, credits: viewCredits, help: viewHelp, usage: viewUsage, discord: viewDiscord})[view]();
+    if (view === 'edit') fitSections();
     if (xboxUI() && view === 'edit') main.insertAdjacentHTML('beforeend', window.SGXboxFlow.editorSend());
     const kept = editor ? editor() : false;      // the wardrobe editor: the same elements, patched (keepEditor), before anything mounts in it
     const recent = main.querySelector('[data-local-recent]');
@@ -5147,32 +5167,10 @@
           <li><button type="button" class="chip-btn" data-act="tab" data-tab="${id}">${ic(icon)}<span>${name}</span><span class="tag" data-count="${id}"></span></button></li>`; }).join('')}</ul></div>
       </section>`;
   }
-  // Keep all the tabs on a phone at normal text size. Fold for a very low window or when
-  // enlarged text leaves at most 44 rem across. Measure the viewport without containing the page.
-  function sectionLayout() {
-    const root = document.documentElement;
-    if (innerHeight <= 440) return 'compact';
-    if (innerWidth > 44 * parseFloat(getComputedStyle(root).fontSize)) return 'wide';
-    return root.hasAttribute('data-text-size') ? 'compact' : 'wrap';
-  }
-  function fitSections() {
-    const nav = $('[data-edit-nav]');
-    if (!nav) return;
-    const layout = sectionLayout();
-    if (layout === nav.dataset.editNav) return;
-    // Resizing must not hide the focused tab or leave focus on a disappearing button.
-    const toggle = $('[data-act="section-list"]', nav);
-    if (layout === 'compact') toggle.setAttribute('aria-expanded', String(!!$('[role="tab"][aria-selected="false"]:focus', nav)));
-    else if (document.activeElement === toggle) $('[aria-selected="true"]', nav).focus();
-    nav.dataset.editNav = layout;
-  }
-  addEventListener('resize', fitSections);
-  new MutationObserver(fitSections).observe(document.documentElement, {attributes: true, attributeFilter: ['data-text-size']});
-
   // Inside a section: back to the tasks, the save and the section tabs.
   function sectionNav(sel) {
     const s = slotOf(S.slot);
-    return `<div class="edit-nav" data-edit-nav="${sectionLayout()}">
+    return `<div class="edit-nav" data-edit-nav>
         <div class="en-row"><button type="button" class="btn small quiet en-back" data-act="tab" data-tab="overview">${ic('chevron-right')}All tasks</button>
           <span class="en-save">${slotTag(s)}${pendingDec(s) ? `<h1 class="en-t" id="save-h">${esc(label(s))}</h1>` : `<h1 class="en-t" id="save-h" data-no-i18n>${esc(missionName(s))}</h1>`}${noteTag(s)}${saved(s.savedAt)}</span></div>
         <div class="en-switch">
