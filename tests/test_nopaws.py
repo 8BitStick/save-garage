@@ -119,10 +119,26 @@ class Detect(unittest.TestCase):
         self.assertEqual((ev['canReoffer'], ev['alreadyOn'], ev['status'], ev['remove'], ev['restore']),
                          (True, False, 'experimental', ALL, ['a3cc9723']))
 
-    def test_the_over_markers_alone_do_not_make_it_missed(self):
-        # dewrano's killed capture (save 6) has the markers but not yet the aftermath: still 'open', nothing offered
-        ev = np(save(ch=(3, 2), tags=[TAG], done=[DONE_NODE, KILLED_NODE], wait=False))
-        self.assertEqual((ev['state'], ev['canReoffer'], ev['remove']), ('open', False, []))
+    def test_right_after_the_kill_it_is_missed_but_too_early_to_re_offer(self):
+        # dewrano's killed capture (save 6) has the markers but not yet the aftermath. Up to 1.69.x: 'open', "can still turn up"
+        b = save(ch=(3, 2), tags=[TAG], done=[DONE_NODE, KILLED_NODE], wait=False)
+        ev = np(b)
+        self.assertEqual((ev['state'], ev['evidence'], ev['canReoffer'], ev['reason'], ev['remove']),
+                         ('missed', ['flow', 'ed699cde'], False, 'early', []))
+        with self.assertRaises(fl.FeatureError):
+            S.apply(b, {'noPawsClause': True})
+
+    def test_all_three_dead_is_missed(self):                             # StackTheFennec, GitHub #525
+        ev = np(save(ch=(3, 2), tags=[TAG], done=[DONE_NODE, 0x5b2a230b], wait=False))
+        self.assertEqual((ev['state'], ev['canReoffer'], ev['reason']), ('missed', False, 'not_working'))
+        self.assertEqual(np(save(ch=(5, 4), tags=[TAG], wait=True))['state'], 'open')   # the tag is in saves that never met Chase too
+
+    def test_a_rescued_save_with_the_four_bools_is_done(self):
+        # two players' saves: Chase rescued (node, tag, article 32cdaa68), and the four bools of a killed save as well
+        b = save(bools=KILLED, ints=[(MET, 0)], tags=[TAG, RESCUED_TAG], done=[DONE_NODE, RESCUED_NODE], wait=False)
+        self.assertEqual((np(b)['state'], np(b)['evidence'], np(b)['canReoffer']), ('done', ['flow', 'd263d73e'], False))
+        # re-offered, then finished: the old article stays, and it is done
+        self.assertEqual(np(save(articles=[KILL_ARTICLE], done=[DONE_NODE, RESCUED_NODE], wait=False))['state'], 'done')
 
     def test_the_rescue_tags_without_the_aftermath_read_done(self):
         # GitHub #373 (almarar10): a rescued save before its aftermath, as dewrano's rescued capture (save 4) and the
@@ -133,7 +149,8 @@ class Detect(unittest.TestCase):
             b = save(ch=(3, 2), tags=[TAG, RESCUED_TAG], done=[DONE_NODE, RESCUED_NODE], wait=wait)
             ev = np(b)
             self.assertEqual((ev['state'], ev['evidence'], ev['canReoffer'], ev['reason'], ev['remove']),
-                             ('done', ['tags', '289f15b1/0308b043'], False, 'not_missed', []), wait)
+                             ('done', ['flow', 'd263d73e'], False, 'not_missed', []), wait)
+            self.assertEqual(np(save(ch=(3, 2), tags=[TAG, RESCUED_TAG], wait=wait))['evidence'], ['tags', '289f15b1/0308b043'])
             with self.assertRaises(fl.FeatureError) as e:
                 S.apply(b, {'noPawsClause': True})
             self.assertEqual(str(e.exception), 'event_not_missed')
@@ -382,7 +399,7 @@ class RealSaves(unittest.TestCase):
             self.assertEqual((np(load(MET_SAVE))['state'], np(load(MET_SAVE))['canReoffer']), ('done', False))
         for name, p in NEVER.items():
             if os.path.exists(p):
-                self.assertIn(np(load(p))['state'], ('open',), name)
+                self.assertEqual(np(load(p))['state'], 'missed' if name == 'A1' else 'open', name)   # A1: right after the kill
 
     @unittest.skipUnless(os.path.exists(KILLED_SAVES['D1']), 'the End of the Road save is not on this machine')
     def test_end_of_the_road_save(self):
@@ -427,10 +444,11 @@ class RealSaves(unittest.TestCase):
         self.assertIn(RESCUED_TAG, S._tag_ids(fl.Save(cap(4))))
         self.assertNotIn(RESCUED_TAG, S._tag_ids(fl.Save(cap(6))))
         self.assertEqual(S._flow(fl.Save(cap(2)))[2][WAIT], [{'$0xe30a73b2': sid(WAIT), '$0xfd24cf9c': 1, '$0x7c27f103': 0}])
-        for n in (2, 3, 5, 6):                                        # no aftermath yet in any of them
+        self.assertEqual((np(cap(6))['state'], np(cap(6))['reason']), ('missed', 'early'))
+        for n in (2, 3, 5):
             self.assertEqual((np(cap(n))['state'], np(cap(n))['canReoffer']), ('open', False), n)
         ev = np(cap(4))                                               # rescued: the two tags say so already (#373)
-        self.assertEqual((ev['state'], ev['evidence'], ev['canReoffer']), ('done', ['tags', '289f15b1/0308b043'], False))
+        self.assertEqual((ev['state'], ev['evidence'], ev['canReoffer']), ('done', ['flow', 'd263d73e'], False))
 
 
 class TheWords(unittest.TestCase):
@@ -439,7 +457,8 @@ class TheWords(unittest.TestCase):
           '“No Paws Clause” is the game’s own name for this encounter (text hash 4e808b50).',
           'Re-offering it puts back what the save held before you met Chase: it removes the five flags the game wrote when the police killed him and the three records that mark the encounter as over, and restores the one that waits for it. Nothing else in the save changes: the news article and the furry account’s post stay.',
           'The encounter may come back at night on Miramar Drive in Crosstown. Whether it does, and whether the reward is given again, is unknown.',
-          'Found with dewrano’s saves from before and after the encounter. Not tested on a PS5 yet.',
+          'Found with dewrano’s saves from before and after the encounter. One player has tried it on a PS5, and the encounter didn’t come back (GitHub #862).',
+          'The game hasn’t written yet that Chase is dead, so it’s too early to bring this one back.',
           'Re-offered already in this save: the records that mark the encounter as over are cleared.',
           'This save doesn’t show this event as missed, so it is left as it is.',
           'This part of the save doesn’t look the way Save Garage expects, so this event is left as it is.']
@@ -463,7 +482,7 @@ class TheWords(unittest.TestCase):
 
     def test_readme(self):
         readme = (self.REPO / 'README.md').read_text(encoding='utf-8')
-        self.assertIn('can re-offer it (experimental, not tested on a PS5 yet)', readme)
+        self.assertIn('can re-offer it (experimental; one player tried it on a PS5 and the encounter didn, readme)
         self.assertIn("1.52.0's re-offer clears that too; it needs a PS5 test", readme)
         self.assertNotIn('its re-offer is withdrawn', readme)
 

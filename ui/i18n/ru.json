@@ -4616,7 +4616,6 @@
 "Not working yet": "Пока не работает",
 "Not offered for now. In a PS5 test, a Little Friend W-{0} added this way didn’t show up in the game, so the game needs something more that isn’t known yet. Legendary weapons you found yourself are never changed or removed.": "Пока не предлагается. В тесте на PS5 добавленный так Little Friend W-{0} не появился в игре, значит игре нужно что-то ещё, что пока неизвестно. Легендарное оружие, которое ты нашёл сам, никогда не меняется и не удаляется.",
 "Re-offering it puts back what the save held before you met Chase: it removes the five flags the game wrote when the police killed him and the three records that mark the encounter as over, and restores the one that waits for it. Nothing else in the save changes: the news article and the furry account’s post stay.": "Повторное предложение возвращает то, что было в сохранении до встречи с Chase: удаляет пять флагов, которые игра записала, когда полиция его убила, и три записи, которые отмечают встречу как завершённую, и восстанавливает запись, которая её ждёт. Больше в сохранении ничего не меняется: новостная статья и пост furry-аккаунта остаются.",
-"Found with dewrano’s saves from before and after the encounter. Not tested on a PS5 yet.": "Найдено по сохранениям dewrano до и после встречи. Ещё не проверено на PS5.",
 "Re-offered already in this save: the records that mark the encounter as over are cleared.": "В этом сохранении уже предложено снова: записи, которые отмечают встречу как завершённую, удалены.",
 "Open a save from this computer": "Открыть сохранение с этого компьютера",
 "Someone else’s save, or your own from another platform: a file, the folder holding Save Game Data and Save Game Header, or a zip.": "Чужое сохранение или твоё собственное с другой платформы: файл, папка с Save Game Data и Save Game Header или zip-архив.",
@@ -11561,5 +11560,8 @@
 "Include weapons and weapon parts": "Включить оружие и детали оружия",
 "Adds every weapon, the melee ones too, and parts for all of them. That is hundreds of items, and the weapon wheel fills up.": "Добавляет всё оружие, включая оружие ближнего боя, и детали для него. Это сотни предметов, и колесо оружия заполнится.",
 "Add everything picks every item in every category except hair, makeup and tattoos (the game’s shops manage those). Weapons and their parts come along only with the switch above.": "«Добавить всё» выбирает каждый предмет в каждой категории, кроме причёсок, макияжа и татуировок (ими управляют магазины игры). Оружие и его детали добавляются только с переключателем выше.",
-"Or use one of its free parking spots below.": "Или займите одно из свободных парковочных мест ниже."
+"Or use one of its free parking spots below.": "Или займите одно из свободных парковочных мест ниже.",
+"Found with dewrano’s saves from before and after the encounter. One player has tried it on a PS5, and the encounter didn’t come back (GitHub #862).": "Найдено благодаря сохранениям dewrano до и после встречи. Один игрок попробовал это на PS5, и встреча не вернулась (GitHub #862).",
+"The game hasn’t written yet that Chase is dead, so it’s too early to bring this one back.": "Игра ещё не записала, что Chase погиб, поэтому возвращать эту встречу слишком рано.",
+"Play on until the news in the game’s phone reports it, save, and open that save here.": "Играйте дальше, пока об этом не сообщат новости в телефоне в игре, сохранитесь и откройте это сохранение здесь."
 }

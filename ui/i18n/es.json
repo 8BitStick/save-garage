@@ -4616,7 +4616,6 @@
 "Not working yet": "Aún no funciona",
 "Not offered for now. In a PS5 test, a Little Friend W-{0} added this way didn’t show up in the game, so the game needs something more that isn’t known yet. Legendary weapons you found yourself are never changed or removed.": "No se ofrece por ahora. En una prueba en PS5, una Little Friend W-{0} añadida así no apareció en el juego, así que el juego necesita algo más que aún no se conoce. Las armas legendarias que encontraste tú nunca se cambian ni se quitan.",
 "Re-offering it puts back what the save held before you met Chase: it removes the five flags the game wrote when the police killed him and the three records that mark the encounter as over, and restores the one that waits for it. Nothing else in the save changes: the news article and the furry account’s post stay.": "Volver a ofrecerlo devuelve lo que la partida tenía antes de que conocieras a Chase: quita los cinco indicadores que el juego escribió cuando la policía lo mató y los tres registros que marcan el encuentro como terminado, y restaura el que lo espera. Nada más cambia en la partida: la noticia y la publicación de la cuenta furry se quedan.",
-"Found with dewrano’s saves from before and after the encounter. Not tested on a PS5 yet.": "Encontrado con las partidas de dewrano de antes y después del encuentro. Aún no se ha probado en una PS5.",
 "Re-offered already in this save: the records that mark the encounter as over are cleared.": "Ya se volvió a ofrecer en esta partida: los registros que marcan el encuentro como terminado están borrados.",
 "Open a save from this computer": "Abrir una partida de este ordenador",
 "Someone else’s save, or your own from another platform: a file, the folder holding Save Game Data and Save Game Header, or a zip.": "La partida de otra persona, o la tuya de otra plataforma: un archivo, la carpeta con Save Game Data y Save Game Header, o un zip.",
@@ -11561,5 +11560,8 @@
 "Include weapons and weapon parts": "Incluir armas y piezas de armas",
 "Adds every weapon, the melee ones too, and parts for all of them. That is hundreds of items, and the weapon wheel fills up.": "Añade todas las armas, también las de cuerpo a cuerpo, y piezas para todas. Son cientos de objetos, y la rueda de armas se llena.",
 "Add everything picks every item in every category except hair, makeup and tattoos (the game’s shops manage those). Weapons and their parts come along only with the switch above.": "Añadir todo elige todos los objetos de todas las categorías salvo pelo, maquillaje y tatuajes (los gestionan las tiendas del juego). Las armas y sus piezas solo se añaden con el interruptor de arriba.",
-"Or use one of its free parking spots below.": "O usa una de sus plazas de aparcamiento libres, más abajo."
+"Or use one of its free parking spots below.": "O usa una de sus plazas de aparcamiento libres, más abajo.",
+"Found with dewrano’s saves from before and after the encounter. One player has tried it on a PS5, and the encounter didn’t come back (GitHub #862).": "Se encontró con las partidas de dewrano de antes y después del encuentro. Un jugador lo ha probado en una PS5 y el encuentro no volvió (GitHub #862).",
+"The game hasn’t written yet that Chase is dead, so it’s too early to bring this one back.": "El juego aún no ha registrado que Chase ha muerto, así que es pronto para recuperar este evento.",
+"Play on until the news in the game’s phone reports it, save, and open that save here.": "Sigue jugando hasta que las noticias del teléfono del juego lo cuenten, guarda y abre aquí esa partida."
 }

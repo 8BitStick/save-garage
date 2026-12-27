@@ -4616,7 +4616,6 @@
 "Not working yet": "아직 작동하지 않아요",
 "Not offered for now. In a PS5 test, a Little Friend W-{0} added this way didn’t show up in the game, so the game needs something more that isn’t known yet. Legendary weapons you found yourself are never changed or removed.": "지금은 제공하지 않아요. PS5 테스트에서 이 방법으로 추가한 Little Friend W-{0}가 게임에 나타나지 않았어요. 게임에 아직 알려지지 않은 무언가가 더 필요해요. 직접 찾은 전설 무기는 절대 바뀌거나 제거되지 않아요.",
 "Re-offering it puts back what the save held before you met Chase: it removes the five flags the game wrote when the police killed him and the three records that mark the encounter as over, and restores the one that waits for it. Nothing else in the save changes: the news article and the furry account’s post stay.": "다시 제공하면 Chase를 만나기 전 세이브 상태로 되돌려요: 경찰이 그를 죽였을 때 게임이 기록한 플래그 다섯 개와 조우가 끝났다고 표시하는 기록 세 개를 지우고, 조우를 기다리는 기록을 되살려요. 세이브의 다른 부분은 바뀌지 않아요: 뉴스 기사와 furry 계정의 게시물은 그대로 남아요.",
-"Found with dewrano’s saves from before and after the encounter. Not tested on a PS5 yet.": "dewrano의 조우 전후 세이브로 찾아냈어요. 아직 PS5에서 테스트되지 않았어요.",
 "Re-offered already in this save: the records that mark the encounter as over are cleared.": "이 세이브에서 이미 다시 제공됨: 조우가 끝났다고 표시하는 기록이 지워져 있어요.",
 "Open a save from this computer": "이 컴퓨터의 세이브 열기",
 "Someone else’s save, or your own from another platform: a file, the folder holding Save Game Data and Save Game Header, or a zip.": "다른 사람의 세이브나 다른 플랫폼의 내 세이브: 파일, Save Game Data와 Save Game Header가 든 폴더, 또는 zip.",
@@ -11561,5 +11560,8 @@
 "Include weapons and weapon parts": "무기와 무기 부품 포함",
 "Adds every weapon, the melee ones too, and parts for all of them. That is hundreds of items, and the weapon wheel fills up.": "근접 무기를 포함한 모든 무기와 그 부품을 추가합니다. 수백 개의 아이템이며 무기 휠이 가득 찹니다.",
 "Add everything picks every item in every category except hair, makeup and tattoos (the game’s shops manage those). Weapons and their parts come along only with the switch above.": "모두 추가는 헤어, 메이크업, 문신(게임 상점이 관리)을 제외한 모든 카테고리의 모든 아이템을 선택합니다. 무기와 부품은 위의 스위치를 켰을 때만 추가됩니다.",
-"Or use one of its free parking spots below.": "또는 아래의 빈 주차 공간을 사용하세요."
+"Or use one of its free parking spots below.": "또는 아래의 빈 주차 공간을 사용하세요.",
+"Found with dewrano’s saves from before and after the encounter. One player has tried it on a PS5, and the encounter didn’t come back (GitHub #862).": "dewrano 님의 만남 전후 세이브로 알아냈습니다. 한 플레이어가 PS5에서 시도했지만 만남은 다시 나타나지 않았습니다(GitHub #862).",
+"The game hasn’t written yet that Chase is dead, so it’s too early to bring this one back.": "게임에 Chase의 죽음이 아직 기록되지 않아 되돌리기에는 너무 이릅니다.",
+"Play on until the news in the game’s phone reports it, save, and open that save here.": "게임 속 휴대폰 뉴스에 보도될 때까지 플레이한 뒤 저장하고, 그 세이브를 여기에서 여세요."
 }

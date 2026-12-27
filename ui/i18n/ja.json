@@ -4616,7 +4616,6 @@
 "Not working yet": "まだ動作しません",
 "Not offered for now. In a PS5 test, a Little Friend W-{0} added this way didn’t show up in the game, so the game needs something more that isn’t known yet. Legendary weapons you found yourself are never changed or removed.": "現在は提供していません。PS5でのテストで、この方法で追加したLittle Friend W-{0}がゲーム内に表示されなかったため、ゲームにはまだ分かっていない何かが必要です。自分で見つけた伝説の武器が変更・削除されることはありません。",
 "Re-offering it puts back what the save held before you met Chase: it removes the five flags the game wrote when the police killed him and the three records that mark the encounter as over, and restores the one that waits for it. Nothing else in the save changes: the news article and the furry account’s post stay.": "再提供すると、Chase に会う前のセーブの状態に戻します: 警察が彼を殺したときにゲームが書き込んだ5つのフラグと、遭遇が終わったことを示す3つの記録を削除し、遭遇を待つ記録を元に戻します。セーブのそれ以外は変わりません: ニュース記事と furry アカウントの投稿は残ります。",
-"Found with dewrano’s saves from before and after the encounter. Not tested on a PS5 yet.": "dewrano さんの遭遇前後のセーブから見つかりました。PS5ではまだテストされていません。",
 "Re-offered already in this save: the records that mark the encounter as over are cleared.": "このセーブでは再提供済みです: 遭遇が終わったことを示す記録は消去されています。",
 "Open a save from this computer": "このコンピューターのセーブを開く",
 "Someone else’s save, or your own from another platform: a file, the folder holding Save Game Data and Save Game Header, or a zip.": "ほかの人のセーブ、または別のプラットフォームの自分のセーブ：ファイル、Save Game DataとSave Game Headerが入ったフォルダー、またはzip。",
@@ -11561,5 +11560,8 @@
 "Include weapons and weapon parts": "武器と武器パーツを含める",
 "Adds every weapon, the melee ones too, and parts for all of them. That is hundreds of items, and the weapon wheel fills up.": "近接武器を含むすべての武器と、そのパーツを追加します。数百個のアイテムになり、武器ホイールがいっぱいになります。",
 "Add everything picks every item in every category except hair, makeup and tattoos (the game’s shops manage those). Weapons and their parts come along only with the switch above.": "「すべて追加」は、髪型、メイク、タトゥー（ゲーム内のショップが管理）を除く全カテゴリーの全アイテムを選びます。武器とそのパーツは、上のスイッチがオンのときだけ追加されます。",
-"Or use one of its free parking spots below.": "または、下にある空き駐車スペースを使ってください。"
+"Or use one of its free parking spots below.": "または、下にある空き駐車スペースを使ってください。",
+"Found with dewrano’s saves from before and after the encounter. One player has tried it on a PS5, and the encounter didn’t come back (GitHub #862).": "dewrano さんの遭遇前と遭遇後のセーブデータから判明しました。1人のプレイヤーが PS5 で試しましたが、遭遇は再発生しませんでした (GitHub #862)。",
+"The game hasn’t written yet that Chase is dead, so it’s too early to bring this one back.": "Chase の死亡がまだゲームに記録されていないため、復活させるには早すぎます。",
+"Play on until the news in the game’s phone reports it, save, and open that save here.": "ゲーム内のスマホのニュースで報じられるまでプレイを続け、セーブしてから、そのセーブデータをここで開いてください。"
 }

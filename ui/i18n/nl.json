@@ -4616,7 +4616,6 @@
 "Not working yet": "Werkt nog niet",
 "Not offered for now. In a PS5 test, a Little Friend W-{0} added this way didn’t show up in the game, so the game needs something more that isn’t known yet. Legendary weapons you found yourself are never changed or removed.": "Voorlopig niet aangeboden. In een PS5-test was een zo toegevoegde Little Friend W-{0} niet te zien in de game, dus de game heeft nog iets nodig dat nog niet bekend is. Legendarische wapens die je zelf hebt gevonden, worden nooit gewijzigd of verwijderd.",
 "Re-offering it puts back what the save held before you met Chase: it removes the five flags the game wrote when the police killed him and the three records that mark the encounter as over, and restores the one that waits for it. Nothing else in the save changes: the news article and the furry account’s post stay.": "Opnieuw aanbieden zet terug wat de save had voordat je Chase ontmoette: het verwijdert de vijf vlaggen die de game schreef toen de politie hem doodde en de drie gegevens die de ontmoeting als afgelopen markeren, en zet het gegeven terug dat erop wacht. Verder verandert er niets in de save: het nieuwsartikel en de post van het furry-account blijven.",
-"Found with dewrano’s saves from before and after the encounter. Not tested on a PS5 yet.": "Gevonden met de saves van dewrano van voor en na de ontmoeting. Nog niet getest op een PS5.",
 "Re-offered already in this save: the records that mark the encounter as over are cleared.": "Al opnieuw aangeboden in deze save: de gegevens die de ontmoeting als afgelopen markeren, zijn gewist.",
 "Open a save from this computer": "Een save van deze computer openen",
 "Someone else’s save, or your own from another platform: a file, the folder holding Save Game Data and Save Game Header, or a zip.": "De save van iemand anders, of je eigen save van een ander platform: een bestand, de map met Save Game Data en Save Game Header, of een zip.",
@@ -11561,5 +11560,8 @@
 "Include weapons and weapon parts": "Ook wapens en wapenonderdelen",
 "Adds every weapon, the melee ones too, and parts for all of them. That is hundreds of items, and the weapon wheel fills up.": "Voegt elk wapen toe, ook de slagwapens, en onderdelen voor allemaal. Dat zijn honderden items, en het wapenwiel raakt vol.",
 "Add everything picks every item in every category except hair, makeup and tattoos (the game’s shops manage those). Weapons and their parts come along only with the switch above.": "Alles toevoegen kiest elk item in elke categorie behalve haar, make-up en tatoeages (die beheren de winkels van het spel). Wapens en hun onderdelen gaan alleen mee met de schakelaar hierboven.",
-"Or use one of its free parking spots below.": "Of gebruik een van de vrije parkeerplaatsen hieronder."
+"Or use one of its free parking spots below.": "Of gebruik een van de vrije parkeerplaatsen hieronder.",
+"Found with dewrano’s saves from before and after the encounter. One player has tried it on a PS5, and the encounter didn’t come back (GitHub #862).": "Gevonden met de saves van dewrano van voor en na de ontmoeting. Eén speler heeft het op een PS5 geprobeerd en de ontmoeting kwam niet terug (GitHub #862).",
+"The game hasn’t written yet that Chase is dead, so it’s too early to bring this one back.": "De game heeft nog niet vastgelegd dat Chase dood is, dus het is te vroeg om deze terug te halen.",
+"Play on until the news in the game’s phone reports it, save, and open that save here.": "Speel door tot het nieuws op de telefoon in de game het meldt, sla op en open die save hier."
 }

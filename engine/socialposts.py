@@ -156,11 +156,17 @@ NP_MET = 0x222ce3c0                               # Int: the encounter happened 
 NP_TAG = 0x289f15b1                               # ContentTags: the encounter is over (both outcomes)
 NP_RESCUED_TAG = 0x0308b043                       # ContentTags: Chase was rescued (read only, never written)
 NP_FLOW_DONE = [0x7393ef18, 0xed699cde]           # ScriptFlow done list: the encounter's node, its "killed" node
+NP_FLOW_RESCUED = 0xd263d73e                      # ScriptFlow done list: its "rescued" node (read only, never written)
+NP_FLOW_KILLED = 0xed699cde
+NP_FLOW_TRIO = 0x5b2a230b                         # ... all three died on the way (StackTheFennec, GitHub #525; read only)
 NP_FLOW_WAIT = 0xa3cc9723                         # ScriptFlow active list: the node waiting for the encounter
 NP_FLOW_WAIT_ROW = b'{"$0xe30a73b2":%d,"$0xfd24cf9c":1,"$0x7c27f103":0}' % (NP_FLOW_WAIT - (1 << 32))   # as the game writes it
 MISSABLES = [
     {'key': 'noPawsClause', 'name': 'No Paws Clause', 'chapter': 3, 'kind': 'encounter', 'label': 0x4e808b50,
-     'missed': [('bools', NP_BOOLS), ('article', 0xed837404)],
+     # 1.70.0: the rescued node first. Two players' rescued saves have the four bools of a killed one as well, and a save
+     # re-offered and then finished keeps the article. The killed node stands in the save before the aftermath does
+     'sure': [('flow', NP_FLOW_RESCUED)],
+     'missed': [('bools', NP_BOOLS), ('article', 0xed837404), ('flow', NP_FLOW_KILLED), ('flow', NP_FLOW_TRIO)],
      'done': [('int', NP_MET), ('post', 0x43eb0f17),                                    # met Chase, not killed
               ('tags', (NP_TAG, NP_RESCUED_TAG))], 'doneGrade': 'confirmed',             # rescued, no aftermath yet (#373)
      'reoffer': 'experimental'},
@@ -334,14 +340,18 @@ def _bools_match(bools, want):
     return all(bools.get(k) == [v] for k, v in want.items())
 
 
-def _missable_state(m, ch, articles, post_ids, records, gp=None, tags=None):
+def _missable_state(m, ch, articles, post_ids, records, gp=None, tags=None, flow=None):
     """(state, evidence) of a missable: 'missed', 'done' ('done_likely' for a done sign graded likely), 'open' (in or
     past its window, no sign either way), 'not_reached' or 'unknown'. evidence: the (kind, hex id) that decided it, or
-    None ('bools' and 'tags' give their ids joined with '/'). Missed is checked first: a sign of the miss outranks
-    anything else the save holds (1.49.0 checked 'done' first and read a killed No Paws Clause save as probably done).
-    tags: [tag id] of ActiveContentTags (_tag_ids) or None when unknown."""
+    None ('bools' and 'tags' give their ids joined with '/'). Missed is checked before 'done': a sign of the miss outranks
+    them (1.49.0 checked 'done' first and read a killed No Paws Clause save as probably done). Only 'sure', a sign no
+    missed save has, comes before it. tags: [tag id] of ActiveContentTags (_tag_ids), flow: the ids of ScriptFlow's done
+    list, or None when unknown."""
     bools, ints = gp if gp else (None, None)
-    stores = {'article': articles, 'post': post_ids, 'record': records, 'int': ints, 'tags': tags}
+    stores = {'article': articles, 'post': post_ids, 'record': records, 'int': ints, 'tags': tags, 'flow': flow}
+    for kind, x in m.get('sure', ()):
+        if stores[kind] is not None and x in stores[kind]:
+            return 'done', (kind, fl.hexid(x))
     for kind, x in m.get('missed', ()):
         if kind == 'bools':
             if bools is not None and _bools_match(bools, x):
@@ -437,12 +447,26 @@ def _plan_keys(plan):
             [fl.hexid(NP_FLOW_WAIT)] if plan['flowWait'] else [])
 
 
-def _nopaws_info(s, state):
+def _flow_done(save):
+    f = _flow(save)
+    return None if f is None else f[1]
+
+
+def _nopaws_early(evidence):
+    """Missed by a ScriptFlow node alone: the game hasn't written what follows yet (killed), or never does (all three
+    died). Neither is a state the re-offer was made for, and the pending aftermath would write over it."""
+    return bool(evidence) and evidence[0] == 'flow'
+
+
+def _nopaws_info(s, state, evidence=None):
     """read()'s re-offer fields for No Paws Clause: canReoffer (missed, and something left to change), alreadyOn
     (missed, and nothing left to change: re-offered, or a save that never had the markers), and what would change:
     'remove' (the five keys, the tag and the done nodes that are there) and 'restore' (the waiting node, if missing)."""
     if state != 'missed':
         return {'canReoffer': False, 'alreadyOn': False, 'reason': 'not_missed', 'remove': [], 'restore': []}
+    if _nopaws_early(evidence):
+        return {'canReoffer': False, 'alreadyOn': False, 'remove': [], 'restore': [],
+                'reason': 'early' if evidence[1] == fl.hexid(NP_FLOW_KILLED) else 'not_working'}
     try:
         keys, back = _plan_keys(_nopaws_plan(s))
     except fl.FeatureError:
@@ -482,16 +506,16 @@ def read(b):
                        'flags': flags if present else None, 'alreadyOn': bool(present and flags in MODES.values()),
                        'state': state, 'canReoffer': state in ('missed', 'unopened'), 'status': ev['status'],
                        'chapterWindow': ev['chapter']})
-    articles, records, gp, tags = _articles(s), _records(s), _globals(s), _tag_ids(s)
+    articles, records, gp, tags, flow = _articles(s), _records(s), _globals(s), _tag_ids(s), _flow_done(s)
     for m in MISSABLES:
-        state, evidence = _missable_state(m, ch, articles, post_ids, records, gp, tags)
+        state, evidence = _missable_state(m, ch, articles, post_ids, records, gp, tags, flow)
         ev = {'key': m['key'], 'name': m['name'], 'kind': m['kind'], 'state': state,
               'evidence': list(evidence) if evidence else None, 'canReoffer': False, 'status': None,
               'reason': 'edit_unknown', 'chapterWindow': m['chapter']}
         if m.get('label') is not None:
             ev['label'] = fl.hexid(m['label'])                # the game's text key for its name
         if m.get('reoffer'):
-            ev.update(_nopaws_info(s, state), status=m['reoffer'])
+            ev.update(_nopaws_info(s, state, evidence), status=m['reoffer'])
         events.append(ev)
     return {'feature': FEATURE, 'events': events, 'values': dict(MODES), 'default': DEFAULT_MODE, 'risk': 'tested',
             'chapter': list(ch) if ch else None}
@@ -589,7 +613,7 @@ def _nopaws_state(s):
         post_ids = {_post_id(t, span) for span in _posts(t)[1]}
     except (fl.FeatureError, fl.money.SaveError, ValueError, KeyError, IndexError):
         post_ids = None
-    return _missable_state(m, chapter(s), _articles(s), post_ids, _records(s), _globals(s), _tag_ids(s))
+    return _missable_state(m, chapter(s), _articles(s), post_ids, _records(s), _globals(s), _tag_ids(s), _flow_done(s))
 
 
 def _compact(t, span, els):
@@ -744,8 +768,8 @@ def _apply_nopaws(b):
     section identical outside its edited lists, every other entry kept byte for byte and in order, each parsed section
     equal to the old one with exactly the planned changes, and the plan empty on the result."""
     s = fl.Save(b)
-    state, _ = _nopaws_state(s)
-    if state != 'missed' or not NOPAWS_REOFFER:
+    state, evidence = _nopaws_state(s)
+    if state != 'missed' or not NOPAWS_REOFFER or _nopaws_early(evidence):
         raise fl.FeatureError('event_not_missed')
     plan = _nopaws_plan(s)
     if plan == NP_EMPTY:

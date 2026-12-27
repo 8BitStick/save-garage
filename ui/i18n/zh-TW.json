@@ -4616,7 +4616,6 @@
 "Not working yet": "暫不可用",
 "Not offered for now. In a PS5 test, a Little Friend W-{0} added this way didn’t show up in the game, so the game needs something more that isn’t known yet. Legendary weapons you found yourself are never changed or removed.": "目前不提供。在 PS5 測試中，用這種方式新增的 Little Friend W-{0} 沒有出現在遊戲裡，說明遊戲還需要某些尚不清楚的內容。你自己找到的傳奇武器絕不會被更改或移除。",
 "Re-offering it puts back what the save held before you met Chase: it removes the five flags the game wrote when the police killed him and the three records that mark the encounter as over, and restores the one that waits for it. Nothing else in the save changes: the news article and the furry account’s post stay.": "重新提供會恢復你遇到 Chase 之前存檔裡的內容：刪除警察殺死他時遊戲寫入的五個標記，以及標記這次遭遇已結束的三條記錄，並恢復等待這次遭遇的那條記錄。存檔中的其他內容都不變：新聞報道和 furry 帳號的帖子都會保留。",
-"Found with dewrano’s saves from before and after the encounter. Not tested on a PS5 yet.": "藉助 dewrano 在遭遇前後的存檔找到。尚未在 PS5 上測試。",
 "Re-offered already in this save: the records that mark the encounter as over are cleared.": "此存檔已重新提供過：標記這次遭遇已結束的記錄已清除。",
 "Open a save from this computer": "開啟這臺電腦上的存檔",
 "Someone else’s save, or your own from another platform: a file, the folder holding Save Game Data and Save Game Header, or a zip.": "別人的存檔，或你自己來自其他平臺的存檔：一個檔案、包含 Save Game Data 和 Save Game Header 的資料夾，或一個 zip。",
@@ -11561,5 +11560,8 @@
 "Include weapons and weapon parts": "包含武器和武器配件",
 "Adds every weapon, the melee ones too, and parts for all of them. That is hundreds of items, and the weapon wheel fills up.": "新增所有武器（包括近戰武器）及其全部配件。這是數百件物品，武器輪盤會被塞滿。",
 "Add everything picks every item in every category except hair, makeup and tattoos (the game’s shops manage those). Weapons and their parts come along only with the switch above.": "「新增全部」會選擇每個類別中的每件物品，但髮型、化妝和刺青除外（由遊戲中的商店管理）。只有開啟上方的開關，才會一併新增武器及其配件。",
-"Or use one of its free parking spots below.": "也可以使用下方的空停車位。"
+"Or use one of its free parking spots below.": "也可以使用下方的空停車位。",
+"Found with dewrano’s saves from before and after the encounter. One player has tried it on a PS5, and the encounter didn’t come back (GitHub #862).": "透過 dewrano 在遭遇前後的存檔發現。有一位玩家在 PS5 上試過，但該遭遇沒有再次出現（GitHub #862）。",
+"The game hasn’t written yet that Chase is dead, so it’s too early to bring this one back.": "遊戲還沒有記錄 Chase 的死亡，所以現在恢復它還太早。",
+"Play on until the news in the game’s phone reports it, save, and open that save here.": "請繼續遊玩，直到遊戲內手機的新聞報導此事，然後儲存，並在這裡開啟該存檔。"
 }

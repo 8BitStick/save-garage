@@ -28251,7 +28251,7 @@
   // edit changes, and what may happen in the game
   const ME_EXP = {noPawsClause: ['Re-offering it puts back what the save held before you met Chase: it removes the five flags the game wrote when the police killed him and the three records that mark the encounter as over, and restores the one that waits for it. Nothing else in the save changes: the news article and the furry account’s post stay.',
                                  'The encounter may come back at night on Miramar Drive in Crosstown. Whether it does, and whether the reward is given again, is unknown.',
-                                 'Found with dewrano’s saves from before and after the encounter. Not tested on a PS5 yet.']};
+                                 'Found with dewrano’s saves from before and after the encounter. One player has tried it on a PS5, and the encounter didn’t come back (GitHub #862).']};
   const ME_NO_FIX = 'There is no fix from the save yet. A later version of Save Garage may add one.';
   const ME_AGAIN = {noPawsClause: 'Re-offered already in this save: the records that mark the encounter as over are cleared.'};
   const ME_STATE = {not_reached: 'The post hasn’t appeared in this save yet, so there’s nothing to re-offer.',
@@ -28286,7 +28286,7 @@
         + (picked ? (post ? `<fieldset class="me-modes"><legend class="vh">Which value to write</legend>${meMode(ev, 'read', mode)}${meMode(ev, 'delivered', mode)}</fieldset>` : '')
           + `<span class="note">Will be re-offered. Save edits to apply it.</span>` : '');
       else if (state === 'missed') {   // missed, and no way back from the save: what is wrong, and what can be done
-        const [why, fix] = post ? [ME_POST_STATE.missed, ME_NO_FIX] : !exp || ev.reason === 'not_working' ? ['Save Garage can’t bring this one back yet: the record that would re-arm it is still unknown.', ME_NO_FIX]
+        const [why, fix] = post ? [ME_POST_STATE.missed, ME_NO_FIX] : ev.reason === 'early' ? ['The game hasn’t written yet that Chase is dead, so it’s too early to bring this one back.', 'Play on until the news in the game’s phone reports it, save, and open that save here.'] : !exp || ev.reason === 'not_working' ? ['Save Garage can’t bring this one back yet: the record that would re-arm it is still unknown.', ME_NO_FIX]
           : ev.alreadyOn ? [ME_AGAIN[ev.key] || '', ME_EXP[ev.key]?.[1] || ''] : [ERR.save_event_layout, 'Download the save from your PS5 again and open it here once more.'];
         body = cp3Problem(post ? `<span>${esc(why)}</span>` : `<span>${esc(ME_STATE.missed)}</span>${why ? ` <span>${esc(why)}</span>` : ''}`, esc(fix));
       } else body = `<span class="why">${esc((state === 'done' && ME_DONE[ev.key]) || ME_STATE[state] || ME_STATE.unknown)}</span>`;

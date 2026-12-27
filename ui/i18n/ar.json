@@ -4616,7 +4616,6 @@
 "Not working yet": "لا يعمل بعد",
 "Not offered for now. In a PS5 test, a Little Friend W-{0} added this way didn’t show up in the game, so the game needs something more that isn’t known yet. Legendary weapons you found yourself are never changed or removed.": "غير متاح حاليًا. في اختبار على PS5 لم يظهر Little Friend W-{0} المضاف بهذه الطريقة في اللعبة، لذا تحتاج اللعبة إلى شيء آخر غير معروف بعد. الأسلحة الأسطورية التي وجدتها بنفسك لا تُغيَّر ولا تُزال أبدًا.",
 "Re-offering it puts back what the save held before you met Chase: it removes the five flags the game wrote when the police killed him and the three records that mark the encounter as over, and restores the one that waits for it. Nothing else in the save changes: the news article and the furry account’s post stay.": "إعادة عرضه تُرجع ما كان في ملف الحفظ قبل أن تلتقي Chase: تزيل العلامات الخمس التي كتبتها اللعبة عندما قتلته الشرطة والسجلات الثلاثة التي تُعلّم اللقاء بأنه انتهى، وتُعيد السجل الذي ينتظره. لا يتغير شيء آخر في ملف الحفظ: يبقى المقال الإخباري ومنشور حساب furry.",
-"Found with dewrano’s saves from before and after the encounter. Not tested on a PS5 yet.": "وُجد بفضل ملفات حفظ dewrano من قبل اللقاء وبعده. لم يُختبر على PS5 بعد.",
 "Re-offered already in this save: the records that mark the encounter as over are cleared.": "أُعيد عرضه بالفعل في هذا الحفظ: السجلات التي تُعلّم اللقاء بأنه انتهى مُسحت.",
 "Open a save from this computer": "فتح ملف حفظ من هذا الكمبيوتر",
 "Someone else’s save, or your own from another platform: a file, the folder holding Save Game Data and Save Game Header, or a zip.": "ملف حفظ شخص آخر، أو ملفك من منصة أخرى: ملف، أو المجلد الذي يحتوي على Save Game Data وSave Game Header، أو ملف zip.",
@@ -11561,5 +11560,8 @@
 "Include weapons and weapon parts": "تضمين الأسلحة وقطعها",
 "Adds every weapon, the melee ones too, and parts for all of them. That is hundreds of items, and the weapon wheel fills up.": "يضيف كل سلاح، بما في ذلك أسلحة الالتحام، وقطعًا لها جميعًا. هذه مئات العناصر، وستمتلئ عجلة الأسلحة.",
 "Add everything picks every item in every category except hair, makeup and tattoos (the game’s shops manage those). Weapons and their parts come along only with the switch above.": "يختار «إضافة الكل» كل عنصر في كل فئة ما عدا الشعر والمكياج والوشوم (تديرها متاجر اللعبة). لا تُضاف الأسلحة وقطعها إلا مع المفتاح أعلاه.",
-"Or use one of its free parking spots below.": "أو استخدم أحد مواقف السيارات الفارغة أدناه."
+"Or use one of its free parking spots below.": "أو استخدم أحد مواقف السيارات الفارغة أدناه.",
+"Found with dewrano’s saves from before and after the encounter. One player has tried it on a PS5, and the encounter didn’t come back (GitHub #862).": "عُثر عليه بفضل ملفات حفظ dewrano من قبل اللقاء وبعده. جرّبه لاعب واحد على PS5 ولم يعد اللقاء (GitHub #862).",
+"The game hasn’t written yet that Chase is dead, so it’s too early to bring this one back.": "لم تسجّل اللعبة بعد أن Chase قد مات، لذا من المبكر جدًا استعادة هذا الحدث.",
+"Play on until the news in the game’s phone reports it, save, and open that save here.": "واصل اللعب حتى تذكره الأخبار في هاتف اللعبة، ثم احفظ وافتح ذلك الحفظ هنا."
 }
