@@ -236,7 +236,7 @@
     garlic_backup_restored: 'Restored as a new download on this computer',
     pair_waiting_console: 'Waiting for the PS5', pair_reading: 'Reading the pairing request', paired: 'Paired',
     connecting: 'Connecting to your PS5', key_retry: 'The key service was slow, trying again', need_power: 'Press the PS5 power button', reading_list: 'Reading the save list',
-    key_rate_wait: 'Your sign-in reached GarlicSaves’ limit for now, so Save Garage waits a moment before asking again.',
+    key_rate_wait: 'You’ve reached GarlicSaves’ limit for now, so Save Garage waits a moment before asking again.',
     // GitHub #253: between a download's tries while Save Garage waits in GarlicSaves' queue, and a pairing whose PS5 gave
     // up on slow keys (state.job.queue says how long it has waited)
     key_queue_wait: 'Waiting in the GarlicSaves queue', pair_key_retry: 'Select Save Garage Pairing on the PS5 again',
@@ -993,7 +993,7 @@
     key_timeout: {title: 'GarlicSaves is too busy right now', why: 'None of GarlicSaves’ consoles was free in time, so the PS5 stopped waiting for its transfer keys. Nothing changed on your PS5, and your saves are safe on this computer.', steps: ['Wait a minute.', 'Try again.'], fix: {retry: true}},
     key_service_busy: {tone: 'warn', title: 'GarlicSaves is busy right now', why: 'GarlicSaves is too busy to give transfer keys right now, so Save Garage didn’t start the send-back and nothing was sent. Keep the save on your PS5 for now: your edits are safe in Save Garage.',
       steps: ['Don’t delete your PS5 save yet.', 'Wait a few minutes.', 'Try again.'], fix: {retry: true}},
-    key_rate_limited: {tone: 'warn', title: 'Your sign-in reached GarlicSaves’ limit', why: RATE_LIMITED, steps: ['Try again.', RATE_LIMITED_AGAIN, RATE_LIMITED_OFF], fix: {retry: true}},
+    key_rate_limited: {tone: 'warn', title: 'You’ve reached GarlicSaves’ limit for now', why: RATE_LIMITED, steps: ['Try again.', RATE_LIMITED_AGAIN, RATE_LIMITED_OFF], fix: {retry: true}},
     // 1.60.0 (sendkeys-160): never the bare rate-limit card for a send-back whose PS5 gave up on its keys
     send_keys_late: {tone: 'warn', title: 'GarlicSaves couldn’t send the keys in time', why: null,
       steps: ['Don’t delete anything more on your PS5.', ['Send it again when you’re ready.', 'Save Garage now waits until GarlicSaves can send the keys right away, and only then tells you to start Data Transfer on the PS5.'],
@@ -5052,7 +5052,7 @@
     hold: ['Waiting until Save Garage finishes copying the download', 'waiting its turn'],
     sending: ['Sending it to GarlicSaves', 'sending to GarlicSaves'],
     queue: ['Waiting in GarlicSaves’ queue', 'in GarlicSaves’ queue'],
-    limited: ['Your sign-in reached GarlicSaves’ limit for now, so Save Garage waits, then carries on', 'waiting for GarlicSaves’ limit'],
+    limited: ['You’ve reached GarlicSaves’ limit for now, so Save Garage waits, then carries on', 'waiting for GarlicSaves’ limit'],
     working: ['A GarlicSaves worker is decrypting it', 'a GarlicSaves worker has it'],
     both: ['Save Garage’s backup service is trying too, alongside GarlicSaves', 'backup service trying too'],
     fallback: ['GarlicSaves couldn’t do it, so Save Garage’s backup service is trying', 'backup service trying'],
@@ -31231,7 +31231,7 @@
   function keyBusyCard(k, during) {
     const wait = k.seconds ? `<p data-key-wait>Save Garage asks GarlicSaves again in ${ago(k.seconds)}.</p>` : '';
     const title = k.why === 'worker' ? 'Your PS5’s helper isn’t answering' : k.why === 'unreachable' ? 'Can’t reach GarlicSaves'
-      : k.why === 'limited' ? 'Your sign-in reached GarlicSaves’ limit' : k.why === 'paused' ? 'Save Garage is giving GarlicSaves a moment'
+      : k.why === 'limited' ? 'You’ve reached GarlicSaves’ limit for now' : k.why === 'paused' ? 'Save Garage is giving GarlicSaves a moment'
       : k.why === 'closed' ? 'GarlicSaves’ free queue is closed right now' : k.why === 'down' ? 'GarlicSaves has no workers online' : 'GarlicSaves is busy right now';
     // 1.60.0 (sendkeys-160): the free queue closed, or no worker online, by GarlicSaves' stats (state.keyService)
     const what = k.why === 'limited' ? 'This limit affects only your sign-in and lifts by itself.'
@@ -33513,7 +33513,7 @@
   // 1.60.0 (sendkeys-160): a send-back waiting before its PS5 step until GarlicSaves can send the transfer keys right away
   // (state.job.keyGate: why, seconds, waited, limit). The PS5 only waits about PS5_KEY_MINUTES for them, and each of its
   // tries needs keys of its own, so the player isn't asked to start Data Transfer before then. Nothing is sent meanwhile.
-  const KEY_GATE_WHY = {limited: 'Your sign-in reached GarlicSaves’ limit for now. It lifts by itself.',
+  const KEY_GATE_WHY = {limited: 'You’ve reached GarlicSaves’ limit for now. It lifts by itself.',
     paused: 'GarlicSaves was too slow for the last few key requests, so Save Garage holds off for a moment instead of adding to its queue.',
     closed: 'GarlicSaves’ free queue is closed right now, so a key request would only wait in it.',
     busy: 'GarlicSaves is very busy right now, so a key request would only wait in its queue.',
@@ -33539,7 +33539,7 @@
   // GitHub #253: a pairing, download or send-back waiting in GarlicSaves' queue for its transfer keys (state.job.queue):
   // how long so far, its place or ETA when GarlicSaves gives them, that the wait is GarlicSaves' and not the player's,
   // and when Save Garage stops waiting (the queue-wait setting). Cancel is the job's own, under it.
-  const queueWho = {limited: 'Your sign-in reached GarlicSaves’ limit for now, so Save Garage waits a moment before asking again.',
+  const queueWho = {limited: 'You’ve reached GarlicSaves’ limit for now, so Save Garage waits a moment before asking again.',
     held: 'Save Garage is pausing its requests for a moment, so it doesn’t add to the queue.',
     running: 'A GarlicSaves console has your request now.',
     retry: 'The PS5 stopped waiting, so Save Garage asks again by itself.'};
@@ -33588,7 +33588,7 @@
         : c.service === 'worker' ? 'Your PS5 is working on it'
         : c.status === 'sending' && job.line ? 'Waiting in the Save Garage line'
         : c.status === 'sending' ? 'Sending it to GarlicSaves'
-        : c.status === 'limited' ? 'Your sign-in reached GarlicSaves’ limit for now, so Save Garage waits, then carries on'
+        : c.status === 'limited' ? 'You’ve reached GarlicSaves’ limit for now, so Save Garage waits, then carries on'
         : c.status === 'running' || c.status === 'done' ? 'GarlicSaves is working on it'
         : 'Waiting in GarlicSaves’ queue';
       const where = waiting || c.service === 'backup' || c.service === 'worker' ? '' : c.position != null ? `Number ${c.position} in the queue`

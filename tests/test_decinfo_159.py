@@ -277,7 +277,7 @@ STAGES = {
     'hold': ('Waiting until Save Garage finishes copying the download', 'waiting its turn'),
     'sending': ('Sending it to GarlicSaves', 'sending to GarlicSaves'),
     'queue': ('Waiting in GarlicSaves’ queue', 'in GarlicSaves’ queue'),
-    'limited': ('Your sign-in reached GarlicSaves’ limit for now, so Save Garage waits, then carries on', 'waiting for GarlicSaves’ limit'),
+    'limited': ('You’ve reached GarlicSaves’ limit for now, so Save Garage waits, then carries on', 'waiting for GarlicSaves’ limit'),
     'working': ('A GarlicSaves worker is decrypting it', 'a GarlicSaves worker has it'),
     'both': ('Save Garage’s backup service is trying too, alongside GarlicSaves', 'backup service trying too'),
     'fallback': ('GarlicSaves couldn’t do it, so Save Garage’s backup service is trying', 'backup service trying'),

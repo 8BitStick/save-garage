@@ -842,6 +842,11 @@ SMART = ['GarlicSaves limits how much one sign-in can ask for, and yours reached
          'a very busy day it can come back for hours. Your saves are safe on this computer.'
          if k.startswith('GarlicSaves lets each sign-in send only so many jobs a minute') else k for k in SMART]
 
+# 1.70.0 (hiddenagenda724, Discord: "I signed in once"): "Your sign-in reached" was read as a number of sign-ins
+SMART = [k.replace('Your sign-in reached GarlicSaves’ limit', 'You’ve reached GarlicSaves’ limit')
+         .replace('You’ve reached GarlicSaves’ limit for now', 'You’ve reached GarlicSaves’ limit')
+         .replace('You’ve reached GarlicSaves’ limit', 'You’ve reached GarlicSaves’ limit for now') for k in SMART]
+
 
 # 02-research.md: the ETA range, the limit warning, slow keys and the line-not-answering note
 RESEARCH = json.loads(Path('/home/helm/projects/gta-6-save/dev_scratch/i18n/research_157/keys.json').read_text('utf-8')) \

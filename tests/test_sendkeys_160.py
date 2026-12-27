@@ -562,7 +562,7 @@ class TheCards(unittest.TestCase):
            'If GarlicSaves stays busy, try again later, when its free queue is open.', 'GarlicSaves didn’t free up in time',
            'GarlicSaves’ free queue is closed right now', 'GarlicSaves has no workers online',
            'A PS5 waits only about {0} minutes for its transfer keys, and GarlicSaves can’t send them right away now. Save Garage shows the delete step once it can.',
-           'Your sign-in reached GarlicSaves’ limit for now. It lifts by itself.',
+           'You’ve reached GarlicSaves’ limit for now. It lifts by itself.',
            'GarlicSaves’ free queue is closed right now, so a key request would only wait in it.',
            'GarlicSaves is very busy right now, so a key request would only wait in its queue.',
            'GarlicSaves has no workers online right now.', 'Save Garage can’t reach GarlicSaves right now.',
