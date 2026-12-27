@@ -3034,6 +3034,7 @@
   let returnFile = null;                     // an edited file on its way to a PS5 (Send to PS5), as a File
   let returnTarget = null;                   // the save of the open download it replaces
   let returnFrom = null;                     // the platform that file came from (state.platform.source), for the steps
+  let returnPlayed = null;                   // that file's time played in ms (state.slots[].playedMs), or null
   // 1.60.0 (importsend-160): the save of the download the file goes into while it is still being decrypted (decrypt on
   // demand, 1.56.0): the file goes in by itself once it is. Until then the page asked to put the file into a save that
   // wasn't decrypted yet (bad_slot, "That save isn't there any more") and showed "Decrypting this save…" for a save
@@ -3826,11 +3827,19 @@
   new MutationObserver(() => { if (S.state) for (const el of $$('[data-plat-out]')) { el.dataset.html = ''; swap(el, destBody(el.dataset.platOut)); } })
     .observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
 
+  // oldfile-170 (luhstunnaboo and burydabarbie on Discord, 27 Dec 2026: a save edited in another program came back as an
+  // old one, missions to do again): the file was made from an earlier copy of the save, and nothing said so. The game's own
+  // time played only grows, and an edit leaves it alone, so a file with clearly less of it than the save it replaces is
+  // the older one. Five minutes of leeway; null when either save doesn't say.
+  const OLDER_BY = 5 * 60000;
+  const olderFile = slot => returnPlayed && slot?.playedMs && slot.playedMs - returnPlayed > OLDER_BY ? {file: returnPlayed, save: slot.playedMs} : null;
   // the file from this computer into the save chosen in the open download (pull request #34)
   function recoverIntoSlot(file, slot, selectionId) {
     if (!slot || !saveFilename(file.name)) return;
     const cross = (file.name === 'memory.dat') !== (slot.inner === 'memory.dat');
     const pair = `\n${T(slotLabel(file.name))} (${file.name}) → ${T(slotLabel(slot.inner))}: ${missionName(slot)}`;
+    const behind = olderFile(slot);
+    if (behind && !confirm(`${T('Your file looks older than the save it replaces.')} ${T('What you did in the game in between will be gone.')}\n\n${T('Time played in your file:')} ${playedText(behind.file)}\n${T('Time played in this save:')} ${playedText(behind.save)}\n\n${T('To keep your progress, press Cancel, then edit the save of your newest download in the other program.')} ${T('Go on with the older file?')}`)) return;
     if (!confirm(T('Replace this save’s story progress with your file? It keeps its own mission title on the PS5.') + pair)) return;
     if (cross && !confirm(T('This moves progress between the Autosave and a manual save. Continue in the game loads the Autosave. Go on?') + pair)) return;
     const query = new URLSearchParams({file: slot.file, source: file.name, selectionId});
@@ -3912,6 +3921,7 @@
       // the file waits from now: a poll that comes back before the close's own answer finds it already
       returnFile = action === 'local-return' ? file : null;
       returnFrom = action === 'local-return' ? st.platform?.source || null : null;
+      returnPlayed = action === 'local-return' ? current.playedMs || null : null;
       S.returnSession = null; returnTarget = null; returnAwait = null;
       let next;
       try { next = await api('/api/local-close', {selectionId: st.selectionId}); } catch (e) { returnFile = null; throw e; }
@@ -4102,6 +4112,8 @@
       <dl class="from-to"><div><dt>Your file</dt><dd><span>${slotLabel(returnFile.name)}</span> <span data-no-i18n>(${esc(returnFile.name)})</span></dd></div>
         <div><dt>Replaces</dt><dd>${into ? saveLine(into) : '<span>Choose a save below.</span>'}</dd></div></dl>
       ${offer ? `<p class="rf-offer"><strong>${offer.inner === 'memory.dat' ? 'Replace the Autosave with your file?' : `Replace ${slotLabel(offer.inner)} with your file?`}</strong>${slotIdTag(offer)}</p>` : pick}
+      ${into && olderFile(into) ? `<div class="callout warn" data-older-file><strong>Your file looks older than the save it replaces.</strong> What you did in the game in between will be gone.
+        <div><span>Time played in your file:</span> <strong>${playedText(olderFile(into).file)}</strong></div><div><span>Time played in this save:</span> <strong>${playedText(olderFile(into).save)}</strong></div></div>` : ''}
       ${cross ? '<div class="callout">This moves progress between the Autosave and a manual save. Continue in the game loads the Autosave.</div>' : ''}
       ${into && pendingDec(into) ? `<div class="callout info return-dec"><span>Save Garage decrypts the PS5’s copy of this save first: your file goes inside it, so the PS5 takes it back. Your file and its edits stay as they are.</span>${returnAwait === into.file ? ' <span>Your file goes in as soon as this save is decrypted.</span>' : ''}</div>` : ''}
       <div class="row"><button class="btn${first ? ' primary' : ''}" data-act="attach-local"${offer ? ` data-file="${esc(offer.file)}"` : ''} ${!into || running() || returnAwait === into?.file ? 'disabled' : ''}>${ic('send', 1)}Use your file in this save</button>

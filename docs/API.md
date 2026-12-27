@@ -69,6 +69,7 @@ The whole app state, polled about once a second by the UI.
     "size": 1303232,                                  // the decrypted save's bytes (memory.dat or SARC000n)
     "sizeLimit": 2080000 | null,                      // the Autosave's limit (null for a manual save): see below
     "savedAt": "2026-11-27T14:02:34Z" | null,         // when the PS5 last wrote the save, in UTC: see below
+    "playedMs": 234861117 | null,                      // the game's own TIME PLAYED in ms, null when the save has none (1.70.0): tells an older copy of a save from a newer one
     "modified": false,
     "editedAt": "2026-12-06T05:50:21Z" | null,        // 1.52.0: the time an edited save now carries (Load Game lists it): see below
     "recovered": false,                               // holds a file from this computer (a recovery)

@@ -11904,5 +11904,11 @@
 ", {0} bytes": ", {0} bayt",
 "carried or picked up": "taşınan veya yerden alınan",
 "Unknown way of wearing it": "Bilinmeyen giyme şekli",
-"The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.": "Kıyafet bu parçayı Save Garage’ın oyunda hiç görmediği bir şekilde giyiyor, bu yüzden kaydedilemez."
+"The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.": "Kıyafet bu parçayı Save Garage’ın oyunda hiç görmediği bir şekilde giyiyor, bu yüzden kaydedilemez.",
+"Your file looks older than the save it replaces.": "Dosyanız, yerine geçeceği kayıttan daha eski görünüyor.",
+"What you did in the game in between will be gone.": "O zamandan beri oyunda yaptıklarınız kaybolacak.",
+"Time played in your file:": "Dosyanızdaki oynama süresi:",
+"Time played in this save:": "Bu kayıttaki oynama süresi:",
+"To keep your progress, press Cancel, then edit the save of your newest download in the other program.": "İlerlemenizi korumak için İptal’e basın, ardından diğer programda en yeni indirmenizdeki kaydı düzenleyin.",
+"Go on with the older file?": "Daha eski dosyayla devam edilsin mi?"
 }

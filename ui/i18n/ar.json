@@ -11904,5 +11904,11 @@
 ", {0} bytes": "، {0} بايت",
 "carried or picked up": "محمول أو ملتقط",
 "Unknown way of wearing it": "طريقة ارتداء غير معروفة",
-"The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.": "يرتدي هذا الزي القطعة بطريقة لم يرها Save Garage في اللعبة من قبل، لذلك لا يمكن حفظها."
+"The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.": "يرتدي هذا الزي القطعة بطريقة لم يرها Save Garage في اللعبة من قبل، لذلك لا يمكن حفظها.",
+"Your file looks older than the save it replaces.": "يبدو أن ملفك أقدم من الحفظ الذي سيحل محله.",
+"What you did in the game in between will be gone.": "سيضيع ما فعلته في اللعبة منذ ذلك الحين.",
+"Time played in your file:": "وقت اللعب في ملفك:",
+"Time played in this save:": "وقت اللعب في هذا الحفظ:",
+"To keep your progress, press Cancel, then edit the save of your newest download in the other program.": "للاحتفاظ بتقدمك، اضغط على «إلغاء»، ثم عدّل في البرنامج الآخر الحفظ الموجود في أحدث تنزيل لديك.",
+"Go on with the older file?": "هل تريد المتابعة بالملف الأقدم؟"
 }

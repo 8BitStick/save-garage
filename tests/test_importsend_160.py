@@ -156,7 +156,7 @@ const S = {state: null, mainKey: 'x'}; const log = [];
 let returnFile = {name: 'SARC0001'}, returnTarget = null, returnFrom = null, returnAwait = null, busy = false;
 const running = () => busy; const mustSignIn = () => false; const otherPlatform = () => false;
 const pendingDec = s => !!s?.decrypt; const slotOf = f => (S.state?.slots || []).find(s => s.file === f);
-const decryptSlot = f => log.push(['decrypt', f]); const recoverIntoSlot = (file, slot, sel) => log.push(['recover', file.name, slot.file, sel]);
+const olderFile = () => null; const decryptSlot = f => log.push(['decrypt', f]); const recoverIntoSlot = (file, slot, sel) => log.push(['recover', file.name, slot.file, sel]);
 const renderMain = () => {}; const draftOf = () => ({}); const editCount = () => 0; const slotLabel = n => n; const esc = s => String(s);
 const slotIdTag = () => ''; const missionName = () => 'M'; const noteTag = () => ''; const ic = () => ''; const jobBox = () => '';
 const platTag = () => ''; const riskTag = () => ''; const journey = () => '';

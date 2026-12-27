@@ -11907,5 +11907,11 @@
 ", {0} bytes": "，{0} 字节",
 "carried or picked up": "随身携带或捡到的",
 "Unknown way of wearing it": "未知的穿着方式",
-"The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.": "这套服装穿着此单品的方式是 Save Garage 从未在游戏中见过的，因此无法保存。"
+"The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.": "这套服装穿着此单品的方式是 Save Garage 从未在游戏中见过的，因此无法保存。",
+"Your file looks older than the save it replaces.": "你的文件似乎比它要替换的存档更旧。",
+"What you did in the game in between will be gone.": "此后你在游戏中的进度将会丢失。",
+"Time played in your file:": "你的文件的游戏时间：",
+"Time played in this save:": "此存档的游戏时间：",
+"To keep your progress, press Cancel, then edit the save of your newest download in the other program.": "要保留进度，请点“取消”，然后在另一个程序中编辑最新下载里的存档。",
+"Go on with the older file?": "仍要使用较旧的文件吗？"
 }

@@ -11904,5 +11904,11 @@
 ", {0} bytes": ", {0} байт",
 "carried or picked up": "при себе или подобрано",
 "Unknown way of wearing it": "Неизвестный способ ношения",
-"The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.": "В этом наряде вещь надета так, как Save Garage ещё ни разу не видел в игре, поэтому сохранить её нельзя."
+"The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.": "В этом наряде вещь надета так, как Save Garage ещё ни разу не видел в игре, поэтому сохранить её нельзя.",
+"Your file looks older than the save it replaces.": "Похоже, твой файл старше сохранения, которое он заменяет.",
+"What you did in the game in between will be gone.": "Всё, что ты сделал в игре с тех пор, пропадёт.",
+"Time played in your file:": "Время игры в твоём файле:",
+"Time played in this save:": "Время игры в этом сохранении:",
+"To keep your progress, press Cancel, then edit the save of your newest download in the other program.": "Чтобы не потерять прогресс, нажми «Отмена» и отредактируй в другой программе сохранение из самой новой загрузки.",
+"Go on with the older file?": "Продолжить со старым файлом?"
 }

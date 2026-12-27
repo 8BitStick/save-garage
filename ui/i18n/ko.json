@@ -11904,5 +11904,11 @@
 ", {0} bytes": ", {0}바이트",
 "carried or picked up": "소지 중이거나 주운 것",
 "Unknown way of wearing it": "알 수 없는 착용 방식",
-"The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.": "이 의상은 Save Garage가 게임에서 본 적이 없는 방식으로 이 아이템을 착용하고 있어서 저장할 수 없습니다."
+"The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.": "이 의상은 Save Garage가 게임에서 본 적이 없는 방식으로 이 아이템을 착용하고 있어서 저장할 수 없습니다.",
+"Your file looks older than the save it replaces.": "선택한 파일이 대체할 저장보다 오래된 것 같습니다.",
+"What you did in the game in between will be gone.": "그 뒤에 게임에서 진행한 내용은 사라집니다.",
+"Time played in your file:": "파일의 플레이 시간:",
+"Time played in this save:": "이 저장의 플레이 시간:",
+"To keep your progress, press Cancel, then edit the save of your newest download in the other program.": "진행 상황을 유지하려면 취소를 누른 다음, 다른 프로그램에서 가장 최근에 다운로드한 저장을 편집하세요.",
+"Go on with the older file?": "오래된 파일로 계속할까요?"
 }

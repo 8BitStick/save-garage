@@ -11904,5 +11904,11 @@
 ", {0} bytes": "，{0} 位元組",
 "carried or picked up": "隨身攜帶或撿到的",
 "Unknown way of wearing it": "未知的穿著方式",
-"The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.": "這套服裝穿著此單品的方式是 Save Garage 從未在遊戲中見過的，因此無法儲存。"
+"The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.": "這套服裝穿著此單品的方式是 Save Garage 從未在遊戲中見過的，因此無法儲存。",
+"Your file looks older than the save it replaces.": "你的檔案似乎比它要取代的存檔更舊。",
+"What you did in the game in between will be gone.": "此後你在遊戲中的進度將會遺失。",
+"Time played in your file:": "你的檔案的遊戲時間：",
+"Time played in this save:": "此存檔的遊戲時間：",
+"To keep your progress, press Cancel, then edit the save of your newest download in the other program.": "若要保留進度，請按「取消」，然後在另一個程式中編輯最新下載裡的存檔。",
+"Go on with the older file?": "仍要使用較舊的檔案嗎？"
 }

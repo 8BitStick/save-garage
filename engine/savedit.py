@@ -1049,6 +1049,17 @@ def featured(sec_txt):
     return out
 
 
+def time_played(sec_txt):
+    """The save's TIME PLAYED in ms, as the game counts it (its total row, else Lucia plus Jason), or None when the save
+    has none. What tells an older copy of a save from a newer one (1.70.0): edits leave it alone, playing raises it."""
+    got = next((f for f in featured(sec_txt) if f['id'] == 'time_played'), None)
+    if not got:
+        return None
+    by = {e['owner']: e['value'] for e in got['entries']}
+    ms = by.get(0) if 0 in by else sum(by.values())
+    return int(ms) if isinstance(ms, (int, float)) and ms > 0 else None
+
+
 def stats_table(sec_txt):
     """Every stat row (compact columns) with readable names, for the full stats browser."""
     groups, tables = stat_rows(sec_txt)

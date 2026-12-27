@@ -11904,5 +11904,11 @@
 ", {0} bytes": "、{0} バイト",
 "carried or picked up": "所持中または拾ったもの",
 "Unknown way of wearing it": "不明な着方",
-"The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.": "この服装では、Save Garageがゲーム内で一度も確認していない着方になっているため、保存できません。"
+"The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.": "この服装では、Save Garageがゲーム内で一度も確認していない着方になっているため、保存できません。",
+"Your file looks older than the save it replaces.": "選んだファイルは、置き換えるセーブより古いようです。",
+"What you did in the game in between will be gone.": "その後にゲームで進めた内容は失われます。",
+"Time played in your file:": "ファイルのプレイ時間:",
+"Time played in this save:": "このセーブのプレイ時間:",
+"To keep your progress, press Cancel, then edit the save of your newest download in the other program.": "進行状況を残すには、キャンセルを押し、もう一方のプログラムで最新のダウンロードのセーブを編集してください。",
+"Go on with the older file?": "古いファイルのまま続けますか？"
 }

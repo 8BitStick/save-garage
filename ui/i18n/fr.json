@@ -11904,5 +11904,11 @@
 ", {0} bytes": ", {0} octets",
 "carried or picked up": "portée ou ramassée",
 "Unknown way of wearing it": "Façon de le porter inconnue",
-"The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.": "La tenue porte cette pièce d’une façon que Save Garage n’a jamais vue dans le jeu, elle ne peut donc pas être enregistrée."
+"The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.": "La tenue porte cette pièce d’une façon que Save Garage n’a jamais vue dans le jeu, elle ne peut donc pas être enregistrée.",
+"Your file looks older than the save it replaces.": "Ton fichier semble plus ancien que la sauvegarde qu’il remplace.",
+"What you did in the game in between will be gone.": "Ce que tu as fait dans le jeu entre-temps sera perdu.",
+"Time played in your file:": "Temps de jeu dans ton fichier :",
+"Time played in this save:": "Temps de jeu dans cette sauvegarde :",
+"To keep your progress, press Cancel, then edit the save of your newest download in the other program.": "Pour garder ta progression, clique sur Annuler, puis modifie dans l’autre programme la sauvegarde de ton téléchargement le plus récent.",
+"Go on with the older file?": "Continuer avec le fichier plus ancien ?"
 }

@@ -11904,5 +11904,11 @@
 ", {0} bytes": ", {0} byte",
 "carried or picked up": "đang mang hoặc nhặt được",
 "Unknown way of wearing it": "Cách mặc không rõ",
-"The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.": "Bộ đồ mặc món này theo cách mà Save Garage chưa từng thấy trong game, nên không thể lưu."
+"The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.": "Bộ đồ mặc món này theo cách mà Save Garage chưa từng thấy trong game, nên không thể lưu.",
+"Your file looks older than the save it replaces.": "Tệp của bạn có vẻ cũ hơn bản lưu mà nó thay thế.",
+"What you did in the game in between will be gone.": "Những gì bạn đã làm trong trò chơi từ đó đến nay sẽ mất.",
+"Time played in your file:": "Thời gian chơi trong tệp của bạn:",
+"Time played in this save:": "Thời gian chơi trong bản lưu này:",
+"To keep your progress, press Cancel, then edit the save of your newest download in the other program.": "Để giữ tiến trình, hãy nhấn Hủy, rồi chỉnh sửa bản lưu trong lần tải xuống mới nhất bằng chương trình kia.",
+"Go on with the older file?": "Tiếp tục với tệp cũ hơn?"
 }

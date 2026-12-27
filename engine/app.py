@@ -4075,7 +4075,11 @@ def read_slot(name, top, standalone=False):
         ammo = savedit.ammo(savedit.section(data, money.SEC_INV))
     except Exception:
         ammo = []
-    return {'file': name, 'inner': inner, 'firstChapter': in_first_chapter(data), 'subtitle': sfo.get('SUBTITLE', ''), 'revision': sfo.get('SAVEDATA_REVISION', b'').hex() if isinstance(sfo.get('SAVEDATA_REVISION'), bytes) else '',
+    try:                                        # what tells an older copy of this save from a newer one (1.70.0)
+        played = savedit.time_played(savedit.section(data, money.SEC_STAT))
+    except Exception:
+        played = None
+    return {'file': name, 'inner': inner, 'firstChapter': in_first_chapter(data), 'playedMs': played, 'subtitle': sfo.get('SUBTITLE', ''), 'revision': sfo.get('SAVEDATA_REVISION', b'').hex() if isinstance(sfo.get('SAVEDATA_REVISION'), bytes) else '',
             'dir': str(top), 'account': sfo['_account'], 'items': info['items'], 'ledger': info['ledger'], 'ammo': ammo,
             'size': len(data), 'sizeLimit': savedit.AUTOSAVE_MAX if name == savedit.AUTOSAVE_FILE else None,
             'savedAt': savetimes.from_params(sfo.get('PARAMS')), 'modified': False, 'changes': [], 'applied': None,
