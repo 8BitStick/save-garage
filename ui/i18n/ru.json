@@ -11563,5 +11563,6 @@
 "Or use one of its free parking spots below.": "Или займите одно из свободных парковочных мест ниже.",
 "Found with dewrano’s saves from before and after the encounter. One player has tried it on a PS5, and the encounter didn’t come back (GitHub #862).": "Найдено благодаря сохранениям dewrano до и после встречи. Один игрок попробовал это на PS5, и встреча не вернулась (GitHub #862).",
 "The game hasn’t written yet that Chase is dead, so it’s too early to bring this one back.": "Игра ещё не записала, что Chase погиб, поэтому возвращать эту встречу слишком рано.",
-"Play on until the news in the game’s phone reports it, save, and open that save here.": "Играйте дальше, пока об этом не сообщат новости в телефоне в игре, сохранитесь и откройте это сохранение здесь."
+"Play on until the news in the game’s phone reports it, save, and open that save here.": "Играйте дальше, пока об этом не сообщат новости в телефоне в игре, сохранитесь и откройте это сохранение здесь.",
+"You don’t need this to see the cars in 3D: Save Garage loads its own 3D models from the internet. Use it only if you have your own 3D files.": "Чтобы видеть машины в 3D, это не нужно: Save Garage сам загружает свои 3D-модели из интернета. Используйте это, только если у вас есть свои 3D-файлы."
 }

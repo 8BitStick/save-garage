@@ -11566,5 +11566,6 @@
 "Or use one of its free parking spots below.": "也可以使用下方的空闲停车位。",
 "Found with dewrano’s saves from before and after the encounter. One player has tried it on a PS5, and the encounter didn’t come back (GitHub #862).": "通过 dewrano 在遭遇前后的存档发现。有一位玩家在 PS5 上试过，但该遭遇没有再次出现（GitHub #862）。",
 "The game hasn’t written yet that Chase is dead, so it’s too early to bring this one back.": "游戏还没有记录 Chase 的死亡，所以现在恢复它还为时过早。",
-"Play on until the news in the game’s phone reports it, save, and open that save here.": "请继续游玩，直到游戏内手机的新闻报道此事，然后保存，并在这里打开该存档。"
+"Play on until the news in the game’s phone reports it, save, and open that save here.": "请继续游玩，直到游戏内手机的新闻报道此事，然后保存，并在这里打开该存档。",
+"You don’t need this to see the cars in 3D: Save Garage loads its own 3D models from the internet. Use it only if you have your own 3D files.": "查看车辆 3D 画面不需要此功能：Save Garage 会自动从网上加载自己的 3D 模型。只有当你有自己的 3D 文件时才使用。"
 }

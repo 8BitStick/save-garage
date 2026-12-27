@@ -11563,5 +11563,6 @@
 "Or use one of its free parking spots below.": "또는 아래의 빈 주차 공간을 사용하세요.",
 "Found with dewrano’s saves from before and after the encounter. One player has tried it on a PS5, and the encounter didn’t come back (GitHub #862).": "dewrano 님의 만남 전후 세이브로 알아냈습니다. 한 플레이어가 PS5에서 시도했지만 만남은 다시 나타나지 않았습니다(GitHub #862).",
 "The game hasn’t written yet that Chase is dead, so it’s too early to bring this one back.": "게임에 Chase의 죽음이 아직 기록되지 않아 되돌리기에는 너무 이릅니다.",
-"Play on until the news in the game’s phone reports it, save, and open that save here.": "게임 속 휴대폰 뉴스에 보도될 때까지 플레이한 뒤 저장하고, 그 세이브를 여기에서 여세요."
+"Play on until the news in the game’s phone reports it, save, and open that save here.": "게임 속 휴대폰 뉴스에 보도될 때까지 플레이한 뒤 저장하고, 그 세이브를 여기에서 여세요.",
+"You don’t need this to see the cars in 3D: Save Garage loads its own 3D models from the internet. Use it only if you have your own 3D files.": "자동차를 3D로 보는 데는 필요하지 않습니다. Save Garage가 3D 모델을 인터넷에서 직접 불러옵니다. 직접 가진 3D 파일이 있을 때만 사용하세요."
 }
