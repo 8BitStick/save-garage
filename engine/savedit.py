@@ -553,7 +553,12 @@ def _apply(b, edits, items0):
         log += rlog
     if edits.get('removeClothing'):                   # take owned garments back out of the wardrobe (removeclothes.py, #129, experimental)
         import removeclothes                          # (before the Wardrobe's adds: "all" no longer takes out a garment added now)
+        gunsout = isinstance(edits['removeClothing'], dict) and edits['removeClothing'].get('guns')
+        if gunsout and not edits.get('raw'):          # 1.70.0 (#858): stored weapons too; like gunGear, checked up to here,
+            guns.check_kept(held, guns.held_weapons(b), strict=False)
         b, rlog = _step('removeClothing', removeclothes.apply, b, edits['removeClothing'])
+        if gunsout:                                   # and the rest of the edit must keep what is left
+            held = guns.held_weapons(b)
         log += rlog
     if edits.get('slotsCleanup'):                     # rows the game never uses (invslots.py, 1.57.1, experimental)
         import invslots

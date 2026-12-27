@@ -5482,7 +5482,8 @@
     if (Array.isArray(a.slotsCleanup?.bankRows) && a.slotsCleanup.bankRows.length) d.slotsCleanup = {bankRows: [...a.slotsCleanup.bankRows]};   // saved with the unused bank rows out
     if (a.restoreSafehouse?.experimental === true) d.restoreSafehouse = gaHouseEdit(a.restoreSafehouse);      // saved with Jason's house brought back (safehouse.py)
     if (a.removeClothing) d.removeClothes = {all: [...(a.removeClothing.all || [])], pick: Object.fromEntries((a.removeClothing.remove || []).map(p => [`${p.owner}:${p.item}`, p])),
-      ...(Array.isArray(a.removeClothing.wornFix) && a.removeClothing.wornFix.length ? {wornFix: [...a.removeClothing.wornFix]} : {})};
+      ...(Array.isArray(a.removeClothing.wornFix) && a.removeClothing.wornFix.length ? {wornFix: [...a.removeClothing.wornFix]} : {}),
+      ...(a.removeClothing.guns?.length ? {guns: Object.fromEntries(a.removeClothing.guns.map(p => [`${p.owner}:${p.item}`, p]))} : {})};
     if (a.fixVariants === true) d.fixVariants = true;              // saved with the weapon variants made equippable
     if (Array.isArray(a.giveTools?.give) && a.giveTools.give.length) d.giveTools = [...a.giveTools.give];
     if (Array.isArray(a.fixInventory?.characters)) d.fixInventory = [...a.fixInventory.characters];   // saved with an inventory repaired
@@ -5684,7 +5685,7 @@
   // the shop cosmetics staged for removal ({remove: [{owner, item}]}): part of what a save's edits are, so staging them
   // alone makes the save dirty and shows Save edits (they were left out here, and the bar said "Edits saved" instead)
   const rmKey = r => (r?.remove || []).map(p => `${p.owner}:${p.item}`).sort().join(',');
-  const rcKey = r => [...(r?.all || [])].sort().join(',') + '/' + rmKey(r) + (r?.wornFix?.length ? '/wf:' + [...r.wornFix].sort().join(',') : '');    // Remove owned clothing ({all, remove, wornFix}), the same way
+  const rcKey = r => [...(r?.all || [])].sort().join(',') + '/' + rmKey(r) + (r?.wornFix?.length ? '/wf:' + [...r.wornFix].sort().join(',') : '') + (r?.guns?.length ? '/g:' + r.guns.map(p => p.owner + p.item).sort().join(',') : '');    // Remove owned clothing ({all, remove, wornFix}), the same way
   const scKey = c => scCount(c) ? '/sc:' + [...c.bankRows].sort().join(',') : '';   // the unused bank rows out (1.57.1)
   const norm = e => JSON.stringify(['money', 'ammo', 'stats'].map(k => (e?.[k] || []).map(c => [c.inv, c.idx, c.group, c.row, c.newValue, c.tier, c.repair]).sort())) + worldKey(e?.world)
     + JSON.stringify((e?.raw || []).map(c => [rawKey(c.section, c.path), c.newValue]).sort()) + worldKey(e?.completion) + gunsKey(e?.guns) + '|' + itemsKey(e?.items) + '|' + rmKey(e?.removeItems) + '|' + rcKey(e?.removeClothing) + scKey(e?.slotsCleanup) + '|' + ggKey(e?.gunGear) + '|' + gaSig(e?.garage) + (e?.restoreSafehouse ? '|house' + [...(e.restoreSafehouse.homes || [])].sort().join() : '')
@@ -9261,10 +9262,10 @@
   });
   // Remove owned clothing (1.52.0, issue #129): {all: [who], pick: {'who:id': {owner, item}}} -> the removeClothing edit
   // 1.58.0: {wornFix: [who]} too, clothes the outfit being worn holds but whose rows aren't marked worn (removeclothes.py)
-  const rcCount = r => (r?.all?.length || 0) + Object.values(r?.pick || {}).filter(p => !r.all?.includes(p.owner)).length + (r?.wornFix?.length || 0);
+  const rcCount = r => (r?.all?.length || 0) + Object.values(r?.pick || {}).filter(p => !r.all?.includes(p.owner)).length + (r?.wornFix?.length || 0) + Object.keys(r?.guns || {}).length;
   const rcEdit = r => {
-    const all = [...(r?.all || [])], remove = Object.values(r?.pick || {}).filter(p => !all.includes(p.owner)), wornFix = [...(r?.wornFix || [])];
-    return {...(all.length ? {all} : {}), ...(remove.length ? {remove} : {}), ...(wornFix.length ? {wornFix} : {})};
+    const all = [...(r?.all || [])], remove = Object.values(r?.pick || {}).filter(p => !all.includes(p.owner)), wornFix = [...(r?.wornFix || [])], guns = Object.values(r?.guns || {});
+    return {...(all.length ? {all} : {}), ...(remove.length ? {remove} : {}), ...(wornFix.length ? {wornFix} : {}), ...(guns.length ? {guns} : {})};
   };
   // Inventory slots' cleanup (1.57.1, invslots.py, staged as a slotsCleanup edit; experimental): {bankRows: [who]}
   const scCount = c => (Array.isArray(c?.bankRows) ? c.bankRows.length : 0);
@@ -9277,7 +9278,9 @@
     : Object.values(r?.pick || {}).filter(p => p.owner === k).length]).filter(([, n]) => n)
     .map(([k, n]) => ({label: `Clothing removed (${whoName(k)})`, value: '', newValue: n}))
     .concat((r?.wornFix || []).map(k => ({label: `Worn clothes taken out of the wardrobe list (${whoName(k)})`, value: '',
-      newValue: S.items[file]?.removableClothing?.[k]?.wornUnmarked?.length || 'all'})));
+      newValue: S.items[file]?.removableClothing?.[k]?.wornUnmarked?.length || 'all'})))
+    .concat(['lucia', 'jason'].map(k => [k, Object.values(r?.guns || {}).filter(p => p.owner === k).length]).filter(([, n]) => n)
+      .map(([k, n]) => ({label: k === 'jason' ? 'Weapons removed (Jason)' : 'Weapons removed (Lucia)', value: '', newValue: n})));
   const fiCount = f => (Array.isArray(f) ? f.length : 0);           // characters whose inventory is staged for repair (fixInventory draft)
   const gtCount = f => (Array.isArray(f) ? f.length : 0);
   // guns that will be there after the edit: owned, picked here as weapons, or picked on the Ammo tab
@@ -9390,6 +9393,8 @@
     if (rem?.count) avail++;
     if (Object.values(d.removeItems || {}).some(x => x.owner === who)) staged++;
     if (R?.removableClothing?.[who]?.count) avail++;
+    if (Object.keys(R?.removableClothing?.[who]?.guns?.stored || {}).length) avail++;
+    if (Object.values(d.removeClothes?.guns || {}).some(x => x.owner === who)) staged++;
     if (R?.slots?.[who]?.bankRows) avail++;
     if (d.slotsCleanup?.bankRows?.includes(who)) staged++;
     if (d.removeClothes?.all?.includes(who) || Object.values(d.removeClothes?.pick || {}).some(x => x.owner === who)) staged++;
@@ -9467,6 +9472,7 @@
   // The switches that let Add everything and Unlock all clothing for both take items they leave out by default (wdBulkOK):
   // [S.wd key and data-wd- attribute, label, the warning shown while it is on]
   const WD_BULK = [['story', 'Include story items', () => `Only if you’ve finished the story. ${WD_LEGEND.story}`],
+                   ['guns', 'Include weapons and weapon parts', () => esc(T('Adds every weapon, the melee ones too, and parts for all of them. That is hundreds of items, and the weapon wheel fills up.'))],
                    ['watch', 'Include luxury watches', () => `Only if you’ve looted the gang hideouts’ watches. ${WD_LEGEND.watch}`]];
   // 1.53.0 redesign: Unlock all clothing for both is the part's main action, in its first line (wd3Intro); Add everything
   // and Clear all categories sit under it, and the two switches with what they do fold under "Options for these buttons"
@@ -9479,7 +9485,7 @@
           <button class="btn small quiet" data-act="wd-clear-all" data-who="${who}" ${wdPickCount(s.file, who) ? '' : 'disabled'}>Clear all categories</button></div>
       ${wd3Fold('wd3-bulk-opts', on.length ? `Options for these buttons (${on.length} on)` : 'Options for these buttons', `
         <div class="wd-bulk-switches">${WD_BULK.map(([k, label]) => `<label class="toggle"><input type="checkbox" role="switch" data-wd-${k} ${W[k] ? 'checked' : ''}><span class="track" aria-hidden="true"></span> ${label}</label>`).join('')}</div>
-        <p class="note">Add everything picks every item in every category except hair, makeup and tattoos (the game’s shops manage those), plus every part for the guns the character has or gets. It leaves out the piercings the shop sells too: add the ones you want one at a time. Unlock all clothing picks every garment for Lucia and for Jason, nothing else; Saved outfits has the outfits. Both leave out story items unless you include them. A mission can get stuck when you already own its outfit: after every garment was added in Chapter 4, the first Chapter 5 mission’s wardrobe step wouldn’t open.</p>`)}
+        <p class="note">Add everything picks every item in every category except hair, makeup and tattoos (the game’s shops manage those). Weapons and their parts come along only with the switch above. It leaves out the piercings the shop sells too: add the ones you want one at a time. Unlock all clothing picks every garment for Lucia and for Jason, nothing else; Saved outfits has the outfits. Both leave out story items unless you include them. A mission can get stuck when you already own its outfit: after every garment was added in Chapter 4, the first Chapter 5 mission’s wardrobe step wouldn’t open.</p>`)}
       ${on.map(([, , warn]) => `<div class="callout danger">${warn()}</div>`).join('')}${sbNote(s.file)}</div>`);
   }
   // 1.58.0 (storyblock.py): what the bulk buttons leave out for the story, said before they are used
@@ -9544,7 +9550,7 @@
   // what the labels on the items mean, folded (1.53.0: it was always open under the list)
   const wdLegend = () => wd3Fold('wd3-legend', 'What the labels mean', `<p class="note">${esc(T('These labels say how sure Save Garage is that a piece shows in the game. A piece seen in a game-written save is safe. A piece only seen in edited saves, or in the game’s data but never in a save, can still show, but the game may drop it, and whether it shows can depend on your console. They are offered so you can try them, not as a promise, so keep a backup of your save.'))}</p><dl class="wd-legend">${Object.keys(WD_TAG).map(t => `<div><dt>${wdTag(t)}</dt><dd>${WD_LEGEND[t]}</dd></div>`).join('')}</dl>`);
   function wdToolsStage(s, who) {
-    const fixes = [wdWornFix(s, who), wdSlotsPanel(s, who), wdRemoveShops(s, who), wdRemoveClothes(s, who), wdFixVariants(s), wdFixInventory(s, who)].filter(Boolean).join('');
+    const fixes = [wdWornFix(s, who), wdSlotsPanel(s, who), wdRemoveShops(s, who), wdRemoveClothes(s, who), wdRemoveGuns(s, who), wdFixVariants(s), wdFixInventory(s, who)].filter(Boolean).join('');
     return wd3Intro('wrench', 'Add an item by its code, change hairstyles, and fix the shops and the wardrobe.', '', `<button type="button" class="link" data-act="wd-tattoos">Tattoos are under Clothing &amp; style</button>`) + `<div class="wd-tools-grid">
       <section class="group wd-tool-sec">${icMain(s, who)}</section>
       <section class="group wd-tool-sec">${shBlock(s, true)}</section>
@@ -9737,6 +9743,26 @@
         ${rows}
         <p class="note">${keptN ? `${keptN === 1 ? '1 garment stays' : `${nf.format(keptN)} garments stay`}: ` : ''}Save Garage never removes clothing the story gives you, because the game won’t give it again and a later mission may need it. It also keeps garments being worn and garments in a saved outfit. Not tested on a PS5 yet.</p></div>`;
   }
+  // "Remove weapons" (1.70.0, GitHub #858, engine removeclothes.py WEAPONS; experimental): the weapons a character keeps in
+  // the car's trunk and the lockers, picked one by one or all the melee ones at once. A carried one can't be taken out.
+  const rgStored = (file, who) => Object.keys(S.items[file]?.removableClothing?.[who]?.guns?.stored || {});
+  const rgMelee = id => WDX?.byId.get(id)?.wt === 'melee';
+  function wdRemoveGuns(s, who) {
+    const G = S.items[s.file]?.removableClothing?.[who]?.guns, ids = rgStored(s.file, who);
+    if (!ids.length) return '';
+    const r = draftOf(s.file).removeClothes?.guns || {}, on = id => !!r[`${who}:${id}`];
+    const list = ids.map(id => ({id, name: WDX?.byId.get(id)?.name || id})).sort((a, b) => a.name.localeCompare(b.name));
+    const twice = new Set(list.filter((e, i) => list.some((x, j) => j !== i && x.name === e.name)).map(e => e.id));
+    const n = list.filter(e => on(e.id)).length, rows = list.reduce((t, e) => t + (on(e.id) ? G.stored[e.id] : 0), 0);
+    const melee = ids.filter(rgMelee), all = melee.length && melee.every(on);
+    const row = e => `<li><label class="check"><input type="checkbox" data-act="rc-gun" data-who="${who}" data-item="${esc(e.id)}" ${on(e.id) ? 'checked' : ''}><span data-no-i18n>${esc(e.name)}${twice.has(e.id) ? ` <small>${esc(e.id)}</small>` : ''}</span></label></li>`;
+    return `<div class="wd-foot wd-rmclothes wd-rmguns"><h3 class="h4">Remove weapons ${riskTag('experimental')}</h3>
+        <p class="note">${esc(who === 'jason' ? T('Takes weapons Jason keeps in the car and the lockers out of the save, with their kits and parts.') : T('Takes weapons Lucia keeps in the car and the lockers out of the save, with their kits and parts.'))}</p>
+        ${melee.length > 1 ? `<div class="row"><button class="btn small${all ? ' quiet' : ''}" type="button" data-act="rc-melee" data-who="${who}" aria-pressed="${!!all}">${ic(all ? 'restore' : 'trash')}${all ? 'Keep the melee weapons' : 'Pick all melee weapons'}</button></div>` : ''}
+        ${wd3Fold('wd3-rmguns', T('Weapons to remove'), `<ul class="rc-list">${list.map(row).join('')}</ul>`)}
+        ${n ? `<p class="note"><span>${esc(T('Weapons picked:'))}</span> ${nf.format(n)}. <span>${esc(T('Inventory slots this frees:'))}</span> ${nf.format(rows)}.</p>` : ''}
+        <p class="note">${G.carried.length ? `<span>${esc(T('A weapon the character carries stays. To take it out too, put it in the locker in the game first, then save.'))}</span> ` : ''}<span>${esc(T('Reward weapons and the ones from an edition may not be for sale in the game, so keep the save from before. Not tested on a PS5 yet.'))}</span></p></div>`;
+  }
   // 1.58.0 (olireed, PS5: after "add all clothes" the game's wardrobe ticked a T-shirt as worn under a Hawaiian shirt, and
   // picking it left Jason shirtless): garments the outfit the character has on holds whose wardrobe rows aren't marked
   // worn, a pair the game never writes (engine items.py WORN NOW). The fix takes those rows out (removeclothes.py
@@ -9765,6 +9791,11 @@
     if (a === 'rc-all') r.all = r.all.includes(who) ? r.all.filter(w => w !== who) : [...r.all, who];
     else if (a === 'rc-wornfix') { const w = r.wornFix || []; r.wornFix = w.includes(who) ? w.filter(x => x !== who) : [...w, who]; if (!r.wornFix.length) delete r.wornFix; }
     else if (a === 'rc-pick') { const k = `${who}:${b.dataset.item}`; if (r.pick[k]) delete r.pick[k]; else r.pick[k] = {owner: who, item: b.dataset.item}; }
+    else if (a === 'rc-gun' || a === 'rc-melee') {
+      const ids = a === 'rc-gun' ? [b.dataset.item] : rgStored(s.file, who).filter(rgMelee), g = r.guns ||= {}, on = ids.length && ids.every(id => g[`${who}:${id}`]);
+      for (const id of ids) { const k = `${who}:${id}`; if (on) delete g[k]; else g[k] = {owner: who, item: id}; }
+      if (!Object.keys(g).length) delete r.guns;
+    }
     else if (a === 'rc-mudstall') {
       const ids = S.items[s.file]?.removableClothing?.[who]?.shop?.mudstall || [], on = ids.length && ids.every(id => r.pick[`${who}:${id}`]);
       for (const id of ids) { const k = `${who}:${id}`; if (on) delete r.pick[k]; else r.pick[k] = {owner: who, item: id}; }
@@ -14006,8 +14037,10 @@
     };
     if (cat !== 'all') add(cat, gun, true);
     else {
-      add('weapons');
-      for (const g of wdGuns(file, who)) add('gear', g);
+      if (S.wd.guns) {                                 // 1.70.0 (GitHub #858): only with "Include weapons and weapon parts"
+        add('weapons');
+        for (const g of wdGuns(file, who)) add('gear', g);
+      }
       for (const [c] of WD_CATS) if (!WD_ADD_ALL_SKIP.has(c)) add(c);
     }
     const clothes = added.some(([, e]) => e.l === 4 && WD_CATS.find(c => c[0] === e.cat)?.[2]);   // 1.61.0: sbShopToast
@@ -18069,6 +18102,7 @@
     const d = draftOf(file), R = S.items[file], rc = d.removeClothes;
     let n = rc?.all?.includes(who) ? R?.removableClothing?.[who]?.count || 0 : Object.values(rc?.pick || {}).filter(p => p.owner === who).length;
     if (rc?.wornFix?.includes(who)) n += R?.removableClothing?.[who]?.wornUnmarked?.length || 0;   // 1.58.0
+    for (const p of Object.values(rc?.guns || {})) if (p.owner === who) n += R?.removableClothing?.[who]?.guns?.stored?.[p.item] || 0;   // a gun with its kits and parts
     n += Object.values(d.removeItems || {}).filter(p => p.owner === who).length;
     if (d.slotsCleanup?.bankRows?.includes(who)) n += R?.slots?.[who]?.bankRows || 0;
     return n;
@@ -32079,6 +32113,7 @@
     ['Fix Lucia’s look after a story hairstyle', [W_EDIT, W_WD, 'Tools & hair'], 'piercings look fix', {tab: 'wardrobe', wd: 'tools', find: 'Fix Lucia’s look after a story hairstyle'}],
     ['Add by item code', [W_EDIT, W_WD, 'Tools & hair'], 'add item code hash id ids 0x internal name paste outfit ids npc hair lookup put insert hair clothes advanced', {tab: 'wardrobe', wd: 'tools', find: 'Add by item code'}],
     ['Equip item by hash', [W_EDIT, W_WD, 'Tools & hair'], 'hash code equip 0x', {tab: 'wardrobe', wd: 'tools', find: 'Equip item by hash'}],
+    ['Remove weapons', [W_EDIT, W_WD, 'Tools & hair'], 'remove delete take out guns weapons melee knives bats golf club wheel locker', {tab: 'wardrobe', wd: 'tools', find: 'Remove weapons'}],
     ['Remove owned clothing', [W_EDIT, W_WD, 'Tools & hair'], 'remove clothes take off mission merch', {tab: 'wardrobe', wd: 'tools', find: 'Remove owned clothing'}],
     ['Inventory slots', [W_EDIT, W_WD, 'Tools & hair'], 'inventory slots full maxed out item limit room space count bank rows', {tab: 'wardrobe', wd: 'tools', find: 'Inventory slots'}],
     ['Why the salon may be stuck', [W_EDIT, W_WD, 'Tools & hair'], 'salon barber tattoo shop stuck make-up nails remove hair', {tab: 'wardrobe', wd: 'tools', find: 'Why the salon may be stuck'}],
@@ -36234,6 +36269,7 @@
       $('[data-wd-hairmulti]')?.focus();
     }
     if (el.dataset.wdStory !== undefined) { S.wd.story = el.checked; wdRender(true); $('[data-wd-story]')?.focus(); }
+    if (el.dataset.wdGuns !== undefined) { S.wd.guns = el.checked; wdRender(true); $('[data-wd-guns]')?.focus(); }
     if (el.dataset.wdWatch !== undefined) { S.wd.watch = el.checked; wdRender(true); $('[data-wd-watch]')?.focus(); }
     if (el.dataset.wdGame !== undefined) { S.wd.game = el.checked; S.wd.limit = WD_PAGE; const m = $('#wd-main'), s = slotOf(S.slot); if (m && s) m.innerHTML = wdMain(s); $('[data-wd-game]')?.focus(); }
     if (el.dataset.wdGunpick !== undefined) { S.wd.gun = el.value; S.wd.limit = WD_PAGE; S.wd.q = ''; const m = $('#wd-main'), s = slotOf(S.slot); if (m && s) m.innerHTML = wdMain(s); $('[data-wd-gunpick]')?.focus(); }
