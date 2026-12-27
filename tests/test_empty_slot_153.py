@@ -14,6 +14,7 @@ import struct
 import sys
 import tempfile
 import time
+import re
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -285,6 +286,18 @@ class Page(unittest.TestCase):
         self.assertIn('(CE-107189-6)', ans)
         self.assertIn('We don’t know the cause yet.', ans)
         self.assertIn('PAIR_NETWORK', ans)
+
+    def test_170_help_says_how_to_change_the_account(self):
+        """waje0558 (Discord, 27 Dec 2026) asked three times how to change the PSN account."""
+        at = self.JS.index("      ['other-account', ")
+        ans = self.JS[at:self.JS.index("      ['empty', 'A save is empty'", at)]
+        self.assertIn("{help: ['download', 'other-account']}", self.JS)
+        texts = [t for t in re.findall(r"'([^']{20,})'", ans)]
+        self.assertEqual(len(texts), 6)
+        for code, d in self.LANGS.items():
+            for t in texts:
+                self.assertTrue(d.get(t), (code, t))
+            self.assertIn(d['Send to another account on this PS5'], d[texts[-1]])
 
     def test_translated_in_all_14(self):
         self.assertEqual(len(self.LANGS), 15)

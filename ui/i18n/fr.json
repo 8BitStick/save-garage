@@ -11468,5 +11468,11 @@
 "If its card doesn’t say Called as, remove it and add it again.": "Si sa carte n’indique pas « Appelé comme », retire-le et ajoute-le à nouveau.",
 "A plane or helicopter that is only parked in a garage never shows in ScooterBrothers. When you add it, leave Call it with ScooterBrothers ticked. This is experimental, so keep a copy of your save.": "Un avion ou un hélicoptère simplement garé dans un garage n’apparaît jamais dans ScooterBrothers. Quand tu l’ajoutes, laisse « L’appeler avec ScooterBrothers » coché. C’est expérimental, alors garde une copie de ta sauvegarde.",
 "Call it outside, in a wide open area.": "Appelle-le dehors, dans un grand espace dégagé.",
-"Stay away from buildings, and don’t open the garage door where it is parked: it can explode.": "Reste loin des bâtiments et n’ouvre pas la porte du garage où il est garé : il peut exploser."
+"Stay away from buildings, and don’t open the garage door where it is parked: it can explode.": "Reste loin des bâtiments et n’ouvre pas la porte du garage où il est garé : il peut exploser.",
+"How do I switch to another PS5 account?": "Comment passer à un autre compte PS5 ?",
+"Save Garage has no account switch. It shows the PS5 account your downloaded saves belong to. What to do depends on what you want:": "Save Garage n’a pas de changement de compte. Il affiche le compte PS5 auquel appartiennent les sauvegardes téléchargées. La marche à suivre dépend de ce que tu veux :",
+"To edit another account’s saves, download again.": "Pour modifier les sauvegardes d’un autre compte, télécharge à nouveau.",
+"On the PS5, open GTA VI with that account, make a manual save and close the game fully. Then download. If more than one account has a GTA VI save, the download asks which one you want.": "Sur la PS5, ouvre GTA VI avec ce compte, fais une sauvegarde manuelle et ferme complètement le jeu. Télécharge ensuite. Si plusieurs comptes ont une sauvegarde GTA VI, le téléchargement demande lequel tu veux.",
+"To put this save on another account, choose it when you send back.": "Pour mettre cette sauvegarde sur un autre compte, choisis-le au moment de la renvoyer.",
+"On the Send back step, open Send to another account on this PS5 and pick the account. It shows there when the PS5 has more than one user.": "À l’étape « Renvoyer », ouvre « Envoyer à un autre compte de cette PS5 » et choisis le compte. Cette partie apparaît quand la PS5 a plus d’un utilisateur."
 }

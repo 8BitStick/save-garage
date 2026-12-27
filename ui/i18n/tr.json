@@ -11468,5 +11468,11 @@
 "If its card doesn’t say Called as, remove it and add it again.": "Kartında “olarak çağrıldı” yazmıyorsa onu kaldırıp yeniden ekleyin.",
 "A plane or helicopter that is only parked in a garage never shows in ScooterBrothers. When you add it, leave Call it with ScooterBrothers ticked. This is experimental, so keep a copy of your save.": "Yalnızca bir garajda park edilmiş bir uçak veya helikopter ScooterBrothers’ta hiçbir zaman görünmez. Eklerken “ScooterBrothers ile çağır” seçeneğini işaretli bırakın. Bu deneyseldir, bu yüzden kaydınızın bir kopyasını saklayın.",
 "Call it outside, in a wide open area.": "Onu dışarıda, geniş açık bir alanda çağırın.",
-"Stay away from buildings, and don’t open the garage door where it is parked: it can explode.": "Binalardan uzak durun ve park edildiği garajın kapısını açmayın: patlayabilir."
+"Stay away from buildings, and don’t open the garage door where it is parked: it can explode.": "Binalardan uzak durun ve park edildiği garajın kapısını açmayın: patlayabilir.",
+"How do I switch to another PS5 account?": "Başka bir PS5 hesabına nasıl geçerim?",
+"Save Garage has no account switch. It shows the PS5 account your downloaded saves belong to. What to do depends on what you want:": "Save Garage’da hesap değiştirme yoktur. İndirdiğiniz kayıtların ait olduğu PS5 hesabını gösterir. Ne yapacağınız ne istediğinize bağlıdır:",
+"To edit another account’s saves, download again.": "Başka bir hesabın kayıtlarını düzenlemek için yeniden indirin.",
+"On the PS5, open GTA VI with that account, make a manual save and close the game fully. Then download. If more than one account has a GTA VI save, the download asks which one you want.": "PS5’te GTA VI’yı o hesapla açın, elle bir kayıt yapın ve oyunu tamamen kapatın. Sonra indirin. Birden fazla hesabın GTA VI kaydı varsa indirme hangisini istediğinizi sorar.",
+"To put this save on another account, choose it when you send back.": "Bu kaydı başka bir hesaba koymak için geri gönderirken o hesabı seçin.",
+"On the Send back step, open Send to another account on this PS5 and pick the account. It shows there when the PS5 has more than one user.": "“Geri gönder” adımında “Bu PS5’teki başka bir hesaba gönder” bölümünü açın ve hesabı seçin. PS5’te birden fazla kullanıcı olduğunda orada görünür."
 }

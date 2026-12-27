@@ -11468,5 +11468,11 @@
 "If its card doesn’t say Called as, remove it and add it again.": "카드에 “(으)로 호출” 표시가 없으면 빼고 다시 추가하세요.",
 "A plane or helicopter that is only parked in a garage never shows in ScooterBrothers. When you add it, leave Call it with ScooterBrothers ticked. This is experimental, so keep a copy of your save.": "차고에 세워 두기만 한 비행기나 헬리콥터는 ScooterBrothers에 절대 나오지 않아요. 추가할 때 “ScooterBrothers로 호출”을 체크한 채로 두세요. 실험적 기능이니 세이브 사본을 보관하세요.",
 "Call it outside, in a wide open area.": "넓게 트인 바깥에서 호출하세요.",
-"Stay away from buildings, and don’t open the garage door where it is parked: it can explode.": "건물에서 떨어져 있고, 주차된 차고의 문은 열지 마세요. 폭발할 수 있어요."
+"Stay away from buildings, and don’t open the garage door where it is parked: it can explode.": "건물에서 떨어져 있고, 주차된 차고의 문은 열지 마세요. 폭발할 수 있어요.",
+"How do I switch to another PS5 account?": "다른 PS5 계정으로 어떻게 바꾸나요?",
+"Save Garage has no account switch. It shows the PS5 account your downloaded saves belong to. What to do depends on what you want:": "Save Garage에는 계정 전환 기능이 없어요. 내려받은 세이브가 속한 PS5 계정을 보여 줘요. 원하는 것에 따라 방법이 달라요.",
+"To edit another account’s saves, download again.": "다른 계정의 세이브를 편집하려면 다시 내려받으세요.",
+"On the PS5, open GTA VI with that account, make a manual save and close the game fully. Then download. If more than one account has a GTA VI save, the download asks which one you want.": "PS5에서 그 계정으로 GTA VI를 열고 수동 저장을 한 다음 게임을 완전히 종료하세요. 그런 다음 내려받으세요. GTA VI 세이브가 있는 계정이 둘 이상이면 내려받을 때 어느 계정인지 물어봐요.",
+"To put this save on another account, choose it when you send back.": "이 세이브를 다른 계정에 넣으려면 돌려보낼 때 그 계정을 선택하세요.",
+"On the Send back step, open Send to another account on this PS5 and pick the account. It shows there when the PS5 has more than one user.": "“보내기” 단계에서 “이 PS5의 다른 계정으로 보내기”를 열고 계정을 선택하세요. PS5에 사용자가 둘 이상일 때 나타나요."
 }

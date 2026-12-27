@@ -11468,5 +11468,11 @@
 "If its card doesn’t say Called as, remove it and add it again.": "إذا لم تعرض بطاقتها «يُستدعى باسم»، فأزلها ثم أضفها من جديد.",
 "A plane or helicopter that is only parked in a garage never shows in ScooterBrothers. When you add it, leave Call it with ScooterBrothers ticked. This is experimental, so keep a copy of your save.": "الطائرة أو المروحية المركونة فقط في مرآب لا تظهر أبدًا في ScooterBrothers. عند إضافتها اترك «استدعه عبر ScooterBrothers» محددًا. هذا تجريبي، فاحتفظ بنسخة من ملف الحفظ.",
 "Call it outside, in a wide open area.": "استدعها في الخارج، في مكان واسع ومفتوح.",
-"Stay away from buildings, and don’t open the garage door where it is parked: it can explode.": "ابتعد عن المباني، ولا تفتح باب المرآب الذي تقف فيه: قد تنفجر."
+"Stay away from buildings, and don’t open the garage door where it is parked: it can explode.": "ابتعد عن المباني، ولا تفتح باب المرآب الذي تقف فيه: قد تنفجر.",
+"How do I switch to another PS5 account?": "كيف أنتقل إلى حساب PS5 آخر؟",
+"Save Garage has no account switch. It shows the PS5 account your downloaded saves belong to. What to do depends on what you want:": "لا يوجد في Save Garage تبديل للحساب. فهو يعرض حساب PS5 الذي تعود إليه ملفات الحفظ التي نزّلتها. وما عليك فعله يعتمد على ما تريده:",
+"To edit another account’s saves, download again.": "لتعديل ملفات حفظ حساب آخر، نزّل من جديد.",
+"On the PS5, open GTA VI with that account, make a manual save and close the game fully. Then download. If more than one account has a GTA VI save, the download asks which one you want.": "على جهاز PS5 افتح GTA VI بذلك الحساب، واحفظ يدويًا، ثم أغلق اللعبة تمامًا. بعد ذلك نزّل. إذا كان لأكثر من حساب ملف حفظ في GTA VI، فسيسألك التنزيل أيها تريد.",
+"To put this save on another account, choose it when you send back.": "لوضع ملف الحفظ هذا على حساب آخر، اختر الحساب عند الإرجاع.",
+"On the Send back step, open Send to another account on this PS5 and pick the account. It shows there when the PS5 has more than one user.": "في خطوة «إرجاع» افتح «الإرسال إلى حساب آخر على جهاز PS5 هذا» واختر الحساب. يظهر ذلك عندما يكون على جهاز PS5 أكثر من مستخدم واحد."
 }

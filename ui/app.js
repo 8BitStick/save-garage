@@ -31543,6 +31543,11 @@
       ['no-answer', quote('The PS5 didn’t answer.'), para('Go back to the PS5 home screen, make sure no other tool is using Data Transfer, and try again.')],
       ['unreadable', 'Some saves couldn’t be read',
         para('GarlicSaves now and then sends back a damaged copy of a save. Save Garage asks for it again twice. Saves that are still damaged are left out. They stay on the PS5 as they are, and you can edit the other saves as usual. Downloading again later may help.')],
+      // 1.70.0 (waje0558, Discord, 27 Dec 2026, asked three times how to change the PSN account): the account is the saves' own
+      ['other-account', 'How do I switch to another PS5 account?',
+        para('Save Garage has no account switch. It shows the PS5 account your downloaded saves belong to. What to do depends on what you want:')
+        + howList([['To edit another account’s saves, download again.', 'On the PS5, open GTA VI with that account, make a manual save and close the game fully. Then download. If more than one account has a GTA VI save, the download asks which one you want.'],
+          ['To put this save on another account, choose it when you send back.', 'On the Send back step, open Send to another account on this PS5 and pick the account. It shows there when the PS5 has more than one user.']])],
       ['empty', 'A save is empty',
         para('A save slot can be on the PS5 with nothing in it yet, such as the Autosave of a PS5 account that opened GTA VI but hasn’t saved. Save Garage leaves an empty save out, and it stays on the PS5 as it is.',
           'In the game, make a manual save, close the game fully, then download again. If you play on another PS5 account, choose that account when you download.')]]],
@@ -31858,6 +31863,7 @@
     ['Where my saves and data folder are', ['Help'], 'where are my saves data files folder file location downloads backups kept on this computer open the folder path appdata download directory downloads folder find my save files save location where does save garage keep', {help: ['send', 'where']}],
     ['Does VIP or paying make transfers faster?', ['Help'], 'vip priority faster speed up queue skip pay paid donate buy worth it supporter role discord garlicsaves transfer slow waiting line 5 dollars', {help: ['signin', 'vip-priority']}],
     ['No game sound after sending the save back', ['Help'], 'no sound audio missing sounds silent party chat headset headphones all audio after transfer console settings', {help: ['send', 'no-sound']}],
+    ['How do I switch to another PS5 account?', ['Help'], 'change psn account switch account wrong account other user profile playstation account sign out of psn', {help: ['download', 'other-account']}],
     ['My jet or helicopter isn’t in ScooterBrothers', ['Help'], 'jet lazer plane helicopter aircraft not in scooterbrothers cant call deliver unregistered not registered to me missing', {help: ['edit', 'jet-call']}],
     ['3D quality', ['Help'], '3d quality simple normal high detail slow memory phone graphics model viewer reload crash', {help: ['edit', '3d-quality']}],
     ['Credits', [], 'contributors thanks image credits', {view: 'credits'}],

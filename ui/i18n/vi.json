@@ -11468,5 +11468,11 @@
 "If its card doesn’t say Called as, remove it and add it again.": "Nếu thẻ không ghi “Được gọi là”, hãy xóa nó rồi thêm lại.",
 "A plane or helicopter that is only parked in a garage never shows in ScooterBrothers. When you add it, leave Call it with ScooterBrothers ticked. This is experimental, so keep a copy of your save.": "Máy bay hoặc trực thăng chỉ đậu trong gara sẽ không bao giờ hiện trong ScooterBrothers. Khi thêm, hãy để nguyên dấu chọn “Gọi nó bằng ScooterBrothers”. Tính năng này đang thử nghiệm, nên hãy giữ một bản sao của bản lưu.",
 "Call it outside, in a wide open area.": "Hãy gọi nó ở ngoài trời, tại khu vực rộng thoáng.",
-"Stay away from buildings, and don’t open the garage door where it is parked: it can explode.": "Tránh xa các tòa nhà và đừng mở cửa gara nơi nó đang đậu: nó có thể phát nổ."
+"Stay away from buildings, and don’t open the garage door where it is parked: it can explode.": "Tránh xa các tòa nhà và đừng mở cửa gara nơi nó đang đậu: nó có thể phát nổ.",
+"How do I switch to another PS5 account?": "Làm sao để chuyển sang tài khoản PS5 khác?",
+"Save Garage has no account switch. It shows the PS5 account your downloaded saves belong to. What to do depends on what you want:": "Save Garage không có mục đổi tài khoản. Nó hiển thị tài khoản PS5 mà các bản lưu đã tải xuống thuộc về. Cách làm tùy vào điều bạn muốn:",
+"To edit another account’s saves, download again.": "Để chỉnh sửa bản lưu của tài khoản khác, hãy tải xuống lại.",
+"On the PS5, open GTA VI with that account, make a manual save and close the game fully. Then download. If more than one account has a GTA VI save, the download asks which one you want.": "Trên PS5, mở GTA VI bằng tài khoản đó, lưu thủ công và đóng hẳn game. Sau đó tải xuống. Nếu nhiều tài khoản có bản lưu GTA VI, lần tải xuống sẽ hỏi bạn muốn tài khoản nào.",
+"To put this save on another account, choose it when you send back.": "Để đưa bản lưu này sang tài khoản khác, hãy chọn tài khoản đó khi gửi lại.",
+"On the Send back step, open Send to another account on this PS5 and pick the account. It shows there when the PS5 has more than one user.": "Ở bước “Gửi lại”, mở “Gửi đến tài khoản khác trên PS5 này” và chọn tài khoản. Mục này hiện ra khi PS5 có nhiều hơn một người dùng."
 }

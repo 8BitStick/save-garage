@@ -11471,5 +11471,11 @@
 "If its card doesn’t say Called as, remove it and add it again.": "如果卡片上没有“以……呼叫”，请移除它，然后重新添加。",
 "A plane or helicopter that is only parked in a garage never shows in ScooterBrothers. When you add it, leave Call it with ScooterBrothers ticked. This is experimental, so keep a copy of your save.": "只是停在车库里的飞机或直升机永远不会出现在 ScooterBrothers 中。添加时，请保持勾选“用 ScooterBrothers 呼叫”。这是实验性功能，请保留一份存档副本。",
 "Call it outside, in a wide open area.": "请在室外的大片空地呼叫。",
-"Stay away from buildings, and don’t open the garage door where it is parked: it can explode.": "远离建筑，也不要打开它所停车库的门：它可能爆炸。"
+"Stay away from buildings, and don’t open the garage door where it is parked: it can explode.": "远离建筑，也不要打开它所停车库的门：它可能爆炸。",
+"How do I switch to another PS5 account?": "怎么切换到另一个 PS5 账号？",
+"Save Garage has no account switch. It shows the PS5 account your downloaded saves belong to. What to do depends on what you want:": "Save Garage 没有切换账号的功能。它显示的是你下载的存档所属的 PS5 账号。怎么做取决于你想要什么：",
+"To edit another account’s saves, download again.": "要编辑另一个账号的存档，请重新下载。",
+"On the PS5, open GTA VI with that account, make a manual save and close the game fully. Then download. If more than one account has a GTA VI save, the download asks which one you want.": "在 PS5 上用那个账号打开 GTA VI，手动存档，然后完全关闭游戏。之后再下载。如果有多个账号都有 GTA VI 存档，下载时会询问你要哪一个。",
+"To put this save on another account, choose it when you send back.": "要把这个存档放到另一个账号，请在传回时选择它。",
+"On the Send back step, open Send to another account on this PS5 and pick the account. It shows there when the PS5 has more than one user.": "在“传回”步骤中，打开“传回到这台 PS5 上的另一个账号”并选择账号。PS5 上有多个用户时才会显示。"
 }
