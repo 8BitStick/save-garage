@@ -2586,15 +2586,16 @@ def _garments_kept(entries, zone, after, gone, cache):
     """(zone, after) of a look that leave the clothes of an earlier custom hash inside the 23 entries (1.70.0, npchair: a
     look has one entry more now, its hair colour): the last piece of the look's zone goes to `after` instead, when the
     first zone has the free entries for it and the rest of `after` (_fit puts them there). One piece for the colour, no
-    more: the other pieces keep the places they had before."""
+    more: the other pieces keep the places they had before. Only when that brings every one of the clothes in: with some
+    of them left out, the same write again would count others and give another order (Andrés on Jason's own clothes)."""
     second = entries[CACHE_A:CACHE_A + CACHE_B]
     user = [_kitid(e) for e in second if _kitid(e) != '00000000' and _kitid(e) not in cache and _kitid(e) not in gone]
     last = max((i for i, k in enumerate(user) if _garment(k)), default=-1)
-    over = min(len(zone) + last + 1 - CACHE_B, sum(1 for k in zone if head_colour(k)))
+    over = len(zone) + last + 1 - CACHE_B
     free = 0
     while free < CACHE_A and entries[CACHE_A - 1 - free] == EMPTY_ENTRY:
         free += 1
-    if last < 0 or over < 1 or over + len(after) > free:
+    if last < 0 or not 1 <= over <= sum(1 for k in zone if head_colour(k)) or over + len(after) > free:
         return zone, after
     return zone[:-over], zone[-over:] + after
 

@@ -8815,16 +8815,18 @@
       const cname = y => gg3ColourLabel(y.id) || (y.name !== name ? y.name : '') || w3eTag(y.tag);
       const open = W3E.open.has(x.model), max = open ? 60 : 9, swx = k.xs.length > 1 ? k.xs : [];
       const sw = swx.length ? `<span class="w3e-sws gg3-sws" role="group" aria-label="${esc(`${T('Colours')}: ${name}`)}">${swx.slice(0, max).map(y => { const yon = worn.has(y.id), lab = cname(y) || y.name, nope = ['no', 'untested'].includes(w3eStatus(c, who, y.id, [...worn], allow).k);
-          return `<button type="button" class="w3e-sw gg3-sw${yon ? ' is-on' : ''}${nope ? ' is-x' : ''}${words.length && score.has(y) && !k.xs.every(z => score.has(z)) ? ' gg3-hit' : ''}${y.id === x.id ? ' is-cur' : ''}" style="--sw: ${esc(gg3Rgb(y.id, y))}" data-act="${yon ? 'oe-remove' : 'w3d-wear'}" data-id="${y.id}" data-gg3-pic="${esc(w3eThumb(who, y.id))}" data-gg3-name="${esc(lab)}" aria-pressed="${yon}" title="${esc(lab)}" aria-label="${esc(`${T(yon ? 'Remove' : 'Try on')} ${name}, ${lab}${nope ? ', ' + T('can’t be saved yet') : ''}`)}" ${readOnly ? 'disabled' : ''}></button>`; }).join('')}${swx.length > max ? `<button type="button" class="w3e-swmore gg3-more" data-act="w3e-colours" data-k="${esc(x.model)}" aria-label="${esc(`${T('Show all colours')}: ${name}`)}">+${nf.format(swx.length - max)}</button>` : ''}</span>` : '';
+          return `<button type="button" class="w3e-sw gg3-sw${yon ? ' is-on' : ''}${nope ? ' is-x' : ''}${words.length && score.has(y) && !k.xs.every(z => score.has(z)) ? ' gg3-hit' : ''}${y.id === x.id ? ' is-cur' : ''}" style="--sw: ${esc(gg3Rgb(y.id, y))}" data-act="${readOnly ? 'w3e-ro' : yon ? 'oe-remove' : 'w3d-wear'}" data-id="${y.id}" data-gg3-pic="${esc(w3eThumb(who, y.id))}" data-gg3-name="${esc(lab)}" aria-pressed="${yon}" title="${esc(lab)}" aria-label="${esc(`${T(yon ? 'Remove' : 'Try on')} ${name}, ${lab}${nope ? ', ' + T('can’t be saved yet') : ''}`)}" ${readOnly ? 'aria-disabled="true"' : ''}></button>`; }).join('')}${swx.length > max ? `<button type="button" class="w3e-swmore gg3-more" data-act="w3e-colours" data-k="${esc(x.model)}" aria-label="${esc(`${T('Show all colours')}: ${name}`)}">+${nf.format(swx.length - max)}</button>` : ''}</span>` : '';
       const sub = (swx.length ? T(`${nf.format(swx.length)} colours`) : m3 && x.model[0] === 'i' ? `${T(w3eKindName(who, x.id))}, ${T('no 3D preview')}` : cname(x) || T(w3eKindName(who, x.id)))
         + (x.similar ? `, ${T('similar model')}` : '');
       const mesh = gf ? gg3Words(gf) : [];
-      const act = w ? 'oe-remove' : 'w3d-wear', lab = `${w ? T('Wearing') + ': ' : ''}${T(w ? 'Remove' : 'Try on')} ${name}${cname(x) ? ', ' + cname(x) : ''}`;
+      // 1.70.0 (arc1777cross on Discord: "keeps favoriting clothes instead of putting them on"): on What ... has on only
+      // the heart answered a tap; the picture and the colours say now what to do instead
+      const act = readOnly ? 'w3e-ro' : w ? 'oe-remove' : 'w3d-wear', lab = `${w ? T('Wearing') + ': ' : ''}${T(w ? 'Remove' : 'Try on')} ${name}${cname(x) ? ', ' + cname(x) : ''}`;
       // the heart: this colour as a favourite (never disabled: it changes nothing in the save)
       const fon = favAt.has(x.id), heart = favOk ? `<button type="button" class="w3e-fav${fon ? ' is-on' : ''}" data-act="w3e-fav" data-id="${x.id}" aria-pressed="${fon}" aria-label="${esc(`${T('Favourite')}: ${name}${cname(x) ? ', ' + cname(x) : ''}`)}" title="${esc(T(fon ? 'Remove from favourites' : 'Add to favourites'))}">${ic('heart')}</button>` : '';
       return `<li class="w3e-tile gg3-tile${w ? ' is-worn' : ''}${bad ? ' is-warn' : ''}" data-key="${esc(x.model)}" data-gg3="${esc(x.model)}">
-        <button type="button" class="w3e-tpic" data-act="${act}" data-id="${x.id}" aria-pressed="${w}" aria-label="${esc(lab)}" ${readOnly ? 'disabled' : ''}>
-          ${w3ePic(who, x.id, 'w3e-img gg3-img')}${w ? `<span class="w3e-badge">${ic('check')}<span>Wearing</span></span><span class="w3e-over" aria-hidden="true">${ic('minus')}<span>Tap to remove</span></span>` : ''}</button>
+        <button type="button" class="w3e-tpic" data-act="${act}" data-id="${x.id}" aria-pressed="${w}" aria-label="${esc(lab)}" ${readOnly ? 'aria-disabled="true"' : ''}>
+          ${w3ePic(who, x.id, 'w3e-img gg3-img')}${w ? `<span class="w3e-badge">${ic('check')}<span>Wearing</span></span>${readOnly ? '' : `<span class="w3e-over" aria-hidden="true">${ic('minus')}<span>Tap to remove</span></span>`}` : ''}</button>
         ${heart}<span class="w3e-tnm" data-no-i18n>${esc(name)}</span>${swx.length ? `<span class="gg3-cur" data-no-i18n>${esc(cname(x))}</span>` : ''}<span class="w3e-tsub gg3-n" data-no-i18n>${esc(sub)}</span>
         ${mesh.length || tryOnOf(x.id) ? `<span class="gg3-words">${mesh.map(m => `<span class="gg3-word" data-no-i18n>${esc(m)}</span>`).join('')}${tryOnOf(x.id) ? `<span class="gg3-word" title="${esc(T(tryOnLine(x.id)))}">${esc(T('Experimental'))}</span>` : ''}</span>` : ''}${sw}
         ${bad ? w3eChip(st, who, true) : ''}</li>`;
@@ -8908,6 +8910,7 @@
   }
   function w3eAct(a, b) {
     const k = b.dataset.k;
+    if (a === 'w3e-ro') { toast(`Pick one of ${whoName(S.wd.who === 'jason' ? 'jason' : 'lucia')}’s outfits above to change clothes. What is worn now can’t be changed here.`); return; }
     if (a === 'w3e-fav' || a.startsWith('w3e-fav-') || a === 'w3e-favbk') { w3eFavAct(a, b); return; }
     if (a === 'w3e-favs') {                      // the Favourites chip (or Show everything under an empty Favourites)
       W3E.fav = k === 'on'; W3E.limit = 36; w3eRemember(); wdRender(true); w3eToList();

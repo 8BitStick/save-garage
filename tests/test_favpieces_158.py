@@ -308,7 +308,9 @@ vm.runInNewContext(src + '\nthis.api_ = {w3ePicker};', ctx);
 const P = (kits = [], ro = false) => ctx.api_.w3ePicker('lucia', {}, kits, ro, false, ro ? 'current' : 'slot1');
 const sum = h => ({tiles: [...h.matchAll(/data-key="([^"]+)"/g)].map(m => m[1]), hearts: [...h.matchAll(/data-act="w3e-fav" data-id="(\w+)" aria-pressed="(\w+)"/g)].map(m => [m[1], m[2] === 'true']),
   chip: (/data-act="w3e-favs" data-k="(\w+)" aria-pressed="(\w+)"[^>]*>.*?<span class="w3e-n" data-no-i18n>(\d+)</.exec(h) || []).slice(1), backup: h.includes('data-act="w3e-fav-import"'),
-  empty: h.includes('No favourites here yet.'), disabledHeart: /data-act="w3e-fav"[^>]*disabled/.test(h)});
+  empty: h.includes('No favourites here yet.'), disabledHeart: /data-act="w3e-fav"[^>]*disabled/.test(h),
+  says: (h.match(/data-act="w3e-ro"[^>]*aria-disabled="true"/g) || []).length, dead: (h.match(/data-act="(?:w3d-wear|w3e-ro)"[^>]* disabled/g) || []).length,
+  wears: (h.match(/data-act="w3d-wear"/g) || []).length});
 const out = {};
 out.plain = sum(P());
 FP.set(localStorage, 'a0000002', 'lucia', true, 1); FP.set(localStorage, 'b0000002', 'lucia', true, 2);
@@ -341,6 +343,10 @@ class ClassicPicker(unittest.TestCase):
         self.assertEqual(o['hearted']['chip'], ['on', 'false', '2'])
         self.assertEqual(len(o['readOnly']['hearts']), 3, 'What she has on: hearts too (they change nothing in the save)')
         self.assertFalse(o['readOnly']['disabledHeart'])
+        # 1.70.0: only the heart answered a tap there; the picture and the colours say now what to do instead
+        ro = o['readOnly']
+        self.assertEqual((ro['says'] >= 3, ro['dead'], ro['wears']), (True, 0, 0), ro)
+        self.assertGreaterEqual(o['plain']['wears'], 3)
         self.assertIn(['a0000003', False], o['worn']['hearts'], 'a worn colour still shows first')
 
     def test_favourites_chip(self):

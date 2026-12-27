@@ -108,6 +108,27 @@ class Looks(unittest.TestCase):
         self.assertEqual(L.ALL_CACHE[VICKI], got[VICKI])
 
 
+class SameWriteAgain(unittest.TestCase):
+    """The same look over what it wrote changes nothing (engine/charlooks.py checks this and refuses the write)."""
+    CLOTHES = ('8c133a3a', '8844eded', '404d9e19', 'fae5fe18')          # pieces the game wrote for Jason's own outfit
+
+    def run_look(self, clothes):
+        entry = lambda k: L.EMPTY_ENTRY.replace(b'"$0x65121749":{"$data":"0x00000000"}', b'"$0x65121749":{"$data":"0x%s"}' % k.encode())  # noqa: E731
+        cache = [L.EMPTY_ENTRY] * L.CACHE_A + [entry(k) for k in clothes]
+        cache += [L.EMPTY_ENTRY] * (L.CACHE_N - len(cache))
+        p = L.PRESETS[('jason', 'andres_deleon')]
+        worn = [(k, s) for g in L.GROUPS for k, s in p[g]]
+        once = L._fit(L.cache_for(cache, worn, 'jason', p), p, False, L.ALL_CACHE)
+        bare = L._fit_clear(once, L.ALL_CACHE)
+        again = L._fit(L.cache_for(bare, worn, 'jason', p), p, bare is not once, L.ALL_CACHE)
+        self.assertEqual([L._kitid(e) for e in again], [L._kitid(e) for e in once], clothes)
+
+    def test_over_any_number_of_clothes(self):
+        for n in range(len(self.CLOTHES) + 1):
+            with self.subTest(clothes=n):
+                self.run_look(self.CLOTHES[:n])
+
+
 class Barber(unittest.TestCase):
     def test_offer(self):
         """The 175 for both of them, the four made for one character first, streaks next; shades from the game."""

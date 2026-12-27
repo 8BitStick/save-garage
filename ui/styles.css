@@ -1864,8 +1864,8 @@ button.w3e-wpic { cursor: pointer; }
 .w3e-tpic { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; overflow: hidden; cursor: pointer; font: inherit;
   border-radius: var(--sg-radius-md); border: 2px solid transparent; background: var(--w3e-pic); box-shadow: 0 1px 2px rgb(3 2 14 / .35);
   transition: border-color var(--sg-dur-fast) var(--sg-ease-out), transform var(--sg-dur-fast) var(--sg-ease-out), box-shadow var(--sg-dur-fast) var(--sg-ease-out); }
-.w3e-tpic:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--sg-elev-2); }
-.w3e-tpic:disabled { cursor: default; }
+.w3e-tpic:hover:not(:disabled, [aria-disabled="true"]) { transform: translateY(-2px); box-shadow: var(--sg-elev-2); }
+.w3e-tpic:is(:disabled, [aria-disabled="true"]) { cursor: default; }
 .w3e-tile.is-worn .w3e-tpic { border-color: var(--w3e-on); }
 .w3e-tile.is-worn .w3e-tnm { color: var(--sg-text-accent); }
 .w3e-img { width: 100%; height: 100%; object-fit: contain; display: block; }
@@ -1879,10 +1879,10 @@ button.w3e-wpic { cursor: pointer; }
 .w3e-sws { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; padding-top: .1rem; }
 .w3e-sw { width: 1.6rem; height: 1.6rem; padding: 0; cursor: pointer; border-radius: 50%; border: 2px solid var(--sg-surface-1); background: var(--sw);
   box-shadow: 0 0 0 1px var(--sg-line-2), inset 0 0 0 1px rgb(0 0 0 / .2); transition: box-shadow var(--sg-dur-fast) var(--sg-ease-out); }
-.w3e-sw:hover:not(:disabled) { box-shadow: 0 0 0 2px var(--sg-text-2), inset 0 0 0 1px rgb(0 0 0 / .2); }
+.w3e-sw:hover:not(:disabled, [aria-disabled="true"]) { box-shadow: 0 0 0 2px var(--sg-text-2), inset 0 0 0 1px rgb(0 0 0 / .2); }
 .w3e-sw.is-on { box-shadow: 0 0 0 2px var(--w3e-on), inset 0 0 0 1px rgb(0 0 0 / .2); }
 .w3e-sw.is-x { border-style: dashed; border-color: var(--sg-sign-yellow-text); }
-.w3e-sw:disabled { cursor: default; opacity: .8; }
+.w3e-sw:is(:disabled, [aria-disabled="true"]) { cursor: default; opacity: .8; }
 .w3e-swmore { min-width: 1.9rem; height: 1.6rem; padding: 0 .35rem; font: inherit; font-size: .7rem; font-weight: 700; color: var(--sg-text-2); cursor: pointer; border-radius: var(--sg-radius-pill); border: 1px solid var(--sg-line-2); background: transparent; }
 .w3e-tiles.is-skel .w3e-tpic { background: linear-gradient(90deg, var(--sg-surface-1) 0%, var(--sg-surface-2) 50%, var(--sg-surface-1) 100%) 0 0 / 200% 100%; animation: sg-shimmer 1.6s linear infinite; box-shadow: none; }
 /* favourite pieces (1.58.0): the heart on a tile's picture, the Favourites chip, Back up or move favourites */
