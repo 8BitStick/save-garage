@@ -128,6 +128,14 @@ SEEN = {
     T_EQUIPMENT: frozenset((0xd17e2826,)),
 }
 SEEN[T_WEAPONS] = SEEN[T_WEAPONS] | gunvariants.DISCOVERED     # the weapons and finishes the 'all weapons discovered' and other saves list
+# 1.70.0 (GitHub #860): reward, character and featured weapons, listed by the game in several players' saves. Still not marked:
+# nine plain tools and guns (guns.UNLISTED, shovels, crowbar) that a few saves list but no counter counts, and three guns no game list has
+SEEN[T_WEAPONS] = SEEN[T_WEAPONS] | frozenset((
+    0x017f9fed, 0x02679e44, 0x0dcc553c, 0x0eb9aede, 0x11a1b24a, 0x1d0118bb, 0x1eac0ce3, 0x21c5830f, 0x24708d4a,
+    0x4b76ed28, 0x50f88a6e, 0x51d3a2e9, 0x520e3438, 0x555e2464, 0x5a297b68, 0x5e50e4e2, 0x619a96e0, 0x6267136c,
+    0x62dd0d81, 0x6e8770ba, 0x70c4d65d, 0x73196453, 0x83c4ecc5, 0x8d73e454, 0x95ce7b6c, 0x9e7557a0, 0xa8151ff9,
+    0xb45b016e, 0xb8c92e0f, 0xc40f3ec4, 0xda248785, 0xdbcadd80, 0xe0fb4976, 0xe60b1c1f, 0xe96513dc, 0xec552a26,
+    0xf71dd6de, 0xf80bfc1e))
 # Seen hashes with no known name, with the game's text and what the counters showed they are.
 UNNAMED = {
     0x39f29f10: ('Whitetail Doe', 'uncounted'), 0xdabd068c: ('Cheddar Biscuit', 'uncounted'), 0xbf2b065a: ('Peaches', 'uncounted'),

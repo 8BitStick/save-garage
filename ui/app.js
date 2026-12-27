@@ -18513,11 +18513,12 @@
       const headFlags = grp.main ? capFlag(grp.main, grp.mainSpots) : capFlag(grp.head, grp.parkLists[0]?.[1] || []) + '<span class="ga-flag">Parking</span>';
       // the cars as cards, then the free spots as small tiles (1.53.0); a full garage and a parking that needs
       // Experimental say so, with the way out
+      const parkFree = grp.main ? grp.parkLists.some(([, spots]) => spots.some(o => !o.car)) : false;
       const lists = (x, spots, items) => {
         const cars = items.filter(h => !h.includes('ga3-free')), frees = items.filter(h => h.includes('ga3-free'));
         const freeN = spots.filter(o => !o.car).length, locked = x.ambient && !exp && freeN && !qWords.length;
         const full = !freeN && spots.length && x.kind !== 'impound' && !qWords.length
-          ? `<p class="ga3-full">${ic('info')}<span><span>${esc(T('This garage is full.'))}</span> <span>${esc(T('To add a car here, remove or replace one of its cars first.'))}</span></span></p>` : '';
+          ? `<p class="ga3-full">${ic('info')}<span><span>${esc(T('This garage is full.'))}</span> <span>${esc(T('To add a car here, remove or replace one of its cars first.'))}</span>${x === grp.main && parkFree ? ` <span>${esc(T('Or use one of its free parking spots below.'))}</span>` : ''}</span></p>` : '';
         return (cars.length ? `<ol class="ga-spot-grid ga3-cars">${cars.join('')}</ol>` : '')
           + (frees.length ? `<ol class="ga3-frees">${frees.join('')}</ol>` : '') + full
           + (locked ? ga3Problem(esc(T('These parking spots take a car only with Experimental on.')), esc(T('Turn on Experimental at the top of this tab.')), ga3ExpBtn()) : '');
@@ -28920,9 +28921,12 @@
     // compendium: animals and weapons (vehicles aren't offered: the game's vehicle pages don't match the save's list)
     const types = (C.compendium?.types || []).filter(t => t.group === 'animals' || t.group === 'weapons');
     const cg = new Set(d.compendium?.groups || []);
+    // 1.70.0 (GitHub #860: "216 of 228" and an open button on every load): Mark all discovered leaves out the few
+    // the game doesn't count (compendium.py 'named'), so they don't count as something still to mark
+    const compOf = t => t.group === 'weapons' ? t.discovered + t.missingSeen : t.candidates;
     const comp = !C.compendium ? '' : `<div class="group"><div class="section-head"><h3>Compendium</h3><p>Marks animals and weapons as discovered in the game’s compendium, with the counters and the 100% checklist rows that go with them. Vehicles aren’t offered: the game’s vehicle pages don’t match the list in the save.</p></div>
-      <div class="fields">${types.map(t => `<div class="field"><div class="name">${t.group === 'animals' ? 'Animals' : 'Weapons'}<span class="help">${nf.format(t.discovered)} of ${nf.format(t.candidates)} discovered in this save.</span>${t.group === 'animals' ? '<span class="help">Includes the 15 pets in costume, which the game most likely lists under Others.</span>' : ''}</div>
-        <div class="inputs">${cg.has(t.group) ? pending('compendium:' + t.group, 'Will be marked discovered.') : `<button class="btn small" data-act="comp-add" data-feature="compendium" data-value="${t.group}" ${t.discovered >= t.candidates ? 'disabled' : ''}>${t.discovered >= t.candidates ? 'All discovered' : 'Mark all discovered'}</button>`}</div></div>`).join('')}</div></div>`;
+      <div class="fields">${types.map(t => `<div class="field"><div class="name">${t.group === 'animals' ? 'Animals' : 'Weapons'}<span class="help">${nf.format(t.discovered)} of ${nf.format(compOf(t))} discovered in this save.</span>${t.group === 'animals' ? '<span class="help">Includes the 15 pets in costume, which the game most likely lists under Others.</span>' : ''}</div>
+        <div class="inputs">${cg.has(t.group) ? pending('compendium:' + t.group, 'Will be marked discovered.') : `<button class="btn small" data-act="comp-add" data-feature="compendium" data-value="${t.group}" ${t.discovered >= compOf(t) ? 'disabled' : ''}>${t.discovered >= compOf(t) ? 'All discovered' : 'Mark all discovered'}</button>`}</div></div>`).join('')}</div></div>`;
     // map discoveries: shop and place categories
     const places = (C.discovery?.categories || []).filter(x => x.kind === 'place');
     const placeDone = places.filter(x => x.state === 'complete').length;
