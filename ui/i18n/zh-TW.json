@@ -11444,5 +11444,6 @@
 "GarlicSaves didn’t accept this request": "GarlicSaves 沒有接受這個請求",
 "GarlicSaves answered that something in the request was invalid. It can be about this one save only, while your other saves still open. Your sign-in is fine, and your saves are safe on this computer.": "GarlicSaves 回覆說請求中有無效的內容。可能只是這一個存檔的問題，而你的其他存檔仍能開啟。你的登入沒有問題，你的存檔也安全地保存在這台電腦上。",
 "If only this save is refused: save into an empty slot in the game, close the game, then download again and use the new save.": "如果只有這個存檔被拒絕：在遊戲中儲存到一個空欄位，關閉遊戲，然後重新下載並使用新的存檔。",
-"You’re in chapter 1. Before chapter 2 starts, the story takes the money in the bank, the wallets and the bed stash. Family Savings stay. If you want a lot of money, wait until chapter 2.": "你正處於第 1 章。第 2 章開始之前，劇情會拿走銀行、錢包和床底藏款。家庭儲蓄會保留。如果想要很多錢，請等到第 2 章。"
+"You’re in chapter 1. Before chapter 2 starts, the story takes the money in the bank, the wallets and the bed stash. Family Savings stay. If you want a lot of money, wait until chapter 2.": "你正處於第 1 章。第 2 章開始之前，劇情會拿走銀行、錢包和床底藏款。家庭儲蓄會保留。如果想要很多錢，請等到第 2 章。",
+"Read with 0 and 1 in place of the letters o, i and l. A hash has only the digits 0 to 9 and the letters a to f.": "已將字母 o、i 和 l 讀作數字 0 和 1。雜湊只包含數字 0 到 9 和字母 a 到 f。"
 }

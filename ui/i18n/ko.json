@@ -11444,5 +11444,6 @@
 "GarlicSaves didn’t accept this request": "GarlicSaves가 이 요청을 받아들이지 않았어요",
 "GarlicSaves answered that something in the request was invalid. It can be about this one save only, while your other saves still open. Your sign-in is fine, and your saves are safe on this computer.": "GarlicSaves가 요청에 잘못된 부분이 있다고 답했어요. 이 세이브만의 문제이고 다른 세이브는 그대로 열릴 수도 있어요. 로그인에는 문제가 없고, 세이브는 이 컴퓨터에 안전하게 있어요.",
 "If only this save is refused: save into an empty slot in the game, close the game, then download again and use the new save.": "이 세이브만 거부된다면: 게임에서 빈 슬롯에 저장하고 게임을 종료한 다음, 다시 내려받아 새 세이브를 사용하세요.",
-"You’re in chapter 1. Before chapter 2 starts, the story takes the money in the bank, the wallets and the bed stash. Family Savings stay. If you want a lot of money, wait until chapter 2.": "지금은 챕터 1이에요. 챕터 2가 시작되기 전에 스토리에서 은행, 지갑, 침대 은닉처의 돈이 사라져요. 가족 저축은 남아요. 돈을 많이 넣고 싶다면 챕터 2까지 기다리세요."
+"You’re in chapter 1. Before chapter 2 starts, the story takes the money in the bank, the wallets and the bed stash. Family Savings stay. If you want a lot of money, wait until chapter 2.": "지금은 챕터 1이에요. 챕터 2가 시작되기 전에 스토리에서 은행, 지갑, 침대 은닉처의 돈이 사라져요. 가족 저축은 남아요. 돈을 많이 넣고 싶다면 챕터 2까지 기다리세요.",
+"Read with 0 and 1 in place of the letters o, i and l. A hash has only the digits 0 to 9 and the letters a to f.": "글자 o, i, l을 0과 1로 읽었어요. 해시에는 숫자 0~9와 글자 a~f만 들어가요."
 }

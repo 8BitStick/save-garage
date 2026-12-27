@@ -12348,7 +12348,7 @@
     if (r.verdict === 'bad') return `<p class="note warn ah-res" role="status">${esc(AH_BAD)}</p>`;
     if (!r.hash) return `<p class="note warn ah-res" role="status">${esc('Save Garage couldn’t check this hash. Try again.')}</p>`;   // no answer (the web demo has none)
     const head = `<p class="ah-res-h"><code data-no-i18n>0x${esc(r.hash.toUpperCase())}</code> ${r.name ? `<b data-no-i18n>${esc(r.name)}</b>` : `<b class="is-unknown">${esc(r.madeFor ? AH_NONAME : 'Unknown hash')}</b>`}
-        ${r.how === 'line' ? `<span class="note" data-no-i18n>${esc(`Read from the pasted line${r.lineState ? ': version 0x' + r.lineState.toUpperCase() + ' picked below' : ''}.`)}</span>` : r.how === 'decimal' ? `<span class="note">${esc('Read as a whole number.')}</span>` : r.how === 'name' ? `<span class="note">${esc('Read as a name the game hashes.')}</span>` : ''}</p>`;
+        ${r.how === 'line' ? `<span class="note" data-no-i18n>${esc(`Read from the pasted line${r.lineState ? ': version 0x' + r.lineState.toUpperCase() + ' picked below' : ''}.`)}</span>` : r.how === 'decimal' ? `<span class="note">${esc('Read as a whole number.')}</span>` : r.how === 'name' ? `<span class="note">${esc('Read as a name the game hashes.')}</span>` : r.how === 'typo' ? `<span class="note">${esc('Read with 0 and 1 in place of the letters o, i and l. A hash has only the digits 0 to 9 and the letters a to f.')}</span>` : ''}</p>`;
     let say = '', can = false;
     if (r.verdict === 'ok') {
       can = true;

@@ -111,15 +111,23 @@ NAME = re.compile(r'^[a-z0-9_][a-z0-9_.\-/]{0,95}$')
 def parse(text):
     """(hash, how) for what the player typed: '0xABCDEF12' or 'abcdef12' (hex; 1 to 8 digits after 0x, exactly 8
     without: kit ids are written that way), a whole number (decimal, -2^31 to 2^32-1: a signed one is its 32-bit
-    value), or a name the game hashes (joaat of it in lower case, 'name'). None when it is none of these, or 0."""
+    value), or a name the game hashes (joaat of it in lower case, 'name'). 'typo': hex with o, i or l for 0 or 1. None
+    when it is none of these, or 0."""
     if not isinstance(text, str):
         return None
     t = text.strip()
     if not t or len(t) > 96:
         return None
     lo = t.lower()
+    # 1.70.0 (jonfrmdabity on Discord: 3doe7b63 "not working"): a hash copied off a picture, with the letters o, i or l for
+    # the digits 0 and 1. It was hashed as a name, so the piece came back unknown. Only after 0x or with a digit in front
+    # (a name the game hashes doesn't start with one), and the page says how it was read
+    typo = re.fullmatch(r'0x([0-9a-foil]{1,8})|(\d[0-9a-foil]{7})', lo)
+    fixed = (typo.group(1) or typo.group(2)).translate(str.maketrans('oil', '011')) if typo and re.search('[oil]', lo) else None
     m = re.fullmatch(r'0x([0-9a-f]{1,8})', lo)
-    if m:
+    if fixed:
+        h, how = int(fixed, 16), 'typo'
+    elif m:
         h, how = int(m.group(1), 16), 'hex'
     elif lo.startswith('0x'):                      # 0x and not up to 8 hex digits: a typo, never a name
         return None
