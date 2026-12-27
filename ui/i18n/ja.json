@@ -11564,5 +11564,7 @@
 "Found with dewrano’s saves from before and after the encounter. One player has tried it on a PS5, and the encounter didn’t come back (GitHub #862).": "dewrano さんの遭遇前と遭遇後のセーブデータから判明しました。1人のプレイヤーが PS5 で試しましたが、遭遇は再発生しませんでした (GitHub #862)。",
 "The game hasn’t written yet that Chase is dead, so it’s too early to bring this one back.": "Chase の死亡がまだゲームに記録されていないため、復活させるには早すぎます。",
 "Play on until the news in the game’s phone reports it, save, and open that save here.": "ゲーム内のスマホのニュースで報じられるまでプレイを続け、セーブしてから、そのセーブデータをここで開いてください。",
-"You don’t need this to see the cars in 3D: Save Garage loads its own 3D models from the internet. Use it only if you have your own 3D files.": "車を3Dで表示するのにこれは必要ありません。Save Garage は3Dモデルをインターネットから自動で読み込みます。自分の3Dファイルがある場合だけ使ってください。"
+"You don’t need this to see the cars in 3D: Save Garage loads its own 3D models from the internet. Use it only if you have your own 3D files.": "車を3Dで表示するのにこれは必要ありません。Save Garage は3Dモデルをインターネットから自動で読み込みます。自分の3Dファイルがある場合だけ使ってください。",
+"Code to share:": "共有用コード:",
+"Others paste it under NPC swap, Custom hash.": "ほかの人は「NPCスワップ」の「カスタムハッシュ」に貼り付けます。"
 }

@@ -11564,5 +11564,7 @@
 "Found with dewrano’s saves from before and after the encounter. One player has tried it on a PS5, and the encounter didn’t come back (GitHub #862).": "عُثر عليه بفضل ملفات حفظ dewrano من قبل اللقاء وبعده. جرّبه لاعب واحد على PS5 ولم يعد اللقاء (GitHub #862).",
 "The game hasn’t written yet that Chase is dead, so it’s too early to bring this one back.": "لم تسجّل اللعبة بعد أن Chase قد مات، لذا من المبكر جدًا استعادة هذا الحدث.",
 "Play on until the news in the game’s phone reports it, save, and open that save here.": "واصل اللعب حتى تذكره الأخبار في هاتف اللعبة، ثم احفظ وافتح ذلك الحفظ هنا.",
-"You don’t need this to see the cars in 3D: Save Garage loads its own 3D models from the internet. Use it only if you have your own 3D files.": "لا تحتاج إلى هذا لرؤية السيارات بشكل ثلاثي الأبعاد: يحمّل Save Garage نماذجه ثلاثية الأبعاد من الإنترنت بنفسه. استخدمه فقط إذا كانت لديك ملفات ثلاثية الأبعاد خاصة بك."
+"You don’t need this to see the cars in 3D: Save Garage loads its own 3D models from the internet. Use it only if you have your own 3D files.": "لا تحتاج إلى هذا لرؤية السيارات بشكل ثلاثي الأبعاد: يحمّل Save Garage نماذجه ثلاثية الأبعاد من الإنترنت بنفسه. استخدمه فقط إذا كانت لديك ملفات ثلاثية الأبعاد خاصة بك.",
+"Code to share:": "رمز للمشاركة:",
+"Others paste it under NPC swap, Custom hash.": "يلصقه الآخرون في تبديل NPC، قيمة تجزئة مخصّصة."
 }

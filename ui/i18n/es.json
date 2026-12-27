@@ -11564,5 +11564,7 @@
 "Found with dewrano’s saves from before and after the encounter. One player has tried it on a PS5, and the encounter didn’t come back (GitHub #862).": "Se encontró con las partidas de dewrano de antes y después del encuentro. Un jugador lo ha probado en una PS5 y el encuentro no volvió (GitHub #862).",
 "The game hasn’t written yet that Chase is dead, so it’s too early to bring this one back.": "El juego aún no ha registrado que Chase ha muerto, así que es pronto para recuperar este evento.",
 "Play on until the news in the game’s phone reports it, save, and open that save here.": "Sigue jugando hasta que las noticias del teléfono del juego lo cuenten, guarda y abre aquí esa partida.",
-"You don’t need this to see the cars in 3D: Save Garage loads its own 3D models from the internet. Use it only if you have your own 3D files.": "No necesitas esto para ver los coches en 3D: Save Garage carga sus propios modelos 3D de internet. Úsalo solo si tienes tus propios archivos 3D."
+"You don’t need this to see the cars in 3D: Save Garage loads its own 3D models from the internet. Use it only if you have your own 3D files.": "No necesitas esto para ver los coches en 3D: Save Garage carga sus propios modelos 3D de internet. Úsalo solo si tienes tus propios archivos 3D.",
+"Code to share:": "Código para compartir:",
+"Others paste it under NPC swap, Custom hash.": "Los demás lo pegan en Cambio de NPC, Hash personalizado."
 }

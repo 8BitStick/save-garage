@@ -11564,5 +11564,7 @@
 "Found with dewrano’s saves from before and after the encounter. One player has tried it on a PS5, and the encounter didn’t come back (GitHub #862).": "dewrano’nun karşılaşmadan önceki ve sonraki kayıtlarıyla bulundu. Bir oyuncu bunu PS5’te denedi ve karşılaşma geri gelmedi (GitHub #862).",
 "The game hasn’t written yet that Chase is dead, so it’s too early to bring this one back.": "Oyun Chase’in öldüğünü henüz kaydetmedi, bu yüzden bunu geri getirmek için çok erken.",
 "Play on until the news in the game’s phone reports it, save, and open that save here.": "Oyundaki telefonun haberleri bunu bildirene kadar oynamaya devam et, kaydet ve o kaydı burada aç.",
-"You don’t need this to see the cars in 3D: Save Garage loads its own 3D models from the internet. Use it only if you have your own 3D files.": "Arabaları 3B görmek için buna ihtiyacın yok: Save Garage kendi 3B modellerini internetten yükler. Bunu yalnızca kendi 3B dosyaların varsa kullan."
+"You don’t need this to see the cars in 3D: Save Garage loads its own 3D models from the internet. Use it only if you have your own 3D files.": "Arabaları 3B görmek için buna ihtiyacın yok: Save Garage kendi 3B modellerini internetten yükler. Bunu yalnızca kendi 3B dosyaların varsa kullan.",
+"Code to share:": "Paylaşılacak kod:",
+"Others paste it under NPC swap, Custom hash.": "Başkaları bunu NPC değişimi, Özel hash altına yapıştırır."
 }

@@ -10788,6 +10788,9 @@
     // a story kit's name is Save Garage's own words (translated); a barber item's is the game's (kept as the game writes it)
     const curNoI18n = cur && (cur.look && !cur.name || list.some(x => (x.source === 'story' || x.source === 'npc') && (x.id === cur.id || x.wears === cur.id))) ? '' : ' data-no-i18n';
     const now = curName ? `<p class="bb-now"><span>Now:</span> <b${curNoI18n}>${esc(curName)}</b></p>` : `<p class="bb-now note">${esc('None in the looks now.')}</p>`;
+    // 1.70.0 (1kvellz: "how can they find out the hashcode for the hairstyle they've applied to share with others"): a
+    // hairstyle's and a hair colour's id is the piece the look wears, what Custom hash takes (a beard's isn't: engine BEARD_WORN)
+    const code = curName && ['style', 'colour'].includes(kind) ? `<p class="note bb-code"><span>${esc(T('Code to share:'))}</span> <code data-no-i18n>0x${esc(cur.id.toUpperCase())}</code>. <span>${esc(T('Others paste it under NPC swap, Custom hash.'))}</span></p>` : '';
     const keepLbl = 'Keep as it is';
     const radio = (id, checked) => `<input type="radio" class="sg-radio" name="bb-${who}-${kind}" data-bb="${kind}" data-bb-who="${who}" data-bb-id="${esc(id)}" ${checked ? 'checked' : ''} ${on ? '' : 'disabled'}>`;
     const srcTag = x => x.source === 'barber' ? `<span class="bb-src is-barber">${esc('Barber')}</span>`
@@ -10798,7 +10801,7 @@
     const lookHair = kind === 'colour' && c.lookHair && !c.lookHair.recolour && !d.barber?.[who]?.style;
     if (kind === 'colour' || kind === 'beardColour') {
       const opts = lookHair ? '' : list.map(x => `<li><label class="bb-col${pick === x.id ? ' on' : ''}">${radio(x.id, pick === x.id)}${bbSwatch(R, x.id)}<span class="bb-col-nm"${x.source === 'barber' ? ' data-no-i18n' : ''}>${esc(x.name)}</span>${isNow(x) ? `<span class="sub">${esc('Has it now')}</span>` : ''}${x.source === 'story' ? srcTag(x) : ''}</label></li>`).join('');
-      return `<section class="group bb-sec" aria-labelledby="bb-h-${kind}"><div class="section-head"><h3 id="bb-h-${kind}">${esc(BB_HEAD[kind])}</h3></div>${now}
+      return `<section class="group bb-sec" aria-labelledby="bb-h-${kind}"><div class="section-head"><h3 id="bb-h-${kind}">${esc(BB_HEAD[kind])}</h3></div>${now}${code}
         ${lookHair ? `<p class="note">${esc(ERR.save_barber_look_hair)}</p>` : ''}
         <ul class="bb-cols" aria-labelledby="bb-h-${kind}"><li><label class="bb-col is-keep${pick ? '' : ' on'}">${radio('', !pick)}<span class="bb-sw is-keep" aria-hidden="true">${ic('restore')}</span><span class="bb-col-nm">${esc(keepLbl)}</span></label></li>${opts}</ul>
         ${lookHair ? '' : '<p class="note">The swatches are close to the game’s colours, not exact.</p>'}
@@ -10835,7 +10838,7 @@
       // 1.70.0 (Discord, dimmeys three times in one hour and others: "where are the npc hairstyles, I only see the barber's")
       + (kind === 'style' ? `<p class="note bb-npc-hair"><span>${esc('Want a hairstyle an NPC wears? Find the person in NPC swap and press Only the hair.')}</span> <button type="button" class="link" data-act="ns-open" data-who="${who}">${esc('Open NPC swap')}</button></p>` : '')
       + (kind === 'style' ? `<p class="note"><button type="button" class="link" data-act="ic-open">${esc('Have a hair code? Add by item code')}</button></p>` : '');
-    return `<section class="group bb-sec" aria-labelledby="bb-h-${kind}"><div class="section-head"><h3 id="bb-h-${kind}">${esc(BB_HEAD[kind])}</h3></div>${now}${tools}${extra}
+    return `<section class="group bb-sec" aria-labelledby="bb-h-${kind}"><div class="section-head"><h3 id="bb-h-${kind}">${esc(BB_HEAD[kind])}</h3></div>${now}${code}${tools}${extra}
       <ul class="sh-grid bb-grid" aria-labelledby="bb-h-${kind}">${keep}${shown.slice(0, lim).map(card).join('')}</ul>${more}
       ${!total ? `<p class="note">${esc('Nothing matches that search.')}</p>` : ''}</section>`;
   }
