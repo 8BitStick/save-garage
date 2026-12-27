@@ -1899,7 +1899,8 @@
   }
 
   // kind: ok, info or error (an error message from ERR when not given)
-  // action: an optional button in the toast, {act, label} (a data-act the page's clicks handle, such as Undo)
+  // action: an optional button in the toast, {act, label} (a data-act the page's clicks handle, such as Undo); ms: how
+  // long it stays, where the usual 6.5 seconds are too short
   // 1.53.0: an error never only flashes by. It stays until closed, and is announced at once (role=alert).
   function toast(msg, kind, action) {
     delete toastEl.dataset.slow;
@@ -1908,7 +1909,7 @@
     toastEl.setAttribute('role', k === 'error' ? 'alert' : 'status'); toastEl.setAttribute('aria-live', k === 'error' ? 'assertive' : 'polite'); toastEl.removeAttribute('aria-label');
     toastEl.innerHTML = `${ic({ok: 'check-circle', error: 'danger'}[k] || 'info')}<span>${esc(msg)}</span>${action ? `<button type="button" class="btn small toast-act" data-act="${esc(action.act)}">${esc(action.label)}</button>` : ''}${k === 'error' ? '<button type="button" class="btn small quiet toast-act" data-act="pb-close">Close</button>' : ''}`;
     clearTimeout(toast.t);
-    if (k !== 'error') toast.t = setTimeout(() => toastEl.classList.remove('show'), action ? 6500 : 4200);
+    if (k !== 'error') toast.t = setTimeout(() => toastEl.classList.remove('show'), action ? action.ms || 6500 : 4200);
   }
   // a request that failed away from any step's job box (a switch, Copy to other saves, Quit): its problem card, where the
   // toasts show, until it is closed
@@ -35513,6 +35514,10 @@
     if (a === 'discard') {
       const s = slotOf(S.slot);
       if (!s) return;
+      // 1.70.0 (maxipollabaneadoporvercp, Discord, 27 Dec 2026: Discard pressed by mistake, beside Save, and every edit was
+      // gone): the draft is held for the toast's Undo
+      S.discarded = dirty(s) ? {file: s.file, selectionId: S.state.selectionId, draftKey: s.draftKey, draft: S.drafts[s.file], stunts: S.stuntKeys[s.file],
+        sel: S.stuntSel[s.file], tick: S.stuntTick[s.file], pick: S.stuntPick[s.file]} : null;
       delete S.drafts[s.file]; delete S.stuntSel[s.file]; delete S.stuntTick[s.file]; delete S.stuntKeys[s.file]; delete S.stuntPick[s.file]; seedDraft(s); S.localError = null;
       // 1.57.0 (pendslot-157, pow4764): Discard is this save's whole draft. The copy kept for a restart goes now (not
       // 800 ms later, when the page may be gone), and so does an offer of edits kept from before ("You have N unsaved
@@ -35521,7 +35526,26 @@
       if (s.draftKey && DK.offers[s.draftKey]) { dkDrop(s.draftKey); renderKeep(); }
       try { dkFlush(false); } catch { /* kept with the next change */ }
       S.saveAsk = canUndoSaved(s) ? {file: s.file, kind: 'undo'} : null;
-      S.mainKey = ''; renderMain(); renderPending(); return;
+      S.mainKey = ''; renderMain(); renderPending();
+      if (S.discarded) toast('Your unsaved changes are discarded.', 'info', {act: 'discard-undo', label: T('Undo'), ms: 15000});
+      return;
+    }
+    if (a === 'discard-undo') {                // the toast's Undo after Discard, for that same save of that same download
+      const o = S.discarded, s = o && slotOf(o.file);
+      S.discarded = null;
+      toastEl.classList.remove('show');
+      if (!s || S.state.selectionId !== o.selectionId || s.draftKey !== o.draftKey) return;
+      // edited again since: those edits are held in turn, so neither set is lost
+      const now = dirty(s) ? {...o, draft: S.drafts[s.file], stunts: S.stuntKeys[s.file], sel: S.stuntSel[s.file], tick: S.stuntTick[s.file], pick: S.stuntPick[s.file]} : null;
+      S.drafts[s.file] = o.draft;
+      for (const [m, v] of [[S.stuntKeys, o.stunts], [S.stuntSel, o.sel], [S.stuntTick, o.tick], [S.stuntPick, o.pick]]) if (v === undefined) delete m[s.file]; else m[s.file] = v;
+      const G = S.garage[s.file];
+      if (o.draft.garage && G && !G.failed && !G.problem) safely('garage', () => gaTidy(s.file));
+      S.slot = s.file; S.saveAsk = null; S.localError = null; S.mainKey = '';
+      safely('main', renderMain); renderPending(); safely('counts', renderCounts); dkSchedule();
+      if (now) { S.discarded = now; toast('Your unsaved changes are discarded.', 'info', {act: 'discard-undo', label: T('Undo'), ms: 15000}); }
+      else toast('Your changes are back. Save them when you’re ready.', 'ok');
+      return;
     }
     if (a === 'undo-saved') {                  // the bar's Undo these edits: asked in the bar first (S.saveAsk 'undo')
       const s = slotOf(S.slot);
