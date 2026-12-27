@@ -2522,10 +2522,11 @@ def copy_whole(src, dst):
         raise
 
 
-# A decrypt or encrypt job GarlicSaves turned down (garlic.GarlicRefused) ends with these codes; an invalid request is 'internal'.
+# A decrypt or encrypt job GarlicSaves turned down (garlic.GarlicRefused) ends with these codes. An invalid request (HTTP 400)
+# was 'internal' until 1.70.0: "a problem it has no name for yet", with nothing on whose it is (five players on Discord).
 # An HTTP 5xx or a save job that times out ends with garlic_unavailable. No answer at all after the tries garlic.py
 # makes ends with garlic_unreachable.
-GARLIC_REFUSED = {'rate_limited': 'garlic_rate_limited', 'key_disabled': 'garlic_key_disabled'}
+GARLIC_REFUSED = {'rate_limited': 'garlic_rate_limited', 'key_disabled': 'garlic_key_disabled', 'bad_request': 'garlic_bad_request'}
 # A save job the worker ran and failed (garlic.JobFailed, from GarlicSaves, the backup service or the PS5 helper) whose
 # message is known gets its own code; any other stays 'internal' with its traceback. 'Cannot finalize the populated CoW
 # image' is the encrypt worker's last step (GarlicTransfer worker.c, chives_ppr_convert_cow): the filled image could not

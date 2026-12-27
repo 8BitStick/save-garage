@@ -11440,5 +11440,7 @@
 "The PS5 says it can’t connect to the other console (CE-112026-2)": "PS5에 다른 콘솔에 연결할 수 없다고 나와요(CE-112026-2)",
 "The PS5 saw Save Garage on the network, but then couldn’t connect to it. The saves Save Garage has downloaded are safe on this computer. Check these, in this order:": "PS5가 네트워크에서 Save Garage를 찾았지만 그다음 연결하지 못했어요. Save Garage가 내려받은 세이브는 이 컴퓨터에 안전하게 있어요. 다음을 이 순서대로 확인하세요:",
 "Start the step in Save Garage first, then pick it on the PS5.": "먼저 Save Garage에서 단계를 시작한 다음 PS5에서 선택하세요.",
-"Start pairing on the Pair step, or Send save to PS5 when you send back. The PS5 can connect only while that step waits for it. If the PS5 already shows the error, go back and open Data Transfer again.": "‘페어링’ 단계에서는 페어링 시작, 다시 보낼 때는 PS5로 세이브 보내기예요. PS5는 그 단계가 기다리는 동안에만 연결할 수 있어요. PS5에 이미 오류가 표시되어 있다면 뒤로 가서 데이터 전송을 다시 여세요."
+"Start pairing on the Pair step, or Send save to PS5 when you send back. The PS5 can connect only while that step waits for it. If the PS5 already shows the error, go back and open Data Transfer again.": "‘페어링’ 단계에서는 페어링 시작, 다시 보낼 때는 PS5로 세이브 보내기예요. PS5는 그 단계가 기다리는 동안에만 연결할 수 있어요. PS5에 이미 오류가 표시되어 있다면 뒤로 가서 데이터 전송을 다시 여세요.",
+"GarlicSaves didn’t accept this request": "GarlicSaves가 이 요청을 받아들이지 않았어요",
+"GarlicSaves answered that something in the request was invalid. That is between Save Garage and GarlicSaves: your PS5 and your sign-in are fine, and your saves are safe on this computer.": "GarlicSaves가 요청에 잘못된 부분이 있다고 답했어요. Save Garage와 GarlicSaves 사이의 문제예요. PS5와 로그인에는 문제가 없고, 세이브는 이 컴퓨터에 안전하게 있어요."
 }
