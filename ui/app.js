@@ -31570,7 +31570,7 @@
             ['Still look like Jason or Lucia, or have the old hair? Load that same save once more. The game sometimes builds the old look on the first load. Nothing in the save changes between loads.', 'Another save slot may keep the look until you load that slot again.'],
             ['Then make a manual save in the game as the new look, and load that save from now on.'],
             // 1.70.0 (toshibro, Discord, 27 Dec 2026: old outfits from the trunk brought a glitched Lucia face, new ones didn't)
-            ['Want other clothes? Save them as a new outfit in the game while the new look is on.', 'A player reports that outfits saved before the look bring a broken Lucia face back until you change again, and that outfits saved with the look on work.']])
+            ['Want other clothes? Save them as a new outfit in the game while the new look is on.', 'A player reports that outfits saved before the look, and the game’s ready-made ones, bring a broken Lucia face back until you change again. Outfits saved with the look on work.']])
           + para('To undo it, open NPC swap again and click Put Lucia’s own look back, then save and send the save back.')
           + `<div class="row"><button type="button" class="btn small" data-act="pa-open">${ic('user')}Play as another character</button></div>`],
       ['not-in-game', 'My edits don’t show when the game starts',
