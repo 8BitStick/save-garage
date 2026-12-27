@@ -11528,5 +11528,13 @@
 "Don’t delete the save on your PS5 until a download opens.": "Đừng xóa bản lưu trên PS5 cho đến khi mở được một bản tải về.",
 "Then save in the game, start it again and check that you can still switch to both characters. Keep the old save until you have.": "Sau đó hãy lưu trong trò chơi, khởi động lại và kiểm tra xem bạn vẫn chuyển được sang cả hai nhân vật không. Giữ bản lưu cũ cho đến lúc đó.",
 "See when your limit resets": "Xem khi nào giới hạn của bạn được đặt lại",
-"Sign in there with the account you use here.": "Hãy đăng nhập ở đó bằng tài khoản bạn đang dùng ở đây."
+"Sign in there with the account you use here.": "Hãy đăng nhập ở đó bằng tài khoản bạn đang dùng ở đây.",
+"VCIA Takedown is stuck after Restart Mission (Chapter 4)": "VCIA Takedown bị kẹt sau khi chọn “Restart Mission” (Chương 4)",
+"This save is stuck here: characters the mission needs count as dead, although the mission isn’t done.": "Bản lưu này đang bị kẹt ở đây: các nhân vật mà nhiệm vụ cần bị tính là đã chết, dù nhiệm vụ chưa hoàn thành.",
+"Not stuck: this save doesn’t show the sign of this bug.": "Không bị kẹt: bản lưu này không có dấu hiệu của lỗi này.",
+"Not stuck: VCIA Takedown is done in this save.": "Không bị kẹt: VCIA Takedown đã hoàn thành trong bản lưu này.",
+"If you pick Restart Mission near the end of VCIA Takedown and save after that, a character you need doesn’t appear at the start any more, and the mission can’t go on.": "Nếu bạn chọn “Restart Mission” khi gần hết VCIA Takedown rồi lưu game, một nhân vật bạn cần sẽ không còn xuất hiện ở đầu nhiệm vụ và nhiệm vụ không thể tiếp tục.",
+"What it changes: the characters who die in this mission leave the save’s list of dead characters. Everyone else on that list stays, and nothing else in the save changes.": "Những gì thay đổi: các nhân vật chết trong nhiệm vụ này được đưa ra khỏi danh sách nhân vật đã chết của bản lưu. Mọi nhân vật khác trong danh sách vẫn giữ nguyên, và không có gì khác trong bản lưu thay đổi.",
+"After loading the save: start VCIA Takedown again from the beginning. Keep the save from before.": "Sau khi tải bản lưu: bắt đầu lại VCIA Takedown từ đầu. Hãy giữ bản lưu trước đó.",
+"Experimental: xPiwi found it, and the mission runs again with it on one PS5.": "Thử nghiệm: xPiwi đã tìm ra cách này, và nhiệm vụ chạy lại được trên một máy PS5."
 }

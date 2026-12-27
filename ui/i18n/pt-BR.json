@@ -11528,5 +11528,13 @@
 "Don’t delete the save on your PS5 until a download opens.": "Não apague o save do seu PS5 até que um download abra.",
 "Then save in the game, start it again and check that you can still switch to both characters. Keep the old save until you have.": "Depois salve no jogo, reinicie-o e veja se ainda consegue trocar para os dois personagens. Guarde o save antigo até lá.",
 "See when your limit resets": "Ver quando o seu limite é renovado",
-"Sign in there with the account you use here.": "Entre lá com a conta que você usa aqui."
+"Sign in there with the account you use here.": "Entre lá com a conta que você usa aqui.",
+"VCIA Takedown is stuck after Restart Mission (Chapter 4)": "VCIA Takedown trava depois de “Restart Mission” (capítulo 4)",
+"This save is stuck here: characters the mission needs count as dead, although the mission isn’t done.": "Este save está travado aqui: personagens de que a missão precisa constam como mortos, embora a missão não esteja concluída.",
+"Not stuck: this save doesn’t show the sign of this bug.": "Não está travado: este save não mostra sinais deste bug.",
+"Not stuck: VCIA Takedown is done in this save.": "Não está travado: VCIA Takedown está concluída neste save.",
+"If you pick Restart Mission near the end of VCIA Takedown and save after that, a character you need doesn’t appear at the start any more, and the mission can’t go on.": "Se você escolher “Restart Mission” perto do fim de VCIA Takedown e salvar depois, um personagem de que você precisa não aparece mais no começo e a missão não continua.",
+"What it changes: the characters who die in this mission leave the save’s list of dead characters. Everyone else on that list stays, and nothing else in the save changes.": "O que muda: os personagens que morrem nesta missão saem da lista de personagens mortos do save. Todos os outros da lista ficam, e nada mais muda no save.",
+"After loading the save: start VCIA Takedown again from the beginning. Keep the save from before.": "Depois de carregar o save: comece VCIA Takedown de novo, do início. Guarde o save anterior.",
+"Experimental: xPiwi found it, and the mission runs again with it on one PS5.": "Experimental: xPiwi descobriu, e com isso a missão voltou a funcionar em um PS5."
 }

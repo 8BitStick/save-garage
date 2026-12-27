@@ -11528,5 +11528,13 @@
 "Don’t delete the save on your PS5 until a download opens.": "Nie usuwaj zapisu z PS5, dopóki żadne pobranie się nie otworzy.",
 "Then save in the game, start it again and check that you can still switch to both characters. Keep the old save until you have.": "Potem zapisz w grze, uruchom ją ponownie i sprawdź, czy nadal możesz przełączać się na obie postacie. Do tego czasu zachowaj stary zapis.",
 "See when your limit resets": "Zobacz, kiedy odnowi się twój limit",
-"Sign in there with the account you use here.": "Zaloguj się tam na konto, którego używasz tutaj."
+"Sign in there with the account you use here.": "Zaloguj się tam na konto, którego używasz tutaj.",
+"VCIA Takedown is stuck after Restart Mission (Chapter 4)": "VCIA Takedown blokuje się po „Restart Mission” (rozdział 4)",
+"This save is stuck here: characters the mission needs count as dead, although the mission isn’t done.": "Ten zapis utknął w tym miejscu: postacie potrzebne w misji są uznane za martwe, choć misja nie jest ukończona.",
+"Not stuck: this save doesn’t show the sign of this bug.": "Nie utknął: w tym zapisie nie widać oznak tego błędu.",
+"Not stuck: VCIA Takedown is done in this save.": "Nie utknął: VCIA Takedown jest w tym zapisie ukończona.",
+"If you pick Restart Mission near the end of VCIA Takedown and save after that, a character you need doesn’t appear at the start any more, and the mission can’t go on.": "Jeśli pod koniec VCIA Takedown wybierzesz „Restart Mission”, a potem zapiszesz grę, potrzebna postać nie pojawia się już na początku i misja nie może iść dalej.",
+"What it changes: the characters who die in this mission leave the save’s list of dead characters. Everyone else on that list stays, and nothing else in the save changes.": "Co to zmienia: postacie, które giną w tej misji, znikają z listy martwych postaci w zapisie. Wszystkie inne na tej liście zostają i nic więcej w zapisie się nie zmienia.",
+"After loading the save: start VCIA Takedown again from the beginning. Keep the save from before.": "Po wczytaniu zapisu: zacznij VCIA Takedown jeszcze raz od początku. Zachowaj poprzedni zapis.",
+"Experimental: xPiwi found it, and the mission runs again with it on one PS5.": "Eksperymentalne: odkrył to xPiwi i z tą poprawką misja znów działa na jednym PS5."
 }

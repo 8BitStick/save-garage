@@ -11531,5 +11531,13 @@
 "Don’t delete the save on your PS5 until a download opens.": "在有下载能够打开之前，不要删除 PS5 上的存档。",
 "Then save in the game, start it again and check that you can still switch to both characters. Keep the old save until you have.": "然后在游戏中保存，重新启动游戏，并检查是否仍能切换到两个角色。在此之前请保留旧存档。",
 "See when your limit resets": "查看你的限额何时重置",
-"Sign in there with the account you use here.": "请在那里用你在这里使用的账号登录。"
+"Sign in there with the account you use here.": "请在那里用你在这里使用的账号登录。",
+"VCIA Takedown is stuck after Restart Mission (Chapter 4)": "选择“Restart Mission”后 VCIA Takedown 卡住（第 4 章）",
+"This save is stuck here: characters the mission needs count as dead, although the mission isn’t done.": "此存档卡在这里：任务还没完成，任务需要的角色却被算作已死亡。",
+"Not stuck: this save doesn’t show the sign of this bug.": "没有卡住：此存档没有这个错误的迹象。",
+"Not stuck: VCIA Takedown is done in this save.": "没有卡住：此存档中 VCIA Takedown 已完成。",
+"If you pick Restart Mission near the end of VCIA Takedown and save after that, a character you need doesn’t appear at the start any more, and the mission can’t go on.": "如果你在 VCIA Takedown 快结束时选择“Restart Mission”，之后又保存了游戏，你需要的一个角色就不会再在开头出现，任务也无法继续。",
+"What it changes: the characters who die in this mission leave the save’s list of dead characters. Everyone else on that list stays, and nothing else in the save changes.": "会更改什么：在这个任务中死亡的角色会从存档的死亡名单中移除。名单上的其他角色保持不变，存档的其他内容也不变。",
+"After loading the save: start VCIA Takedown again from the beginning. Keep the save from before.": "加载存档后：从头重新开始 VCIA Takedown。请保留之前的存档。",
+"Experimental: xPiwi found it, and the mission runs again with it on one PS5.": "实验性：由 xPiwi 发现，在一台 PS5 上任务用它又能正常进行了。"
 }

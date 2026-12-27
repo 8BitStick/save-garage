@@ -28302,6 +28302,14 @@
   SF_AFTER.wymanMissing = 'He needs a few days in the game for each car, so sleep a few times first. Use this only if no message comes. Then drive the cars out of his yard. Keep the save from before.';
   SF_CREDIT.wymanMissing = 'Experimental: zondazar got three missing cars this way on one PS5.';
   SF_EXP.push('wymanMissing');
+  const SF_HEIST = {stuck: 'This save is stuck here: characters the mission needs count as dead, although the mission isn’t done.',   // heistrestart.py
+                    clear: 'Not stuck: this save doesn’t show the sign of this bug.',
+                    done: 'Not stuck: VCIA Takedown is done in this save.'};
+  SF_HELP.heistRestart = 'If you pick Restart Mission near the end of VCIA Takedown and save after that, a character you need doesn’t appear at the start any more, and the mission can’t go on.';
+  SF_WHAT.heistRestart = 'What it changes: the characters who die in this mission leave the save’s list of dead characters. Everyone else on that list stays, and nothing else in the save changes.';
+  SF_AFTER.heistRestart = 'After loading the save: start VCIA Takedown again from the beginning. Keep the save from before.';
+  SF_CREDIT.heistRestart = 'Experimental: xPiwi found it, and the mission runs again with it on one PS5.';
+  SF_EXP.push('heistRestart');
   function storyFixes(s) {
     const C = S.comp[s.file].storyFixes;
     if (!C) return '<p class="note">This part of the save can’t be read yet.</p>';
@@ -28311,7 +28319,7 @@
       const picked = !!d[f.key], can = !!f.canFix, wyman = f.key === 'wymanCars';
       const cars = (l, names) => names?.length ? `<span class="note"><span>${l}</span> <span>${esc(names.join(', '))}</span></span>` : '';
       let body = wyman && can ? cars('Sold or registered:', f.gone) + cars('Still in the yard:', f.inYard) : f.key === 'wymanMissing' && can ? `<span class="note">${esc(SF_WYMAN_MISSING.stuck)}</span>` + cars('Missing:', f.missing) : f.state === 'no_sign' && !can ? cp3Problem(esc('This save doesn’t show the known sign of this bug, so the fix isn’t offered.'), esc('The call may still come: play as Lucia for a few minutes.'))
-        : `<span class="${can ? 'note' : 'why'}">${esc(({mosesList: SF_MOSES, mosesLostCar: SF_LOST, wymanCars: SF_WYMAN, wymanMissing: SF_WYMAN_MISSING}[f.key] || {})[f.state] || SF_STATE[f.state] || SF_STATE.unknown)}</span>`;
+        : `<span class="${can ? 'note' : 'why'}">${esc(({mosesList: SF_MOSES, mosesLostCar: SF_LOST, wymanCars: SF_WYMAN, wymanMissing: SF_WYMAN_MISSING, heistRestart: SF_HEIST}[f.key] || {})[f.state] || SF_STATE[f.state] || SF_STATE.unknown)}</span>`;
       if (can && SF_EXP.includes(f.key) && !compExpOn(s.file) && !picked) body += cp3Problem(esc('This is an experiment, and experiments are off.'), esc('Turn on Experimental at the top of this tab.')) + compExpBtn();
       else if (can) body += (f.photoShoot === false ? `<span class="note">Photo/Shoot isn’t done in this save yet. Guides say Raul calls after it and after Abe’s fee is paid, so finish those first if you can.</span>` : '')
         + `<label class="toggle"><input type="checkbox" role="switch" data-act="sf-pick" data-fix="${esc(f.key)}" ${picked ? 'checked' : ''}><span class="track" aria-hidden="true"></span> ${wyman ? 'Put them back' : 'Fix this'}</label>`

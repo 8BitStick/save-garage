@@ -11528,5 +11528,13 @@
 "Don’t delete the save on your PS5 until a download opens.": "Verwijder de save op je PS5 pas als een download opengaat.",
 "Then save in the game, start it again and check that you can still switch to both characters. Keep the old save until you have.": "Sla daarna op in de game, start hem opnieuw en kijk of je nog naar beide personages kunt wisselen. Bewaar de oude save tot je dat hebt gedaan.",
 "See when your limit resets": "Bekijk wanneer je limiet wordt gereset",
-"Sign in there with the account you use here.": "Log daar in met het account dat je hier gebruikt."
+"Sign in there with the account you use here.": "Log daar in met het account dat je hier gebruikt.",
+"VCIA Takedown is stuck after Restart Mission (Chapter 4)": "VCIA Takedown zit vast na ‘Restart Mission’ (hoofdstuk 4)",
+"This save is stuck here: characters the mission needs count as dead, although the mission isn’t done.": "Deze save zit hier vast: personages die de missie nodig heeft staan als dood geteld, terwijl de missie niet klaar is.",
+"Not stuck: this save doesn’t show the sign of this bug.": "Zit niet vast: deze save laat geen teken van deze bug zien.",
+"Not stuck: VCIA Takedown is done in this save.": "Zit niet vast: VCIA Takedown is klaar in deze save.",
+"If you pick Restart Mission near the end of VCIA Takedown and save after that, a character you need doesn’t appear at the start any more, and the mission can’t go on.": "Als je vlak voor het einde van VCIA Takedown ‘Restart Mission’ kiest en daarna opslaat, verschijnt een personage dat je nodig hebt niet meer aan het begin en kan de missie niet verder.",
+"What it changes: the characters who die in this mission leave the save’s list of dead characters. Everyone else on that list stays, and nothing else in the save changes.": "Wat het verandert: de personages die in deze missie sterven gaan van de lijst met dode personages in de save. Alle anderen op die lijst blijven staan en verder verandert er niets in de save.",
+"After loading the save: start VCIA Takedown again from the beginning. Keep the save from before.": "Na het laden van de save: begin VCIA Takedown opnieuw vanaf het begin. Bewaar de save van ervoor.",
+"Experimental: xPiwi found it, and the mission runs again with it on one PS5.": "Experimenteel: xPiwi heeft het gevonden, en de missie werkt er weer mee op één PS5."
 }

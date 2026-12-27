@@ -11528,5 +11528,13 @@
 "Don’t delete the save on your PS5 until a download opens.": "No borres la partida de tu PS5 hasta que se abra una descarga.",
 "Then save in the game, start it again and check that you can still switch to both characters. Keep the old save until you have.": "Luego guarda en el juego, reinícialo y comprueba que aún puedes cambiar a los dos personajes. Conserva la partida antigua hasta entonces.",
 "See when your limit resets": "Ver cuándo se restablece tu límite",
-"Sign in there with the account you use here.": "Inicia sesión allí con la cuenta que usas aquí."
+"Sign in there with the account you use here.": "Inicia sesión allí con la cuenta que usas aquí.",
+"VCIA Takedown is stuck after Restart Mission (Chapter 4)": "VCIA Takedown se queda bloqueada tras «Restart Mission» (capítulo 4)",
+"This save is stuck here: characters the mission needs count as dead, although the mission isn’t done.": "Esta partida está bloqueada aquí: personajes que la misión necesita constan como muertos, aunque la misión no está hecha.",
+"Not stuck: this save doesn’t show the sign of this bug.": "No está bloqueada: esta partida no muestra señales de este error.",
+"Not stuck: VCIA Takedown is done in this save.": "No está bloqueada: VCIA Takedown está hecha en esta partida.",
+"If you pick Restart Mission near the end of VCIA Takedown and save after that, a character you need doesn’t appear at the start any more, and the mission can’t go on.": "Si eliges «Restart Mission» cerca del final de VCIA Takedown y guardas después, un personaje que necesitas ya no aparece al principio y la misión no puede seguir.",
+"What it changes: the characters who die in this mission leave the save’s list of dead characters. Everyone else on that list stays, and nothing else in the save changes.": "Qué cambia: los personajes que mueren en esta misión salen de la lista de personajes muertos de la partida. Los demás de esa lista se quedan, y no cambia nada más en la partida.",
+"After loading the save: start VCIA Takedown again from the beginning. Keep the save from before.": "Después de cargar la partida: empieza VCIA Takedown de nuevo desde el principio. Conserva la partida anterior.",
+"Experimental: xPiwi found it, and the mission runs again with it on one PS5.": "Experimental: lo descubrió xPiwi, y con esto la misión vuelve a funcionar en una PS5."
 }

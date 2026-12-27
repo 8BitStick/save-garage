@@ -11528,5 +11528,13 @@
 "Don’t delete the save on your PS5 until a download opens.": "Bir indirme açılana kadar PS5’teki kaydı silme.",
 "Then save in the game, start it again and check that you can still switch to both characters. Keep the old save until you have.": "Sonra oyunda kaydet, oyunu yeniden başlat ve hâlâ iki karaktere de geçebildiğini kontrol et. O zamana kadar eski kaydı sakla.",
 "See when your limit resets": "Limitinin ne zaman sıfırlanacağını gör",
-"Sign in there with the account you use here.": "Orada, burada kullandığın hesapla giriş yap."
+"Sign in there with the account you use here.": "Orada, burada kullandığın hesapla giriş yap.",
+"VCIA Takedown is stuck after Restart Mission (Chapter 4)": "VCIA Takedown, “Restart Mission” sonrası takılıyor (Bölüm 4)",
+"This save is stuck here: characters the mission needs count as dead, although the mission isn’t done.": "Bu kayıt burada takılmış: görev tamamlanmadığı hâlde görevin ihtiyaç duyduğu karakterler ölü sayılıyor.",
+"Not stuck: this save doesn’t show the sign of this bug.": "Takılmamış: bu kayıtta bu hatanın belirtisi yok.",
+"Not stuck: VCIA Takedown is done in this save.": "Takılmamış: VCIA Takedown bu kayıtta tamamlanmış.",
+"If you pick Restart Mission near the end of VCIA Takedown and save after that, a character you need doesn’t appear at the start any more, and the mission can’t go on.": "VCIA Takedown’ın sonuna yakın “Restart Mission” seçip ardından kaydedersen, ihtiyacın olan bir karakter artık başta ortaya çıkmaz ve görev ilerleyemez.",
+"What it changes: the characters who die in this mission leave the save’s list of dead characters. Everyone else on that list stays, and nothing else in the save changes.": "Neyi değiştirir: bu görevde ölen karakterler kayıttaki ölü karakterler listesinden çıkar. Listedeki diğer herkes kalır ve kayıtta başka hiçbir şey değişmez.",
+"After loading the save: start VCIA Takedown again from the beginning. Keep the save from before.": "Kaydı yükledikten sonra: VCIA Takedown’a en baştan yeniden başla. Önceki kaydı sakla.",
+"Experimental: xPiwi found it, and the mission runs again with it on one PS5.": "Deneysel: bunu xPiwi buldu ve görev bununla bir PS5’te yeniden çalışıyor."
 }

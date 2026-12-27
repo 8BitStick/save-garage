@@ -11528,5 +11528,13 @@
 "Don’t delete the save on your PS5 until a download opens.": "Lösche den Spielstand auf deiner PS5 erst, wenn sich ein Download öffnen lässt.",
 "Then save in the game, start it again and check that you can still switch to both characters. Keep the old save until you have.": "Speichere dann im Spiel, starte es neu und prüfe, ob du noch zu beiden Figuren wechseln kannst. Behalte den alten Spielstand bis dahin.",
 "See when your limit resets": "Sehen, wann dein Limit zurückgesetzt wird",
-"Sign in there with the account you use here.": "Melde dich dort mit dem Konto an, das du hier verwendest."
+"Sign in there with the account you use here.": "Melde dich dort mit dem Konto an, das du hier verwendest.",
+"VCIA Takedown is stuck after Restart Mission (Chapter 4)": "VCIA Takedown hängt nach „Restart Mission“ (Kapitel 4)",
+"This save is stuck here: characters the mission needs count as dead, although the mission isn’t done.": "Dieser Spielstand hängt hier fest: Figuren, die die Mission braucht, gelten als tot, obwohl die Mission nicht erledigt ist.",
+"Not stuck: this save doesn’t show the sign of this bug.": "Hängt nicht fest: Dieser Spielstand zeigt kein Anzeichen dieses Fehlers.",
+"Not stuck: VCIA Takedown is done in this save.": "Hängt nicht fest: VCIA Takedown ist in diesem Spielstand erledigt.",
+"If you pick Restart Mission near the end of VCIA Takedown and save after that, a character you need doesn’t appear at the start any more, and the mission can’t go on.": "Wenn du kurz vor dem Ende von VCIA Takedown „Restart Mission“ wählst und danach speicherst, erscheint am Anfang eine Figur nicht mehr, die du brauchst, und die Mission geht nicht weiter.",
+"What it changes: the characters who die in this mission leave the save’s list of dead characters. Everyone else on that list stays, and nothing else in the save changes.": "Was sich ändert: Die Figuren, die in dieser Mission sterben, kommen von der Liste der toten Figuren im Spielstand. Alle anderen auf der Liste bleiben, und sonst ändert sich nichts im Spielstand.",
+"After loading the save: start VCIA Takedown again from the beginning. Keep the save from before.": "Nach dem Laden des Spielstands: Starte VCIA Takedown noch einmal von vorn. Behalte den Spielstand von vorher.",
+"Experimental: xPiwi found it, and the mission runs again with it on one PS5.": "Experimentell: xPiwi hat es herausgefunden, und die Mission läuft damit auf einer PS5 wieder."
 }

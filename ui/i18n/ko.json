@@ -11528,5 +11528,13 @@
 "Don’t delete the save on your PS5 until a download opens.": "다운로드가 열릴 때까지 PS5의 저장 데이터를 삭제하지 마세요.",
 "Then save in the game, start it again and check that you can still switch to both characters. Keep the old save until you have.": "그런 다음 게임에서 저장하고 다시 시작해 두 캐릭터로 모두 전환할 수 있는지 확인하세요. 확인할 때까지 이전 저장 데이터를 보관하세요.",
 "See when your limit resets": "한도가 언제 초기화되는지 보기",
-"Sign in there with the account you use here.": "여기서 사용하는 계정으로 그곳에 로그인하세요."
+"Sign in there with the account you use here.": "여기서 사용하는 계정으로 그곳에 로그인하세요.",
+"VCIA Takedown is stuck after Restart Mission (Chapter 4)": "“Restart Mission” 후 VCIA Takedown이 막힘(챕터 4)",
+"This save is stuck here: characters the mission needs count as dead, although the mission isn’t done.": "이 세이브는 여기서 막혀 있습니다: 미션이 끝나지 않았는데 미션에 필요한 캐릭터가 사망한 것으로 되어 있습니다.",
+"Not stuck: this save doesn’t show the sign of this bug.": "막히지 않음: 이 세이브에는 이 버그의 흔적이 없습니다.",
+"Not stuck: VCIA Takedown is done in this save.": "막히지 않음: 이 세이브에서 VCIA Takedown은 완료되었습니다.",
+"If you pick Restart Mission near the end of VCIA Takedown and save after that, a character you need doesn’t appear at the start any more, and the mission can’t go on.": "VCIA Takedown이 끝나갈 무렵 “Restart Mission”을 선택하고 그 뒤에 저장하면, 필요한 캐릭터가 시작할 때 더 이상 나타나지 않아 미션을 진행할 수 없습니다.",
+"What it changes: the characters who die in this mission leave the save’s list of dead characters. Everyone else on that list stays, and nothing else in the save changes.": "바뀌는 것: 이 미션에서 죽는 캐릭터가 세이브의 사망자 목록에서 빠집니다. 목록의 다른 캐릭터는 그대로이고, 세이브의 다른 부분은 바뀌지 않습니다.",
+"After loading the save: start VCIA Takedown again from the beginning. Keep the save from before.": "세이브를 불러온 뒤: VCIA Takedown을 처음부터 다시 시작하세요. 이전 세이브는 보관하세요.",
+"Experimental: xPiwi found it, and the mission runs again with it on one PS5.": "실험적: xPiwi가 찾아냈고, PS5 한 대에서 미션이 다시 진행됩니다."
 }

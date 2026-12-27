@@ -11528,5 +11528,13 @@
 "Don’t delete the save on your PS5 until a download opens.": "Не удаляйте сохранение на PS5, пока какая-нибудь загрузка не откроется.",
 "Then save in the game, start it again and check that you can still switch to both characters. Keep the old save until you have.": "Затем сохранитесь в игре, перезапустите её и проверьте, что по-прежнему можно переключаться на обоих персонажей. До этого храните старое сохранение.",
 "See when your limit resets": "Посмотреть, когда обновится ваш лимит",
-"Sign in there with the account you use here.": "Войдите там в аккаунт, который вы используете здесь."
+"Sign in there with the account you use here.": "Войдите там в аккаунт, который вы используете здесь.",
+"VCIA Takedown is stuck after Restart Mission (Chapter 4)": "VCIA Takedown застревает после «Restart Mission» (глава 4)",
+"This save is stuck here: characters the mission needs count as dead, although the mission isn’t done.": "Это сохранение застряло здесь: персонажи, нужные для миссии, считаются погибшими, хотя миссия не пройдена.",
+"Not stuck: this save doesn’t show the sign of this bug.": "Не застряло: в этом сохранении нет признака этой ошибки.",
+"Not stuck: VCIA Takedown is done in this save.": "Не застряло: VCIA Takedown в этом сохранении пройдена.",
+"If you pick Restart Mission near the end of VCIA Takedown and save after that, a character you need doesn’t appear at the start any more, and the mission can’t go on.": "Если выбрать «Restart Mission» ближе к концу VCIA Takedown и затем сохраниться, нужный персонаж больше не появляется в начале, и миссия не может продолжиться.",
+"What it changes: the characters who die in this mission leave the save’s list of dead characters. Everyone else on that list stays, and nothing else in the save changes.": "Что меняется: персонажи, которые погибают в этой миссии, исчезают из списка погибших в сохранении. Все остальные в этом списке остаются, и больше ничего в сохранении не меняется.",
+"After loading the save: start VCIA Takedown again from the beginning. Keep the save from before.": "После загрузки сохранения: начни VCIA Takedown заново с самого начала. Прежнее сохранение оставь.",
+"Experimental: xPiwi found it, and the mission runs again with it on one PS5.": "Экспериментально: это нашёл xPiwi, и с этим миссия снова идёт на одной PS5."
 }
