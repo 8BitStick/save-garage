@@ -3297,7 +3297,6 @@
 "Where the other three begin isn’t known yet, so only these two are offered.": "나머지 세 개가 어디서 시작하는지 아직 모르므로 이 두 개만 제공합니다.",
 "Its level is {0}: shown only, as what it counts isn’t known yet.": "레벨은 {0}입니다: 무엇을 세는지 아직 몰라서 표시만 합니다.",
 "“No Paws Clause” is the game’s own name for this encounter (text hash 4e808b50).": "“No Paws Clause”는 게임이 직접 이 조우에 붙인 이름이에요(텍스트 해시 4e808b50).",
-"The encounter can come back at night on Miramar Drive in Crosstown. Nobody knows yet whether you get the reward again.": "이 조우는 밤에 Crosstown의 Miramar Drive에서 다시 나올 수 있어요. 보상을 다시 받는지는 아직 아무도 몰라요.",
 "This save doesn’t show this event as missed, so it is left as it is.": "이 세이브는 이 이벤트를 놓친 것으로 보여주지 않아서 그대로 둬요.",
 "This part of the save doesn’t look the way Save Garage expects, so this event is left as it is.": "세이브의 이 부분이 Save Garage가 예상한 모습과 달라서 이 이벤트는 그대로 둬요.",
 "Done in this save: Chase survived the encounter.": "이 세이브에서 완료: Chase는 이 조우에서 살아남았어요.",
@@ -11921,5 +11920,7 @@
 "For a livery, add the marked police look of the car.": "리버리를 원하면 그 차의 표시가 있는 경찰 버전을 추가하세요.",
 "A save file from this computer is open.": "이 컴퓨터의 세이브 파일이 열려 있습니다.",
 "Choose Close the file to use the other steps.": "다른 단계를 사용하려면 \"파일 닫기\"를 선택하세요.",
-"To send it to your PS5, choose Send to PS5 in the box “A save file on this computer”.": "PS5로 보내려면 \"이 컴퓨터의 세이브 파일\" 상자에서 \"PS5로 보내기\"를 선택하세요."
+"To send it to your PS5, choose Send to PS5 in the box “A save file on this computer”.": "PS5로 보내려면 \"이 컴퓨터의 세이브 파일\" 상자에서 \"PS5로 보내기\"를 선택하세요.",
+"The encounter can come back at night on Miramar Drive in Crosstown. One player saved Chase this time and got the Furry DW-9. Nobody knows yet whether you get it a second time.": "이 조우는 밤에 Crosstown의 Miramar Drive에서 다시 나올 수 있어요. 한 플레이어는 이번에 Chase를 구하고 Furry DW-9를 받았어요. 두 번째로도 받는지는 아직 아무도 몰라요.",
+"Livery may not show": "리버리가 안 보일 수 있음"
 }

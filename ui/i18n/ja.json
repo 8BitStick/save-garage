@@ -3297,7 +3297,6 @@
 "Where the other three begin isn’t known yet, so only these two are offered.": "他の3つがどこから始まるかはまだ分からないため、この2つだけを選べます。",
 "Its level is {0}: shown only, as what it counts isn’t known yet.": "レベルは {0} です：何を数えているかまだ分からないため、表示のみです。",
 "“No Paws Clause” is the game’s own name for this encounter (text hash 4e808b50).": "「No Paws Clause」はこの遭遇にゲーム自身が付けている名前です（テキストハッシュ 4e808b50）。",
-"The encounter can come back at night on Miramar Drive in Crosstown. Nobody knows yet whether you get the reward again.": "この遭遇は夜に Crosstown の Miramar Drive で再び起きることがあります。報酬がもう一度もらえるかどうかは、まだ誰にも分かっていません。",
 "This save doesn’t show this event as missed, so it is left as it is.": "このセーブではこのイベントを逃したことになっていないため、変更しません。",
 "This part of the save doesn’t look the way Save Garage expects, so this event is left as it is.": "セーブのこの部分がSave Garageの想定と異なるため、このイベントは変更しません。",
 "Done in this save: Chase survived the encounter.": "このセーブでは完了: Chase はこの遭遇を生き延びました。",
@@ -11921,5 +11920,7 @@
 "For a livery, add the marked police look of the car.": "ラッピングを付けたい場合は、その車の警察仕様(表示あり)を追加してください。",
 "A save file from this computer is open.": "このコンピューターにあるセーブデータファイルを開いています。",
 "Choose Close the file to use the other steps.": "ほかのステップを使うには「ファイルを閉じる」を選んでください。",
-"To send it to your PS5, choose Send to PS5 in the box “A save file on this computer”.": "PS5に送るには、「このコンピューターにあるセーブデータファイル」の枠で「PS5に送る」を選んでください。"
+"To send it to your PS5, choose Send to PS5 in the box “A save file on this computer”.": "PS5に送るには、「このコンピューターにあるセーブデータファイル」の枠で「PS5に送る」を選んでください。",
+"The encounter can come back at night on Miramar Drive in Crosstown. One player saved Chase this time and got the Furry DW-9. Nobody knows yet whether you get it a second time.": "この遭遇は夜に Crosstown の Miramar Drive で再び起きることがあります。あるプレイヤーは今回 Chase を助けて、Furry DW-9 をもらいました。2回目ももらえるかどうかは、まだ誰にも分かっていません。",
+"Livery may not show": "ラッピングが表示されない場合あり"
 }

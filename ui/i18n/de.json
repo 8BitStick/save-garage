@@ -3297,7 +3297,6 @@
 "Where the other three begin isn’t known yet, so only these two are offered.": "Wo die anderen drei beginnen, ist noch nicht bekannt, deshalb werden nur diese zwei angeboten.",
 "Its level is {0}: shown only, as what it counts isn’t known yet.": "Seine Stufe ist {0}: nur angezeigt, da noch nicht bekannt ist, was sie zählt.",
 "“No Paws Clause” is the game’s own name for this encounter (text hash 4e808b50).": "„No Paws Clause“ ist der Name, den das Spiel selbst dieser Begegnung gibt (Text-Hash 4e808b50).",
-"The encounter can come back at night on Miramar Drive in Crosstown. Nobody knows yet whether you get the reward again.": "Die Begegnung kann nachts auf dem Miramar Drive in Crosstown wiederkommen. Ob du die Belohnung noch einmal bekommst, weiß noch niemand.",
 "This save doesn’t show this event as missed, so it is left as it is.": "Dieser Spielstand zeigt dieses Ereignis nicht als verpasst, deshalb bleibt es unverändert.",
 "This part of the save doesn’t look the way Save Garage expects, so this event is left as it is.": "Dieser Teil des Spielstands sieht nicht so aus, wie Save Garage es erwartet, deshalb bleibt dieses Ereignis unverändert.",
 "Done in this save: Chase survived the encounter.": "In diesem Spielstand erledigt: Chase hat die Begegnung überlebt.",
@@ -11921,5 +11920,7 @@
 "For a livery, add the marked police look of the car.": "Für eine Lackierung füge den gekennzeichneten Polizei-Look des Autos hinzu.",
 "A save file from this computer is open.": "Eine Spielstanddatei von diesem Computer ist geöffnet.",
 "Choose Close the file to use the other steps.": "Wähle „Datei schließen“, um die anderen Schritte zu nutzen.",
-"To send it to your PS5, choose Send to PS5 in the box “A save file on this computer”.": "Um sie an deine PS5 zu senden, wähle „An PS5 senden“ im Kasten „Eine Spielstanddatei auf diesem Computer“."
+"To send it to your PS5, choose Send to PS5 in the box “A save file on this computer”.": "Um sie an deine PS5 zu senden, wähle „An PS5 senden“ im Kasten „Eine Spielstanddatei auf diesem Computer“.",
+"The encounter can come back at night on Miramar Drive in Crosstown. One player saved Chase this time and got the Furry DW-9. Nobody knows yet whether you get it a second time.": "Die Begegnung kann nachts auf dem Miramar Drive in Crosstown wiederkommen. Ein Spieler hat Chase diesmal gerettet und die Furry DW-9 bekommen. Ob du sie ein zweites Mal bekommst, weiß noch niemand.",
+"Livery may not show": "Lackierung evtl. nicht sichtbar"
 }

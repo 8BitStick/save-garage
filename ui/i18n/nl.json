@@ -3297,7 +3297,6 @@
 "Where the other three begin isn’t known yet, so only these two are offered.": "Waar de andere drie beginnen is nog niet bekend, dus alleen deze twee worden aangeboden.",
 "Its level is {0}: shown only, as what it counts isn’t known yet.": "Het niveau is {0}: alleen getoond, want wat het telt is nog niet bekend.",
 "“No Paws Clause” is the game’s own name for this encounter (text hash 4e808b50).": "“No Paws Clause” is de naam die de game zelf aan deze ontmoeting geeft (teksthash 4e808b50).",
-"The encounter can come back at night on Miramar Drive in Crosstown. Nobody knows yet whether you get the reward again.": "De ontmoeting kan ’s nachts terugkomen op Miramar Drive in Crosstown. Niemand weet nog of je de beloning opnieuw krijgt.",
 "This save doesn’t show this event as missed, so it is left as it is.": "Deze save toont deze gebeurtenis niet als gemist, dus die blijft ongemoeid.",
 "This part of the save doesn’t look the way Save Garage expects, so this event is left as it is.": "Dit deel van de save ziet er niet uit zoals Save Garage verwacht, dus deze gebeurtenis blijft ongemoeid.",
 "Done in this save: Chase survived the encounter.": "Gedaan in deze save: Chase heeft de ontmoeting overleefd.",
@@ -11921,5 +11920,7 @@
 "For a livery, add the marked police look of the car.": "Wil je een livery, voeg dan de opvallende politieversie van de auto toe.",
 "A save file from this computer is open.": "Er is een savegamebestand van deze computer geopend.",
 "Choose Close the file to use the other steps.": "Kies “Bestand sluiten” om de andere stappen te gebruiken.",
-"To send it to your PS5, choose Send to PS5 in the box “A save file on this computer”.": "Kies “Naar PS5 sturen” in het vak “Een savegamebestand op deze computer” om het naar je PS5 te sturen."
+"To send it to your PS5, choose Send to PS5 in the box “A save file on this computer”.": "Kies “Naar PS5 sturen” in het vak “Een savegamebestand op deze computer” om het naar je PS5 te sturen.",
+"The encounter can come back at night on Miramar Drive in Crosstown. One player saved Chase this time and got the Furry DW-9. Nobody knows yet whether you get it a second time.": "De ontmoeting kan ’s nachts terugkomen op Miramar Drive in Crosstown. Eén speler redde Chase deze keer en kreeg de Furry DW-9. Niemand weet nog of je hem een tweede keer krijgt.",
+"Livery may not show": "Livery is misschien niet te zien"
 }

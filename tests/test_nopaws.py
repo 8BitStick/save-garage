@@ -485,7 +485,7 @@ class TheWords(unittest.TestCase):
     EN = ['Done in this save: Chase survived the encounter.',
           '“No Paws Clause” is the game’s own name for this encounter (text hash 4e808b50).',
           'Re-offering it puts back what the save held before you met Chase: it removes the encounter’s own lock and the three records that mark it as over, and restores the one that waits for it. Nothing else in the save changes: the news article and the furry account’s post stay.',
-          'The encounter can come back at night on Miramar Drive in Crosstown. Nobody knows yet whether you get the reward again.',
+          'The encounter can come back at night on Miramar Drive in Crosstown. One player saved Chase this time and got the Furry DW-9. Nobody knows yet whether you get it a second time.',
           'magvlas found the lock and played the whole encounter again after making this change by hand (GitHub #862). Save Garage’s own switch hasn’t been tested on a console yet, so keep a copy of your save.',
           'If you used this switch in an older version and Chase didn’t come back, use it again: older versions left the lock in the save.',
           'The game hasn’t written yet that Chase is dead, so it’s too early to bring this one back.',

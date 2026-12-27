@@ -3323,7 +3323,6 @@
 "Where the other three begin isn’t known yet, so only these two are offered.": "Ba phần còn lại bắt đầu từ đâu vẫn chưa được biết, vì vậy chỉ có hai phần này được cung cấp.",
 "Its level is {0}: shown only, as what it counts isn’t known yet.": "Cấp độ của nó là {0}: chỉ được hiển thị, vì số lượng của nó vẫn chưa được biết.",
 "“No Paws Clause” is the game’s own name for this encounter (text hash 4e808b50).": "“No Paws Clause” là tên riêng của trò chơi cho cuộc gặp gỡ này (văn bản băm 4e808b50).",
-"The encounter can come back at night on Miramar Drive in Crosstown. Nobody knows yet whether you get the reward again.": "Cuộc chạm trán có thể quay lại vào ban đêm trên Miramar Drive ở Crosstown. Chưa ai biết bạn có nhận lại phần thưởng hay không.",
 "This save doesn’t show this event as missed, so it is left as it is.": "Tệp lưu này không hiển thị sự kiện này là bị bỏ lỡ, vì vậy nó vẫn được giữ nguyên.",
 "This part of the save doesn’t look the way Save Garage expects, so this event is left as it is.": "Phần này của tệp lưu có vẻ không giống như Save Garage mong đợi, vì vậy sự kiện này được giữ nguyên.",
 "Done in this save: Chase survived the encounter.": "Thực hiện trong tệp lưu này: Chase sống sót sau cuộc chạm trán.",
@@ -11921,5 +11920,7 @@
 "For a livery, add the marked police look of the car.": "Nếu muốn có màu sơn cảnh sát, hãy thêm phiên bản cảnh sát có dấu hiệu của xe.",
 "A save file from this computer is open.": "Đang mở một tệp lưu trên máy tính này.",
 "Choose Close the file to use the other steps.": "Chọn “Đóng tệp” để dùng các bước khác.",
-"To send it to your PS5, choose Send to PS5 in the box “A save file on this computer”.": "Để gửi tệp sang PS5, chọn “Gửi lên PS5” trong khung “Một tệp lưu trên máy tính này”."
+"To send it to your PS5, choose Send to PS5 in the box “A save file on this computer”.": "Để gửi tệp sang PS5, chọn “Gửi lên PS5” trong khung “Một tệp lưu trên máy tính này”.",
+"The encounter can come back at night on Miramar Drive in Crosstown. One player saved Chase this time and got the Furry DW-9. Nobody knows yet whether you get it a second time.": "Cuộc chạm trán có thể quay lại vào ban đêm trên Miramar Drive ở Crosstown. Lần này một người chơi đã cứu Chase và nhận được Furry DW-9. Chưa ai biết bạn có nhận được nó lần thứ hai hay không.",
+"Livery may not show": "Màu sơn có thể không hiện"
 }

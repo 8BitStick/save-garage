@@ -135,6 +135,9 @@ function switchesOf(m, web) {
   return {all, brackets, br};
 }
 
+// 1.70.0 (GitHub #859, mattia39casti, PS5): implied parts are worked out from the game's part groups, not read from the
+// configuration. The '19 Buffalo slicktop got a N.O.O.S.E. livery so, and in the game the car is plain black: not shown
+const NOT_IN_GAME = {'36f2d2cf/7': ['e8b3eed0']};
 export function readGarage(j, base) {
   const out = {};
   if (!j || typeof j !== 'object' || !String(j.format || '').startsWith('save-garage-web3d/')) return out;
@@ -181,8 +184,9 @@ export function readGarage(j, base) {
       if (!/^\d{1,3}$/.test(n) || !c || typeof c !== 'object') continue;
       const lin = Array.isArray(c.paint_linear) && c.paint_linear.length === 3 && c.paint_linear.every(v => Number.isFinite(v) && v >= 0 && v <= 1) ? c.paint_linear : null;
       const slots = {};
-      for (const [sl, p] of Object.entries(c.slots || {})) if (HEX.test(sl) && HEX.test(p || '')) slots[sl] = p;
-      const parts = hexList(c.parts, 600), implied = hexList(c.implied, 60).filter(p => !parts.includes(p));
+      const parts = hexList(c.parts, 600), off = NOT_IN_GAME[`${h}/${n}`] || [], not = p => off.includes(p) && !parts.includes(p);
+      for (const [sl, p] of Object.entries(c.slots || {})) if (HEX.test(sl) && HEX.test(p || '') && !not(p)) slots[sl] = p;
+      const implied = hexList(c.implied, 60).filter(p => !parts.includes(p) && !not(p));
       for (const p of [...parts, ...implied]) if (mods[p] && !slots[mods[p].slot]) slots[mods[p].slot] = p;
       configs[n] = {pieces: (Array.isArray(c.pieces) ? c.pieces : []).filter(k => typeof k === 'string' && (web.pieces[k] || hd?.pieces[k])).slice(0, MAX_PIECES),
         hidden: (Array.isArray(c.body_hidden) ? c.body_hidden : []).filter(k => typeof k === 'string').map(k => k.slice(0, 120)).slice(0, 400),

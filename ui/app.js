@@ -16297,6 +16297,8 @@
   const GA_VARIANT_PS5 = 'Tested on PS5';
   const GA_VARIANT_PS5_WHY = 'Added by Save Garage and tested on a PS5: delivered and working.';
   const GA_VARIANT_UNTESTED = 'Not tested on a PS5 yet';
+  // 1.70.0 (GitHub #859, mattia39casti, PS5): "Tested" is about the car itself. A livery put on the '19 Buffalo slicktop didn't show
+  const gaLiveryTag = (model, slicktop) => slicktop && model === '36f2d2cf' ? `<span class="wd-tag" title="${esc(T('On one player’s PS5 a livery put on the unmarked ’19 Buffalo didn’t show.'))}">Livery may not show</span>` : '';
   // a model the engine adds only with experimental (garage.py no_parts_record): it would go in without a record, which
   // spawns without wheels (the Jugular, Discord "Jugular gifted"); the curated special vehicles keep their own section
   const gaBare = m => !!m && (!!m.noRecord || !!m.gameBuild) && !m.special;   // no record, or only the game's configuration (1.54.0): Experimental
@@ -16991,7 +16993,7 @@
     : gaBare(m) ? `<span class="wd-tag ga-tag--exp" title="${esc(GA_LEGEND.norecord)}">No parts record</span>` : '')
     + (m?.variant ? `<span class="wd-tag ga-tag--police" title="${esc(m.variantInfo?.standout === false ? GA_LEGEND.config : GA_LEGEND.variant)}">Police look</span>${m.variantInfo?.slicktop
       ? `<span class="wd-tag ga-tag--police" title="${esc(GA_LEGEND.slicktop)}">Slicktop</span>` : ''}${m.variantInfo?.ps5
-      ? `<span class="wd-tag ga-tag--tested" title="${esc(GA_VARIANT_PS5_WHY)}">${GA_VARIANT_PS5}</span>` : `<span class="wd-tag">${GA_VARIANT_UNTESTED}</span>`}`
+      ? `<span class="wd-tag ga-tag--tested" title="${esc(GA_VARIANT_PS5_WHY)}">${GA_VARIANT_PS5}</span>` : `<span class="wd-tag">${GA_VARIANT_UNTESTED}</span>`}${gaLiveryTag(m.model, m.variantInfo?.slicktop)}`
       : m?.policeRow ? `<span class="wd-tag ga-tag--police" title="${esc(GA_LEGEND.police)}">Police look</span>${GA_TESTED}` : '');
   // "Tested on PS5" on a catalogue row: the police look, and the special vehicles a PS5 has shown (1.48.0)
   const GA_TESTED = '<span class="wd-tag ga-tag--tested">Tested on PS5</span>';
@@ -20144,7 +20146,7 @@
         : look.roofBar.length ? '<span class="wd-tag ga-tag--police">Roof light bar</span>' : '',
       GP_KIND[look.kind] ? `<span class="wd-tag">${GP_KIND[look.kind]}</span>` : '',
       look.experimental ? '<span class="wd-tag ga-tag--exp">Experimental</span>' : '',
-      look.tested ? '<span class="wd-tag ga-tag--tested">Tested on a PS5</span>' : '<span class="wd-tag">Not tested yet</span>',
+      look.tested ? '<span class="wd-tag ga-tag--tested">Tested on a PS5</span>' : '<span class="wd-tag">Not tested yet</span>', gaLiveryTag(look.model, look.slicktop),
       picked ? `<span class="wd-tag ga-tag--picked">${esc(`${nf.format(picked)} picked`)}</span>` : ''].filter(Boolean).join('');
     // a police spec card swaps a parked car too (1.60.0; Discord, _sandyyshores_, 1.59.5: in Replace every police spec
     // Add stayed greyed out): garage.py's replace takes "policeSpec" and writes it as the add does
@@ -20332,7 +20334,7 @@
         ${gpSirenOpts(vw, 'gp', GP.busy)}
         ${m3dQualitySel()}${m3dBackdropSel()}
         ${cfgs.length > 1 ? `<label class="m3d-opt">Configuration <select data-gp-sel="cfg" ${GP.busy ? 'disabled' : ''}>${cfgs.map(c => `<option value="${esc(c)}"${c === src.cfg ? ' selected' : ''}>${esc(c)}${src.gv.configs[c].emergency ? ' · ' + esc(T('Police or emergency')) : ''}</option>`).join('')}</select></label>` : ''}
-        ${livs.length > 1 ? `<label class="m3d-opt">Livery <select data-gp-sel="livery" ${GP.busy ? 'disabled' : ''}>${livs.map((p, i) => `<option value="${esc(p)}"${p === liv ? ' selected' : ''}>${esc(T(`Option ${i + 1}`))}${p === ownLiv ? esc(` · ${T('Stock')}`) : ''}</option>`).join('')}</select></label>` : ''}
+        ${livs.length > 1 ? `<label class="m3d-opt">Livery <select data-gp-sel="livery" ${GP.busy ? 'disabled' : ''}>${ownLiv ? '' : `<option value=""${liv ? '' : ' selected'}>${esc(T('None'))}</option>`}${livs.map((p, i) => `<option value="${esc(p)}"${p === liv ? ' selected' : ''}>${esc(T(`Option ${i + 1}`))}${p === ownLiv ? esc(` · ${T('Stock')}`) : ''}</option>`).join('')}</select></label>` : ''}
         ${cfgLook ? `<button type="button" class="btn small primary gp-inject-btn" data-act="ga-pol-add-config" data-id="${esc(cfgLook.id)}" title="${esc(cfgLook.label)}" ${gaAddBlock(s.file, plan, true) || S.ga.replaceFor ? 'disabled' : ''}>${ic('plus')}${esc(T(`Add config ${src.cfg}`))}</button>` : ''}
       </div>
       ${sw.length ? `<div class="gp-paint"><span class="gp-paint-lbl" id="gp-paint-h">Paint colour, from the car’s palette</span><div role="radiogroup" aria-labelledby="gp-paint-h" class="gp-swatches">${sw.map((c, i) => `<button type="button" class="gp-sw" role="radio" aria-checked="${c === paint}" tabindex="${c === paint || (!sw.includes(paint) && i === 0) ? 0 : -1}" data-act="ga-pol-paint" data-rgb="${c}" style="--sw:${c}" aria-label="${esc(`${T('Paint colour')} ${c}`)}" title="${c}" ${dis}></button>`).join('')}</div></div>` : ''}
@@ -28376,7 +28378,7 @@
   // an event re-offered by removing the records the game wrote when it was missed (status 'experimental'): what the
   // edit changes, and what may happen in the game
   const ME_EXP = {noPawsClause: ['Re-offering it puts back what the save held before you met Chase: it removes the encounter’s own lock and the three records that mark it as over, and restores the one that waits for it. Nothing else in the save changes: the news article and the furry account’s post stay.',
-                                 'The encounter can come back at night on Miramar Drive in Crosstown. Nobody knows yet whether you get the reward again.',
+                                 'The encounter can come back at night on Miramar Drive in Crosstown. One player saved Chase this time and got the Furry DW-9. Nobody knows yet whether you get it a second time.',
                                  'magvlas found the lock and played the whole encounter again after making this change by hand (GitHub #862). Save Garage’s own switch hasn’t been tested on a console yet, so keep a copy of your save.',
                                  'If you used this switch in an older version and Chase didn’t come back, use it again: older versions left the lock in the save.']};
   ME_HELP.growlerKeypad = 'A Chapter 3 side task: solve the laptop in Boobie’s apartment to get the code for the keypad at the Del Rio Boulevard Garage, and win Vanessa’s Growler and the garage. The apartment closes when Chapter 3 ends.';   // growlerkeypad.py, #531

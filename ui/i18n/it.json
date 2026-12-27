@@ -3297,7 +3297,6 @@
 "Where the other three begin isn’t known yet, so only these two are offered.": "Non si sa ancora dove iniziano gli altri tre, quindi sono proposti solo questi due.",
 "Its level is {0}: shown only, as what it counts isn’t known yet.": "Il suo livello è {0}: solo mostrato, perché non si sa ancora cosa conti.",
 "“No Paws Clause” is the game’s own name for this encounter (text hash 4e808b50).": "“No Paws Clause” è il nome che il gioco stesso dà a questo incontro (hash del testo 4e808b50).",
-"The encounter can come back at night on Miramar Drive in Crosstown. Nobody knows yet whether you get the reward again.": "L’incontro può tornare di notte su Miramar Drive a Crosstown. Nessuno sa ancora se ricevi di nuovo la ricompensa.",
 "This save doesn’t show this event as missed, so it is left as it is.": "Questo salvataggio non mostra questo evento come perso, quindi resta com’è.",
 "This part of the save doesn’t look the way Save Garage expects, so this event is left as it is.": "Questa parte del salvataggio non è come Save Garage si aspetta, quindi questo evento resta com’è.",
 "Done in this save: Chase survived the encounter.": "Fatto in questo salvataggio: Chase è sopravvissuto all’incontro.",
@@ -11921,5 +11920,7 @@
 "For a livery, add the marked police look of the car.": "Per avere una livrea, aggiungi la versione con le scritte della polizia.",
 "A save file from this computer is open.": "È aperto un file di salvataggio di questo computer.",
 "Choose Close the file to use the other steps.": "Scegli “Chiudi il file” per usare gli altri passaggi.",
-"To send it to your PS5, choose Send to PS5 in the box “A save file on this computer”.": "Per inviarlo alla tua PS5, scegli “Invia alla PS5” nel riquadro “Un file di salvataggio su questo computer”."
+"To send it to your PS5, choose Send to PS5 in the box “A save file on this computer”.": "Per inviarlo alla tua PS5, scegli “Invia alla PS5” nel riquadro “Un file di salvataggio su questo computer”.",
+"The encounter can come back at night on Miramar Drive in Crosstown. One player saved Chase this time and got the Furry DW-9. Nobody knows yet whether you get it a second time.": "L’incontro può tornare di notte su Miramar Drive a Crosstown. Un giocatore questa volta ha salvato Chase e ha ricevuto la Furry DW-9. Nessuno sa ancora se la ricevi una seconda volta.",
+"Livery may not show": "La livrea può non vedersi"
 }

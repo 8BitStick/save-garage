@@ -3300,7 +3300,6 @@
 "Where the other three begin isn’t known yet, so only these two are offered.": "其他三种从哪里开始还不清楚，所以只提供这两种。",
 "Its level is {0}: shown only, as what it counts isn’t known yet.": "它的等级是 {0}：只显示，因为还不知道它计算的是什么。",
 "“No Paws Clause” is the game’s own name for this encounter (text hash 4e808b50).": "“No Paws Clause”是游戏自己为这次遭遇起的名字（文本哈希 4e808b50）。",
-"The encounter can come back at night on Miramar Drive in Crosstown. Nobody knows yet whether you get the reward again.": "这次遭遇可以在夜间于 Crosstown 的 Miramar Drive 再次出现。目前还没人知道能否再次得到奖励。",
 "This save doesn’t show this event as missed, so it is left as it is.": "此存档未显示此事件为已错过，因此保持不变。",
 "This part of the save doesn’t look the way Save Garage expects, so this event is left as it is.": "存档的这一部分与 Save Garage 预期的不一致，因此此事件保持不变。",
 "Done in this save: Chase survived the encounter.": "此存档中已完成：Chase 在这次遭遇中活了下来。",
@@ -11924,5 +11923,7 @@
 "For a livery, add the marked police look of the car.": "想要涂装，请添加这辆车带标识的警车外观。",
 "A save file from this computer is open.": "已打开这台电脑上的一个存档文件。",
 "Choose Close the file to use the other steps.": "选择“关闭文件”即可使用其他步骤。",
-"To send it to your PS5, choose Send to PS5 in the box “A save file on this computer”.": "要把它发送到 PS5，请在“这台电脑上的存档文件”框中选择“发送到 PS5”。"
+"To send it to your PS5, choose Send to PS5 in the box “A save file on this computer”.": "要把它发送到 PS5，请在“这台电脑上的存档文件”框中选择“发送到 PS5”。",
+"The encounter can come back at night on Miramar Drive in Crosstown. One player saved Chase this time and got the Furry DW-9. Nobody knows yet whether you get it a second time.": "这次遭遇可以在夜间于 Crosstown 的 Miramar Drive 再次出现。有一位玩家这次救下了 Chase，得到了 Furry DW-9。目前还没人知道能否第二次得到它。",
+"Livery may not show": "涂装可能不显示"
 }
