@@ -8819,6 +8819,55 @@ def prepare_overwrite_upload(meta_db, manifest_path, now=None):
     return old_max or None, new_ts, updated_headers
 
 
+def match_renewed_times(sess, meta_db, manifest_path, now=None):
+    """1.70.0 (GitHub #777, JolluxFraction; Experimental, part of "Renew the PS5's save details"): a save with a new
+    revision (fresh_revision) goes back with its new time in the header the PS5 sends and gets before each file, and in
+    the title's last_modified_time. The transfer kept the times of the save the game wrote before it, so the PS5's file
+    and its param.sfo differed, which no save written by the game does: there both are the same second (savetimes.py),
+    and the title's time is never before its newest save. Only the upload's temporary files change, and only for a save
+    whose param.sfo is later than its header: an edit without the switch keeps its param.sfo's time, so nothing changes
+    for it. A time after this computer's clock is left alone (a time in the future made the PS5 refuse the transfer, see
+    prepare_overwrite_upload). Returns {file: new time}."""
+    limit = int(time.time() if now is None else now)
+    manifest_path = Path(manifest_path)
+    doc = json.loads(manifest_path.read_text('utf-8'))
+    done = {}
+    for entry in doc.values():
+        for item in (entry.get('files') or ()) if isinstance(entry, dict) else ():
+            name = item.get('file')
+            if not isinstance(name, str) or name in ('', '.', '..') or '/' in name or '\\' in name:
+                continue
+            try:
+                hdr = bytearray.fromhex(item['header'])
+                info = encsave.revision_of((Path(sess) / 'mod' / name / 'sce_sys' / 'param.sfo').read_bytes())
+            except (OSError, KeyError, TypeError, ValueError, encsave.EncSaveError):
+                continue                           # not an edited save, or nothing that can be read: as it was
+            if not info or len(hdr) != savetimes.HEADER_SIZE or struct.unpack_from('<I', hdr, 0)[0] != savetimes.HEADER_MAGIC:
+                continue
+            new, old = info['mtime'], struct.unpack_from('<Q', hdr, savetimes.HEADER_MTIME)[0]
+            if not savetimes.EARLIEST <= old < new <= limit:
+                continue
+            struct.pack_into('<Q', hdr, savetimes.HEADER_MTIME, new)
+            for off in (0xC0, 0xE0):               # access and change time: never before the file's own
+                if savetimes.EARLIEST <= struct.unpack_from('<Q', hdr, off)[0] < new:
+                    struct.pack_into('<Q', hdr, off, new)
+            item['header'] = hdr.hex()
+            done[name] = new
+    if done:
+        db = sqlite3.connect(str(meta_db))
+        try:
+            newest = max(done.values())
+            db.execute('PRAGMA journal_mode = DELETE')     # the file alone is sent, without a -wal beside it
+            db.execute('UPDATE users_savedata_tbl SET last_modified_time = ? WHERE last_modified_time < ?', (newest, newest))
+            db.commit()
+        finally:
+            db.close()
+        tmp = manifest_path.with_name(manifest_path.name + '.times.tmp')
+        tmp.write_text(json.dumps(doc, indent=2) + '\n', 'utf-8')
+        os.replace(tmp, manifest_path)
+    return done
+
+
 # ---------------- the save ready before the delete step (1.57.0, branch encfirst-157) ----------------
 # 10 Dec 2026, about ten PS5 players on 1.56.0: they deleted the GTA VI save on their PS5 at the Send back step, then the
 # send-back failed at its first stage, the encrypt, because GarlicSaves and the backup were busy or down
@@ -8922,6 +8971,8 @@ def job_upload(target=None, ipv4=False, global_ipv6=False, overwrite=False):
     run_tool(['poc.dt_metadata', '--output', str(up / 'generated-metadata.db'), '--user-id', user['id'], '--assets', str(assets),
               '--user-name', user['name'], '--manifest-output', str(up / 'generated-upload-manifest.json'),
               '--source', str(lib / 'Transfer-Metadata' / 'metadata.db'), '--entry-id', str(entry_id)])
+    for name, at in match_renewed_times(sess, up / 'generated-metadata.db', up / 'generated-upload-manifest.json').items():
+        log('Save time of %s: the transfer carries the renewed one too (Experimental): %s.' % (name, savetimes.iso(at)))
     if overwrite:
         old_ts, new_ts, hdr_count = prepare_overwrite_upload(
             up / 'generated-metadata.db', up / 'generated-upload-manifest.json'
