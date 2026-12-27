@@ -11442,5 +11442,6 @@
 "Start the step in Save Garage first, then pick it on the PS5.": "先にSave Garageでステップを開始し、それからPS5で選んでください。",
 "Start pairing on the Pair step, or Send save to PS5 when you send back. The PS5 can connect only while that step waits for it. If the PS5 already shows the error, go back and open Data Transfer again.": "「ペアリング」のステップでは「ペアリングを開始」、送り返すときは「セーブデータをPS5に送る」です。PS5が接続できるのは、そのステップが待機している間だけです。PS5にすでにエラーが表示されている場合は、戻ってもう一度データ転送を開いてください。",
 "GarlicSaves didn’t accept this request": "GarlicSavesがこのリクエストを受け付けませんでした",
-"GarlicSaves answered that something in the request was invalid. That is between Save Garage and GarlicSaves: your PS5 and your sign-in are fine, and your saves are safe on this computer.": "GarlicSavesから、リクエストに無効な内容があると返答がありました。これはSave GarageとGarlicSavesの間の問題です。PS5とサインインに問題はなく、セーブデータはこのコンピューターに安全に保存されています。"
+"GarlicSaves answered that something in the request was invalid. It can be about this one save only, while your other saves still open. Your sign-in is fine, and your saves are safe on this computer.": "GarlicSavesから、リクエストに無効な内容があると返答がありました。このセーブデータだけの問題で、ほかのセーブデータは開ける場合があります。サインインに問題はなく、セーブデータはこのコンピューターに安全に保存されています。",
+"If only this save is refused: save into an empty slot in the game, close the game, then download again and use the new save.": "このセーブデータだけが拒否される場合：ゲーム内で空のスロットにセーブし、ゲームを終了してから、もう一度ダウンロードして新しいセーブデータを使ってください。"
 }

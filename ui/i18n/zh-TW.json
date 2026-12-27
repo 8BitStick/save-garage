@@ -11442,5 +11442,6 @@
 "Start the step in Save Garage first, then pick it on the PS5.": "先在 Save Garage 中開始該步驟，再在 PS5 上選擇它。",
 "Start pairing on the Pair step, or Send save to PS5 when you send back. The PS5 can connect only while that step waits for it. If the PS5 already shows the error, go back and open Data Transfer again.": "在「配對」步驟點選「開始配對」，傳回時點選「將存檔傳回 PS5」。只有在該步驟等待時，PS5 才能連線。如果 PS5 已經顯示錯誤，請返回並重新開啟資料傳輸。",
 "GarlicSaves didn’t accept this request": "GarlicSaves 沒有接受這個請求",
-"GarlicSaves answered that something in the request was invalid. That is between Save Garage and GarlicSaves: your PS5 and your sign-in are fine, and your saves are safe on this computer.": "GarlicSaves 回覆說請求中有無效的內容。這是 Save Garage 與 GarlicSaves 之間的問題：你的 PS5 和登入都沒有問題，你的存檔也安全地保存在這台電腦上。"
+"GarlicSaves answered that something in the request was invalid. It can be about this one save only, while your other saves still open. Your sign-in is fine, and your saves are safe on this computer.": "GarlicSaves 回覆說請求中有無效的內容。可能只是這一個存檔的問題，而你的其他存檔仍能開啟。你的登入沒有問題，你的存檔也安全地保存在這台電腦上。",
+"If only this save is refused: save into an empty slot in the game, close the game, then download again and use the new save.": "如果只有這個存檔被拒絕：在遊戲中儲存到一個空欄位，關閉遊戲，然後重新下載並使用新的存檔。"
 }

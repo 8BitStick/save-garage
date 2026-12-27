@@ -301,7 +301,7 @@
     // GarlicSaves turned down the key of this computer's sign-in (HTTP 401, or 403 from its API): the job box offers Sign in again
     key_disabled: 'GarlicSaves refused your sign-in for key requests. It may have been turned off, or it may have expired. Sign in again, then try once more.',
     garlic_rate_limited: RATE_LIMITED,
-    garlic_bad_request: 'GarlicSaves answered that something in the request was invalid. That is between Save Garage and GarlicSaves: your PS5 and your sign-in are fine, and your saves are safe on this computer.',
+    garlic_bad_request: 'GarlicSaves answered that something in the request was invalid. It can be about this one save only, while your other saves still open. Your sign-in is fine, and your saves are safe on this computer.',
     // keydis-161: GarlicSaves may refuse the account for a while (signing in again didn't help); the backup service steps in
     garlic_key_disabled: 'GarlicSaves refused your sign-in for decrypting and encrypting saves. It may have been turned off, or it may have expired. Sign in again, then try once more. If signing in again doesn’t help, keep Save Garage’s backup service on (Sign in step, Advanced options) and try again. GarlicSaves may be refusing your account right now.',
     // 1.61.0: the web server in front of Save Garage's backup service kept answering with its own error (nginx's 500,
@@ -976,7 +976,8 @@
         'Update Windows. Newer versions let Save Garage carry on when only this check is blocked.', 'Try again.'], fix: {retry: true}},
     garlic_unavailable: {title: 'GarlicSaves is down right now', why: 'GarlicSaves answered with a server error, so it is down or restarting. That is on its side: your PS5, your network and Save Garage are fine. Your saves are safe on this computer.', steps: PB_WAIT_TRY, fix: {retry: true}},
     // 1.70.0 (myblicksbetter and four before, Discord): HTTP 400, the generic card until then
-    garlic_bad_request: {title: 'GarlicSaves didn’t accept this request', why: ERR.garlic_bad_request, steps: ['Wait a few minutes.', 'Try again.', PB_SUPPORT], fix: {retry: true}},
+    garlic_bad_request: {title: 'GarlicSaves didn’t accept this request', why: ERR.garlic_bad_request, steps: ['Try again.',
+      'If only this save is refused: save into an empty slot in the game, close the game, then download again and use the new save.', PB_SUPPORT], fix: {retry: true}},
     key_timeout: {title: 'GarlicSaves is too busy right now', why: 'None of GarlicSaves’ consoles was free in time, so the PS5 stopped waiting for its transfer keys. Nothing changed on your PS5, and your saves are safe on this computer.', steps: ['Wait a minute.', 'Try again.'], fix: {retry: true}},
     key_service_busy: {tone: 'warn', title: 'GarlicSaves is busy right now', why: 'GarlicSaves is too busy to give transfer keys right now, so Save Garage didn’t start the send-back and nothing was sent. Keep the save on your PS5 for now: your edits are safe in Save Garage.',
       steps: ['Don’t delete your PS5 save yet.', 'Wait a few minutes.', 'Try again.'], fix: {retry: true}},
