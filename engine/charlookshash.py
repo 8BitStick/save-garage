@@ -152,6 +152,13 @@ def _who_codes(e):
 # Lucia's body piercings (bodypiercingsmulti_fr1_000, npcpiecedata.py), one kit with 21 versions: no look, shop or outfit
 # lists it, so until 1.69.0 it read as an unknown hash (GitHub #788: "can't find how to add body piercing")
 BODY_PIERCINGS = {'809a989f': 'Body piercings'}
+# The Final Chapter's vests by the rank on the patch (texcalibur37, Discord, 27 Dec 2026). Their model is Jason's body's
+# giletbiker; most are worn by no named NPC, so the code had no name at all. Several codes with one rank differ in the
+# other patches. Every one has the versions 44e21c90 (open) and 4733c770 (closed). Display only.
+VESTS = {k: 'Final Chapter vest, %s' % rank for rank, ks in (
+    ('President', '42450fce'), ('Vice President', '5b823180'), ('Sergeant at Arms', 'b709688d'),
+    ('Secretary', '04c394c8'), ('Treasurer', '9dc146c5 accc5413'), ('Road Captain', 'ddceb098 128b3057'),
+    ('Enforcer', '51801d7c 4c172372'), ('Prospect', '887a9c38 64bf54c2 b78c7a5b')) for k in ks.split()}
 _INDEX = None
 
 
@@ -289,6 +296,8 @@ def name_of(who, kit):
         return None
     if kit in BODY_PIERCINGS:
         return BODY_PIERCINGS[kit]
+    if kit in VESTS:
+        return VESTS[kit]
     h = int(kit, 16)
     try:
         import mmchar
