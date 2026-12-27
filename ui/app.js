@@ -28544,7 +28544,8 @@
     else if (!I.canAdd) { const [what, fix] = HP_INTEL_WHY[I.why] || HP_INTEL_WHY.not_active; ctl = cp3Problem(esc(what), fix ? esc(fix) : ''); }
     else if (!exp) ctl = cp3Problem(esc('This is an experiment, and experiments are off.'), esc('Turn on Experimental at the top of this tab.')) + compExpBtn();
     else ctl = `<label class="toggle"><input type="checkbox" role="switch" data-act="hp-intel" ${picked ? 'checked' : ''}><span class="track" aria-hidden="true"></span> ${esc('Add Monty’s intel')}</label>`
-      + `<details class="cp3-details"><summary>Show details</summary><p class="note">${esc('What it changes: one heist unlock, fa0ce8b8, under the bank heist, right after The Missing Link’s own (d27a069b). Nothing else in the save changes.')}</p></details>`
+      + `<details class="cp3-details"><summary>Show details</summary><p class="note">${esc(I.early ? 'What it changes: one heist unlock, fa0ce8b8, under the bank heist, right before The Missing Link’s last one (18b477ff). Monty died very early in this save, so more of that mission’s unlocks are missing. Those stay missing, and this hasn’t been tried in the game yet.'
+        : 'What it changes: one heist unlock, fa0ce8b8, under the bank heist, right after The Missing Link’s own (d27a069b). Nothing else in the save changes.')}</p></details>`
       + (picked ? `<span class="note">${esc('Monty’s intel will be added. Save edits to apply it.')}</span><span class="note">${esc('After loading the save: start The Cartel Heist. Keep a copy of the save without the fix.')}</span>` : '');
     return `<div class="field hp-intel" data-state="${esc(I.canAdd ? 'can_add' : I.why || '')}"><div class="name"><span>${esc('Monty’s intel (vault time)')}</span>${riskTag('experimental')}<span class="help">${esc(HP_INTEL_HELP)}</span></div>
         <div class="inputs">${ctl}</div></div>`;

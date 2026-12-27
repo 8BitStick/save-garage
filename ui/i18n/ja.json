@@ -11911,5 +11911,8 @@
 "Time played in this save:": "このセーブのプレイ時間:",
 "To keep your progress, press Cancel, then edit the save of your newest download in the other program.": "進行状況を残すには、キャンセルを押し、もう一方のプログラムで最新のダウンロードのセーブを編集してください。",
 "Go on with the older file?": "古いファイルのまま続けますか？",
-"The police looks only add parts. The siren sound comes with the police spec: once the car is in the save, turn on Police spec for it in Customize, if its model has one.": "警察のルックはパーツを付けるだけです。サイレン音は警察スペックに含まれます。車がセーブデータに入ったら、その車種にあれば「カスタマイズ」で「警察スペック」をオンにしてください。"
+"The police looks only add parts. The siren sound comes with the police spec: once the car is in the save, turn on Police spec for it in Customize, if its model has one.": "警察のルックはパーツを付けるだけです。サイレン音は警察スペックに含まれます。車がセーブデータに入ったら、その車種にあれば「カスタマイズ」で「警察スペック」をオンにしてください。",
+"What it changes: one heist unlock, fa0ce8b8, under the bank heist, right before The Missing Link’s last one (18b477ff).": "変更内容: 銀行強盗の強盗アンロックを1つ(fa0ce8b8)、The Missing Linkの最後のアンロック(18b477ff)の直前に追加します。",
+"Monty died very early in this save, so more of that mission’s unlocks are missing.": "このセーブではMontyがとても早く死んだため、このミッションのほかのアンロックも欠けています。",
+"Those stay missing, and this hasn’t been tried in the game yet.": "それらは欠けたままです。ゲーム内ではまだ試されていません。"
 }

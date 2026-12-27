@@ -2076,7 +2076,9 @@ writes right after The Missing Link's own `d27a069b` when Monty answers Raul's q
 before that. The Cartel Heist's lines about the cartel's lockboxes depend on it. `"intel": true` adds it the way the game
 writes it, one `{heists_bank, fa0ce8b8}` record right after `{heists_bank, d27a069b}`. Only while the bank heist is the
 active one, before its finale, with The Missing Link recorded: otherwise `intel_not_now` (detail: `heist_done`,
-`not_active`, `no_missing_link`, `out_of_step`). A save that has it already is left as it is. One player's
+`not_active`, `no_missing_link`, `out_of_step`). A save that has it already is left as it is. `early: true` (1.70.0) is a
+save without d27a069b that has the mission's last unlock 18b477ff (Monty died before any answer): the record goes right
+before that one. One player's
 PS5 gave 55 seconds in the vault with it, against 34 to 38 without.
 
 `crates` (`have`, `canAdd`, `why`) is the bank unlock `a36b473f`, which the game leaves out when crates are lost in

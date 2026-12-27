@@ -11911,5 +11911,8 @@
 "Time played in this save:": "Время игры в этом сохранении:",
 "To keep your progress, press Cancel, then edit the save of your newest download in the other program.": "Чтобы не потерять прогресс, нажми «Отмена» и отредактируй в другой программе сохранение из самой новой загрузки.",
 "Go on with the older file?": "Продолжить со старым файлом?",
-"The police looks only add parts. The siren sound comes with the police spec: once the car is in the save, turn on Police spec for it in Customize, if its model has one.": "Полицейские образы добавляют только детали. Звук сирены даёт полицейская спецификация: когда машина будет в сохранении, включи «Полицейская спецификация» в разделе «Настроить», если она есть у этой модели."
+"The police looks only add parts. The siren sound comes with the police spec: once the car is in the save, turn on Police spec for it in Customize, if its model has one.": "Полицейские образы добавляют только детали. Звук сирены даёт полицейская спецификация: когда машина будет в сохранении, включи «Полицейская спецификация» в разделе «Настроить», если она есть у этой модели.",
+"What it changes: one heist unlock, fa0ce8b8, under the bank heist, right before The Missing Link’s last one (18b477ff).": "Что меняется: одна разблокировка ограбления, fa0ce8b8, для ограбления банка, прямо перед последней разблокировкой The Missing Link (18b477ff).",
+"Monty died very early in this save, so more of that mission’s unlocks are missing.": "В этом сохранении Монти погиб очень рано, поэтому не хватает и других разблокировок этой миссии.",
+"Those stay missing, and this hasn’t been tried in the game yet.": "Их по-прежнему не будет, и в игре это ещё не проверяли."
 }

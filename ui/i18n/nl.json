@@ -11911,5 +11911,8 @@
 "Time played in this save:": "Speeltijd in deze save:",
 "To keep your progress, press Cancel, then edit the save of your newest download in the other program.": "Wil je je voortgang houden, klik dan op Annuleren en bewerk in het andere programma de save van je nieuwste download.",
 "Go on with the older file?": "Doorgaan met het oudere bestand?",
-"The police looks only add parts. The siren sound comes with the police spec: once the car is in the save, turn on Police spec for it in Customize, if its model has one.": "De politielooks voegen alleen onderdelen toe. Het sirenegeluid hoort bij de politiespec: zodra de auto in de save staat, zet je bij Aanpassen Politiespec aan, als het model er een heeft."
+"The police looks only add parts. The siren sound comes with the police spec: once the car is in the save, turn on Police spec for it in Customize, if its model has one.": "De politielooks voegen alleen onderdelen toe. Het sirenegeluid hoort bij de politiespec: zodra de auto in de save staat, zet je bij Aanpassen Politiespec aan, als het model er een heeft.",
+"What it changes: one heist unlock, fa0ce8b8, under the bank heist, right before The Missing Link’s last one (18b477ff).": "Wat er verandert: één overvalontgrendeling, fa0ce8b8, bij de bankoverval, direct vóór de laatste van The Missing Link (18b477ff).",
+"Monty died very early in this save, so more of that mission’s unlocks are missing.": "Monty is in deze save heel vroeg doodgegaan, dus er ontbreken nog meer ontgrendelingen van die missie.",
+"Those stay missing, and this hasn’t been tried in the game yet.": "Die blijven ontbreken, en dit is nog niet in het spel geprobeerd."
 }

@@ -11911,5 +11911,8 @@
 "Time played in this save:": "Bu kayıttaki oynama süresi:",
 "To keep your progress, press Cancel, then edit the save of your newest download in the other program.": "İlerlemenizi korumak için İptal’e basın, ardından diğer programda en yeni indirmenizdeki kaydı düzenleyin.",
 "Go on with the older file?": "Daha eski dosyayla devam edilsin mi?",
-"The police looks only add parts. The siren sound comes with the police spec: once the car is in the save, turn on Police spec for it in Customize, if its model has one.": "Polis görünümleri yalnızca parça ekler. Siren sesi polis özelliğiyle gelir: araba kayda girdikten sonra, modelinde varsa Özelleştir bölümünde Polis özelliği seçeneğini açın."
+"The police looks only add parts. The siren sound comes with the police spec: once the car is in the save, turn on Police spec for it in Customize, if its model has one.": "Polis görünümleri yalnızca parça ekler. Siren sesi polis özelliğiyle gelir: araba kayda girdikten sonra, modelinde varsa Özelleştir bölümünde Polis özelliği seçeneğini açın.",
+"What it changes: one heist unlock, fa0ce8b8, under the bank heist, right before The Missing Link’s last one (18b477ff).": "Neyi değiştirir: banka soygununun altında tek bir soygun kilit açma, fa0ce8b8, The Missing Link’in sonuncusunun hemen öncesine (18b477ff).",
+"Monty died very early in this save, so more of that mission’s unlocks are missing.": "Bu kayıtta Monty çok erken öldü, bu yüzden o görevin başka kilit açmaları da eksik.",
+"Those stay missing, and this hasn’t been tried in the game yet.": "Onlar eksik kalır ve bu henüz oyunda denenmedi."
 }

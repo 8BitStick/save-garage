@@ -11911,5 +11911,8 @@
 "Time played in this save:": "Thời gian chơi trong bản lưu này:",
 "To keep your progress, press Cancel, then edit the save of your newest download in the other program.": "Để giữ tiến trình, hãy nhấn Hủy, rồi chỉnh sửa bản lưu trong lần tải xuống mới nhất bằng chương trình kia.",
 "Go on with the older file?": "Tiếp tục với tệp cũ hơn?",
-"The police looks only add parts. The siren sound comes with the police spec: once the car is in the save, turn on Police spec for it in Customize, if its model has one.": "Các kiểu cảnh sát chỉ thêm bộ phận. Tiếng còi đi kèm thông số cảnh sát: khi xe đã ở trong tệp lưu, hãy bật Thông số cảnh sát trong Tùy chỉnh, nếu mẫu xe đó có."
+"The police looks only add parts. The siren sound comes with the police spec: once the car is in the save, turn on Police spec for it in Customize, if its model has one.": "Các kiểu cảnh sát chỉ thêm bộ phận. Tiếng còi đi kèm thông số cảnh sát: khi xe đã ở trong tệp lưu, hãy bật Thông số cảnh sát trong Tùy chỉnh, nếu mẫu xe đó có.",
+"What it changes: one heist unlock, fa0ce8b8, under the bank heist, right before The Missing Link’s last one (18b477ff).": "Những gì nó thay đổi: một mục mở khóa vụ cướp, fa0ce8b8, trong vụ cướp ngân hàng, ngay trước mục cuối cùng của The Missing Link (18b477ff).",
+"Monty died very early in this save, so more of that mission’s unlocks are missing.": "Trong bản lưu này Monty chết rất sớm, nên còn thiếu các mục mở khóa khác của nhiệm vụ đó.",
+"Those stay missing, and this hasn’t been tried in the game yet.": "Những mục đó vẫn thiếu, và cách này chưa được thử trong trò chơi."
 }

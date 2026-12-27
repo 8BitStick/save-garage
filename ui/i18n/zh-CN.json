@@ -11914,5 +11914,8 @@
 "Time played in this save:": "此存档的游戏时间：",
 "To keep your progress, press Cancel, then edit the save of your newest download in the other program.": "要保留进度，请点“取消”，然后在另一个程序中编辑最新下载里的存档。",
 "Go on with the older file?": "仍要使用较旧的文件吗？",
-"The police looks only add parts. The siren sound comes with the police spec: once the car is in the save, turn on Police spec for it in Customize, if its model has one.": "警车外观只会添加部件。警笛声来自警用规格：车进了存档以后，如果该车型有警用规格，请在“改装”里打开它。"
+"The police looks only add parts. The siren sound comes with the police spec: once the car is in the save, turn on Police spec for it in Customize, if its model has one.": "警车外观只会添加部件。警笛声来自警用规格：车进了存档以后，如果该车型有警用规格，请在“改装”里打开它。",
+"What it changes: one heist unlock, fa0ce8b8, under the bank heist, right before The Missing Link’s last one (18b477ff).": "更改内容：银行抢劫的一个抢劫解锁项 fa0ce8b8，紧接在 The Missing Link 的最后一个解锁项（18b477ff）之前。",
+"Monty died very early in this save, so more of that mission’s unlocks are missing.": "在此存档中，Monty 很早就死了，因此还缺少该任务的其他解锁项。",
+"Those stay missing, and this hasn’t been tried in the game yet.": "那些仍会缺少，而且这还没有在游戏中试过。"
 }

@@ -11911,5 +11911,8 @@
 "Time played in this save:": "Spielzeit in diesem Speicherstand:",
 "To keep your progress, press Cancel, then edit the save of your newest download in the other program.": "Um deinen Fortschritt zu behalten, klicke auf Abbrechen und bearbeite im anderen Programm den Speicherstand aus deinem neuesten Download.",
 "Go on with the older file?": "Mit der älteren Datei fortfahren?",
-"The police looks only add parts. The siren sound comes with the police spec: once the car is in the save, turn on Police spec for it in Customize, if its model has one.": "Die Polizei-Looks bringen nur Teile ans Auto. Der Sirenenton kommt mit der Polizei-Spec: Sobald das Auto im Spielstand ist, schalte unter Anpassen die Polizei-Spec ein, falls es für das Modell eine gibt."
+"The police looks only add parts. The siren sound comes with the police spec: once the car is in the save, turn on Police spec for it in Customize, if its model has one.": "Die Polizei-Looks bringen nur Teile ans Auto. Der Sirenenton kommt mit der Polizei-Spec: Sobald das Auto im Spielstand ist, schalte unter Anpassen die Polizei-Spec ein, falls es für das Modell eine gibt.",
+"What it changes: one heist unlock, fa0ce8b8, under the bank heist, right before The Missing Link’s last one (18b477ff).": "Was sich ändert: eine Überfall-Freischaltung, fa0ce8b8, beim Banküberfall, direkt vor der letzten von The Missing Link (18b477ff).",
+"Monty died very early in this save, so more of that mission’s unlocks are missing.": "Monty ist in diesem Spielstand sehr früh gestorben, deshalb fehlen weitere Freischaltungen dieser Mission.",
+"Those stay missing, and this hasn’t been tried in the game yet.": "Diese fehlen weiterhin, und im Spiel wurde das noch nicht ausprobiert."
 }

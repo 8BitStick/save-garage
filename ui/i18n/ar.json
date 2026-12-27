@@ -11911,5 +11911,8 @@
 "Time played in this save:": "وقت اللعب في هذا الحفظ:",
 "To keep your progress, press Cancel, then edit the save of your newest download in the other program.": "للاحتفاظ بتقدمك، اضغط على «إلغاء»، ثم عدّل في البرنامج الآخر الحفظ الموجود في أحدث تنزيل لديك.",
 "Go on with the older file?": "هل تريد المتابعة بالملف الأقدم؟",
-"The police looks only add parts. The siren sound comes with the police spec: once the car is in the save, turn on Police spec for it in Customize, if its model has one.": "لا تضيف مظاهر الشرطة إلا القطع. أما صوت الصفارة فيأتي مع مواصفات الشرطة: بعد أن تصبح السيارة في الحفظ، فعّل «مواصفات الشرطة» لها في «تخصيص» إذا كانت متوفرة لطرازها."
+"The police looks only add parts. The siren sound comes with the police spec: once the car is in the save, turn on Police spec for it in Customize, if its model has one.": "لا تضيف مظاهر الشرطة إلا القطع. أما صوت الصفارة فيأتي مع مواصفات الشرطة: بعد أن تصبح السيارة في الحفظ، فعّل «مواصفات الشرطة» لها في «تخصيص» إذا كانت متوفرة لطرازها.",
+"What it changes: one heist unlock, fa0ce8b8, under the bank heist, right before The Missing Link’s last one (18b477ff).": "ما الذي يتغير: فتح واحد للسرقة، fa0ce8b8، ضمن سرقة البنك، مباشرة قبل آخر فتح في The Missing Link (18b477ff).",
+"Monty died very early in this save, so more of that mission’s unlocks are missing.": "مات Monty مبكرًا جدًا في هذا الحفظ، لذلك تنقصه عمليات فتح أخرى من تلك المهمة.",
+"Those stay missing, and this hasn’t been tried in the game yet.": "ستبقى تلك ناقصة، ولم يُجرَّب هذا في اللعبة بعد."
 }

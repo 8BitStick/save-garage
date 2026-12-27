@@ -11911,5 +11911,8 @@
 "Time played in this save:": "이 저장의 플레이 시간:",
 "To keep your progress, press Cancel, then edit the save of your newest download in the other program.": "진행 상황을 유지하려면 취소를 누른 다음, 다른 프로그램에서 가장 최근에 다운로드한 저장을 편집하세요.",
 "Go on with the older file?": "오래된 파일로 계속할까요?",
-"The police looks only add parts. The siren sound comes with the police spec: once the car is in the save, turn on Police spec for it in Customize, if its model has one.": "경찰 룩은 부품만 추가합니다. 사이렌 소리는 경찰 사양에 들어 있습니다. 차가 세이브에 들어간 뒤, 해당 모델에 경찰 사양이 있으면 커스터마이즈에서 켜 주세요."
+"The police looks only add parts. The siren sound comes with the police spec: once the car is in the save, turn on Police spec for it in Customize, if its model has one.": "경찰 룩은 부품만 추가합니다. 사이렌 소리는 경찰 사양에 들어 있습니다. 차가 세이브에 들어간 뒤, 해당 모델에 경찰 사양이 있으면 커스터마이즈에서 켜 주세요.",
+"What it changes: one heist unlock, fa0ce8b8, under the bank heist, right before The Missing Link’s last one (18b477ff).": "바뀌는 것: 은행 강도의 강도 잠금 해제 하나(fa0ce8b8)를 The Missing Link의 마지막 잠금 해제(18b477ff) 바로 앞에 추가합니다.",
+"Monty died very early in this save, so more of that mission’s unlocks are missing.": "이 저장에서는 Monty가 아주 일찍 죽어서 그 미션의 다른 잠금 해제도 빠져 있습니다.",
+"Those stay missing, and this hasn’t been tried in the game yet.": "그것들은 계속 빠져 있으며, 게임에서 아직 시험해 보지 않았습니다."
 }
