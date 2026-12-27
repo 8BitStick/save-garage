@@ -2093,6 +2093,9 @@
   const st3Screen = inner => `<div class="st3-screen"><span class="st3-screen-lbl">${ic('console')}<span>On your PS5</span></span>${inner}</div>`;
   // one item of a list on the PS5, picked
   const st3Pick = (name, icon = 'pair') => `<ul class="st3-pick" role="list"><li>${ic(icon)}<span data-no-i18n>${name}</span><span class="st3-pick-tag">${ic('check')}<span>Pick this</span></span></li></ul>`;
+  // 1.70.0 (about 15 players on Discord, 14 to 27 Dec 2026): Data Transfer can list Save Garage twice, with a PS5 icon and with
+  // a PS4 icon. The PS5 one is right (the owner's answer, 12 Dec)
+  const LISTED_TWICE = 'Listed twice? Pick the one with the PS5 icon, not the PS4 icon.';
   const st3Trap = (text, kind = 'caution') => `<p class="st3-trap">${sign(kind)}<span>${text}</span></p>`;
   const st3Time = text => `<p class="st3-time">${ic('time')}<span>${text}</span></p>`;
   // pairing, downloads, saving edits and sending go through GarlicSaves: without a sign-in the page asks for one first,
@@ -4538,6 +4541,7 @@
           <li><strong>Click Start pairing below.</strong></li>
           <li><strong>On the PS5, open Data Transfer.</strong>${st3Screen(st3Menu(PS5_MENU_TRANSFER))}</li>
           <li><strong>Pick “Save Garage Pairing” from the list.</strong>${st3Screen(st3Pick('Save Garage Pairing'))}
+            ${st3Trap(LISTED_TWICE)}
             ${st3Trap('The PS5 then says it can’t transfer data. That’s expected: the pairing has already happened.', 'tested')}</li>
         </ol></div>
         <div class="row st3-go">
@@ -31275,7 +31279,7 @@
             <span class="path">Do it now, right before you send. Your backup is checked and kept on this computer.</span>${st3Screen(st3Menu([...PS5_MENU_DELETE, 'Grand Theft Auto VI']))}
             <span class="path">This only deletes the saves of the user you’re signed in as. Other users on this PS5 keep theirs.</span>
             <label class="check"><input type="checkbox" data-act="deleted" ${S.deleted ? 'checked' : ''}><span>I deleted the GTA VI save on my PS5</span></label></li>`}
-          <li><strong>Click Send save to PS5, then start the transfer on the PS5.</strong>${st3Screen(`${st3Menu(PS5_MENU_TRANSFER)}${st3Pick('Save Garage', 'send')}${st3Menu(['Start Transfer'], 'Then choose')}`)}</li>
+          <li><strong>Click Send save to PS5, then start the transfer on the PS5.</strong>${st3Screen(`${st3Menu(PS5_MENU_TRANSFER)}${st3Pick('Save Garage', 'send')}${st3Menu(['Start Transfer'], 'Then choose')}`)}${st3Trap(LISTED_TWICE)}</li>
         </ol></div>`}
         ${snapshotNote(st)}
         ${st.slots.some(slot => slot.recovered) ? '<div class="callout info">Saves that hold your file from this computer keep their own mission titles on the PS5.</div>' : ''}
@@ -31487,6 +31491,7 @@
         para('Check that the PS5 and this computer are on the same network, and that your firewall allows TCP ports 1004 and 1005 and UDP port 1006 from the PS5.',
           'On Windows, also turn on Network discovery and File and printer sharing under Private networks: Settings, then Network &amp; internet, then Advanced network settings, then Advanced sharing settings. A player’s PS5 listed Save Garage only after that.',
           'Still not listed on Windows? Turn on Internet Connection Sharing: press Win + R, open ncpa.cpl, open the Properties of the adapter that has internet, then Sharing, and tick Allow other network users to connect. A player’s pairing worked after that.')],
+      ['listed-twice', 'Save Garage is in the PS5’s list twice', para('Pick the one with the PS5 icon, usually the top one. Some PS5s list the same computer a second time with a flatter PS4 icon. Leave that one alone.')],
       ['ce-112025', 'The PS5 says it can’t find the other console (CE-112025-1) when pairing',
         para('The PS5 looked for Save Garage on the network and didn’t find it. These helped other players, in this order:')
         + howList([['Click Start pairing first, then open Data Transfer on the PS5 within 5 minutes.', 'The PS5 only finds Save Garage while the Pair step waits for it. If the PS5 already shows the error, go back and open Data Transfer again.'],
@@ -31866,6 +31871,7 @@
     ['Does VIP or paying make transfers faster?', ['Help'], 'vip priority faster speed up queue skip pay paid donate buy worth it supporter role discord garlicsaves transfer slow waiting line 5 dollars', {help: ['signin', 'vip-priority']}],
     ['No game sound after sending the save back', ['Help'], 'no sound audio missing sounds silent party chat headset headphones all audio after transfer console settings', {help: ['send', 'no-sound']}],
     ['How do I switch to another PS5 account?', ['Help'], 'change psn account switch account wrong account other user profile playstation account sign out of psn', {help: ['download', 'other-account']}],
+    ['Save Garage is in the PS5’s list twice', ['Help'], 'two save garage listed twice ps4 icon ps5 icon logo which one to pick data transfer both', {help: ['connect', 'listed-twice']}],
     ['My jet or helicopter isn’t in ScooterBrothers', ['Help'], 'jet lazer plane helicopter aircraft not in scooterbrothers cant call deliver unregistered not registered to me missing', {help: ['edit', 'jet-call']}],
     ['3D quality', ['Help'], '3d quality simple normal high detail slow memory phone graphics model viewer reload crash', {help: ['edit', '3d-quality']}],
     ['Credits', [], 'contributors thanks image credits', {view: 'credits'}],
