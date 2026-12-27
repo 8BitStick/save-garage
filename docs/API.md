@@ -2097,6 +2097,21 @@ the game writes one, for each shop the list lacks, after the rows already there 
 No row is removed or changed. Without `"experimental": true` it is refused with `experimental_off`; a list in a shape
 the game doesn't write with `layout_changed`. Experimental, not tested on a PS5.
 
+### Vanessa's Growler (Completion tab, Missed events, experimental, 1.70.0, GitHub #531)
+
+```jsonc
+"completion": {"missedEvents": {"growlerKeypad": true}}
+```
+
+`growlerKeypad` in the `events` of `missedEvents` (GET /api/completion) is the keypad at the Del Rio Boulevard Garage,
+which only works after the laptop in Boobie's apartment is solved in Chapter 3. `state` is `not_reached`, `open` (Chapter
+3 isn't over), `missed`, `opened` (the keypad waits), `done`, `owned` (the garage is in the save another way) or
+`unknown`; `canReoffer` is true only for a missed one whose values are all as in a save without the laptop. The edit
+writes what the game writes when the laptop is solved, in four sections: the objectives `078b0066`, `3a53e4f1` and
+`4af76bca`, the story steps in ScriptFlow, the entry `f2e585ac` in `3a4cbf5d`, and four bools and one bit of `49fc2352`
+in ScriptContentPersistent. The car and the garage are not given. Refused with `event_not_missed` or `event_layout`.
+Made by hand on an Xbox by a player it worked; not tested on a PS5.
+
 ### Street encounters (Completion tab, experimental, 1.58.0, GitHub #193 and #412)
 
 ```jsonc

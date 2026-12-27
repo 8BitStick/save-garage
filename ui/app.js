@@ -28311,7 +28311,7 @@
   // that the save shows unopened or missed can be re-offered by marking its announcement post read; No Paws Clause
   // (experimental) by putting back the records the save held before Chase was met; the others are detected only.
   // GET /api/completion carries 'missedEvents'; picks go in draftOf(file).completion.missedEvents as {event key:
-  // 'read' | 'delivered'} for a post event and {noPawsClause: true}, and change no 100% line.
+  // 'read' | 'delivered'} for a post event and {noPawsClause: true} or {growlerKeypad: true} (growlerkeypad.py), and change no 100% line.
   const ME_HELP = {collab1010: 'A Chapter 3 side task: photograph five murals, enter the code 1010 at the garage behind Slator Towing, and win a one-off ’95 Grotti Cheetah and its garage.',
                    noPawsClause: 'A night-time encounter from Chapter 3 on: give Chase, a man in a fox costume, a ride away from the police on Miramar Drive in Crosstown. You get the Furry DW-9 or cash, and the Furverts’ hideout.',
                    badDriver: 'A Chapter 4 task: find Felipe at the bar in Millport before Power Play.'};
@@ -28324,6 +28324,14 @@
   const ME_EXP = {noPawsClause: ['Re-offering it puts back what the save held before you met Chase: it removes the five flags the game wrote when the police killed him and the three records that mark the encounter as over, and restores the one that waits for it. Nothing else in the save changes: the news article and the furry account’s post stay.',
                                  'The encounter may come back at night on Miramar Drive in Crosstown. Whether it does, and whether the reward is given again, is unknown.',
                                  'Found with dewrano’s saves from before and after the encounter. One player has tried it on a PS5, and the encounter didn’t come back (GitHub #862).']};
+  ME_HELP.growlerKeypad = 'A Chapter 3 side task: solve the laptop in Boobie’s apartment to get the code for the keypad at the Del Rio Boulevard Garage, and win Vanessa’s Growler and the garage. The apartment closes when Chapter 3 ends.';   // growlerkeypad.py, #531
+  ME_EXP.growlerKeypad = ['Re-offering it puts the save in the state the game has right after the laptop is solved: its steps in the list of tasks and in the story, five flags, and one entry in what the characters know. You don’t get the car or the garage from the edit: you open the keypad in the game.',
+                          'Save Garage doesn’t have the code from the laptop, so look it up before you go there.',
+                          'Found with StackTheFennec’s and angelbanderasudg’s saves (GitHub #531). angelbanderasudg made the same change by hand on an Xbox in Chapter 5, and the keypad worked and the Growler stayed. Not tested on a PS5 yet, so keep a copy of your save.'];
+  // what the Growler's other states mean: it has no post, and its keypad can be waiting already
+  const ME_GROWLER = {not_reached: 'This save hasn’t reached this task yet.', open: 'Not missed in this save: you can still solve the laptop before Chapter 3 ends.',
+                      opened: 'The keypad is ready in this save: go to the Del Rio Boulevard Garage and enter the code.',
+                      done: 'Done in this save: the keypad is open and the Growler was claimed.', owned: 'This save has the Del Rio Boulevard Garage already.'};
   const ME_NO_FIX = 'There is no fix from the save yet. A later version of Save Garage may add one.';
   const ME_AGAIN = {noPawsClause: 'Re-offered already in this save: the records that mark the encounter as over are cleared.'};
   const ME_STATE = {not_reached: 'The post hasn’t appeared in this save yet, so there’s nothing to re-offer.',
@@ -28361,7 +28369,7 @@
         const [why, fix] = post ? [ME_POST_STATE.missed, ME_NO_FIX] : ev.reason === 'early' ? ['The game hasn’t written yet that Chase is dead, so it’s too early to bring this one back.', 'Play on until the news in the game’s phone reports it, save, and open that save here.'] : !exp || ev.reason === 'not_working' ? ['Save Garage can’t bring this one back yet: the record that would re-arm it is still unknown.', ME_NO_FIX]
           : ev.alreadyOn ? [ME_AGAIN[ev.key] || '', ME_EXP[ev.key]?.[1] || ''] : [ERR.save_event_layout, 'Download the save from your PS5 again and open it here once more.'];
         body = cp3Problem(post ? `<span>${esc(why)}</span>` : `<span>${esc(ME_STATE.missed)}</span>${why ? ` <span>${esc(why)}</span>` : ''}`, esc(fix));
-      } else body = `<span class="why">${esc((state === 'done' && ME_DONE[ev.key]) || ME_STATE[state] || ME_STATE.unknown)}</span>`;
+      } else body = `<span class="why">${esc((ev.key === 'growlerKeypad' && ME_GROWLER[state]) || (state === 'done' && ME_DONE[ev.key]) || ME_STATE[state] || ME_STATE.unknown)}</span>`;
       const tag = can ? ` ${riskTag(ev.status === 'tested' || ME_TESTED[ev.key] ? 'tested' : exp ? 'experimental' : 'untested')}` : '';
       return `<div class="field me-event" data-state="${esc(state)}"><div class="name"><span data-no-i18n>${esc(ev.name)}</span>${tag}<span class="help">${esc(ME_HELP[ev.key] || '')}</span>${ME_NAME[ev.key] ? `<details class="cp3-details"><summary>Show details</summary><p class="help">${esc(ME_NAME[ev.key])}</p></details>` : ''}${can && ME_TESTED[ev.key] ? `<span class="help">${esc(ME_TESTED[ev.key])}</span>` : ''}</div>
           <div class="inputs">${body}</div></div>`;
@@ -32285,7 +32293,7 @@
     ['Basketball hoops', [W_EDIT, W_COMP], 'hoops basketball', {tab: 'completion', find: 'Basketball hoops'}],
     ['Vehicle compendium', [W_EDIT, W_COMP], 'vehicles discovered', {tab: 'completion', find: 'Vehicle compendium'}],
     ['Collectibles', [W_EDIT, W_COMP], 'cards deck doubloons meteorites signal jammers ahol collectables', {tab: 'completion', find: 'Collectibles'}],
-    ['Missed events', [W_EDIT, W_COMP], '1010 grotti collab re-offer side event missed missables', {tab: 'completion', find: 'Missed events'}],
+    ['Missed events', [W_EDIT, W_COMP], '1010 grotti collab re-offer side event missed missables vanessa growler del rio boulevard garage keypad laptop code', {tab: 'completion', find: 'Missed events'}],
     ['Record optional tasks as done', [W_EDIT, W_COMP], 'optional tasks side missions', {tab: 'completion', find: 'Record optional tasks as done'}],
     ['Story fixes', [W_EDIT, W_COMP], 'story stuck raul moses car list yosemite impound marker mission fix', {tab: 'completion', find: 'Story fixes'}],
     ['Wyman’s cars back in the scrapyard', [W_EDIT, W_COMP], 'wyman wayman scrapyard scrap yard kit car transgressor riata mamba gt deviant restore sold registered quest cars', {tab: 'completion', find: 'Story fixes'}],

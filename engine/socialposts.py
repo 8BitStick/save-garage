@@ -102,6 +102,8 @@ THE OTHER MISSABLES (1.49.0, detect only; No Paws Clause re-offer since 1.50.0, 
   The chapter comes from ContentTags 8496351d (ActiveContentTags 87fcfc4b, TagId 964561c1): flowchapterN while in
   chapter N, flowchapterNcomplete after it (named in the issue #29 research). A save without the tags reads as
   'chapter unknown', and every state that needs it is 'unknown' then.
+    * Vanessa's Growler (1.70.0, GitHub #531): the keypad at the Del Rio Boulevard Garage, read and re-offered by
+      growlerkeypad.py (experimental).
   Not covered, because nothing in our saves records them (no id, post or article found): Race Against Yago (Chapter
   3 hourglass race), "This Is a Free Call From..." (Chapter 4 hourglass pickup), Shirley's rum and scooter
   (Chapter 1), Vicki's private dance (Chapter 2) and the balcony meditation (Chapter 1, a "done" stat per spot only).
@@ -118,6 +120,7 @@ missed (WHAT MARKS IT OVER), and the re-offer now clears them too. Credit: dewra
 PS5 test wanted: a killed save re-offered with 1.52.0, then Miramar Drive at night.
 """
 import featurelib as fl
+import growlerkeypad
 
 FEATURE = 'missedEvents'
 SEC = 0x557e6aef                                  # ScriptSocialMedia
@@ -517,6 +520,7 @@ def read(b):
         if m.get('reoffer'):
             ev.update(_nopaws_info(s, state, evidence), status=m['reoffer'])
         events.append(ev)
+    events.append(growlerkeypad.read_event(s, b))
     return {'feature': FEATURE, 'events': events, 'values': dict(MODES), 'default': DEFAULT_MODE, 'risk': 'tested',
             'chapter': list(ch) if ch else None}
 
@@ -530,16 +534,21 @@ def _pairs(t):
 
 def apply(b, choice):
     """choice: {event key: True | 'read' | 'delivered'} for each missed post event to re-offer; True means the default
-    mode ('read'); for 'noPawsClause': True (or 'remove'). -> (new bytes, log). A post event adds the mode's bits to
+    mode ('read'); for 'noPawsClause': True (or 'remove'); for 'growlerKeypad': True (growlerkeypad.apply). -> (new bytes, log). A post event adds the mode's bits to
     exactly its post's PostStateFlags, nothing else; a slot that already has them is left as it is, so applying the same
     choice twice changes nothing. No Paws Clause: see _apply_nopaws. A detect-only missable is refused with
     'not_reofferable', an unknown key with 'unknown_event'."""
     choice = choice or {}
     if not isinstance(choice, dict):
         raise fl.FeatureError('bad_request')
-    wanted, nopaws = {}, False
+    wanted, nopaws, growler = {}, False, False
     for key, val in choice.items():
         if not val:
+            continue
+        if key == growlerkeypad.KEY:
+            if val is not True:
+                raise fl.FeatureError('bad_request')
+            growler = True
             continue
         if key in REOFFER_MISSABLES:
             if val is not True and val != 'remove':
@@ -559,6 +568,9 @@ def apply(b, choice):
         b, log = _apply_posts(b, wanted)
     if nopaws:
         b, more = _apply_nopaws(b)
+        log += more
+    if growler:
+        b, more = growlerkeypad.apply(b)
         log += more
     return b, log
 

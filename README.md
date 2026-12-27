@@ -167,8 +167,8 @@ detail for each area is in [What you can change](#what-you-can-change).
 **Completion and story fixes**
 - The game's whole 100% checklist with the new figure before you save: stunts, collectibles, gyms, robberies, hoops,
   ranges, races, Bret's Target Decks and the compendium. A PS5 test with every option made the game read 100.0%.
-- All 62 story cheats, Missed events (the 1010 x Grotti Collab), the Raul's Plan softlock fix, gang hideout watches and
-  **Apply again** for lines an older version wrote.
+- All 62 story cheats, Missed events (the 1010 x Grotti Collab, and Vanessa's Growler as an experiment), the Raul's Plan
+  softlock fix, gang hideout watches and **Apply again** for lines an older version wrote.
 
 **Map**
 - **Teleport** (experimental): pick where the save loads in on a 3D map of Leonida drawn from the game's own map data,
