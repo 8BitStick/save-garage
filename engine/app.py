@@ -4087,7 +4087,8 @@ def read_slot(name, top, standalone=False):
         played = savedit.time_played(savedit.section(data, money.SEC_STAT))
     except Exception:
         played = None
-    return {'file': name, 'inner': inner, 'firstChapter': in_first_chapter(data), 'playedMs': played, 'subtitle': sfo.get('SUBTITLE', ''), 'revision': sfo.get('SAVEDATA_REVISION', b'').hex() if isinstance(sfo.get('SAVEDATA_REVISION'), bytes) else '',
+    import buckmeearly
+    return {'file': name, 'inner': inner, 'firstChapter': in_first_chapter(data), 'buckMeEarly': buckmeearly.read(data), 'playedMs': played, 'subtitle': sfo.get('SUBTITLE', ''), 'revision': sfo.get('SAVEDATA_REVISION', b'').hex() if isinstance(sfo.get('SAVEDATA_REVISION'), bytes) else '',
             'dir': str(top), 'account': sfo['_account'], 'items': info['items'], 'ledger': info['ledger'], 'ammo': ammo,
             'size': len(data), 'sizeLimit': savedit.AUTOSAVE_MAX if name == savedit.AUTOSAVE_FILE else None,
             'savedAt': savetimes.from_params(sfo.get('PARAMS')), 'modified': False, 'changes': [], 'applied': None,
@@ -6400,6 +6401,10 @@ def patch_edits(body):
             raise ValueError('fixVariants must be true or false')
         if body['fixVariants']:
             edits['fixVariants'] = True
+    if body.get('buckMeEarly'):                 # BuckMe and RydeMe before their mission (buckmeearly.py, 1.70.0, experimental)
+        if not isinstance(body['buckMeEarly'], dict):
+            raise ValueError('buckMeEarly must be an object')
+        edits['buckMeEarly'] = body['buckMeEarly']
     if body.get('giveTools'):
         if not isinstance(body['giveTools'], dict):
             raise ValueError('giveTools must be an object')

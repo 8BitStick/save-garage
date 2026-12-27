@@ -606,6 +606,10 @@ def _apply(b, edits, items0):
         import weaponunlocks                         # their unlock state to the owned one, 15 (PS5-confirmed by Necrul)
         b, vlog = _step('fixVariants', weaponunlocks.apply, b, edits['fixVariants'])
         log += vlog
+    if edits.get('buckMeEarly'):                     # BuckMe and RydeMe before the Buck Me mission (GitHub #774)
+        import buckmeearly
+        b, elog = _step('buckMeEarly', buckmeearly.apply, b, edits['buckMeEarly'])
+        log += elog
     if edits.get('giveTools'):
         import givetools
         b, tlog = _step('giveTools', givetools.apply, b, edits['giveTools'])
