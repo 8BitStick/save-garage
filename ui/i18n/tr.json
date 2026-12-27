@@ -11482,5 +11482,10 @@
 "Pick the one with the PS5 icon, usually the top one. Some PS5s list the same computer a second time with a flatter PS4 icon. Leave that one alone.": "PS5 simgeli olanı seçin, genellikle en üsttekidir. Bazı PS5’ler aynı bilgisayarı daha yassı bir PS4 simgesiyle ikinci kez listeler. Onu seçmeyin.",
 "Your unsaved changes are discarded.": "Kaydedilmemiş değişiklikleriniz atıldı.",
 "It will drive like the car this setup comes from. A car you built for drifting can end up with a lot more grip.": "Bu ayarın geldiği araba gibi sürülür. Drift için hazırladığın bir arabanın yol tutuşu çok daha fazla olabilir.",
-"Tyre grip": "Lastik tutuşu"
+"Tyre grip": "Lastik tutuşu",
+"One more step before your file can go to the PS5": "Dosyanın PS5’e gidebilmesi için bir adım daha var",
+"The PS5 takes your saves back only as a full set, so your file has to go into a download first.": "PS5 kayıtlarını yalnızca tam bir set olarak geri alır, bu yüzden dosyanın önce bir indirmenin içine girmesi gerekir.",
+"Already deleted the save on your PS5? Use the download on this computer. If not, download below.": "PS5’teki kaydı zaten sildin mi? Bu bilgisayardaki indirmeyi kullan. Silmediysen aşağıdan indir.",
+"Download your saves below.": "Kayıtlarını aşağıdan indir.",
+"Your file then replaces the same save in it, or one you choose.": "Dosyan daha sonra indirmedeki aynı kaydın ya da seçtiğin bir kaydın yerini alır."
 }

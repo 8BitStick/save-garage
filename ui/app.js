@@ -4859,14 +4859,19 @@
     // a download that just found nothing on the PS5, or no download open with edits in one kept here: where they are
     const unsent = again && st.readyToUpload && !st.localEdit;
     const nothing = job.kind === 'download' && job.status === 'error' && NOTHING_ON_PS5.includes(job.error?.code);
+    // 1.70.0 (fngalore, twice: "it takes me back to the download screen"): with a file waiting to go to the PS5 the step
+    // says so in its heading, and the download kept here that the file can go into comes first
+    const waits = !!returnFile && (!again || !st.paired);
     const kept = !unsent && (nothing || returnFile || (!again && st.keptSend?.edited && !onThisComputer())) ? keptCard(st) : '';
     return `
-      <section class="title-card st3-head">${stepChip('download', S.state)}<h1>Download your save</h1>
-        <p>Save Garage copies your GTA VI saves from the PS5 to this computer, so you can edit them.</p>
+      <section class="title-card st3-head">${stepChip('download', S.state)}${waits ? `<h1>One more step before your file can go to the PS5</h1>
+        <p><span>The PS5 takes your saves back only as a full set, so your file has to go into a download first.</span> ${kept ? '<span>Already deleted the save on your PS5? Use the download on this computer. If not, download below.</span>' : '<span>Download your saves below.</span>'} <span>Your file then replaces the same save in it, or one you choose.</span></p>` : `<h1>Download your save</h1>
+        <p>Save Garage copies your GTA VI saves from the PS5 to this computer, so you can edit them.</p>`}
         <p class="note">Unlocking your saves falls back on its own: GarlicSaves first, then Velocity, then Save Garage. Copying them off the PS5 uses GarlicSaves, so if a download is waiting, that wait is the GarlicSaves queue, not Save Garage. Your saves stay safe on this computer.</p>
         ${stepGuide('download')}${gotSave()}</section>
       <div class="stack st3-body">
-        ${returnFile && (!S.state.hasSession || !S.state.paired) ? returnNote() : ''}
+        ${waits ? kept : ''}
+        ${waits ? returnNote() : ''}
         ${signinFirst('download')}
         ${nothing && kept ? '' : savesSafe(S.state)}
         <div data-pending-decrypt></div>
@@ -4874,7 +4879,7 @@
           <p>Already deleted the GTA VI save on your PS5? Don’t download: the PS5 has no save left to give. Send your edits from Send back.</p>
           <div class="row"><button class="btn small primary" type="button" data-act="go" data-view="send">${ic('send', 1)}Go to Send back</button></div></div>`
           : again ? '<div class="callout">You already have a save downloaded. Downloading again replaces it here, and edits you haven’t sent are lost.</div>' : ''}
-        ${kept}${anySaveCard(st)}
+        ${waits ? '' : kept}${anySaveCard(st)}
         ${st3Ready(['In GTA VI, you saved to a manual slot (pause menu, then Game, then Save).', 'GTA VI is closed and the PS5 shows its home screen.'])}
         <p class="note st3-why">A manual save keeps your edits best. ${helpLink('edit', 'which-save', 'Which save should I edit?')}</p>
         <div class="st3-steps"><ol class="how">

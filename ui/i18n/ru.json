@@ -11482,5 +11482,10 @@
 "Pick the one with the PS5 icon, usually the top one. Some PS5s list the same computer a second time with a flatter PS4 icon. Leave that one alone.": "Выбери пункт со значком PS5, обычно это верхний. Некоторые PS5 показывают тот же компьютер второй раз, с более плоским значком PS4. Его не выбирай.",
 "Your unsaved changes are discarded.": "Твои несохранённые изменения сброшены.",
 "It will drive like the car this setup comes from. A car you built for drifting can end up with a lot more grip.": "Машина будет ехать как та, от которой взята эта настройка. У машины, собранной для дрифта, сцепление может стать намного выше.",
-"Tyre grip": "Сцепление шин"
+"Tyre grip": "Сцепление шин",
+"One more step before your file can go to the PS5": "Ещё один шаг, прежде чем файл попадёт на PS5",
+"The PS5 takes your saves back only as a full set, so your file has to go into a download first.": "PS5 принимает сохранения только полным набором, поэтому файл сначала нужно поместить в загрузку.",
+"Already deleted the save on your PS5? Use the download on this computer. If not, download below.": "Уже удалили сохранение на PS5? Используйте загрузку на этом компьютере. Если нет, загрузите ниже.",
+"Download your saves below.": "Загрузите свои сохранения ниже.",
+"Your file then replaces the same save in it, or one you choose.": "Файл заменит в ней то же сохранение или то, которое вы выберете."
 }

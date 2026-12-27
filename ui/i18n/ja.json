@@ -11482,5 +11482,10 @@
 "Pick the one with the PS5 icon, usually the top one. Some PS5s list the same computer a second time with a flatter PS4 icon. Leave that one alone.": "PS5のアイコンのほうを選んでください。たいてい一番上です。PS5によっては、同じコンピューターが平たいPS4のアイコンでもう一度表示されます。そちらは選ばないでください。",
 "Your unsaved changes are discarded.": "保存していない変更を破棄しました。",
 "It will drive like the car this setup comes from. A car you built for drifting can end up with a lot more grip.": "このセッティングの元の車と同じような走りになります。ドリフト用に作った車は、グリップがかなり強くなることがあります。",
-"Tyre grip": "タイヤのグリップ"
+"Tyre grip": "タイヤのグリップ",
+"One more step before your file can go to the PS5": "ファイルをPS5に送るまで、あと1ステップです",
+"The PS5 takes your saves back only as a full set, so your file has to go into a download first.": "PS5はセーブデータを一式でしか受け取らないため、まずファイルをダウンロードしたデータに入れる必要があります。",
+"Already deleted the save on your PS5? Use the download on this computer. If not, download below.": "PS5のセーブデータをもう削除しましたか？このパソコンにあるダウンロードを使ってください。まだなら、下でダウンロードしてください。",
+"Download your saves below.": "下でセーブデータをダウンロードしてください。",
+"Your file then replaces the same save in it, or one you choose.": "その後、ファイルがその中の同じセーブデータ、または選んだセーブデータと置き換わります。"
 }
