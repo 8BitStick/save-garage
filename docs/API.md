@@ -2110,10 +2110,14 @@ at the Key Lento house `8cb946ac`, `vrsexsession`, since 1.61.0; each listed eve
 `timed`, `free`, `canReset`, `rows` (`index`, `variation`, `category`, `expires`, `state`) and `engagement`
 (FamilyEngagement's `attract`, `engage`, `exhaust`, read only); `records`; `others` (`families`, `records`, `never`:
 every other encounter family, counted only, never named or offered) and `problem`. The edit sets ExpireTimes to 0 on
-every record of each family picked that holds 4294967295. No record is added or removed, a running cooldown keeps its
+every record of each family picked that holds 4294967295. Since 1.70.0 it also takes the Dumpster Lawyer's spawn points
+out of the used ones (Cooldowns `948aee30`) when the save has records of him: `spawns` lists those found
+(`03857c94ccabcd40`, `f67392587b6511a8`, `8786136c93fdf5c6`), and `canReset` is true with only those left. No record is
+added or removed, a running cooldown keeps its
 time, FamilyEngagement and everything else stay as they are. The log lists each record changed. Without
 `"experimental": true` it is refused with `experimental_off`, any other family with `not_offered`. Experimental:
-the Dumpster Lawyer was tested on an Xbox by a player (he came back), the VR guy on a PS5 by a player (he came back on
+the Dumpster Lawyer was tested on an Xbox by a player (he came back), and on a PS5 with the spawn points taken out by hand (he came back with
+the weapon scene, #193), the VR guy on a PS5 by a player (he came back on
 the second visit, #412).
 
 ### Robberies (Completion tab)

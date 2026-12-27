@@ -28836,20 +28836,22 @@
       const on = picked.has(f.id);
       const now = !f.records ? 'No records of it in this save yet: it hasn’t come up, so there is nothing to reset.'
         : `Records in this save: ${nf.format(f.records)}. Never ending: ${nf.format(f.never)}. Running out on their own: ${nf.format(f.timed)}. Free: ${nf.format(f.free)}.`;
+      const held = (f.spawns || []).length;          // his used spawn points (1.70.0, #193, jabi825)
       const ctl = !f.canReset ? (f.records ? `<span class="note">${esc('Nothing to reset: it can come back on its own.')}</span>` : '')
         : !exp ? `<span class="note">${esc('Turn on Experimental at the top of this tab.')}</span>`
-        : `<label class="toggle"><input type="checkbox" role="switch" data-act="se-pick" data-family="${esc(f.id)}" ${on ? 'checked' : ''}><span class="track" aria-hidden="true"></span> ${esc('Reset the cooldowns that never end')}</label>`
+        : `<label class="toggle"><input type="checkbox" role="switch" data-act="se-pick" data-family="${esc(f.id)}" ${on ? 'checked' : ''}><span class="track" aria-hidden="true"></span> ${esc(f.never ? 'Reset the cooldowns that never end' : 'Free the places he appears at')}</label>`
           + (on ? `<span class="note">${esc('Will be reset. Save edits to apply it.')}</span>` : '');
       const lines = [`FamilyNames ${parseInt(f.id, 16)} (0x${f.id}, ${f.script})`,
         ...f.rows.map(r => `record ${r.index}: VariationIndices ${r.variation}, Categories ${r.category}, ExpireTimes ${r.expires}${r.state === 'never' ? ' -> 0' : ' (stays)'}`),
-        ...(f.engagement ? [`FamilyEngagement: AttractCounts ${f.engagement.attract}, EngageCounts ${f.engagement.engage}, ExhaustCounts ${f.engagement.exhaust} (stay)`] : [])];
+        ...(f.engagement ? [`FamilyEngagement: AttractCounts ${f.engagement.attract}, EngageCounts ${f.engagement.engage}, ExhaustCounts ${f.engagement.exhaust} (stay)`] : []),
+        ...(f.spawns || []).map(x => `spawn point 0x${x}: taken out`)];
       const details = f.records ? `<details class="cp3-details"><summary>Show details</summary><pre data-no-i18n>${esc(lines.join('\n'))}</pre></details>` : '';
-      return `<div class="field"><div class="name"><span>${esc(f.name)}</span> ${riskTag(f.tested === 'ps5' ? 'ps5Player' : 'xboxPlayer')}<span class="help">${esc(now)}</span>${details}</div>
+      return `<div class="field"><div class="name"><span>${esc(f.name)}</span> ${riskTag(f.tested === 'ps5' ? 'ps5Player' : 'xboxPlayer')}<span class="help">${esc(now)}</span>${held ? `<span class="help">${esc(`Places he appears at, marked as used: ${nf.format(held)}.`)}</span>` : ''}${details}</div>
         <div class="inputs">${ctl}</div></div>`;
     };
     const o = C.others || {};
     return `<div class="group"><div class="section-head"><h3>Street encounters</h3>${riskTag('xboxPs5Players')}
-        <p><span>Some street encounters, like the Dumpster Lawyer, stop coming once you’ve played them: the game gives each of their records a cooldown that never ends.</span> <span>This clears those cooldowns, so the game can start the encounter again. No record is deleted, a cooldown that runs out on its own is left as it is, and how often you’ve met the encounter stays the same.</span> <span>Tested on an Xbox by a player with the Dumpster Lawyer: he came up again at a dumpster, and hiding in his dumpster worked again.</span> <span>Not known yet: whether his Dumpster K17 MCD comes again.</span> <span>Tested on a PS5 by a player with the VR guy at the Key Lento house: he came back on the second visit, and the player got the safe and its watch.</span> <span>Keep a copy of your save.</span></p></div>
+        <p><span>Some street encounters, like the Dumpster Lawyer, stop coming once you’ve played them: the game gives each of their records a cooldown that never ends.</span> <span>This clears those cooldowns, so the game can start the encounter again. No record is deleted, a cooldown that runs out on its own is left as it is, and how often you’ve met the encounter stays the same.</span> <span>Tested on an Xbox by a player with the Dumpster Lawyer: he came up again at a dumpster, and hiding in his dumpster worked again.</span> <span>Since 1.70.0 this also frees the lawyer’s places, which the game marks as used once he has been there. A player did that on a PS5 by hand after the reset alone didn’t bring him back: carrying a stash bag, the player aimed at the dumpster by the old North Beach Bay hideout, he came out at once, and the Dumpster K17 MCD was unlocked.</span> <span>Tested on a PS5 by a player with the VR guy at the Key Lento house: he came back on the second visit, and the player got the safe and its watch.</span> <span>Keep a copy of your save.</span></p></div>
         ${exp ? '' : cp3Problem(esc('This is an experiment, and experiments are off.'), esc('Turn on Experimental at the top of this tab.')) + compExpBtn()}
         <div class="fields">${C.families.map(row).join('')}</div>
         ${o.families ? `<p class="note">${esc(`Other encounter families in this save: ${nf.format(o.families)}. Their records: ${nf.format(o.records)}, never ending: ${nf.format(o.never)}. They aren’t offered, because none of them is tested yet.`)}</p>` : ''}</div>`;
@@ -34149,7 +34151,9 @@
       ...(cp.shopIntros?.mark ? [{label: 'Mod shop intros seen (experimental)', value: S.comp[s.file]?.shopIntros?.seen ?? '', newValue: S.comp[s.file]?.shopIntros?.shops?.length ?? 'all'}] : []),
       ...(cp.rangeRewards?.give ? [{label: 'Shooting range rewards given (experimental)', value: S.comp[s.file]?.rangeRewards?.given ?? '', newValue: S.comp[s.file]?.rangeRewards?.total ?? 'all'}] : []),
       ...(cp.restock ? [{label: 'Robbed places full again (experimental)', value: S.comp[s.file]?.restock?.recent ?? '', newValue: 0}] : []),
-      ...(cp.encounters?.families || []).map(id => { const f = S.comp[s.file]?.encounters?.families?.find(x => x.id === id); return {label: 'Street encounter reset: ' + (f?.name || id) + ' (experimental)', value: f ? f.never : '', newValue: 0}; }),
+      ...(cp.encounters?.families || []).flatMap(id => { const f = S.comp[s.file]?.encounters?.families?.find(x => x.id === id), held = (f?.spawns || []).length;
+        return [f && !f.never && held ? null : {label: 'Street encounter reset: ' + (f?.name || id) + ' (experimental)', value: f ? f.never : '', newValue: 0},
+          held ? {label: 'Street encounter spawn points freed: ' + f.name + ' (experimental)', value: held, newValue: 0} : null]; }),
       ...(cp.storyBlock?.missions || []).map(id => ({label: 'Stuck mission fix: ' + (S.comp[s.file]?.storyBlock?.missions?.find(m => m.id === id)?.title || id), value: '', newValue: 'its items removed'})),
       ...(cp.hideoutWatches?.locations || []).map(o => ({label: 'Hideout watch repair: ' + (S.comp[s.file]?.hideoutWatches?.locations?.find(x => x.owner === o)?.label || o), value: '', newValue: 'watch removed'})),
       ...Object.entries(cp.hideoutWatches?.watches || {}).filter(([, v]) => v.length).map(([o, v]) => ({label: 'Hideout watch repair: ' + (S.comp[s.file]?.hideoutWatches?.locations?.find(x => x.owner === o)?.label || o), value: '', newValue: v.length + ' watches removed'})),

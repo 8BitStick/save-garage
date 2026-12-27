@@ -114,8 +114,8 @@ class Page(unittest.TestCase):
         self.assertIn("<h3>Street encounters</h3>${riskTag('xboxPs5Players')}", body)
         self.assertIn('<span>${esc(f.name)}</span>', body)               # translated where it has a translation
         self.assertNotIn('Not tested on a PS5 yet', body)
-        for s in self.EN[3:]:
-            self.assertIn('<span>%s</span>' % s, body)
+        self.assertIn('<span>%s</span>' % self.EN[4], body)
+        self.assertNotIn(self.EN[3], body)                               # 1.70.0: known since jabi825's PS5 test (#193)
         self.assertIn("xboxPs5Players: `<span class=\"risk caution\">${sign('caution')}Experimental: tested by players on an Xbox and a PS5</span>`", self.JS)
         self.assertIn('Experimental: tested on a PS5 by a player', self.JS)   # ps5Player, already translated
 
