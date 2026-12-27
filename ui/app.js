@@ -2288,7 +2288,11 @@
       passed('Ready to send to your PS5', 'Your edited save is packed and ready to send back');
     } else if (job.kind === 'garlic-backup') {
       toast(STAGE[job.stage], 'ok');
-      for (const box of $$('[data-local-recent]')) { delete box.dataset.filled; showRecent(box); }
+      if (job.stage === 'garlic_backup_saved') {
+        for (const panel of $$('[data-garlic-cloud][open]')) showCloudBackups(panel);
+      } else {
+        for (const box of $$('[data-local-recent]')) { delete box.dataset.filled; showRecent(box); }
+      }
     } else if (job.kind === 'redecrypt') {       // retrydec-161: a download decrypted from the list: its saves, to choose from
       passed('Save decrypted', 'Choose it in the list to edit it.');
       backupsAgain(job.target?.backup);
@@ -2797,11 +2801,12 @@
         (st.slots || []).map(x => x.decrypt || '').join('')].join(',') : '',
       view === 'connect' ? [S.searching, JSON.stringify(S.consoles)].join(',') : '',
       ['connect', 'download'].includes(view) ? [st.savesHere, st.savesFolder].join(',') : '',
+      view === 'connect' ? !!st.garlic?.signedIn && !st.garlic.devKey : '',
       view === 'send' ? [st.backupReady, sentBack(job), (st.slots || []).map(x => x.modified).join(''), keyBlock(st)?.why || '',
         Math.ceil((keyBlock(st)?.seconds || 0) / 5), S.keyCheck?.done ? 1 : 0, S.keyCheck?.busy ? 1 : 0,
         (st.users || []).map(u => u.id).join(' '), S.sendTo || '', prepState(st, job, sendTarget(st)), JSON.stringify(st.sendPrep || null)].join(',') : '',
       ['signin', 'pair', 'download'].includes(view) ? signinKey(st) : '',
-      ['pair', 'download', 'send'].includes(view) ? job.status === 'running' : '',
+      ['pair', 'download', 'send'].includes(view) ? job.status === 'running' && job.kind !== 'garlic-backup' : '',
       ['pair', 'send'].includes(view) ? JSON.stringify(st.reachOut || null) : '',
       ['edit', 'send', 'download'].includes(view) ? JSON.stringify(st.keptSend || null) : '',   // 1.60.0 (nostory-160): keptCard
       ['edit', 'send'].includes(view) ? noteSig(st) : '',      // 1.58.0 (#306): a save's own name and note   // st3: the time hint moves into the job box while it runs
