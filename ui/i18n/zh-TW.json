@@ -11967,5 +11967,13 @@
 "Vicki is written with her own skin and tattoos and her black hair with the magenta streaks. The streaks are written the way players’ saves hold them that show them on a PS5. It is not tested on every console. To take everything off again, put Lucia’s own look back. Thanks to dari.anis for testing this with us and sticking with it.": "Vicki 會以她自己的皮膚、刺青和帶洋紅色挑染的黑髮寫入。挑染的寫入方式與在 PS5 上能顯示它的玩家存檔相同。並未在每種主機上測試。要全部去掉，請恢復 Lucia 自己的外觀。感謝 dari.anis 一直堅持和我們一起測試。",
 "Roxy comes with her curly braid and its blonde streaks. The streaks are written the way Vicki’s are, but nobody has tried Roxy’s in the game yet. The straight black bob she had here before is a look of its own, right beside this one.": "Roxy 帶有她的捲髮辮子和金色挑染。挑染的寫入方式與 Vicki 的相同，但還沒有人在遊戲中試過 Roxy 的。她之前在這裡的黑色直髮鮑伯頭現在是單獨的外觀，就在旁邊。",
 "No barber sells these. They go on any hairstyle, an NPC’s too.": "沒有任何理髮店販售這些顏色。它們可用於任何髮型，包括 NPC 的髮型。",
-"Vicki’s magenta streaks show in players’ saves on a PS5. The others are written the same way, but nobody has tried them in the game yet. Keep a backup of your save.": "Vicki 的洋紅色挑染在玩家的 PS5 存檔中能正常顯示。其他顏色以同樣方式寫入，但還沒有人在遊戲中試過。請保留存檔備份。"
+"Vicki’s magenta streaks show in players’ saves on a PS5. The others are written the same way, but nobody has tried them in the game yet. Keep a backup of your save.": "Vicki 的洋紅色挑染在玩家的 PS5 存檔中能正常顯示。其他顏色以同樣方式寫入，但還沒有人在遊戲中試過。請保留存檔備份。",
+"BuckMe before the story opens it": "在劇情開放之前使用 BuckMe",
+"The mission Buck Me is on offer in this save. Play it, and BuckMe and RydeMe come with it.": "此存檔中任務 Buck Me 已經可以進行。完成它，BuckMe 和 RydeMe 就會隨之開放。",
+"This save is from before the mission Buck Me, so it has no bank account yet. Save Garage can open BuckMe and RydeMe now. Pick the BuckMe limit:": "此存檔在任務 Buck Me 之前，因此還沒有銀行帳戶。Save Garage 現在就可以開放 BuckMe 和 RydeMe。選擇 BuckMe 上限：",
+"Limit ${0}": "上限 ${0}",
+"BuckMe and RydeMe will open with a limit of ${0}. Save edits to apply it.": "BuckMe 和 RydeMe 將以 ${0} 的上限開放。儲存編輯即可套用。",
+"Saved: BuckMe and RydeMe are open with a limit of ${0}.": "已儲存：BuckMe 和 RydeMe 已開放，上限為 ${0}。",
+"The account starts empty. Open the edited save again to put money in it. You still play Buck Me when the story gets there. One player did this on a PS5 with the $2,000,000 limit: both apps worked, he got paid, and Buck Me started and finished as usual. He changed more in the same save, so this smaller set isn’t tested by itself. Keep a copy of your save.": "帳戶一開始是空的。要存入資金，請再次開啟編輯過的存檔。劇情到達時，你仍然會照常進行 Buck Me。有一位玩家在 PS5 上用 $2,000,000 的上限這樣做過：兩個應用程式都能用，他收到了付款，Buck Me 也照常開始和完成。他在同一存檔中還改了別的內容，所以這個較小的改動沒有單獨測試過。請保留存檔副本。",
+"BuckMe and RydeMe opened early (experimental)": "提前開放 BuckMe 和 RydeMe（實驗性）"
 }

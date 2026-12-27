@@ -11967,5 +11967,13 @@
 "Vicki is written with her own skin and tattoos and her black hair with the magenta streaks. The streaks are written the way players’ saves hold them that show them on a PS5. It is not tested on every console. To take everything off again, put Lucia’s own look back. Thanks to dari.anis for testing this with us and sticking with it.": "Vickiは本人の肌とタトゥー、マゼンタのメッシュが入った黒髪で書き込まれます。メッシュは、PS5で表示されているプレイヤーのセーブと同じ形で書き込まれます。すべての本体で確認したわけではありません。すべて元に戻すには、Lucia本来の見た目に戻してください。一緒に根気よくテストしてくれたdari.anisさんに感謝します。",
 "Roxy comes with her curly braid and its blonde streaks. The streaks are written the way Vicki’s are, but nobody has tried Roxy’s in the game yet. The straight black bob she had here before is a look of its own, right beside this one.": "Roxyは巻き毛の三つ編みとブロンドのメッシュ付きです。メッシュはVickiと同じ方法で書き込まれますが、Roxyのものをゲーム内で試した人はまだいません。以前ここにあった黒いストレートボブは、すぐ隣に別の見た目としてあります。",
 "No barber sells these. They go on any hairstyle, an NPC’s too.": "これらの色はどの理髪店でも売っていません。NPCの髪型を含め、どの髪型にも使えます。",
-"Vicki’s magenta streaks show in players’ saves on a PS5. The others are written the same way, but nobody has tried them in the game yet. Keep a backup of your save.": "Vickiのマゼンタのメッシュは、PS5のプレイヤーのセーブで表示されています。ほかの色も同じ方法で書き込まれますが、ゲーム内で試した人はまだいません。セーブのバックアップを残しておいてください。"
+"Vicki’s magenta streaks show in players’ saves on a PS5. The others are written the same way, but nobody has tried them in the game yet. Keep a backup of your save.": "Vickiのマゼンタのメッシュは、PS5のプレイヤーのセーブで表示されています。ほかの色も同じ方法で書き込まれますが、ゲーム内で試した人はまだいません。セーブのバックアップを残しておいてください。",
+"BuckMe before the story opens it": "ストーリーで開く前のBuckMe",
+"The mission Buck Me is on offer in this save. Play it, and BuckMe and RydeMe come with it.": "このセーブではミッション「Buck Me」がもう始められます。プレイすると、BuckMeとRydeMeも使えるようになります。",
+"This save is from before the mission Buck Me, so it has no bank account yet. Save Garage can open BuckMe and RydeMe now. Pick the BuckMe limit:": "このセーブはミッション「Buck Me」より前のものなので、銀行口座がまだありません。Save GarageでBuckMeとRydeMeを今すぐ開けます。BuckMeの上限を選んでください：",
+"Limit ${0}": "上限 ${0}",
+"BuckMe and RydeMe will open with a limit of ${0}. Save edits to apply it.": "BuckMeとRydeMeが上限${0}で開きます。編集を保存すると適用されます。",
+"Saved: BuckMe and RydeMe are open with a limit of ${0}.": "保存済み：BuckMeとRydeMeは上限${0}で開いています。",
+"The account starts empty. Open the edited save again to put money in it. You still play Buck Me when the story gets there. One player did this on a PS5 with the $2,000,000 limit: both apps worked, he got paid, and Buck Me started and finished as usual. He changed more in the same save, so this smaller set isn’t tested by itself. Keep a copy of your save.": "口座は最初は空です。お金を入れるには、編集したセーブをもう一度開いてください。Buck Meはストーリーがそこまで進んだら、これまでどおりプレイします。あるプレイヤーがPS5で上限$2,000,000で試したところ、両方のアプリが動き、支払いも届き、Buck Meもいつもどおり始まって完了しました。同じセーブでほかの変更もしていたため、この小さい変更だけではテストされていません。セーブのコピーを残しておいてください。",
+"BuckMe and RydeMe opened early (experimental)": "BuckMeとRydeMeを早めに開放（実験的）"
 }
