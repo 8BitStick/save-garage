@@ -2898,6 +2898,8 @@ def extras(t, who, choice):
         have = {k for k, _ in looked}
         looked += [x for x in unworn(t, who, st, drawn, gone, cache, choice) if x[0] not in have]
     _cache_extras(t, who, st, new, drawn, looked, arg[0] if kind == 'preset' else None, whole, out, info, gone, cache)
+    if kind == 'preset' and arg[0].get('id') == 'own' and 'face' in arg[1]:
+        _own_eyes_drawn(who, st, out, info)
     want = None
     if kind == 'preset' and (arg[0].get('cw') or any(k in ALL_CACHE for k, _ in drawn)):
         want = {K_ACTIVE: '%08x' % WORN, K_LAST: '%08x' % WORN}      # she wears the record the look's pieces are in
@@ -3250,6 +3252,69 @@ def plan(t, who, choice):
         if new != kits:
             out.append((slot, span, kits, new))
     return out
+
+
+# 1.70.0 (Discord, horizon.7: Lucia's eyes changed with another tool stayed blue after "the look the game gives her"):
+# what the drawing data says a kit is, for the kits of other characters no list here has (1,438 eyes alone).
+STRAY_KINDS = {'378ad10c': 'head', 'ea24b45e': 'head', 'f87ba513': 'head', '96edae5c': 'head',     # heads, eyes, eye caps, teeth
+               '864b03ae': 'hair', '83bc550a': 'haircolour'}                     # hair, hair colour
+_KIND = re.compile(rb'"\$0xb53667be":\{"\$data":"0x([0-9a-f]{8})"')
+
+
+def strays(t, who):
+    """{kit: (part, None)}, hashes_out's shape: the heads, eyes, teeth, eye caps, hair and hair colours in this character's
+    look records and worn record that no list knows, by the category their drawing data names (the save's own entry, or the
+    built one). None in 98 saves on hand, whose unlisted lashes and brows (Jason's own among them) are left alone."""
+    try:
+        st = worn_state(t, who)
+        mine = {_kitid(e): bytes(e) for e in st['cache'][1]} if st['cache'] else {}
+    except fl.FeatureError:
+        st, mine = {'kits': None}, {}
+    lists = [k for _, _, k in records(t, who)] + ([st['kits'][1]] if st['kits'] else [])
+    out = {}
+    for k in {k for kits in lists for k, _ in kits or []}:
+        if _role(who, k) or group_of(who, k) or int(k, 16) in items.ITEMS:
+            continue
+        m = _KIND.search(mine.get(k) or CUSTOM_CACHE.get(k) or b'')
+        part = STRAY_KINDS.get(m.group(1).decode()) if m else None
+        if part:
+            out[k] = (part, None)
+    return out
+
+
+def _with_strays(t, who, ch):
+    """The choice of the own look with strays() among the hashes it takes out; every other choice as it is."""
+    if ch[0] != 'preset' or ch[1][0].get('id') != 'own':
+        return ch
+    more = strays(t, who)
+    if not more:
+        return ch
+    p, parts = ch[1]
+    return (ch[0], ({**p, 'hashes': {**more, **(p.get('hashes') or {})}}, parts)) + tuple(ch[2:])
+
+
+def _own_eyes_drawn(who, st, out, info):
+    """1.70.0: her own eyes drawn as the game has them. Another tool can recolour them by changing their drawing data, not the
+    kit, and the own look kept such an entry in the first zone. The game writes no entry for them (98 saves on hand)."""
+    if st['cache'] is None:
+        return
+    span, entries = st['cache']
+    now = info.get('cache', entries)
+    try:
+        ids = [_kitid(e) for e in now]
+        got = [ALL_CACHE[k] if C.OWN[who].get(k) == 'eyes' and k in ALL_CACHE else e for e, k in zip(now, ids)]
+        if got == now:
+            return
+        n = CACHE_A                                        # behind the game's own last entry: empty, as the game leaves it
+        while n and (got[n - 1] == EMPTY_ENTRY or got[n - 1] != now[n - 1]):
+            n -= 1
+            got[n] = EMPTY_ENTRY
+        if _fit_clear(got, ALL_CACHE) is not got:          # the next write would take more out: as it was before 1.70.0
+            return
+    except (fl.FeatureError, IndexError):
+        return
+    out[:] = [c for c in out if tuple(c[:2]) != tuple(span)] + [(span[0], span[1], b'[' + b','.join(got) + b']')]
+    info['cache'] = got
 
 
 def hashes_out(who, kits, p, groups, worn=False):
@@ -3641,7 +3706,7 @@ def apply(b, choice):
     for who in WHO:
         if who not in choice:
             continue
-        ch = _choice(who, choice[who])
+        ch = _with_strays(t2, who, _choice(who, choice[who]))
         found = plan(t2, who, ch)
         more, info = extras(t2, who, ch)
         row_kept = row_why = row_done = None
