@@ -2089,13 +2089,14 @@
     if (xboxUI()) return window.SGXboxFlow.getStep();
     if (st.xboxCloudSession && S.manualView === 'connect') return 'connect';
     if (st.localEdit) return 'edit';
-    const job = st.job || {};
+    // Cloud backups run in the local picker and never advance the console workflow.
+    const job = st.job?.kind === 'garlic-backup' ? {} : st.job || {};
     // a Re-pack from "Check my saves for cloud problems" runs where that check is, on the Send back step, so its progress
     // shows in the check's own job box (1.52.0: it went to the Edit step, where nothing showed it)
     // 1.57.0 (pendslot-157): one save's edits undone from the Edit step's bar (state.job.slotFiles) stay on the Edit step
     if (job.status === 'running' && job.kind === 'restore' && Array.isArray(job.slotFiles) && S.manualView !== 'send') return 'edit';
     // retrydec-161: a download decrypted from Open a save on this computer runs where that list is, on the step shown
-    if (job.status === 'running' && job.kind !== 'redecrypt' && job.kind !== 'garlic-backup') return {pair: 'pair', download: 'download', patch: 'edit', restore: 'send', upload: 'send', repack: 'send', 'send-prep': 'send'}[job.kind] || 'edit';
+    if (job.status === 'running' && job.kind !== 'redecrypt') return {pair: 'pair', download: 'download', patch: 'edit', restore: 'send', upload: 'send', repack: 'send', 'send-prep': 'send'}[job.kind] || 'edit';
     const ok = id => available(id, st), mv = SIDE.includes(S.manualView) ? S.sideFrom : S.manualView;   // under Credits or Help: the step it was opened from
     if (mv && ok(mv)) return mv;
     if (!st.console) return 'connect';
@@ -2232,7 +2233,8 @@
     safely('main', renderMain);
     safely('decrypting', decPatch);             // 1.59.0: what each save being decrypted is at, in place
     if (downloadFailed) safely('decrypt', () => showPendingDecrypt(main.querySelector('[data-pending-decrypt]')));
-    for (const btn of $$('[data-act="retry-decrypt"], [data-act="garlic-cloud-upload"], [data-act="garlic-cloud-restore"]')) {
+    for (const btn of $$('[data-act="retry-decrypt"]')) btn.disabled = running();
+    for (const btn of $$('[data-act="garlic-cloud-upload"], [data-act="garlic-cloud-restore"]')) {
       btn.disabled = running() || btn.hasAttribute('aria-busy');
     }
     if (job.kind === 'garlic-backup' && job.status === 'error') {
