@@ -544,6 +544,7 @@
     save_experimental_off: 'Recording optional tasks is an experiment: turn on Experimental at the top of the Completion tab first.',
     save_task_refused: 'That task is a choice between options or a missable event, so Save Garage never records it.',
     save_task_unknown: 'Save Garage doesn’t know that task.',
+    save_task_play_only: 'You have to play that task yourself: its mission counts what you do.',
     save_task_not_offered: 'That task isn’t on offer in this save yet.',
     save_task_withdrawn: 'That task was closed in this save: missed, or another option was taken.',
     save_gang_experimental_off: 'Clearing gang operations is an experiment: turn on Experimental at the top of the Completion tab first.',
@@ -28696,7 +28697,7 @@
     const exp = compExpOn(s.file), pick = draftOf(s.file).completion.sidemissions, picked = new Set(pick?.tasks || []);
     const offered = (C.tasks || []).filter(x => x.state === 'offered');
     const head = `<div class="section-head"><h3>Record optional tasks as done</h3>${riskTag('nexus')}
-        <p><span>Marks optional tasks this save has on offer as done, the way the game records a finished one: the task’s record, its objective and its map pin. Each one counts towards OPTIONAL TASKS COMPLETED.</span> <span>Only tasks the game recorded in game-written saves are listed, and only those this save offers now. Choice tasks, where taking one option closes the others, and the events under Missed events are never written.</span> <span>Tested on a PS5 by NexusRisen: the save loads and plays. Not tested: whether the game still offers a recorded task, gives its reward, or carries on a side-mission strand. Keep a copy of the save.</span></p></div>
+        <p><span>Marks optional tasks this save has on offer as done, the way the game records a finished one: the task’s record, its objective and its map pin. Each one counts towards OPTIONAL TASKS COMPLETED.</span> <span>Only tasks the game recorded in game-written saves are listed, and only those this save offers now. Choice tasks, where taking one option closes the others, and the events under Missed events are never written.</span> <span>The Kitty Litter labs and the mission Spin on This are left out too: the game only offers the mission after you’ve destroyed enough labs yourself.</span> <span>Tested on a PS5 by NexusRisen: the save loads and plays. Not tested: whether the game still offers a recorded task, gives its reward, or carries on a side-mission strand. Keep a copy of the save.</span></p></div>
       <p class="note">${n('done')} done, ${n('offered')} on offer now, ${n('not_offered')} not offered yet, ${nf.format((C.count?.withdrawn || 0) + (C.count?.refused || 0))} closed in this save.</p>`;
     if (!exp) return `<div class="group">${head}${cp3Problem(esc('This is an experiment, and experiments are off.'), esc('Turn on Experimental at the top of this tab.')) + compExpBtn()}</div>`;
     if (!offered.length) return `<div class="group">${head}<p class="note">This save has no optional task on offer that Save Garage can record.</p></div>`;
