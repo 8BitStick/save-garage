@@ -408,7 +408,8 @@ class KeptRetryDecryptPageTest(unittest.TestCase):
         self.assertIn('job.target?.backup === forBox ? job.target.save', h)      # Try again asks for the same save
         # the sign-in comes first, as for the Download step's retry, and the button is off while a task runs
         self.assertIn("if (['pair', 'download', 'retry-decrypt', 'upload', 'send-prep'].includes(a) && mustSignIn(S.state))", UI)
-        self.assertIn("for (const btn of $$('[data-act=\"retry-decrypt\"]')) btn.disabled = running();", UI)
+        self.assertIn('''for (const btn of $$('[data-act="retry-decrypt"], ''', UI)
+        self.assertIn("btn.disabled = running() || btn.hasAttribute('aria-busy');", UI)
 
     def test_its_job_shows_under_that_download_with_the_same_cards(self):
         self.assertIn("redecrypt: ['decrypting', 'decrypted']", UI)
@@ -420,7 +421,7 @@ class KeptRetryDecryptPageTest(unittest.TestCase):
         for card in ('${queueBox(job)}', '${cryptoLines(job)}', '${backupNote(job)}', '${lineBox(job)}'):
             self.assertIn(card, job)
         # it never sends the player to the Download step, which needs a PS5
-        self.assertIn("if (job.status === 'running' && job.kind !== 'redecrypt') return {pair: 'pair'", UI)
+        self.assertIn("if (job.status === 'running' && job.kind !== 'redecrypt' && job.kind !== 'garlic-backup') return {pair: 'pair'", UI)
         done = ui_block('  function jobDone(job) {', '  // an upload that sits at')
         self.assertIn("passed('Save decrypted', 'Choose it in the list to edit it.');", done)
         self.assertIn('backupsAgain(job.target?.backup);', done)

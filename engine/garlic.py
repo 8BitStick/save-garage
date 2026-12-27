@@ -1595,7 +1595,7 @@ class Garlic:
         src = next((n for n in (scheme + '_proxy', scheme.upper() + '_PROXY') if os.environ.get(n)), scheme + '_proxy') if v else None
         return (v, src) if with_source else v
 
-    def _curl(self, args, timeout=320, key=True, data=None, stall=None, cwd=None, floor=1, stop=None):
+    def _curl(self, args, timeout=320, key=True, data=None, stall=None, cwd=None, floor=1, stop=None, signed_url=None):
         """Run curl. Returns (HTTP status, headers, body), the headers a dict with lower-case names. curl prints each
         response's headers (-D -; a proxy's CONNECT answer or a 100 Continue comes before the real one), then the body
         unless -o sends it to a file; the status is the last header block's (parse_response; never -w, GitHub #309).
@@ -1611,6 +1611,11 @@ class Garlic:
         download): curl then runs with Popen, checked every CANCEL_TICK seconds. A failed run's NetworkError also
         carries .headers, the answer's headers curl had printed before it failed ({} when none)."""
         conf, k = [], None
+        if signed_url is not None:
+            # A signed storage URL is a temporary credential. Like a worker key, keep it off the command line.
+            if key or not re.fullmatch(r'https://[A-Za-z0-9._:/?=&%+~-]+', signed_url):
+                raise ValueError('Invalid storage request')
+            conf.append('url = "%s"' % signed_url)
         if key:
             k = self.key
             if not valid_key(k):
@@ -1644,14 +1649,14 @@ class Garlic:
             note_http(CUT_USED % (rc, cut))
             rc = 0
         if rc != 0:
-            err = r.stderr.decode('utf-8', 'replace').strip()
+            err = 'Storage transfer failed' if signed_url else r.stderr.decode('utf-8', 'replace').strip()
             err = (err.replace(k, '<worker key>') if k else err)[:400]
             e = NetworkError('network: ' + err[:200], rc, err)
             e.headers = parse_response(r.stdout or b'')[1]
             raise e
         status, headers, body = parse_response(r.stdout)
         if redirected(status):                  # 1.60.0: never followed (no -L), so the key stays with GarlicSaves
-            raise Redirected(status, redirect_target(headers.get('location')))
+            raise Redirected(status, '' if signed_url else redirect_target(headers.get('location')))
         return status, headers, body
 
     CANCEL_TICK = 0.5               # seconds between looks at Cancel while a stoppable curl runs (_run_stoppable)

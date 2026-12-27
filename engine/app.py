@@ -10,6 +10,7 @@ from urllib.parse import urlsplit, parse_qs, quote, unquote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import textcodecs  # noqa: F401  (first: Python's text codecs, before any thread; GitHub #767)
 import money, garlic, garlicstats, savedit, updater, slotreuse, savetimes, gtatitles, drafts, slotnotes
+import garlicbackups
 import removedsaves
 import poolrouting
 import velocity
@@ -2585,7 +2586,8 @@ def start_job(kind, fn, slots=None, target=None):
         JOB.pop('keyNote', None)                # a send-back that skipped the line for the other key sources
         CANCEL.clear()
         job_id = JOB['id']
-    LINE.warm()                                 # the Save Garage line's light, read now so no GarlicSaves job waits for it
+    if kind != 'garlic-backup':
+        LINE.warm()                             # the Save Garage line's light, read now so no GarlicSaves job waits for it
     t0 = time.monotonic()
 
     def clock_first(code, detail):
@@ -2669,6 +2671,8 @@ def start_job(kind, fn, slots=None, target=None):
             with LOCK:
                 if mine():
                     JOB.update(status='done', needPower=False, accounts=None)
+        except garlicbackups.BackupError as e:
+            failed('garlic_backup', str(e))
         except Fail as e:
             failed(e.code, e.detail, e.part, e.field, e.slot, e.info)
         except garlic.NotSignedIn:              # a backstop: no job that needs the key starts without one, and Sign out waits
@@ -5007,7 +5011,9 @@ def _kept_send_of(history, open_snap):
         if name == open_snap or not has_story_saves(path):
             continue
         sent = (path / 'uploaded').exists()
-        if fallback is None:
+        # a copy restored from GarlicSaves (pull request #852) has the date it was restored, and its saves can be far
+        # older: it never stands in for the player's own last download, only for edits made in it
+        if fallback is None and not (path / 'cloud-restore').exists():
             fallback = {'id': name, 'date': name, 'edited': False, 'sent': sent}
         if sent:
             break                               # sent back: what an older download holds is older than what the PS5 had
@@ -5126,6 +5132,8 @@ def _pending_decrypt():
             continue
         if not (sess / 'orig').is_dir():
             continue                            # aborted attempt before transfer finished
+        if (sess / 'cloud-restore').exists():
+            continue                            # the backup's age is unrelated to when it was restored
         if (sess / 'uploaded').exists() or (sess / 'reused-from.txt').exists():
             return None                         # a newer download was already sent back or reused
         if active_snap and active_snap == sess:
@@ -5915,6 +5923,9 @@ def restore_session(selected_session=None):
     # tried after the PS5's save was deleted (no GTA VI save there: no orig/, or no story save in it) was the newest
     # folder, so the restore after a restart picked it, found nothing, and the download with the player's edits stayed
     # closed.
+    # Cloud copies are available in the picker. A restart should still open the player's working download.
+    if automatic and not recovery:
+        sessions = [p for p in sessions if not (p / 'cloud-restore').exists()]
     sess = next((p for p in reversed(sessions)
                  if (kept_download(p) and has_story_saves(p) if automatic else p.is_dir())), None)
     if sess is None:
@@ -6958,6 +6969,7 @@ def downloads_listing(exclude=None):
             'sent': [key.split('/')[1] for key in ordered if (backups[key] / 'uploaded').exists()],
             'sentIds': [key for key in ordered if (backups[key] / 'uploaded').exists()],
             'notDecrypted': [key for key in ordered if not has_decrypted(backups[key])],
+            'restored': [key for key in ordered if (backups[key] / 'cloud-restore').exists()],
             'consoles': console_names()}
 
 
@@ -7850,6 +7862,92 @@ def transfer_file(name):
 
 def transfer_files(folder):
     return sorted(p for p in folder.iterdir() if transfer_file(p.name) and p.is_file())
+
+
+def cloud_download(key):
+    """Resolve a download shown by the picker. Never take a disk path from the page."""
+    if not isinstance(key, str):
+        raise Fail('bad_slot')
+    session = offline_backups().get(key) if '/' in key else history_entry(key).get(key)
+    if session is None or session.resolve() != session.absolute():
+        raise Fail('bad_slot')
+    meta, original = session / 'lib' / 'Transfer-Metadata', session / 'orig'
+    if any(p.is_symlink() for p in (session / 'lib', meta, meta / 'metadata.db', meta / 'manifest.json',
+                                    original, original / 'hashes.json', original / 'sizes.json')):
+        raise Fail('bad_slot')
+    entry = _session_download_entry(session)
+    if not entry:
+        raise Fail('garlic_backup', 'Choose a complete PS5 download with its original transfer data.')
+    entry_id, user, title, _ = entry
+    if not re.fullmatch(r'[0-9a-fA-F]{8}', user) or not garlicbackups.TITLE.fullmatch(title):
+        raise Fail('bad_slot')
+    files = transfer_files(original)
+    if any(p.is_symlink() for p in files) or not any(SLOT_RE.fullmatch(f.name) for f in files):
+        raise Fail('bad_slot')
+    if not (original / 'hashes.json').is_file() or backup_problem(session, user, title, entry_id, originals_only=True):
+        raise Fail('garlic_backup', 'The original download is incomplete or damaged.')
+    account = sfo_account_of(meta / 'metadata.db', user)
+    return session, entry_id, user, title, account, files
+
+
+def restore_cloud_copy(session, entry_id, user, title, account, files, bundle, work):
+    """Build a fresh download with the verified images and the local transfer headers."""
+    from poc.dt_metadata import persist_manifest_entry, validate_payload
+    copy = work / 'copy'
+    images = copy / 'lib' / 'Saves' / user / title
+    images.mkdir(parents=True)
+    garlicbackups.unpack(bundle, images, title, account, [f.name for f in files], CANCEL)
+    meta = session / 'lib' / 'Transfer-Metadata'
+    local_meta = copy / 'lib' / 'Transfer-Metadata'
+    local_meta.mkdir()
+    for name in ('metadata.db', 'user-registry.json'):
+        source = meta / name
+        if source.is_file() and not source.is_symlink():
+            shutil.copyfile(source, local_meta / name)
+    entry = json.loads((meta / 'manifest.json').read_text('utf-8'))[str(entry_id)]
+    names = {f.name for f in files}
+    for item in entry['files']:
+        if item['file'] not in names:
+            raise Fail('bad_slot')
+        validate_payload(images / item['file'], entry_id, item)
+    persist_manifest_entry(copy / 'lib', entry_id, entry)
+    (copy / 'download-entry.txt').write_text(str(entry_id), 'utf-8')
+    (copy / 'cloud-restore').touch()
+    keep_originals(copy, transfer_files(images))
+    if backup_problem(copy, user, title, entry_id):
+        raise Fail('garlic_backup', 'The restored copy did not pass the download checks.')
+    if CANCEL.is_set():
+        raise garlic.Cancelled()
+    dest = session.parent / time.strftime('%Y%m%d-%H%M%S')
+    if dest.exists() or dest.is_symlink():
+        raise Fail('garlic_backup', 'A download already has that timestamp. Please try again.')
+    copy.rename(dest)
+    scans_changed()
+
+
+def cloud_job(key, backup_id=None):
+    session, entry_id, user, title, account, files = cloud_download(key)
+    # the packed backup and one part of it; or the bundle, the images and their originals of a restored copy
+    need_room('a GarlicSaves backup', DISK_MIN_FREE + sum(f.stat().st_size for f in files) * (1 if backup_id is None else 3))
+    with tempfile.TemporaryDirectory(dir=session.parent, prefix='.garlic-backup-') as tmp:
+        work = Path(tmp)
+        bundle = work / 'backup.gsbackup'
+        if backup_id is None:
+            stage('garlic_backup_preparing')
+            garlicbackups.pack(bundle, files, title, account, CANCEL)
+
+            def progress(sent, size):
+                stage('garlic_backup_uploading' if sent < size else 'garlic_backup_finalizing',
+                      progress={'done': sent, 'total': size})
+
+            garlicbackups.upload(G, bundle, title, CANCEL, progress)
+            stage('garlic_backup_saved')
+        else:
+            stage('garlic_backup_downloading')
+            garlicbackups.download(G, backup_id, title, bundle, CANCEL)
+            stage('garlic_backup_verifying')
+            restore_cloud_copy(session, entry_id, user, title, account, files, bundle, work)
+            stage('garlic_backup_restored')
 
 
 def original_hashes(orig, live, rows, sizes):
@@ -10976,6 +11074,13 @@ class H(BaseHTTPRequestHandler):
             return self._send(403, {'error': 'web_edit_disabled'})
         if path.startswith(('/api/xbox/', '/api/platform/', '/api/vodka/')):
             return self._xbox('GET', url)
+        if path == '/api/local-garlic-backups':
+            if not G.key or DEV_KEY or not G.install_id:
+                return self._send(200, {'available': False})
+            try:
+                return self._send(200, garlicbackups.listing(G))
+            except (garlicbackups.BackupError, garlic.GarlicError, OSError):
+                return self._send(503, {'error': 'garlic_backup'})
         if path.startswith('/api/local-enc/'):
             return self._enc('GET', url)
         if path == '/api/local-file':
@@ -11018,6 +11123,7 @@ class H(BaseHTTPRequestHandler):
                 return self._send(200, {'sessions': sorted(history, reverse=True), 'recoveries': recoveries,
                                             'sent': [k for k, p in history.items() if (p / 'uploaded').exists()],
                                             'notDecrypted': [k for k, p in history.items() if not has_decrypted(p)],
+                                            'restored': [k for k, p in history.items() if (p / 'cloud-restore').exists()] + others['restored'],
                                             'console': host, 'consoles': others['consoles'],
                                             'elsewhere': others['backups'], 'elsewhereRecoveries': others['recoveries'],
                                             'elsewhereSent': others['sentIds'], 'elsewhereNotDecrypted': others['notDecrypted'],
@@ -11516,6 +11622,18 @@ class H(BaseHTTPRequestHandler):
             self._no_form()                     # every route from here on takes JSON, or no body at all
             body = json.loads(self.rfile.read(n) or b'{}') if n else {}
             path = self.path.split('?')[0]
+            if path in ('/api/local-garlic-backups/upload', '/api/local-garlic-backups/restore'):
+                if not G.key or DEV_KEY or not G.install_id:
+                    raise Fail('not_signed_in')
+                if not isinstance(body, dict) or not isinstance(body.get('session'), str):
+                    raise Fail('bad_request')
+                uid = body.get('id')
+                if path.endswith('/restore'):
+                    if not isinstance(uid, str) or not garlicbackups.ID.fullmatch(uid):
+                        raise Fail('bad_request')
+                elif uid is not None:
+                    raise Fail('bad_request')
+                return self._send(200, {'job': start_job('garlic-backup', lambda: cloud_job(body['session'], uid))})
             if path in ('/api/mymods/hq/ls', '/api/mymods/hq/import'):   # EXPCODES' FORK: Import 3D models (mmhq.py): one step of its folder picker; bring a folder into the data folder's mm-hq
                 import mmhq
                 if not ipaddress.ip_address(self.client_address[0]).is_loopback:      # this computer's folders: only from this computer

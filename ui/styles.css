@@ -3589,6 +3589,15 @@ div.help { display: grid; gap: var(--sg-space-6); align-items: start; }   /* the
 .dl-list { display: grid; gap: var(--sg-space-2); margin: 0; padding: 0; list-style: none; min-width: 0; }
 .dl-list > li { display: grid; gap: var(--sg-space-2); min-width: 0; }
 .dl-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--sg-space-2); align-items: stretch; min-width: 0; }
+.dl-cloud { min-width: 0; margin: var(--sg-space-1) 0 var(--sg-space-3); }
+.dl-cloud .row > .btn { flex: 1 1 15rem; min-width: 0; }
+.dl-cloud .btn .icon { flex-shrink: 0; }
+.dl-cloud [aria-expanded="true"] .icon:last-child { transform: rotate(180deg); }
+.dl-cloud [data-cloud-options]:not([hidden]) {
+  display: grid; gap: var(--sg-space-2); margin-top: var(--sg-space-3); padding: var(--sg-space-3);
+  border: 1px solid var(--sg-line-2); border-radius: var(--sg-radius-md); background: var(--sg-surface-2);
+}
+.dl-cloud [data-cloud-options] .row { justify-content: space-between; }
 .dl-card {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--sg-space-4); width: 100%; min-height: 4rem;
   padding: .7rem 1rem; text-align: start; border-radius: var(--sg-radius-md); border: 1px solid var(--sg-line-2); background: var(--sg-surface-2);

@@ -224,6 +224,13 @@
     ['gadgets', 'Gadgets', 'Flags for gadgets you picked up.']];
   const TYPE_MAX = {int32: 2147483647, u32: 4294967295, int64: 9007199254740991, int16: 32767, u8: 255, float: 1e12};
   const STAGE = {
+    garlic_backup_preparing: 'Preparing the original PS5 download',
+    garlic_backup_uploading: 'Backing up to GarlicSaves',
+    garlic_backup_finalizing: 'Waiting for GarlicSaves to confirm the backup',
+    garlic_backup_saved: 'Backup saved on GarlicSaves',
+    garlic_backup_downloading: 'Downloading the backup',
+    garlic_backup_verifying: 'Checking the backup and making a local copy',
+    garlic_backup_restored: 'Restored as a new download on this computer',
     pair_waiting_console: 'Waiting for the PS5', pair_reading: 'Reading the pairing request', paired: 'Paired',
     connecting: 'Connecting to your PS5', key_retry: 'The key service was slow, trying again', need_power: 'Press the PS5 power button', reading_list: 'Reading the save list',
     key_rate_wait: 'Your sign-in reached GarlicSaves’ limit for now, so Save Garage waits a moment before asking again.',
@@ -278,6 +285,7 @@
   // garage.py edition_not_owned (GitHub #196): the add-on's car the save shows no sign of; the Garage's pick says it too
   const GA_ED_MISSING_NOTE = 'This car comes with an add-on that this save shows no sign of: none of its edition cars and not its garage. Save Garage can’t see what your account owns, so either the add-on isn’t on this account or the game hasn’t given it out in this save yet. Save Garage adds the car anyway only with Experimental on. That isn’t tested: the game may not show a car from an add-on the account doesn’t have.';
   const ERR = {
+    garlic_backup: 'Could not complete the GarlicSaves backup. Check your cloud access and try again.',
     garlic_unreachable: 'Save Garage can’t reach GarlicSaves. Either this computer is offline, or GarlicSaves is down. Your saves are safe on this computer.',
     garlic_redirected: 'Something on your network sent Save Garage’s requests to GarlicSaves somewhere else, so they never reached it. Save Garage didn’t follow them, so nothing was sent there. Your saves are safe on this computer.',
     cancelled: 'You cancelled this task.',
@@ -2125,7 +2133,7 @@
     // 1.57.0 (pendslot-157): one save's edits undone from the Edit step's bar (state.job.slotFiles) stay on the Edit step
     if (job.status === 'running' && job.kind === 'restore' && Array.isArray(job.slotFiles) && S.manualView !== 'send') return 'edit';
     // retrydec-161: a download decrypted from Open a save on this computer runs where that list is, on the step shown
-    if (job.status === 'running' && job.kind !== 'redecrypt') return {pair: 'pair', download: 'download', patch: 'edit', restore: 'send', upload: 'send', repack: 'send', 'send-prep': 'send'}[job.kind] || 'edit';
+    if (job.status === 'running' && job.kind !== 'redecrypt' && job.kind !== 'garlic-backup') return {pair: 'pair', download: 'download', patch: 'edit', restore: 'send', upload: 'send', repack: 'send', 'send-prep': 'send'}[job.kind] || 'edit';
     const ok = id => available(id, st), mv = SIDE.includes(S.manualView) ? S.sideFrom : S.manualView;   // under Credits or Help: the step it was opened from
     if (mv && ok(mv)) return mv;
     if (!st.console) return 'connect';
@@ -2262,7 +2270,15 @@
     safely('main', renderMain);
     safely('decrypting', decPatch);             // 1.59.0: what each save being decrypted is at, in place
     if (downloadFailed) safely('decrypt', () => showPendingDecrypt(main.querySelector('[data-pending-decrypt]')));
-    for (const btn of $$('[data-act="retry-decrypt"]')) btn.disabled = running();
+    for (const btn of $$('[data-act="retry-decrypt"], [data-act="garlic-cloud-upload"], [data-act="garlic-cloud-restore"]')) {
+      btn.disabled = running() || btn.hasAttribute('aria-busy');
+    }
+    if (job.kind === 'garlic-backup' && job.status === 'error') {
+      for (const pending of $$('[data-cloud-pending]')) {
+        pending.removeAttribute('data-cloud-pending');
+        pending.textContent = job.error?.detail || ERR[job.error?.code] || ERR.garlic_backup;
+      }
+    }
     safely('signin', renderSigninLeft);
     safely('job', renderJob);
     renderPending();
@@ -2316,6 +2332,15 @@
       S.manualView = 'send'; S.mainKey = '';
       api('/api/state?verifyBackup=1').then(st => { if (S.manualView === 'send') onState(st); }).catch(() => {});
       passed('Ready to send to your PS5', 'Your edited save is packed and ready to send back');
+    } else if (job.kind === 'garlic-backup') {
+      toast(STAGE[job.stage], 'ok');
+      if (job.stage === 'garlic_backup_saved') {
+        for (const panel of $$('[data-garlic-cloud]')) {
+          if (!panel.querySelector('[data-cloud-options]').hidden) showCloudBackups(panel);
+        }
+      } else {
+        for (const box of $$('[data-local-recent]')) { delete box.dataset.filled; showRecent(box); }
+      }
     } else if (job.kind === 'redecrypt') {       // retrydec-161: a download decrypted from the list: its saves, to choose from
       passed('Save decrypted', 'Choose it in the list to edit it.');
       backupsAgain(job.target?.backup);
@@ -2837,11 +2862,12 @@
         (st.slots || []).map(x => x.decrypt || '').join('')].join(',') : '',
       view === 'connect' ? [S.searching, JSON.stringify(S.consoles)].join(',') : '',
       ['connect', 'download'].includes(view) ? [st.savesHere, st.savesFolder].join(',') : '',
+      view === 'connect' ? !!st.garlic?.signedIn && !st.garlic.devKey : '',
       view === 'send' ? [Math.round((st.keyService?.refusedAgo ?? -60) / 60), st.backupReady, sentBack(job), (st.slots || []).map(x => x.modified).join(''), keyBlock(st)?.why || '',
         Math.ceil((keyBlock(st)?.seconds || 0) / 5), S.keyCheck?.done ? 1 : 0, S.keyCheck?.busy ? 1 : 0,
         (st.users || []).map(u => u.id).join(' '), S.sendTo || '', prepState(st, job, sendTarget(st)), JSON.stringify(st.sendPrep || null)].join(',') : '',
       ['signin', 'pair', 'download'].includes(view) ? signinKey(st) : '',
-      ['pair', 'download', 'send'].includes(view) ? job.status === 'running' : '',
+      ['pair', 'download', 'send'].includes(view) ? job.status === 'running' && job.kind !== 'garlic-backup' : '',
       ['pair', 'send'].includes(view) ? JSON.stringify(st.reachOut || null) : '',
       ['edit', 'send', 'download'].includes(view) ? JSON.stringify(st.keptSend || null) : '',   // 1.60.0 (nostory-160): keptCard
       ['edit', 'send'].includes(view) ? noteSig(st) : '',      // 1.58.0 (#306): a save's own name and note   // st3: the time hint moves into the job box while it runs
@@ -3009,6 +3035,7 @@
             <p class="note">Put a save you already have (one you edited, or got from somewhere) straight onto your PS5, in place of one of your saves. You don’t have to edit it first.</p>
             ${journey('open', 'ps5', true)}</div>
           <div class="row fp-acts"><label class="btn small file-btn">${ic('upload')}<span>Choose your save file</span><input type="file" data-send-open ${busy}></label></div></div>`}
+        <div data-job="garlic-backup" aria-live="polite"></div>
         <div class="local-recent" data-local-recent><p class="loading" role="status">Reading the saves on this computer…</p></div>
         <div class="file-pick"><span class="porthole" aria-hidden="true">${ic('pc')}</span>
           <div class="fp-text"><strong>Open a save file</strong>
@@ -3038,6 +3065,63 @@
       <p>${S.state?.console ? 'Download from your PS5 below, or open an earlier download. Your file then replaces the same save there, or one you choose.' : 'Find your PS5 below. A recent download from it that wasn’t sent back opens by itself, and your file then replaces the same save there.'}</p></div>
       <button class="link" type="button" data-act="return-cancel">Cancel</button></div>${journey('pick', otherPlatform(returnFrom) ? returnFrom : 'ps5', true)}`;
 
+  // Check access only on request. The service decides eligibility and quota.
+  async function showCloudBackups(panel, cloud) {
+    const box = panel.querySelector('[data-cloud-options]');
+    panel.querySelector('[data-act="garlic-cloud-list"]').setAttribute('aria-expanded', 'true');
+    box.hidden = false;
+    box.innerHTML = '<p class="loading">Checking GarlicSaves backup access…</p>';
+    try {
+      cloud ??= await api('/api/local-garlic-backups');
+      if (!box.isConnected) return;
+      if (!cloud.available) {
+        box.innerHTML = '<p class="note">Cloud backups aren’t available for this account yet.</p>';
+        return;
+      }
+      const gb = bytes => nf.format(Math.round(bytes / 1e7) / 100);
+      const items = cloud.backups.map(item => `<div class="row"><span data-no-i18n>${esc(item.title)} · ${esc(item.created.replace('T', ' '))} UTC · ${esc(gb(item.size))} GB</span>
+        <button type="button" class="btn small" data-act="garlic-cloud-restore" data-id="${esc(item.id)}">Restore as a new download</button></div>`);
+      box.innerHTML = `<p class="note">${riskTag('experimental')} <span>Storage used</span>: <span data-no-i18n>${esc(gb(cloud.used))} / ${esc(gb(cloud.quota))} GB</span></p>
+        ${cloud.write ? '' : '<p class="note">You can restore existing backups, but uploading requires active cloud access.</p>'}
+        <p class="detail">Restore with a download from the same account and game, with matching save slots. A new copy appears here. Nothing is sent to the PS5.</p>
+        ${items.join('') || '<p class="note">No compatible backups yet.</p>'}`;
+    } catch {
+      box.innerHTML = `<p class="note">${esc(ERR.garlic_backup)}</p>`;
+    }
+  }
+
+  async function cloudAction(button, restore) {
+    if (running()) return;
+    const panel = button.closest('[data-garlic-cloud]');
+    if (!panel) return;
+    const message = restore ? 'Restore this backup as a new local download? Your existing saves stay in place.'
+      : 'Upload the original encrypted saves from this download to your GarlicSaves account? This does not include your later edits.';
+    button.setAttribute('aria-busy', 'true');
+    button.disabled = true;
+    try {
+      if (!restore) {
+        const cloud = await api('/api/local-garlic-backups');
+        if (!button.isConnected) return;
+        if (!cloud.available || !cloud.write) return showCloudBackups(panel, cloud);
+      }
+      if (!confirm(T(message))) return;
+      await api('/api/local-garlic-backups/' + (restore ? 'restore' : 'upload'),
+        {session: panel.dataset.garlicCloud, ...(restore ? {id: button.dataset.id} : {})});
+      if (!restore) {
+        panel.querySelector('[data-act="garlic-cloud-list"]').setAttribute('aria-expanded', 'true');
+        const box = panel.querySelector('[data-cloud-options]');
+        box.hidden = false;
+        box.innerHTML = '<p class="note" data-cloud-pending>Backing up the original download…</p>';
+      }
+      await poll();
+    } catch (e) {
+      pickError(e);
+    } finally {
+      button.removeAttribute('aria-busy');
+      button.disabled = running();
+    }
+  }
+
   // the picker's list: the latest download, then earlier ones, the copies recovered into them and the saves edited on this
   // computer, each a card with its date in the page's language
   async function showRecent(box) {
@@ -3066,7 +3150,9 @@
     const downloads = [...here, ...elsewhere].sort((a, b) => b.split('/').pop().localeCompare(a.split('/').pop()));
     const sent = new Set([...(history.sent || []), ...(history.sentIds || []), ...(history.elsewhereSent || [])]);
     const raw = new Set([...(history.notDecrypted || []), ...(history.elsewhereNotDecrypted || [])]);
-    const latest = here[0] || downloads[0];
+    // a copy restored from GarlicSaves (pull request #852) carries the date it was restored: never "Latest download"
+    const restored = new Set(history.restored || []), own = list => list.find(id => !restored.has(id));
+    const latest = own(here) || own(downloads) || here[0] || downloads[0];
     const latestDate = latest ? latest.split('/').pop() : null;
     const names = history.consoles || {};
     const open = !st.localEdit && !st.recoveredSlot ? st.snapshot?.date : null;       // the download open now
@@ -3078,7 +3164,13 @@
           <span class="dl-text">${title ? `<span class="dl-title">${title}</span>` : ''}${when(date)}${sub}${tags.length ? `<span class="dl-tags">${tags.join('')}</span>` : ''}</span>
           ${now ? '' : ic('chevron-right', 1)}</button>
           <button class="dl-del dl-folder" type="button" data-act="open-folder" data-id="${esc(id)}" title="Open the folder" aria-label="${esc(`${T('Open the folder')}: ${delLabel}`)}">${ic('folder')}</button>
-          <button class="dl-del" type="button" data-act="local-delete" data-kind="${delKind}" data-id="${esc(id)}" data-open="${now || openDel ? '1' : ''}" data-label="${esc(delLabel)}" title="Delete from this computer" aria-label="${esc(`${T('Delete from this computer')}: ${delLabel}`)}" ${running() ? 'disabled' : ''}>${ic('trash')}</button></div>${slots ? `<div class="dl-slots" data-backup-slots="${esc(id)}" aria-live="polite"></div>` : ''}</li>`;
+          <button class="dl-del" type="button" data-act="local-delete" data-kind="${delKind}" data-id="${esc(id)}" data-open="${now || openDel ? '1' : ''}" data-label="${esc(delLabel)}" title="Delete from this computer" aria-label="${esc(`${T('Delete from this computer')}: ${delLabel}`)}" ${running() ? 'disabled' : ''}>${ic('trash')}</button></div>${slots ? `<div class="dl-slots" data-backup-slots="${esc(id)}" aria-live="polite"></div>` : ''}
+        ${delKind === 'download' && st.garlic?.signedIn && !st.garlic.devKey && !st.webEdit ? `<div class="dl-cloud" data-garlic-cloud="${esc(id)}">
+          <div class="row">
+            <button type="button" class="btn small" data-act="garlic-cloud-upload">${ic('upload')}Back up to GarlicSaves</button>
+            <button type="button" class="btn small" data-act="garlic-cloud-list" aria-expanded="false">${ic('restore')}Restore from GarlicSaves${ic('chevron-down')}</button>
+          </div>
+          <div data-cloud-options aria-live="polite" hidden></div></div>` : ''}</li>`;
     // the PS5 a download came from: its name when Save Garage kept it, else the end of its console ID
     const ps5Tag = id => {
       const host = offlineId(id) ? id.split('/')[0] : st.console?.hostId;
@@ -3087,13 +3179,13 @@
       return `<span class="dl-tag ps5" data-no-i18n>${ic('console')}${esc(name || 'PS5 · ' + host.slice(-4))}</span>`;
     };
     const tags = (date, id, now, key) => [now && '<span class="dl-tag now">Open now</span>', (sent.has(date) || sent.has(key)) && '<span class="dl-tag sent">Sent to the PS5</span>',
-      raw.has(key) && '<span class="dl-tag raw">Not decrypted yet</span>', ps5Tag(id)].filter(Boolean);
+      raw.has(key) && '<span class="dl-tag raw">Not decrypted yet</span>', restored.has(key) && '<span class="dl-tag">Restored from GarlicSaves</span>', ps5Tag(id)].filter(Boolean);
     const download = (id, i) => {
       // another PS5's download, with this one chosen, goes by its id alone: its date may match one of this PS5's
       const date = id.split('/').pop(), other = offlineId(id) && !!st.console, mine = !offlineId(id), now = date === open && mine;
       const openDel = !st.localEdit && mine && st.snapshot?.date === date;
       const isSent = sent.has(id) || (!other && sent.has(date));
-      return card({act: 'choose-backup', id, icon: 'download', title: i ? '' : 'Latest download', date, tags: tags(other ? '' : date, id, now, id), now, openDel,
+      return card({act: 'choose-backup', id, icon: 'download', title: i || restored.has(id) ? '' : 'Latest download', date, tags: tags(other ? '' : date, id, now, id), now, openDel,
         slots: !st.console || offlineId(id),
         delKind: 'download', delLabel: `${T(i ? 'Download' : 'Latest download')}, ${dateOf(date)}`,
         data: ` data-latest="${!i}" data-sent="${isSent}" data-raw="${raw.has(id)}"`});
@@ -31349,6 +31441,7 @@
       'The Car Editor Studio, Merge Cars, Character glitches and calling more kinds of vehicle are ported from this fork of Save Garage.', 'GNU GPL v3']];
   // [name, where to find them when it isn't GitHub, what they did]
   const PEOPLE = [
+    ['earthonion', '', 'the GarlicSaves backups: keeping a PS5 download in your GarlicSaves account and restoring it as a new one.'],
     ['bacedgod', '', 'the export for Garlic Manager on a jailbroken PS5, and the first Xbox save loaded on a PS5.'],
     ['Boyley1996', '', 'the Custom hash versions: picking the exact version (state) of a piece, the hash checker that says what a hash is and where it goes, pasting a whole line, NPC tattoos and body piercings, and the extra drawing data so almost any clothing piece, tattoo or piercing can be written.'],
     ['DKSus17', '', 'the Standout vehicles: their recipes, the PS5 tests and his own photos of them.'],
@@ -33184,6 +33277,13 @@
         html = '';
       } else if (err) {
         html = jobProblem(err, kinds[0], 'local|' + (err.at || ''));
+      } else if (job.kind === 'garlic-backup' && kinds.includes(job.kind) && job.status !== 'idle') {
+        const p = job.progress;
+        const percent = p?.total && job.stage === 'garlic_backup_uploading' ? Math.floor(100 * p.done / p.total) : null;
+        html = job.status === 'error' ? `<p role="alert">${esc(job.error?.detail || ERR[job.error?.code] || ERR.garlic_backup)}</p>`
+          : `<div class="callout info"><strong>${esc(STAGE[job.stage] || 'Working…')}</strong>
+            ${percent == null ? '' : ` <progress value="${percent}" max="100"></progress> ${percent}%`}
+            ${job.status === 'running' ? '<button type="button" class="link" data-act="cancel">Cancel</button>' : ''}</div>`;
       } else if (kinds.includes(job.kind) && job.status !== 'idle') {
         const stage = STAGE[job.stage] || job.stage || '';
         if (job.status === 'running') {
@@ -34339,6 +34439,18 @@
     if (a === 'local-delete') { deleteLocalItem(b); return; }
     if (a === 'remove-save') { removeSave(b); return; }                 // 1.60.1: out of the send-back (removedSaves)
     if (a === 'put-back-save') { putBackSave(b); return; }
+    if (a === 'garlic-cloud-list') {
+      const panel = b.closest('[data-garlic-cloud]');
+      if (b.getAttribute('aria-expanded') === 'true') {
+        b.setAttribute('aria-expanded', 'false');
+        panel.querySelector('[data-cloud-options]').hidden = true;
+      } else showCloudBackups(panel);
+      return;
+    }
+    if (a === 'garlic-cloud-upload' || a === 'garlic-cloud-restore') {
+      cloudAction(b, a === 'garlic-cloud-restore');
+      return;
+    }
     if (a === 'choose-backup') {                 // a download, or a copy recovered into one
       if (running()) return;
       pickSay(null);
