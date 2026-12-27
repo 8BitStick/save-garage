@@ -173,6 +173,40 @@ def read(b):
             'risk': 'experimental'}
 
 
+def kept(t, h):
+    """True when the Cooldowns text t still holds something of family h that forget() would take out: a FamilyCooldowns
+    record, or FamilyEngagement counters that say the player took part or used it up."""
+    _, names, _, _, _, eng = _table(t)
+    return h in names or any(eng.get(h, (0, 0, 0))[1:])
+
+
+def forget(t, h):
+    """The Cooldowns text with family h as in a save that never played it: its records out of the four FamilyCooldowns
+    arrays, and its counters at 1, 0, 0 (drawn in once, never took part, never used up). socialposts.py uses it for No
+    Paws Clause (magvlas, GitHub #862). Read back: the parsed section is the old one with exactly that changed."""
+    exp = json.loads(t)
+    box = exp[fl.CODE][fl.key(SEC)]
+    _, names, _, _, _, eng = _table(t)
+    out = {i for i, n in enumerate(names) if n == h}
+    if out:
+        for k in (K_NAMES, K_EXPIRE, K_VAR, K_CAT):
+            o, _ = fl.member(t, fl.walk(t, fl.CODE, fl.key(SEC), K_FC)[0], k)
+            (s, e), toks = fl.typed_values(t, o)
+            t = fl.splice(t, s, e, b','.join(x for i, x in enumerate(toks) if i not in out))
+            box[K_FC][k]['$data'] = [x for i, x in enumerate(box[K_FC][k]['$data']) if i not in out]
+        if len(out) == len(names):                  # how the game writes four empty arrays is unknown
+            raise fl.FeatureError('layout_changed')
+    if any(eng.get(h, (0, 0, 0))[1:]):
+        i = box[K_FE][K_NAMES]['$data'].index(h)
+        for k, v in ((K_ATTRACT, 1), (K_ENGAGE, 0), (K_EXHAUST, 0)):
+            o, _ = fl.member(t, fl.walk(t, fl.CODE, fl.key(SEC), K_FE)[0], k)
+            t = fl.typed_set(t, o, i, fl.typed_values(t, o)[1][i], b'%d' % v)
+            box[K_FE][k]['$data'][i] = v
+    if json.loads(t) != exp or kept(t, h):
+        raise fl.FeatureError('verify_failed')
+    return t
+
+
 def _choice(choice):
     if choice is None:
         return []

@@ -28353,9 +28353,10 @@
   const ME_NAME = {noPawsClause: '“No Paws Clause” is the game’s own name for this encounter (text hash 4e808b50).'};
   // an event re-offered by removing the records the game wrote when it was missed (status 'experimental'): what the
   // edit changes, and what may happen in the game
-  const ME_EXP = {noPawsClause: ['Re-offering it puts back what the save held before you met Chase: it removes the five flags the game wrote when the police killed him and the three records that mark the encounter as over, and restores the one that waits for it. Nothing else in the save changes: the news article and the furry account’s post stay.',
-                                 'The encounter may come back at night on Miramar Drive in Crosstown. Whether it does, and whether the reward is given again, is unknown.',
-                                 'Found with dewrano’s saves from before and after the encounter. One player has tried it on a PS5, and the encounter didn’t come back (GitHub #862).']};
+  const ME_EXP = {noPawsClause: ['Re-offering it puts back what the save held before you met Chase: it removes the encounter’s own lock and the three records that mark it as over, and restores the one that waits for it. Nothing else in the save changes: the news article and the furry account’s post stay.',
+                                 'The encounter can come back at night on Miramar Drive in Crosstown. Nobody knows yet whether you get the reward again.',
+                                 'magvlas found the lock and played the whole encounter again after making this change by hand (GitHub #862). Save Garage’s own switch hasn’t been tested on a console yet, so keep a copy of your save.',
+                                 'If you used this switch in an older version and Chase didn’t come back, use it again: older versions left the lock in the save.']};
   ME_HELP.growlerKeypad = 'A Chapter 3 side task: solve the laptop in Boobie’s apartment to get the code for the keypad at the Del Rio Boulevard Garage, and win Vanessa’s Growler and the garage. The apartment closes when Chapter 3 ends.';   // growlerkeypad.py, #531
   ME_EXP.growlerKeypad = ['Re-offering it puts the save in the state the game has right after the laptop is solved: its steps in the list of tasks and in the story, five flags, and one entry in what the characters know. You don’t get the car or the garage from the edit: you open the keypad in the game.',
                           'Save Garage doesn’t have the code from the laptop, so look it up before you go there.',

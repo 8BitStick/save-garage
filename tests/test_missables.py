@@ -237,8 +237,8 @@ class RealSaves(unittest.TestCase):
     @unittest.skipUnless(os.path.exists(HUNDRED), 'no 100% save from another player')
     def test_hundred_percent_save(self):
         ev = real(HUNDRED)
-        # met Chase (222ce3c0) with no sign he was killed: done (he survived), and not offered again
-        self.assertEqual((ev['noPawsClause']['state'], ev['badDriver']['state']), ('done', 'missed'))
+        # 222ce3c0 has nothing to do with Chase (GitHub #862), and nothing else says this save met him
+        self.assertEqual((ev['noPawsClause']['state'], ev['badDriver']['state']), ('open', 'missed'))
         self.assertFalse(ev['noPawsClause']['canReoffer'])
 
 
