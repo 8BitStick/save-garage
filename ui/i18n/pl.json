@@ -11461,5 +11461,12 @@
 "Connect the PS5 the other way.": "Podłącz PS5 w drugi sposób.",
 "If it is on a network cable, try Wi-Fi, and the other way round, on the same router. For one player it failed every time by cable and went through on Wi-Fi.": "Jeśli jest na kablu sieciowym, spróbuj Wi-Fi, i odwrotnie, na tym samym routerze. U jednego gracza po kablu nie udawało się za każdym razem, a przez Wi-Fi się udało.",
 "make-up, a skin overlay or a tattoo (your own is kept)": "makijaż, warstwa skóry lub tatuaż (twój zostaje)",
-"clothing, jewellery or nails Save Garage can’t add yet": "ubrania, biżuteria lub paznokcie, których Save Garage jeszcze nie może dodać"
+"clothing, jewellery or nails Save Garage can’t add yet": "ubrania, biżuteria lub paznokcie, których Save Garage jeszcze nie może dodać",
+"My jet or helicopter isn’t in ScooterBrothers": "Mojego odrzutowca lub helikoptera nie ma w ScooterBrothers",
+"Look for a road car’s name, not the aircraft’s.": "Szukaj nazwy samochodu drogowego, a nie statku powietrznego.",
+"Save Garage adds a plane or helicopter in the place of a road car, for example a Banshee, and ScooterBrothers lists it under that car’s name. In Your garages its card says Called as, with the name.": "Save Garage dodaje samolot lub helikopter w miejsce samochodu drogowego, na przykład Banshee, i ScooterBrothers pokazuje go pod nazwą tego samochodu. W sekcji Twoje garaże na jego karcie jest „Wzywany jako” z tą nazwą.",
+"If its card doesn’t say Called as, remove it and add it again.": "Jeśli na karcie nie ma „Wzywany jako”, usuń go i dodaj ponownie.",
+"A plane or helicopter that is only parked in a garage never shows in ScooterBrothers. When you add it, leave Call it with ScooterBrothers ticked. This is experimental, so keep a copy of your save.": "Samolot lub helikopter, który tylko stoi w garażu, nigdy nie pojawia się w ScooterBrothers. Przy dodawaniu zostaw zaznaczone „Wezwij przez ScooterBrothers”. To funkcja eksperymentalna, więc zachowaj kopię zapisu.",
+"Call it outside, in a wide open area.": "Wezwij go na zewnątrz, na dużym otwartym terenie.",
+"Stay away from buildings, and don’t open the garage door where it is parked: it can explode.": "Trzymaj się z dala od budynków i nie otwieraj drzwi garażu, w którym stoi: może wybuchnąć."
 }

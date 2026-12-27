@@ -31587,6 +31587,12 @@
           'It says what the item is, whose it is, whether the character has it and whether the game has ever written it, then adds it the way Save Garage adds that kind of item: to the wardrobe, in the Barber, with a game outfit under Saved outfits, or in the Outfit editor.',
           'An item Save Garage has never seen the game write that way needs Experimental options: keep a backup of your save. A code Save Garage doesn’t know is never written.',
           'Codes of other characters’ outfit pieces are named too, with who wears them and whose body they suit. A player got one to show in the game by mixing it into an outfit with the character’s own clothes, but an outfit made only of NPC pieces comes out empty. The Outfit editor adds one by its code when you turn on its experimental “Allow pieces the game hasn’t given”.')],
+      // 1.70.0 (Discord: phantomslayer._, kelvin04154, sleepietv, 26 Dec 2026): added jets looked for under their own name, or
+      // parked without the call, which never list (GA_CALL_OFF, GA_CALL_NOTE)
+      ['jet-call', 'My jet or helicopter isn’t in ScooterBrothers',
+        howList([['Look for a road car’s name, not the aircraft’s.', 'Save Garage adds a plane or helicopter in the place of a road car, for example a Banshee, and ScooterBrothers lists it under that car’s name. In Your garages its card says Called as, with the name.'],
+          ['If its card doesn’t say Called as, remove it and add it again.', 'A plane or helicopter that is only parked in a garage never shows in ScooterBrothers. When you add it, leave Call it with ScooterBrothers ticked. This is experimental, so keep a copy of your save.'],
+          ['Call it outside, in a wide open area.', 'Stay away from buildings, and don’t open the garage door where it is parked: it can explode.']])],
       ['zero', 'A balance of 0 can’t be edited', para('The game doesn’t store an empty balance. Get a little money in the game, save, and download again.')],
       ['ammo', 'An ammo type isn’t listed', para('Only ammo a character is carrying is listed. Pick some up in the game, save, and download again.')],
       ['spend', 'Money I added can’t be spent, or the game nearly freezes when it pays',
@@ -31852,6 +31858,7 @@
     ['Where my saves and data folder are', ['Help'], 'where are my saves data files folder file location downloads backups kept on this computer open the folder path appdata download directory downloads folder find my save files save location where does save garage keep', {help: ['send', 'where']}],
     ['Does VIP or paying make transfers faster?', ['Help'], 'vip priority faster speed up queue skip pay paid donate buy worth it supporter role discord garlicsaves transfer slow waiting line 5 dollars', {help: ['signin', 'vip-priority']}],
     ['No game sound after sending the save back', ['Help'], 'no sound audio missing sounds silent party chat headset headphones all audio after transfer console settings', {help: ['send', 'no-sound']}],
+    ['My jet or helicopter isn’t in ScooterBrothers', ['Help'], 'jet lazer plane helicopter aircraft not in scooterbrothers cant call deliver unregistered not registered to me missing', {help: ['edit', 'jet-call']}],
     ['3D quality', ['Help'], '3d quality simple normal high detail slow memory phone graphics model viewer reload crash', {help: ['edit', '3d-quality']}],
     ['Credits', [], 'contributors thanks image credits', {view: 'credits'}],
     // 1.62.0 (discordtab-162): the Discord page, by what people come to it for (its words are translated, DC_WORDS)

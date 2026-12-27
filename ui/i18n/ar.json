@@ -11461,5 +11461,12 @@
 "Connect the PS5 the other way.": "صِل جهاز PS5 بالطريقة الأخرى.",
 "If it is on a network cable, try Wi-Fi, and the other way round, on the same router. For one player it failed every time by cable and went through on Wi-Fi.": "إذا كان موصولًا بكابل الشبكة فجرّب Wi-Fi، والعكس، على جهاز التوجيه نفسه. لدى أحد اللاعبين فشل الأمر في كل مرة عبر الكابل ونجح عبر Wi-Fi.",
 "make-up, a skin overlay or a tattoo (your own is kept)": "مكياج أو طبقة جلد أو وشم (يبقى ما لديك)",
-"clothing, jewellery or nails Save Garage can’t add yet": "ملابس أو مجوهرات أو أظافر لا يستطيع Save Garage إضافتها بعد"
+"clothing, jewellery or nails Save Garage can’t add yet": "ملابس أو مجوهرات أو أظافر لا يستطيع Save Garage إضافتها بعد",
+"My jet or helicopter isn’t in ScooterBrothers": "طائرتي أو مروحيتي غير موجودة في ScooterBrothers",
+"Look for a road car’s name, not the aircraft’s.": "ابحث عن اسم سيارة طريق، لا عن اسم الطائرة.",
+"Save Garage adds a plane or helicopter in the place of a road car, for example a Banshee, and ScooterBrothers lists it under that car’s name. In Your garages its card says Called as, with the name.": "يضيف Save Garage الطائرة أو المروحية في خانة سيارة طريق، مثل Banshee، فتظهر في ScooterBrothers باسم تلك السيارة. في «مرائبك» تعرض بطاقتها «يُستدعى باسم» مع الاسم.",
+"If its card doesn’t say Called as, remove it and add it again.": "إذا لم تعرض بطاقتها «يُستدعى باسم»، فأزلها ثم أضفها من جديد.",
+"A plane or helicopter that is only parked in a garage never shows in ScooterBrothers. When you add it, leave Call it with ScooterBrothers ticked. This is experimental, so keep a copy of your save.": "الطائرة أو المروحية المركونة فقط في مرآب لا تظهر أبدًا في ScooterBrothers. عند إضافتها اترك «استدعه عبر ScooterBrothers» محددًا. هذا تجريبي، فاحتفظ بنسخة من ملف الحفظ.",
+"Call it outside, in a wide open area.": "استدعها في الخارج، في مكان واسع ومفتوح.",
+"Stay away from buildings, and don’t open the garage door where it is parked: it can explode.": "ابتعد عن المباني، ولا تفتح باب المرآب الذي تقف فيه: قد تنفجر."
 }

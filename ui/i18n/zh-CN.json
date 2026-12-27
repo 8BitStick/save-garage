@@ -11464,5 +11464,12 @@
 "Connect the PS5 the other way.": "换一种方式连接 PS5。",
 "If it is on a network cable, try Wi-Fi, and the other way round, on the same router. For one player it failed every time by cable and went through on Wi-Fi.": "如果用的是网线，就试试同一路由器的 Wi-Fi，反之亦然。有一位玩家用网线每次都失败，用 Wi-Fi 就成功了。",
 "make-up, a skin overlay or a tattoo (your own is kept)": "妆容、皮肤叠加层或纹身（保留你自己的）",
-"clothing, jewellery or nails Save Garage can’t add yet": "Save Garage 暂时无法添加的服装、首饰或指甲"
+"clothing, jewellery or nails Save Garage can’t add yet": "Save Garage 暂时无法添加的服装、首饰或指甲",
+"My jet or helicopter isn’t in ScooterBrothers": "我的喷气机或直升机不在 ScooterBrothers 里",
+"Look for a road car’s name, not the aircraft’s.": "请找公路车辆的名字，而不是飞行器的名字。",
+"Save Garage adds a plane or helicopter in the place of a road car, for example a Banshee, and ScooterBrothers lists it under that car’s name. In Your garages its card says Called as, with the name.": "Save Garage 会把飞机或直升机添加到一辆公路车辆（例如 Banshee）的位置，ScooterBrothers 会用那辆车的名字列出它。在“你的车库”里，它的卡片上会写着“以……呼叫”和这个名字。",
+"If its card doesn’t say Called as, remove it and add it again.": "如果卡片上没有“以……呼叫”，请移除它，然后重新添加。",
+"A plane or helicopter that is only parked in a garage never shows in ScooterBrothers. When you add it, leave Call it with ScooterBrothers ticked. This is experimental, so keep a copy of your save.": "只是停在车库里的飞机或直升机永远不会出现在 ScooterBrothers 中。添加时，请保持勾选“用 ScooterBrothers 呼叫”。这是实验性功能，请保留一份存档副本。",
+"Call it outside, in a wide open area.": "请在室外的大片空地呼叫。",
+"Stay away from buildings, and don’t open the garage door where it is parked: it can explode.": "远离建筑，也不要打开它所停车库的门：它可能爆炸。"
 }

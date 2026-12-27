@@ -11461,5 +11461,12 @@
 "Connect the PS5 the other way.": "PS5를 다른 방식으로 연결하세요.",
 "If it is on a network cable, try Wi-Fi, and the other way round, on the same router. For one player it failed every time by cable and went through on Wi-Fi.": "네트워크 케이블을 쓰고 있다면 같은 공유기의 Wi-Fi로, Wi-Fi라면 케이블로 바꿔 보세요. 한 플레이어는 케이블로는 매번 실패했지만 Wi-Fi로는 성공했어요.",
 "make-up, a skin overlay or a tattoo (your own is kept)": "메이크업, 피부 오버레이 또는 문신(내 것이 유지돼요)",
-"clothing, jewellery or nails Save Garage can’t add yet": "Save Garage가 아직 추가할 수 없는 옷, 장신구 또는 손발톱"
+"clothing, jewellery or nails Save Garage can’t add yet": "Save Garage가 아직 추가할 수 없는 옷, 장신구 또는 손발톱",
+"My jet or helicopter isn’t in ScooterBrothers": "내 제트기나 헬리콥터가 ScooterBrothers에 없어요",
+"Look for a road car’s name, not the aircraft’s.": "항공기 이름이 아니라 도로 차량 이름을 찾으세요.",
+"Save Garage adds a plane or helicopter in the place of a road car, for example a Banshee, and ScooterBrothers lists it under that car’s name. In Your garages its card says Called as, with the name.": "Save Garage는 비행기나 헬리콥터를 도로 차량(예: Banshee) 슬롯에 추가하고, ScooterBrothers에는 그 차량 이름으로 나와요. 내 차고의 카드에 “(으)로 호출”와 그 이름이 표시돼요.",
+"If its card doesn’t say Called as, remove it and add it again.": "카드에 “(으)로 호출” 표시가 없으면 빼고 다시 추가하세요.",
+"A plane or helicopter that is only parked in a garage never shows in ScooterBrothers. When you add it, leave Call it with ScooterBrothers ticked. This is experimental, so keep a copy of your save.": "차고에 세워 두기만 한 비행기나 헬리콥터는 ScooterBrothers에 절대 나오지 않아요. 추가할 때 “ScooterBrothers로 호출”을 체크한 채로 두세요. 실험적 기능이니 세이브 사본을 보관하세요.",
+"Call it outside, in a wide open area.": "넓게 트인 바깥에서 호출하세요.",
+"Stay away from buildings, and don’t open the garage door where it is parked: it can explode.": "건물에서 떨어져 있고, 주차된 차고의 문은 열지 마세요. 폭발할 수 있어요."
 }
