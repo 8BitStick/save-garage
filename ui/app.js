@@ -12753,19 +12753,26 @@
   // the models, reads thumbs/manifest.json alone (npcfLoad). No list, or no picture for a look: its round initial, as
   // before (the default: everything works with no picture at all)
   const NF = globalThis.SGNpcFaces || null;
-  const NPCF = {base: '', set: null, busy: false};
-  function npcfLoad() {
-    if (!NF || NPCF.busy || NPCF.set || S.models3d) return;   // the models' list has them, or is on its way
+  // 1.70.0 (GitHub #577, SteamOS: the 3D views worked, every face stayed an initial): a list that didn't come was never
+  // asked for again, neither this one nor the one the models' list brings, and nothing said so. Now it is asked for
+  // again after a minute, when the page next shows the faces, and a note says it with Try again (npcfNote)
+  const NPCF = {base: '', set: null, busy: false, at: 0, bad: false};
+  function npcfLoad(force = false) {
+    const M = S.models3d;
+    if (!NF || NPCF.busy || NPCF.set?.size || M?.loading || M?.manifest?.npcFaces?.size) return;   // the models' list has them, or is on its way
+    if (!force && NPCF.set && Date.now() - NPCF.at < 60000) return;
     NPCF.busy = true;
+    NPCF.at = Date.now();
     (async () => {
-      let base = '', set = new Set();
+      let base = '', set = new Set(), bad = false;
       try {
         try { base = (await api('/api/models3d'))?.assets?.base || ''; } catch { base = new URL('/assets3d/', location.href).href; }   // no engine (the demo): the site's own
         if (base) set = NF.faces(await m3dFetchJson(new URL('thumbs/manifest.json', base).href, {waits: [1500]}));
         if (base && !set.size) set = NF.faces(await m3dFetchJson(new URL('thumbs/npc/manifest.json', base).href, {waits: [1500]}));   // their own list
-      } catch { /* no faces: the initials */ }
-      Object.assign(NPCF, {base, set, busy: false});
-      if (set.size && S.tab === 'npcswap') { S.mainKey = ''; renderMain(); }
+      } catch (e) { bad = !(e?.kind === 'http' && e.status === 404); }   // no faces: the initials (404: the list has none)
+      const news = set.size || bad !== NPCF.bad;
+      Object.assign(NPCF, {base, set, bad, busy: false});
+      if (news && S.tab === 'npcswap') { S.mainKey = ''; renderMain(); }
     })();
   }
   // a model's face picture ('' for none)
@@ -12778,7 +12785,14 @@
   const npcfFace = (p, fallback) => (NF ? NF.html({name: p.name, url: npcfUrl(p.model), fallback, label: T('Face preview')}) : fallback);
   // the note over a list with any face: how to see one bigger
   const NPCF_NOTE = 'Point at a face, tap it or move to it with Tab to see it bigger.';
-  const npcfNote = list => (list.some(p => npcfUrl(p.model)) ? `<p class="note npcf-note"><b>${esc('Preview')}</b> <span>${esc(NPCF_NOTE)}</span></p>` : '');
+  const NPCF_BAD = 'The faces didn’t load from savegarage.dev, so the list shows first letters. Your internet connection or an ad blocker in your browser may have stopped them.';
+  const npcfBad = () => !!NF && ((NPCF.bad && !NPCF.set?.size && !S.models3d?.manifest?.npcFaces?.size) || !!NF.blocked?.());
+  function npcfRetry() {
+    NF?.failed.clear();
+    if (!NPCF.set?.size) npcfLoad(true);
+    S.mainKey = ''; renderMain();
+  }
+  const npcfNote = list => npcfBad() ? `<p class="note npcf-note"><span>${esc(NPCF_BAD)}</span> <button type="button" class="btn small" data-act="npcf-retry">${ic('refresh')}<span>Try again</span></button></p>` : (list.some(p => npcfUrl(p.model)) ? `<p class="note npcf-note"><b>${esc('Preview')}</b> <span>${esc(NPCF_NOTE)}</span></p>` : '');
   // the pick for Lucia (and Jason) as one line: a look (with its name), the own look going back, or nothing
   function paPicked(file) {
     const all = clEdit(draftOf(file).charLooks), line = who => { const pick = all[who];
@@ -34579,6 +34593,7 @@
       return;
     }
     if (a === 'm3d') { openM3d(b.dataset, b); return; }
+    if (a === 'npcf-retry') { npcfRetry(); return; }
     if (a === 'm3d-retry') { b.disabled = true; m3dLoad(true); return; }   // the 3D models list again (1.56.0), after a failure the note named
     if (a.startsWith('w3d-')) { w3dAct(a, b); return; }
     if (a === 'gg3-try') { gg3Try(b); return; }
