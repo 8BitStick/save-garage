@@ -11975,5 +11975,6 @@
 "BuckMe and RydeMe will open with a limit of ${0}. Save edits to apply it.": "BuckMe ve RydeMe ${0} limitle açılacak. Uygulamak için düzenlemeleri kaydedin.",
 "Saved: BuckMe and RydeMe are open with a limit of ${0}.": "Kaydedildi: BuckMe ve RydeMe ${0} limitle açık.",
 "The account starts empty. Open the edited save again to put money in it. You still play Buck Me when the story gets there. One player did this on a PS5 with the $2,000,000 limit: both apps worked, he got paid, and Buck Me started and finished as usual. He changed more in the same save, so this smaller set isn’t tested by itself. Keep a copy of your save.": "Hesap başta boştur. İçine para koymak için düzenlenen kaydı yeniden açın. Hikâye oraya gelince Buck Me’yi yine oynarsınız. Bir oyuncu bunu PS5’te $2,000,000 limitle yaptı: iki uygulama da çalıştı, ödeme aldı ve Buck Me her zamanki gibi başlayıp bitti. Aynı kayıtta başka şeyler de değiştirdiği için bu daha küçük değişiklik tek başına denenmedi. Kaydınızın bir kopyasını saklayın.",
-"BuckMe and RydeMe opened early (experimental)": "BuckMe ve RydeMe erken açıldı (deneysel)"
+"BuckMe and RydeMe opened early (experimental)": "BuckMe ve RydeMe erken açıldı (deneysel)",
+"Homes and garages the story gave you are in this list too. If nothing is wrong on your map, leave them alone.": "Hikâyenin size verdiği evler ve garajlar da bu listededir. Haritanızda bir sorun yoksa onlara dokunmayın."
 }

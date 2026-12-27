@@ -11975,5 +11975,6 @@
 "BuckMe and RydeMe will open with a limit of ${0}. Save edits to apply it.": "BuckMeとRydeMeが上限${0}で開きます。編集を保存すると適用されます。",
 "Saved: BuckMe and RydeMe are open with a limit of ${0}.": "保存済み：BuckMeとRydeMeは上限${0}で開いています。",
 "The account starts empty. Open the edited save again to put money in it. You still play Buck Me when the story gets there. One player did this on a PS5 with the $2,000,000 limit: both apps worked, he got paid, and Buck Me started and finished as usual. He changed more in the same save, so this smaller set isn’t tested by itself. Keep a copy of your save.": "口座は最初は空です。お金を入れるには、編集したセーブをもう一度開いてください。Buck Meはストーリーがそこまで進んだら、これまでどおりプレイします。あるプレイヤーがPS5で上限$2,000,000で試したところ、両方のアプリが動き、支払いも届き、Buck Meもいつもどおり始まって完了しました。同じセーブでほかの変更もしていたため、この小さい変更だけではテストされていません。セーブのコピーを残しておいてください。",
-"BuckMe and RydeMe opened early (experimental)": "BuckMeとRydeMeを早めに開放（実験的）"
+"BuckMe and RydeMe opened early (experimental)": "BuckMeとRydeMeを早めに開放（実験的）",
+"Homes and garages the story gave you are in this list too. If nothing is wrong on your map, leave them alone.": "ストーリーでもらった住居やガレージもこの一覧に出ます。マップに問題がなければ、そのままにしておいてください。"
 }

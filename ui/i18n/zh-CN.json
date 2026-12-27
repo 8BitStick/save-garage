@@ -11978,5 +11978,6 @@
 "BuckMe and RydeMe will open with a limit of ${0}. Save edits to apply it.": "BuckMe 和 RydeMe 将以 ${0} 的上限开放。保存编辑即可应用。",
 "Saved: BuckMe and RydeMe are open with a limit of ${0}.": "已保存：BuckMe 和 RydeMe 已开放，上限为 ${0}。",
 "The account starts empty. Open the edited save again to put money in it. You still play Buck Me when the story gets there. One player did this on a PS5 with the $2,000,000 limit: both apps worked, he got paid, and Buck Me started and finished as usual. He changed more in the same save, so this smaller set isn’t tested by itself. Keep a copy of your save.": "账户一开始是空的。要存入资金，请再次打开编辑过的存档。剧情到达时，你仍然会照常进行 Buck Me。有一位玩家在 PS5 上用 $2,000,000 的上限这样做过：两个应用都能用，他收到了付款，Buck Me 也照常开始和完成。他在同一存档中还改了别的内容，所以这个较小的改动没有单独测试过。请保留存档副本。",
-"BuckMe and RydeMe opened early (experimental)": "提前开放 BuckMe 和 RydeMe（实验性）"
+"BuckMe and RydeMe opened early (experimental)": "提前开放 BuckMe 和 RydeMe（实验性）",
+"Homes and garages the story gave you are in this list too. If nothing is wrong on your map, leave them alone.": "剧情给你的住所和车库也会出现在这个列表里。如果地图没有问题，就不要动它们。"
 }
