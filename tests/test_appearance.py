@@ -694,8 +694,15 @@ class InTheBrowser(unittest.TestCase):
         self.assertEqual(sections['selected'], 'ammo')
         self.assertEqual(sections['picked'], 1)
         self.assertTrue(sections['returned'])
+        self.assertEqual(sections['wideFocus'], 'tab-fix')
         self.assertEqual(sections['wide'], sections['total'])
         self.assertFalse(sections['button'])
+        self.assertEqual(sections['phone'], sections['total'])
+        self.assertFalse(sections['phoneButton'])
+        self.assertTrue(sections['rotated'])
+        self.assertEqual(sections['short'], 1)
+        self.assertTrue(sections['fixed'])
+        self.assertEqual(sections['container'], 'normal')
 
     def test_fold_pending_edits(self):
         bar = self.M['pending']

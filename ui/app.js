@@ -5147,11 +5147,32 @@
           <li><button type="button" class="chip-btn" data-act="tab" data-tab="${id}">${ic(icon)}<span>${name}</span><span class="tag" data-count="${id}"></span></button></li>`; }).join('')}</ul></div>
       </section>`;
   }
-  // Inside a section: back to the tasks, the save and the section tabs. In tight spaces only the active tab
-  // is shown until Sections is opened or the keyboard moves to another tab.
+  // Keep all the tabs on a phone at normal text size. Fold for a very low window or when
+  // enlarged text leaves at most 44 rem across. Measure the viewport without containing the page.
+  function sectionLayout() {
+    const root = document.documentElement;
+    if (innerHeight <= 440) return 'compact';
+    if (innerWidth > 44 * parseFloat(getComputedStyle(root).fontSize)) return 'wide';
+    return root.hasAttribute('data-text-size') ? 'compact' : 'wrap';
+  }
+  function fitSections() {
+    const nav = $('[data-edit-nav]');
+    if (!nav) return;
+    const layout = sectionLayout();
+    if (layout === nav.dataset.editNav) return;
+    // Resizing must not hide the focused tab or leave focus on a disappearing button.
+    const toggle = $('[data-act="section-list"]', nav);
+    if (layout === 'compact') toggle.setAttribute('aria-expanded', String(!!$('[role="tab"][aria-selected="false"]:focus', nav)));
+    else if (document.activeElement === toggle) $('[aria-selected="true"]', nav).focus();
+    nav.dataset.editNav = layout;
+  }
+  addEventListener('resize', fitSections);
+  new MutationObserver(fitSections).observe(document.documentElement, {attributes: true, attributeFilter: ['data-text-size']});
+
+  // Inside a section: back to the tasks, the save and the section tabs.
   function sectionNav(sel) {
     const s = slotOf(S.slot);
-    return `<div class="edit-nav" data-edit-nav>
+    return `<div class="edit-nav" data-edit-nav="${sectionLayout()}">
         <div class="en-row"><button type="button" class="btn small quiet en-back" data-act="tab" data-tab="overview">${ic('chevron-right')}All tasks</button>
           <span class="en-save">${slotTag(s)}${pendingDec(s) ? `<h1 class="en-t" id="save-h">${esc(label(s))}</h1>` : `<h1 class="en-t" id="save-h" data-no-i18n>${esc(missionName(s))}</h1>`}${noteTag(s)}${saved(s.savedAt)}</span></div>
         <div class="en-switch">

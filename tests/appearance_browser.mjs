@@ -617,9 +617,34 @@ for (const [width, size] of [[320, '100'], [390, '150'], [1280, '100']]) {
     await pg.keyboard.press('End');
     await pg.keyboard.press('Enter');
     result.returned = await nav.locator('#tab-fix').evaluate(reachable);
+    await toggle.focus();
     await pg.setViewportSize({ width: 1440, height: 900 });
+    await settle(pg);
+    result.wideFocus = await pg.evaluate(() => document.activeElement.id);
     result.wide = await tabs.count();
     result.button = await toggle.isVisible();
+    await nav.locator('#tab-money').press('Enter');
+    // Narrow alone must not hide sections on a phone. A very short window can still fold them.
+    await pg.setViewportSize({ width: 390, height: 844 });
+    await pg.evaluate(() => SGAppearance.chooseSize('100'));
+    await settle(pg);
+    result.phone = await tabs.count();
+    result.phoneButton = await toggle.isVisible();
+    await nav.locator('#tab-money').press('End');
+    await pg.setViewportSize({ width: 844, height: 390 });
+    await settle(pg);
+    result.rotated = await nav.locator('#tab-fix').evaluate(el => el === document.activeElement && el.offsetWidth > 0);
+    await pg.keyboard.press('Home');
+    await pg.keyboard.press('Enter');
+    await settle(pg);
+    result.short = await tabs.count();
+    // Keep an unsaved edit anchored to the viewport while scrolling in compact mode.
+    await pg.locator('input[data-edit="money"]').first().fill('90000');
+    await pg.evaluate(() => window.scrollTo(0, 200));
+    await settle(pg);
+    result.fixed = await pg.locator('#pending').evaluate(el =>
+      window.scrollY > 0 && Math.abs(el.getBoundingClientRect().bottom - innerHeight) < 1);
+    result.container = await pg.evaluate(() => getComputedStyle(document.body).containerType);
   }
   await ctx.close();
 }
