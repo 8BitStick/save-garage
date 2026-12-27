@@ -27412,6 +27412,10 @@
   // description and the save's own keys under Show details. The trophy counters' risk is said beside them.
   const STATS_NOTE = 'Almost every stat here has been tested on a PS5: the game showed the edited values on its stats screens, kept them when it saved, and went on counting from them. Labels follow the game’s own stats screens. The times, distances, story and styles percentages and two gadget flags haven’t been tried yet: change a few, send the save, and check it loads before changing more.';
   function panelStats(s, d) {
+    // 1.70.0 (ofc_nor, Discord, 27 Dec 2026): the total of the edits too, not only the save's own. Drawn again after Save
+    // edits, it went back to the old number while Lucia's and Jason's rows kept the new ones (the save had it right)
+    const pp3Total = (f, dr) => { const own = f.entries.filter(e => e.owner !== 0), key = e => `${e.group}:${e.row}`;
+      return own.some(e => dr[key(e)]) ? own.reduce((n, e) => n + Number(dr[key(e)] ? dr[key(e)].newValue : e.value), 0) : f.entries.find(e => e.owner === 0).value; };
     const unitOf = f => ({percent: ['percent', 'float', 0.01, '%'], ms: ['ms', null, 0.01, 'hours'], distance: ['distance', 'float', 0.01, 'km'],
                           money: ['count', null, 1, '$'], count: ['count', null, 1, ''], level: ['count', null, 1, ''], flag: ['flag', 'bool', 1, '']})[f.unit] || ['count', null, 1, ''];
     const q = S.pp3q?.stats || '';
@@ -27430,8 +27434,8 @@
             value: e.value, display: type === 'bool' ? '' : toDisplay(e.value, unit), unit, type: type === 'bool' ? 'bool' : (e.type === 'float' ? 'float' : 'int'),
             step: e.type === 'float' || unit === 'ms' ? step : 1, max: e.type === 'bool' || f.max == null ? null : maxShown(f),
             attrs: `data-group="${esc(e.group)}" data-row="${e.row}" data-base="${e.base}" data-qual="${e.qual}" data-owner="${e.owner}" data-label="${esc(f.label + ' (' + OWNER[e.owner] + ')')}"`});
-        }).join('')}${f.autoTotal ? (() => { const t = f.entries.find(e => e.owner === 0); return `<div class="cell auto narrow"><span class="lbl" id="total-${esc(f.id)}">Total, updates itself</span>
-          <span class="with-unit"><input type="number" disabled value="${esc(toDisplay(t.value, unit))}" data-total="${esc(f.id)}" data-orig="${t.value}" aria-labelledby="total-${esc(f.id)}"></span><span class="was"></span></div>`; })() : ''}
+        }).join('')}${f.autoTotal ? (() => { const t = f.entries.find(e => e.owner === 0), sum = pp3Total(f, draftOf(s.file).stats); return `<div class="cell auto narrow"><span class="lbl" id="total-${esc(f.id)}">Total, updates itself</span>
+          <span class="with-unit"><input type="number" disabled value="${esc(toDisplay(sum, unit))}" data-total="${esc(f.id)}" data-orig="${t.value}" aria-labelledby="total-${esc(f.id)}"></span><span class="was"></span></div>`; })() : ''}
         </div></li>`;
     };
     const groups = CATS.map(([id, name, help]) => [id, name, help, d.featured.filter(f => f.category === id)]).filter(x => x[3].length);
