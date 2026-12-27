@@ -195,7 +195,9 @@ class Strings(unittest.TestCase):
                 'le code instead (it starts with SGV2): it works for everyone. If you have the models, use Import 3D models at the top.',
                 'That is a preset code made with high-quality 3D car models, and Save Garage doesn’t come with those. Ask for the car’s vehicle code instead (it starts with SGV2): it works here for everyone.',
                 'That isn’t a preset code. Preset codes start with SGP or SGT.',
-                'not in this car’s lists', 'in lists this car can’t leave empty')
+                'not in this car’s lists', 'in lists this car can’t leave empty',
+                # 1.70.0 (blazru, Discord): what a preset leaves on the car
+                'A preset adds to what is on the car: parts it doesn’t name, such as a part of another car, stay on. To get as close as possible to the car it was made on, choose Back to factory first.')
         app = UI.read_text('utf-8')
         for k in keys:
             self.assertIn("'%s'" % k, app)
