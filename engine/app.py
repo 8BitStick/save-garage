@@ -6031,20 +6031,29 @@ KEY_RETRY_WAIT = 5                      # seconds before the one automatic secon
 # and on, or once GarlicSaves' rate limit is over) for as long as the queue-wait setting allows. Each new try is one new
 # key job at GarlicSaves (a new handshake has new values), so they are spaced out.
 KEY_HOLD = 120
+# 1.70.0 (GitHub #595): a send-back's key request keeps its place in the queue too, for up to SEND_KEY_HOLD seconds. Until
+# then the transfer code gave up after 30 s, the PS5 tried again with a new handshake, and its new key job started at the
+# back of the queue: with a long queue no keys ever came in time, and each try used up one more of GarlicSaves' requests.
+# The transfer code (vendor/poc/dt_source.py derive_session) stops at once when the PS5 closes that connection, and after
+# 30 s, as before, when the PS5 has connected again meanwhile: so a send never asks for more keys than before.
+SEND_KEY_HOLD = 240
 QUEUE_RETRY_WAITS = (5, 15, 30, 60)
 
 
 def key_wait():
-    """Seconds the transfer code waits for one set of keys: KEY_HOLD while waiting in GarlicSaves' queue (at most the
-    queue-wait limit), else KEY_WAIT. The key relay's `wait`, so keys that come within it aren't called late."""
+    """Seconds the transfer code waits for one set of keys: KEY_HOLD (SEND_KEY_HOLD for a send-back) while waiting in
+    GarlicSaves' queue (at most the queue-wait limit), else KEY_WAIT. The key relay's `wait`, so keys that come within it
+    aren't called late."""
     if not G.holds():
         return KEY_WAIT
-    return max(KEY_WAIT, min(KEY_HOLD, G.hold_limit()))
+    with LOCK:
+        send = JOB.get('kind') == 'upload' and JOB.get('status') == 'running'
+    return max(KEY_WAIT, min(SEND_KEY_HOLD if send else KEY_HOLD, G.hold_limit()))
 
 
 def oracle_env():
     """The transfer code's environment for its key wait (vendor/poc/dt_ppr_client.py oracle_wait): set only while
-    waiting in GarlicSaves' queue, so the send-back's transfer code, which the PS5 drives, waits as before."""
+    waiting in GarlicSaves' queue."""
     return {'DT_ORACLE_WAIT': str(int(key_wait()))} if G.holds() else {}
 # ... and when GarlicSaves rate limited a key request: until its Retry-After is over (60 s when it gave none), at most 75 s
 KEY_LIMIT_WAIT, KEY_LIMIT_MAX = garlic.RATE_WINDOW, 75
@@ -9054,6 +9063,7 @@ def job_upload(target=None, ipv4=False, global_ipv6=False, overwrite=False):
             'adapter it uses for the PS5 (%s). PS5s like this have turned the older IPv4 answer down too (NW-102265-6). '
             'What is known to work: IPv6 turned on in the router, or a phone hotspot that gives IPv6.' % before['adapter'])
     key_gate_wait()                            # 1.60.0: GarlicSaves able to give the keys at once, before the PS5 step
+    env.update(oracle_env())                   # 1.70.0 (#595): each key request keeps its place in GarlicSaves' queue
     line_reserve('upload')                     # the Save Garage line (off by default): a transfer turn first
     t0 = time.monotonic()
     slotreuse.invalidate_group(console_dir() / 'sessions')
