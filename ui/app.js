@@ -19299,7 +19299,8 @@
           ${kit.liveries.some(o => o.hash === cur) ? '' : `<option value=""${cur === '' ? ' selected' : ''}>${cur ? esc(T('As it is now')) : esc(T('None'))}</option>`}
           ${kit.liveries.map(o => `<option value="${esc(o.hash)}"${cur === o.hash ? ' selected' : ''} data-no-i18n>${esc(gaLiveryName(G, o))}</option>`).join('')}
         </select></label></div>
-      <p class="ga-mod-note">Puts the livery of another police department on the car: the ones the game’s own police cars of this model wear. Not tested on a PS5.</p>`);
+      <p class="ga-mod-note">Puts the livery of another police department on the car: the ones the game’s own police cars of this model wear. Not tested on a PS5.</p>${base.livery ? '' : `
+      <p class="ga-mod-note" data-no-livery>This police car has no livery of its own. On one player’s PS5 a livery put on the unmarked ’19 Buffalo didn’t show. For a livery, add the marked police look of the car.</p>`}`);
     }
     if (kit.lights.length > 1) {
       const cur = st.lights || base.lights || '';

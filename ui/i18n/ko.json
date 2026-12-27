@@ -11914,5 +11914,8 @@
 "The police looks only add parts. The siren sound comes with the police spec: once the car is in the save, turn on Police spec for it in Customize, if its model has one.": "경찰 룩은 부품만 추가합니다. 사이렌 소리는 경찰 사양에 들어 있습니다. 차가 세이브에 들어간 뒤, 해당 모델에 경찰 사양이 있으면 커스터마이즈에서 켜 주세요.",
 "What it changes: one heist unlock, fa0ce8b8, under the bank heist, right before The Missing Link’s last one (18b477ff).": "바뀌는 것: 은행 강도의 강도 잠금 해제 하나(fa0ce8b8)를 The Missing Link의 마지막 잠금 해제(18b477ff) 바로 앞에 추가합니다.",
 "Monty died very early in this save, so more of that mission’s unlocks are missing.": "이 저장에서는 Monty가 아주 일찍 죽어서 그 미션의 다른 잠금 해제도 빠져 있습니다.",
-"Those stay missing, and this hasn’t been tried in the game yet.": "그것들은 계속 빠져 있으며, 게임에서 아직 시험해 보지 않았습니다."
+"Those stay missing, and this hasn’t been tried in the game yet.": "그것들은 계속 빠져 있으며, 게임에서 아직 시험해 보지 않았습니다.",
+"This police car has no livery of its own.": "이 경찰차에는 원래 리버리가 없습니다.",
+"On one player’s PS5 a livery put on the unmarked ’19 Buffalo didn’t show.": "한 플레이어의 PS5에서는 위장 ’19 Buffalo에 붙인 리버리가 보이지 않았습니다.",
+"For a livery, add the marked police look of the car.": "리버리를 원하면 그 차의 표시가 있는 경찰 버전을 추가하세요."
 }

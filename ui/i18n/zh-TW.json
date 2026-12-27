@@ -11914,5 +11914,8 @@
 "The police looks only add parts. The siren sound comes with the police spec: once the car is in the save, turn on Police spec for it in Customize, if its model has one.": "警車外觀只會加上零件。警笛音效來自警用規格：車進了存檔以後，如果該車型有警用規格，請在「改裝」裡開啟它。",
 "What it changes: one heist unlock, fa0ce8b8, under the bank heist, right before The Missing Link’s last one (18b477ff).": "變更內容：銀行劫案下的一個劫案解鎖項 fa0ce8b8，緊接在 The Missing Link 的最後一個解鎖項（18b477ff）之前。",
 "Monty died very early in this save, so more of that mission’s unlocks are missing.": "在此存檔中，Monty 很早就死了，因此還缺少該任務的其他解鎖項。",
-"Those stay missing, and this hasn’t been tried in the game yet.": "那些仍會缺少，而且這還沒有在遊戲中試過。"
+"Those stay missing, and this hasn’t been tried in the game yet.": "那些仍會缺少，而且這還沒有在遊戲中試過。",
+"This police car has no livery of its own.": "這輛警車本身沒有塗裝。",
+"On one player’s PS5 a livery put on the unmarked ’19 Buffalo didn’t show.": "在一位玩家的 PS5 上，加在無標示 ’19 Buffalo 上的塗裝沒有顯示。",
+"For a livery, add the marked police look of the car.": "想要塗裝，請加入這輛車有標示的警車外觀。"
 }
