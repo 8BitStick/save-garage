@@ -44,6 +44,13 @@ class SendGuidance(unittest.TestCase):
         self.assertIn('${NO_POWER}', musts)
         self.assertIn('${NO_POWER_WHY}', musts)
 
+    def test_a_test_send_uses_up_the_limit_too(self):
+        """1.70.0 (gazasaint, Discord, 27 Dec 2026): not said to an account with Priority."""
+        text = 'Make all your edits first, then send once: a test send uses up GarlicSaves\u2019 limit just like a real one.'
+        self.assertIn("${gsPrio() ? '' : '<p class=\"note send-once\">" + text, body('const sendMusts'))
+        for path in (ROOT / 'ui/i18n').glob('*.json'):
+            self.assertTrue(json.loads(path.read_text('utf-8')).get(text), path.stem)
+
     def test_said_once_on_the_screen(self):
         # merged with fixc's job-box hints: the musts box goes while an upload runs or the PS5 stopped before any file,
         # where the job box has the power-button callout and the delete steps; the steps list doesn't repeat it

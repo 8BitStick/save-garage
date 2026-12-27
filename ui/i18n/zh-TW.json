@@ -11519,5 +11519,6 @@
 "Choose a complete PS5 download with its original transfer data.": "請選擇帶有原始傳輸資料的完整 PS5 下載。",
 "The original download is incomplete or damaged.": "原始下載不完整或已損壞。",
 "The backup failed its integrity check.": "備份未通過完整性檢查。",
-"Sign in to GarlicSaves on this computer first.": "請先在這台電腦上登入 GarlicSaves。"
+"Sign in to GarlicSaves on this computer first.": "請先在這台電腦上登入 GarlicSaves。",
+"Make all your edits first, then send once: a test send uses up GarlicSaves’ limit just like a real one.": "請先完成所有修改，再一次傳送：試傳和正式傳送一樣會占用 GarlicSaves 的限額。"
 }

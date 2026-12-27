@@ -11519,5 +11519,6 @@
 "Choose a complete PS5 download with its original transfer data.": "元の転送データがそろったPS5のダウンロードを選んでください。",
 "The original download is incomplete or damaged.": "元のダウンロードが不完全か、破損しています。",
 "The backup failed its integrity check.": "バックアップが整合性の確認に合格しませんでした。",
-"Sign in to GarlicSaves on this computer first.": "先にこのパソコンでGarlicSavesにサインインしてください。"
+"Sign in to GarlicSaves on this computer first.": "先にこのパソコンでGarlicSavesにサインインしてください。",
+"Make all your edits first, then send once: a test send uses up GarlicSaves’ limit just like a real one.": "先にすべての編集を済ませてから、1回で送信してください。お試しの送信でも、本番と同じようにGarlicSavesの上限を消費します。"
 }
