@@ -2009,7 +2009,7 @@ class Garlic:
     def _try_again(self, attempt, last, t0, stop=None, on_trouble=None, on_status=None, limit=None):
         """A job's request, or a part of its upload, failed for the attempt-th time in a row with `last`: wait, then return
         for the next try, or raise `last` after DOWN_TRIES. on_status hears each wait, so Show details has the tries.
-        GitHub #705 (1.69.0): an account with Priority never uses the backup (FailoverGarlic), so while it waits in the
+        GitHub #705 (1.69.0): an account with Priority keeps off the backup (FailoverGarlic.PRIO_SILENT), so while it waits in the
         queue (holds()), no answer at all is asked again for as long as the wait the player allows, NO_ANSWER_LIMIT at
         most: one dropped connection ended the job although Show details promised the wait. A 5xx still ends it as before."""
         more = attempt >= DOWN_TRIES
@@ -3663,6 +3663,7 @@ class FailoverGarlic:
         self._up = {'value': None, 'at': None, 'busy': False}
         self.failovers = {'decrypt': 0, 'encrypt': 0, 'resign': 0}
         self.early_hold_until = 0.0
+        self._silent = None                     # since when GarlicSaves' jobs get no answer at all (_heard), or None
         self._lock = threading.Lock()
         self._gate = threading.Semaphore(1)     # one backup request at a time from this installation
         self._status = {'value': None, 'at': None, 'busy': False}
@@ -3924,11 +3925,38 @@ class FailoverGarlic:
     # or damaged result, BadResult/ResultRefused) is a failure waiting on GarlicSaves can't clear but the backup (another
     # console, its own key) still can, so those go to the backup for a Priority account too, as before.
     GARLIC_WAIT = (RateLimited, Unavailable, NetworkError, JobTimedOut, ResultPending)
+    # 1.70.0 (GitHub #705): one exception. When GarlicSaves' jobs get no answer at all (NetworkError: no connection, or
+    # one that is cut), PRIO_SILENT seconds long, waiting there is not getting anywhere, and a Priority account was worse
+    # off than one without. The backup then takes the job as well, while GarlicSaves keeps being asked (it never got the
+    # save, so nothing of its limits is used twice). Any answer ends the count: a 429, a 5xx, a place in its queue, a
+    # part of the save it took. So a busy, slow, limiting or closed GarlicSaves never sends a Priority account to the
+    # backup. The count goes on from one job to the next (Try again), unless PRIO_GAP seconds passed without a try.
+    PRIO_SILENT = 300
+    PRIO_GAP = 600
+
+    def _heard(self, e=None):
+        """A job's request to GarlicSaves got no answer (e, a NetworkError), or one of any kind (anything else)."""
+        now = time.monotonic()
+        with self._lock:
+            if not isinstance(e, NetworkError):
+                self._silent = None
+            elif not isinstance(e, Redirected):     # a hotel's sign-in page answered: neither GarlicSaves nor silence
+                old = self._silent
+                since = old['since'] if old is not None and now - old['last'] < self.PRIO_GAP else now
+                self._silent = {'since': since, 'last': now}
+
+    def _unreachable(self):
+        """Whether GarlicSaves' jobs have had no answer at all for PRIO_SILENT seconds or more (_heard)."""
+        with self._lock:
+            s = self._silent
+        return s is not None and s['last'] - s['since'] >= self.PRIO_SILENT
 
     def _garlic_only(self, e):
         """Whether GarlicSaves' error e (None for a hedge, where GarlicSaves is only slow or busy) is a busy/slow case
-        an account with Priority must keep on GarlicSaves rather than send to the backup (see GARLIC_WAIT)."""
-        return self._has_priority() and (e is None or isinstance(e, self.GARLIC_WAIT))
+        an account with Priority must keep on GarlicSaves rather than send to the backup (see GARLIC_WAIT; PRIO_SILENT
+        for the one exception)."""
+        return self._has_priority() and (e is None or isinstance(e, self.GARLIC_WAIT)) and not (
+            isinstance(e, NetworkError) and self._unreachable())
 
     def _backup_for(self, e):
         """Whether Save Garage's backup service may take a job now, given GarlicSaves' error e (None for a hedge while
@@ -4149,7 +4177,8 @@ class FailoverGarlic:
                 race['prio_said'] = True
                 say("your account has GarlicSaves Priority, so this %s stays on GarlicSaves and does not use Save "
                     "Garage's backup service (that backup pool is kept for players without Priority); GarlicSaves "
-                    "waits out a busy or slow queue within the wait you allow" % op)
+                    "waits out a busy or slow queue within the wait you allow. Only when GarlicSaves gives no answer at all "
+                    "for %d min does the backup service help" % (op, max(1, round(self.PRIO_SILENT / 60))))
 
         def backup_status(text):                # the backup's own words: "busy, trying again in 30 s" marks it busy
             if 'busy' in str(text):
@@ -4199,7 +4228,11 @@ class FailoverGarlic:
             try:
                 val = call()
             except BaseException as e:
+                if r.name == 'garlic' and isinstance(e, GarlicError) and not isinstance(e, ResultPending):
+                    self._heard(e)
                 return finish(r, ('err', e))
+            if r.name == 'garlic':
+                self._heard()
             if check is not None:
                 try:
                     check(val)
@@ -4218,11 +4251,14 @@ class FailoverGarlic:
                 race['progress'], race['trouble'] = {}, None
 
             def prog(info):
+                if info.get('job') or info.get('sent'):
+                    self._heard()               # GarlicSaves has the job, or took a part of the save: it answers
                 with lock:
                     race['progress'] = dict(info)
                 changed.set()
 
             def trouble(e):
+                self._heard(e)
                 with lock:
                     race['trouble'] = e
                 changed.set()
@@ -4681,7 +4717,12 @@ class FailoverGarlic:
                         with lock:
                             trouble = race['trouble']
                         if trouble is not None:             # GarlicSaves busy/slow/limited: it stays on GarlicSaves
-                            prio_kept()
+                            if not self._backup_for(trouble):
+                                prio_kept()
+                            elif self.backup_state() in ('idle', 'unknown') and gate(False):
+                                # 1.70.0 (GitHub #705): no answer at all for PRIO_SILENT (see there)
+                                start_backup(QueueBusy('no answer at all from GarlicSaves for %d min, asking it again '
+                                                       'meanwhile' % max(1, round(self.PRIO_SILENT / 60))), early=False)
                     else:
                         reason = hedge_reason(now, t0)
                         if reason is not None and gate(False):
