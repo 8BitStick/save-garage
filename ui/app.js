@@ -26759,7 +26759,7 @@
         <p>Takes back a Vice City Real Estate garage you didn’t buy, so it isn’t yours any more. It removes what giving it wrote: the garage’s records, one off the Properties owned count, and the $0 Vice City Real Estate entry in the bank history if there is one. Garages the story or an edition gives can’t be removed. Not tested on a PS5 yet.</p></div>
       ${exp ? '<p class="note">Tick the garages to remove, then select Save edits at the bottom of the page.</p>' : '<p class="note">Turn on Experimental at the top of the Garage tab to remove a garage.</p>'}
       <ul class="ga-prop-grid">${list.map(card).join('')}</ul>
-      <p class="note">A garage you bought in the game stays, as does one the save can’t show Save Garage gave: the bank history doesn’t say which garage a purchase was for. No car is ever deleted: a garage with a car in it, or one a car belongs to, stays until you move the car out in the game.</p>
+      <p class="note">The bank history doesn’t say which garage a purchase was for, so for some garages the save can’t show who gave them. No car is ever deleted: a garage with a car in it, or one a car belongs to, stays until you move the car out in the game.</p>
       <div class="row"><button type="button" class="btn small" data-act="ga-unown-preview" ${picked.length ? '' : 'disabled'}>${ic('search')}Preview what changes</button></div>
       <div aria-live="polite">${preview}</div></div>`;
   }

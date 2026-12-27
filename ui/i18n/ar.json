@@ -8851,7 +8851,7 @@
 "Save Garage couldn’t check this removal.": "تعذّر على Save Garage التحقق من هذه الإزالة.",
 "Remove a garage": "إزالة مرأب",
 "Turn on Experimental at the top of the Garage tab to remove a garage.": "شغّل «تجريبي» أعلى تبويب المرآب لإزالة مرأب.",
-"A garage you bought in the game stays, as does one the save can’t show Save Garage gave: the bank history doesn’t say which garage a purchase was for. No car is ever deleted: a garage with a car in it, or one a car belongs to, stays until you move the car out in the game.": "المرأب الذي اشتريته في اللعبة يبقى، وكذلك المرأب الذي لا يستطيع ملف الحفظ أن يُظهر أن Save Garage منحه: سجل البنك لا يذكر لأي مرأب كانت عملية الشراء. لا تُحذف أي سيارة أبدًا: المرأب الذي فيه سيارة، أو الذي تتبعه سيارة، يبقى حتى تُخرج السيارة في اللعبة.",
+"The bank history doesn’t say which garage a purchase was for, so for some garages the save can’t show who gave them. No car is ever deleted: a garage with a car in it, or one a car belongs to, stays until you move the car out in the game.": "سجل البنك لا يذكر لأي مرأب كانت عملية الشراء، لذلك لا يستطيع ملف الحفظ في بعض المرائب أن يُظهر من منحها. لا تُحذف أي سيارة أبدًا: المرأب الذي فيه سيارة، أو الذي تتبعه سيارة، يبقى حتى تُخرج السيارة في اللعبة.",
 "Preview what changes": "معاينة ما سيتغير",
 "That garage can’t be removed: the story or an edition gives it.": "لا يمكن إزالة هذا المرأب: تمنحه القصة أو أحد الإصدارات.",
 "A car belongs to that garage. Move it to another garage in the game first, then download the save again.": "هناك سيارة تتبع هذا المرأب. انقلها أولًا إلى مرأب آخر في اللعبة، ثم نزّل ملف الحفظ مرة أخرى.",
@@ -11604,5 +11604,7 @@
 "After the third Cellerica delivery Andy should call and ask for $5,000. Sometimes he never does: the list says “Pay the Cellerica Fee”, BuckMe has no request, and the next mission never opens.": "بعد توصيلة Cellerica الثالثة يجب أن يتصل Andy ويطلب 5,000$. أحيانًا لا يفعل ذلك أبدًا: تعرض القائمة “Pay the Cellerica Fee”، ولا يوجد طلب في BuckMe، ولا تُفتح المهمة التالية.",
 "What it changes: the story steps of the deliveries are marked as finished, and the step that waits for Andy’s call becomes active. No money moves, and everything else stays as it is.": "ما الذي يتغير: تُعلَّم خطوات القصة الخاصة بالتوصيلات كمنتهية، وتصبح الخطوة التي تنتظر اتصال Andy نشطة. لا تتحرك أي أموال، وكل شيء آخر يبقى كما هو.",
 "After loading the save: play on for a while or sleep, and wait for Andy’s call. Then pay the fee in the game. Keep the save from before.": "بعد تحميل الحفظ: واصل اللعب لفترة أو نم، وانتظر اتصال Andy. ثم ادفع الرسوم داخل اللعبة. احتفظ بالحفظ السابق.",
-"Experimental: StackTheFennec worked it out from saves of every step. Nobody has confirmed it in the game yet.": "تجريبي: توصل إليه StackTheFennec من حفظ لكل خطوة. لم يؤكده أحد في اللعبة بعد."
+"Experimental: StackTheFennec worked it out from saves of every step. Nobody has confirmed it in the game yet.": "تجريبي: توصل إليه StackTheFennec من حفظ لكل خطوة. لم يؤكده أحد في اللعبة بعد.",
+"You have to play that task yourself: its mission counts what you do.": "عليك أن تلعب هذه المهمة بنفسك: مهمتها تحسب ما تفعله أنت.",
+"The Kitty Litter labs and the mission Spin on This are left out too: the game only offers the mission after you’ve destroyed enough labs yourself.": "تُستثنى أيضًا مختبرات Kitty Litter ومهمة Spin on This: لا تعرض اللعبة المهمة إلا بعد أن تدمّر بنفسك ما يكفي من المختبرات."
 }

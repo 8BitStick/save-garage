@@ -8851,7 +8851,7 @@
 "Save Garage couldn’t check this removal.": "Save Garageはこの削除を確認できませんでした。",
 "Remove a garage": "ガレージを削除",
 "Turn on Experimental at the top of the Garage tab to remove a garage.": "ガレージを削除するには、ガレージタブの上部で「実験的」をオンにしてください。",
-"A garage you bought in the game stays, as does one the save can’t show Save Garage gave: the bank history doesn’t say which garage a purchase was for. No car is ever deleted: a garage with a car in it, or one a car belongs to, stays until you move the car out in the game.": "ゲーム内で購入したガレージは残ります。Save Garageが付与したことをセーブデータで示せないガレージも残ります：銀行の履歴には、購入がどのガレージのものかが書かれていません。車が削除されることはありません：車が入っているガレージや、車が属しているガレージは、ゲーム内でその車を出すまで残ります。",
+"The bank history doesn’t say which garage a purchase was for, so for some garages the save can’t show who gave them. No car is ever deleted: a garage with a car in it, or one a car belongs to, stays until you move the car out in the game.": "銀行の履歴には、購入がどのガレージのものかが書かれていません。そのため、誰が付与したのかをセーブデータで示せないガレージもあります。車が削除されることはありません：車が入っているガレージや、車が属しているガレージは、ゲーム内でその車を出すまで残ります。",
 "Preview what changes": "変更内容をプレビュー",
 "That garage can’t be removed: the story or an edition gives it.": "そのガレージは削除できません：ストーリーまたはエディションで付与されます。",
 "A car belongs to that garage. Move it to another garage in the game first, then download the save again.": "そのガレージに属する車があります。先にゲーム内で別のガレージへ移してから、セーブデータをもう一度ダウンロードしてください。",
@@ -11604,5 +11604,7 @@
 "After the third Cellerica delivery Andy should call and ask for $5,000. Sometimes he never does: the list says “Pay the Cellerica Fee”, BuckMe has no request, and the next mission never opens.": "3回目の Cellerica の配達のあと、Andy が電話で$5,000を求めてくるはずです。まったく電話が来ないことがあり、一覧には「Pay the Cellerica Fee」と出るのに BuckMe に請求がなく、次のミッションが開きません。",
 "What it changes: the story steps of the deliveries are marked as finished, and the step that waits for Andy’s call becomes active. No money moves, and everything else stays as it is.": "変更内容: 配達のストーリーの段階が完了になり、Andy の電話を待つ段階が有効になります。お金は動かず、ほかはすべてそのままです。",
 "After loading the save: play on for a while or sleep, and wait for Andy’s call. Then pay the fee in the game. Keep the save from before.": "セーブをロードしたら、しばらく遊ぶか眠って、Andy の電話を待ってください。そのあとゲーム内で料金を払います。前のセーブは残しておいてください。",
-"Experimental: StackTheFennec worked it out from saves of every step. Nobody has confirmed it in the game yet.": "試験的: StackTheFennec が各段階のセーブから突き止めました。ゲーム内で確認した人はまだいません。"
+"Experimental: StackTheFennec worked it out from saves of every step. Nobody has confirmed it in the game yet.": "試験的: StackTheFennec が各段階のセーブから突き止めました。ゲーム内で確認した人はまだいません。",
+"You have to play that task yourself: its mission counts what you do.": "そのタスクは自分でプレイする必要があります。ミッション側が、あなたのしたことを数えているためです。",
+"The Kitty Litter labs and the mission Spin on This are left out too: the game only offers the mission after you’ve destroyed enough labs yourself.": "Kitty Litterのラボとミッション「Spin on This」も対象外です。このミッションは、自分で十分な数のラボを破壊した後にだけゲームから提供されます。"
 }

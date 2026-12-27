@@ -8851,7 +8851,7 @@
 "Save Garage couldn’t check this removal.": "Save Garage 無法檢查這次移除。",
 "Remove a garage": "移除車庫",
 "Turn on Experimental at the top of the Garage tab to remove a garage.": "在「車庫」標籤頁頂端開啟「實驗性」，即可移除車庫。",
-"A garage you bought in the game stays, as does one the save can’t show Save Garage gave: the bank history doesn’t say which garage a purchase was for. No car is ever deleted: a garage with a car in it, or one a car belongs to, stays until you move the car out in the game.": "你在遊戲中購買的車庫會保留，存檔無法證明是 Save Garage 贈送的車庫也會保留：銀行記錄不會說明某筆購買是哪個車庫。絕不會刪除任何車輛：裡面有車的車庫，或有車輛歸屬的車庫，會保留到你在遊戲中把車移出為止。",
+"The bank history doesn’t say which garage a purchase was for, so for some garages the save can’t show who gave them. No car is ever deleted: a garage with a car in it, or one a car belongs to, stays until you move the car out in the game.": "銀行記錄不會說明某筆購買是哪個車庫，所以有些車庫，存檔無法顯示是誰給的。絕不會刪除任何車輛：裡面有車的車庫，或有車輛歸屬的車庫，會保留到你在遊戲中把車移出為止。",
 "Preview what changes": "預覽會有哪些變更",
 "That garage can’t be removed: the story or an edition gives it.": "那個車庫無法移除：它是由劇情或版本內容贈送的。",
 "A car belongs to that garage. Move it to another garage in the game first, then download the save again.": "有一輛車屬於那個車庫。請先在遊戲中把它移到另一個車庫，然後重新下載存檔。",
@@ -11604,5 +11604,7 @@
 "After the third Cellerica delivery Andy should call and ask for $5,000. Sometimes he never does: the list says “Pay the Cellerica Fee”, BuckMe has no request, and the next mission never opens.": "第三次 Cellerica 送貨之後，Andy 應該打電話來要 $5,000。有時他一直不打：清單顯示「Pay the Cellerica Fee」，BuckMe 沒有請求，下一個任務也一直不開放。",
 "What it changes: the story steps of the deliveries are marked as finished, and the step that waits for Andy’s call becomes active. No money moves, and everything else stays as it is.": "會更改什麼：送貨的劇情步驟會標記為已完成，等待 Andy 來電的步驟會變為啟用。不會動任何錢，其他一切保持不變。",
 "After loading the save: play on for a while or sleep, and wait for Andy’s call. Then pay the fee in the game. Keep the save from before.": "載入存檔後：繼續玩一會兒或睡覺，等 Andy 來電，然後在遊戲裡付費。請保留之前的存檔。",
-"Experimental: StackTheFennec worked it out from saves of every step. Nobody has confirmed it in the game yet.": "實驗性：StackTheFennec 根據每一步的存檔研究出來的。還沒有人在遊戲裡確認過。"
+"Experimental: StackTheFennec worked it out from saves of every step. Nobody has confirmed it in the game yet.": "實驗性：StackTheFennec 根據每一步的存檔研究出來的。還沒有人在遊戲裡確認過。",
+"You have to play that task yourself: its mission counts what you do.": "該任務必須由你自己完成：它的主任務會統計你做過的事。",
+"The Kitty Litter labs and the mission Spin on This are left out too: the game only offers the mission after you’ve destroyed enough labs yourself.": "Kitty Litter 實驗室和任務 Spin on This 也不會寫入：只有在你親自摧毀足夠多的實驗室後，遊戲才會提供這個任務。"
 }
