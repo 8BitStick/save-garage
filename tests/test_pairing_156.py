@@ -199,6 +199,18 @@ class DownloadErrors(unittest.TestCase):
         fail, n = self.run_job('RuntimeError: client rejected Data Transfer with result 0x12 (AUTH_TIMEOUT).', 'need_power')
         self.assertEqual((fail.code, n), ('console_rejected', 1))
 
+    def test_a_pairing_gone_from_this_computer_asks_for_a_new_one(self):
+        # trackkanjo1330 (1.69.1, Windows): "download_failed FileNotFoundError ... pairing-14420001.bin"
+        gone = "FileNotFoundError: [Errno 2] No such file or directory: 'consoles/%s/pairing-%s.bin'" % (CONSOLE['hostId'], CONSOLE['firmware'])
+        with patch.object(app, 'refresh_paired', side_effect=lambda: app.STATE.update(paired=False)) as again:
+            fail, n = self.run_job(gone, 'connecting')
+        self.assertEqual((fail.code, n, again.call_count), ('not_paired', 1, 1))
+        with patch.object(app, 'refresh_paired'):                       # found again (GarlicTransfer's copy): as before
+            self.assertEqual(self.run_job(gone, 'connecting')[0].code, 'download_failed')
+        with patch.object(app, 'refresh_paired') as again:              # another file: not about the pairing
+            self.assertEqual(self.run_job("FileNotFoundError: [Errno 2] No such file or directory: 'x.db'", 'connecting')[0].code, 'download_failed')
+        again.assert_not_called()
+
 
 # ---------------------------------------------------------------- pairing: did the PS5's search arrive
 def free_port(kind):

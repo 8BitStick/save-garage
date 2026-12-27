@@ -6258,6 +6258,12 @@ def job_download(reuse=False):
             log('GarlicSaves is limiting this sign-in (its own per-sign-in limit), trying again in %d s' % math.ceil(wait))
             stage('key_rate_wait')
         else:
+            # 1.70.0 (trackkanjo1330): the pairing's file was gone from this computer while Save Garage was open, and the
+            # transfer tool's FileNotFoundError only said that the download failed. The page asks for a new pairing now
+            if code == 'download_failed' and early and prefix_path().name in detail and _existing_prefix(c) is None:
+                refresh_paired()
+                if not STATE['paired']:
+                    raise Fail('not_paired', 'the pairing with this PS5 is no longer on this computer')
             raise Fail(code, detail)
         if pause(wait):
             raise Fail('cancelled' if held is not None else code, detail)
