@@ -11520,5 +11520,10 @@
 "The original download is incomplete or damaged.": "La descarga original está incompleta o dañada.",
 "The backup failed its integrity check.": "La copia no superó la comprobación de integridad.",
 "Sign in to GarlicSaves on this computer first.": "Primero inicia sesión en GarlicSaves en este equipo.",
-"Make all your edits first, then send once: a test send uses up GarlicSaves’ limit just like a real one.": "Haz primero todos tus cambios y envía una sola vez: un envío de prueba gasta el límite de GarlicSaves igual que uno de verdad."
+"Make all your edits first, then send once: a test send uses up GarlicSaves’ limit just like a real one.": "Haz primero todos tus cambios y envía una sola vez: un envío de prueba gasta el límite de GarlicSaves igual que uno de verdad.",
+"This download can’t be opened. A file that lists its saves is missing on this computer, or another program is using it. Your other downloads are fine.": "Esta descarga no se puede abrir. Falta en este equipo un archivo con la lista de sus partidas, o lo está usando otro programa. Tus otras descargas están bien.",
+"This download can’t be opened": "Esta descarga no se puede abrir",
+"Close Save Garage, start it again and open the download once more.": "Cierra Save Garage, ábrelo de nuevo y vuelve a abrir la descarga.",
+"If it still doesn’t open, choose another one under Earlier downloads.": "Si sigue sin abrirse, elige otra en las descargas anteriores.",
+"Don’t delete the save on your PS5 until a download opens.": "No borres la partida de tu PS5 hasta que se abra una descarga."
 }

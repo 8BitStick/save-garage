@@ -11523,5 +11523,10 @@
 "The original download is incomplete or damaged.": "原始下载不完整或已损坏。",
 "The backup failed its integrity check.": "备份未通过完整性检查。",
 "Sign in to GarlicSaves on this computer first.": "请先在这台电脑上登录 GarlicSaves。",
-"Make all your edits first, then send once: a test send uses up GarlicSaves’ limit just like a real one.": "请先完成所有修改，再一次性发送：试发和正式发送一样会占用 GarlicSaves 的限额。"
+"Make all your edits first, then send once: a test send uses up GarlicSaves’ limit just like a real one.": "请先完成所有修改，再一次性发送：试发和正式发送一样会占用 GarlicSaves 的限额。",
+"This download can’t be opened. A file that lists its saves is missing on this computer, or another program is using it. Your other downloads are fine.": "无法打开这次下载。这台电脑上缺少列出其存档的文件，或者有其他程序正在使用它。你的其他下载没有问题。",
+"This download can’t be opened": "无法打开这次下载",
+"Close Save Garage, start it again and open the download once more.": "关闭 Save Garage，重新启动，然后再次打开这次下载。",
+"If it still doesn’t open, choose another one under Earlier downloads.": "如果仍然打不开，请在较早的下载中选择另一个。",
+"Don’t delete the save on your PS5 until a download opens.": "在有下载能够打开之前，不要删除 PS5 上的存档。"
 }

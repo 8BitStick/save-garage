@@ -11706,7 +11706,13 @@ class H(BaseHTTPRequestHandler):
                         raise Fail('no_console')
                     if not isinstance(name, str) or not re.fullmatch(r'[0-9]{8}-[0-9]{6}(?:/[0-9a-f]{24})?', name):
                         raise Fail('bad_slot')
-                    if not restore_session(selected_session=name):
+                    try:
+                        opened = restore_session(selected_session=name)
+                    except sqlite3.Error as e:
+                        # 1.70.0 (u2iq9, Discord, 27 Dec 2026, Windows): OperationalError('unable to open database file')
+                        # ended as internal. The download's list of files (metadata.db) is gone or held by something else
+                        raise Fail('kept_unreadable', '%r, %s' % (e, name))
+                    if not opened:
                         raise Fail('incomplete_backup')
                     JOB.update(id=JOB['id'] + 1, kind=None, stage=None, status='idle', progress=None,
                                error=None, hint=None, log=[], accountSaid=False, needPower=False, accounts=None, wait=None)

@@ -11520,5 +11520,10 @@
 "The original download is incomplete or damaged.": "Исходная загрузка неполная или повреждена.",
 "The backup failed its integrity check.": "Копия не прошла проверку целостности.",
 "Sign in to GarlicSaves on this computer first.": "Сначала войдите в GarlicSaves на этом компьютере.",
-"Make all your edits first, then send once: a test send uses up GarlicSaves’ limit just like a real one.": "Сначала внесите все изменения, а потом отправьте один раз: пробная отправка расходует лимит GarlicSaves так же, как настоящая."
+"Make all your edits first, then send once: a test send uses up GarlicSaves’ limit just like a real one.": "Сначала внесите все изменения, а потом отправьте один раз: пробная отправка расходует лимит GarlicSaves так же, как настоящая.",
+"This download can’t be opened. A file that lists its saves is missing on this computer, or another program is using it. Your other downloads are fine.": "Эту загрузку не удаётся открыть. На этом компьютере нет файла со списком её сохранений, или его использует другая программа. С остальными загрузками всё в порядке.",
+"This download can’t be opened": "Эту загрузку не удаётся открыть",
+"Close Save Garage, start it again and open the download once more.": "Закройте Save Garage, запустите снова и ещё раз откройте загрузку.",
+"If it still doesn’t open, choose another one under Earlier downloads.": "Если она всё равно не открывается, выберите другую среди предыдущих загрузок.",
+"Don’t delete the save on your PS5 until a download opens.": "Не удаляйте сохранение на PS5, пока какая-нибудь загрузка не откроется."
 }

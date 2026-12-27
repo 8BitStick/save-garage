@@ -11520,5 +11520,10 @@
 "The original download is incomplete or damaged.": "Bản tải về gốc không đầy đủ hoặc bị hỏng.",
 "The backup failed its integrity check.": "Bản sao lưu không vượt qua bước kiểm tra tính toàn vẹn.",
 "Sign in to GarlicSaves on this computer first.": "Trước tiên hãy đăng nhập GarlicSaves trên máy tính này.",
-"Make all your edits first, then send once: a test send uses up GarlicSaves’ limit just like a real one.": "Hãy chỉnh sửa xong hết rồi gửi một lần: gửi thử cũng dùng hết giới hạn của GarlicSaves như gửi thật."
+"Make all your edits first, then send once: a test send uses up GarlicSaves’ limit just like a real one.": "Hãy chỉnh sửa xong hết rồi gửi một lần: gửi thử cũng dùng hết giới hạn của GarlicSaves như gửi thật.",
+"This download can’t be opened. A file that lists its saves is missing on this computer, or another program is using it. Your other downloads are fine.": "Không mở được bản tải về này. Trên máy tính này thiếu tệp liệt kê các bản lưu của nó, hoặc một chương trình khác đang dùng tệp đó. Các bản tải về khác vẫn ổn.",
+"This download can’t be opened": "Không mở được bản tải về này",
+"Close Save Garage, start it again and open the download once more.": "Đóng Save Garage, khởi động lại rồi mở bản tải về một lần nữa.",
+"If it still doesn’t open, choose another one under Earlier downloads.": "Nếu vẫn không mở được, hãy chọn một bản khác trong các bản tải về trước đó.",
+"Don’t delete the save on your PS5 until a download opens.": "Đừng xóa bản lưu trên PS5 cho đến khi mở được một bản tải về."
 }

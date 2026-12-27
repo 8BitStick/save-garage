@@ -617,6 +617,7 @@
     job_lost: 'This task stopped without finishing, so Save Garage ended it. Nothing was lost. Try again.',
     // a file from this computer, or putting it into a save of a download (pull request #34)
     invalid_recovery_file: 'That file isn’t a decrypted GTA VI story save Save Garage can open. Choose memory.dat or a SARC file, such as SARC0001, of up to 32 MB.',
+    kept_unreadable: 'This download can’t be opened. A file that lists its saves is missing on this computer, or another program is using it. Your other downloads are fine.',
     incomplete_backup: 'The backup on this computer doesn’t match what was downloaded. Keep the saves on your PS5 and download them again.',
     recovery_import_failed: 'Your file couldn’t be checked once it was in the save, so nothing changed. Try again.',
     recovery_interrupted: 'Putting your file into the save was stopped, so nothing changed.',
@@ -1088,6 +1089,7 @@
     download_no_files: {tone: 'warn', title: 'The PS5 sent no save files', why: 'The PS5 listed a GTA VI save, but sent none of its files.', steps: ['Start GTA VI, save once, then quit to the home screen.', 'Download again.'], fix: {retry: true}},
     decrypt_bad: {title: 'Your saves couldn’t be unlocked this time', why: 'GarlicSaves sent back copies that can’t be read. The saves on your PS5 are fine.', steps: PB_WAIT_TRY, fix: {retry: true}, help: ['download', 'unreadable']},
     decrypt_failed: {title: 'Your saves couldn’t be unlocked this time', why: 'GarlicSaves couldn’t unlock any save in this download. The saves on your PS5 are fine.', steps: PB_WAIT_TRY, fix: {retry: true}, help: ['download', 'unreadable']},
+    kept_unreadable: {tone: 'warn', title: 'This download can’t be opened', why: ERR.kept_unreadable, steps: ['Close Save Garage, start it again and open the download once more.', 'If it still doesn’t open, choose another one under Earlier downloads.', 'Don’t delete the save on your PS5 until a download opens.']},
     incomplete_backup: {tone: 'warn', title: 'The copy on this computer doesn’t match', why: ERR.incomplete_backup, steps: ['Leave the saves on your PS5 as they are.', 'Download them again.'], fix: {go: {view: 'download'}, label: 'Go to Download'}},
     bad_request: {tone: 'warn', title: 'That choice isn’t there any more', why: ERR.bad_request, steps: ['Start the download again.'], fix: {go: {view: 'download'}, label: 'Go to Download'}},
     no_session: {tone: 'warn', title: 'No save downloaded yet', why: 'There is no save to work on yet.', steps: ['Download a save from your PS5, or open one on this computer.'], fix: {go: {view: 'download'}, label: 'Go to Download'}},
