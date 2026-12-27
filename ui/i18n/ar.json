@@ -11542,14 +11542,14 @@
 "Weapons removed (Jason)": "الأسلحة المُزالة (Jason)",
 "Weapons removed (Lucia)": "الأسلحة المُزالة (Lucia)",
 "Remove weapons": "إزالة الأسلحة",
-"Takes weapons Jason keeps in the car and the lockers out of the save, with their kits and parts.": "يزيل من الحفظ الأسلحة التي يحتفظ بها Jason في السيارة والخزائن، مع أطقمها وقطعها.",
-"Takes weapons Lucia keeps in the car and the lockers out of the save, with their kits and parts.": "يزيل من الحفظ الأسلحة التي تحتفظ بها Lucia في السيارة والخزائن، مع أطقمها وقطعها.",
+"Takes weapons Jason keeps in the car and the lockers out of the save, with their kits and parts. Ones he carries that have no place in a locker, like the Coil Shocker, are in the list too.": "يزيل من الحفظ الأسلحة التي يحتفظ بها Jason في السيارة والخزائن، مع أطقمها وقطعها. وتشمل القائمة أيضًا ما يحمله من أسلحة لا مكان لها في الخزانة، مثل Coil Shocker.",
+"Takes weapons Lucia keeps in the car and the lockers out of the save, with their kits and parts. Ones she carries that have no place in a locker, like the Coil Shocker, are in the list too.": "يزيل من الحفظ الأسلحة التي تحتفظ بها Lucia في السيارة والخزائن، مع أطقمها وقطعها. وتشمل القائمة أيضًا ما تحمله من أسلحة لا مكان لها في الخزانة، مثل Coil Shocker.",
 "Keep the melee weapons": "الاحتفاظ بأسلحة الالتحام",
 "Pick all melee weapons": "اختيار كل أسلحة الالتحام",
 "Weapons to remove": "أسلحة للإزالة",
 "Weapons picked:": "الأسلحة المختارة:",
 "Inventory slots this frees:": "خانات المخزون التي ستتحرر:",
-"A weapon the character carries stays. To take it out too, put it in the locker in the game first, then save.": "يبقى السلاح الذي تحمله الشخصية. لإزالته أيضًا، ضعه أولًا في الخزانة داخل اللعبة ثم احفظ.",
+"A weapon in the character’s hand or on the body stays, and so do grenades and other thrown weapons. To take a gun out too, put it in the locker in the game first, then save.": "يبقى السلاح الذي في يد الشخصية أو على جسمها، وكذلك القنابل اليدوية وغيرها من الأسلحة التي تُرمى. لإخراج سلاح ناري أيضًا، ضعه أولًا في الخزانة داخل اللعبة ثم احفظ.",
 "Reward weapons and the ones from an edition may not be for sale in the game, so keep the save from before. Not tested on a PS5 yet.": "قد لا تكون أسلحة المكافآت وأسلحة الإصدارات معروضة للبيع في اللعبة، لذا احتفظ بالحفظ السابق. لم يُختبر على PS5 بعد.",
 "Include weapons and weapon parts": "تضمين الأسلحة وقطعها",
 "Adds every weapon, the melee ones too, and parts for all of them. That is hundreds of items, and the weapon wheel fills up.": "يضيف كل سلاح، بما في ذلك أسلحة الالتحام، وقطعًا لها جميعًا. هذه مئات العناصر، وستمتلئ عجلة الأسلحة.",
@@ -11901,5 +11901,8 @@
 "Copies a gun the other character carries, along with its kit and parts, to the character who doesn’t have it yet. The first character keeps theirs.": "ينسخ سلاحًا تحمله الشخصية الأخرى، مع طقمه وقطعه، إلى الشخصية التي لا تملكه بعد. تحتفظ الشخصية الأولى بسلاحها.",
 "Everything: every gun, finish and part": "الكل: كل سلاح وتشطيب وقطعة",
 "Raises every stat below that has a limit up to it, in one step: {0} to raise. A value above its limit stays as it is. Check the new values, then save the edits.": "يرفع كل إحصائية أدناه لها حد أقصى إلى ذلك الحد، بخطوة واحدة: {0} سيتم رفعها. القيمة التي تتجاوز حدها تبقى كما هي. تحقق من القيم الجديدة، ثم احفظ التعديلات.",
-", {0} bytes": "، {0} بايت"
+", {0} bytes": "، {0} بايت",
+"carried or picked up": "محمول أو ملتقط",
+"Unknown way of wearing it": "طريقة ارتداء غير معروفة",
+"The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.": "يرتدي هذا الزي القطعة بطريقة لم يرها Save Garage في اللعبة من قبل، لذلك لا يمكن حفظها."
 }

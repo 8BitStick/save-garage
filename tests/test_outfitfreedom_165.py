@@ -77,6 +77,12 @@ class Engine(unittest.TestCase):
         slot = next(s for s in chars['jason']['slots'] if s['slot'] == EMPTY)
         self.assertEqual([(k['id'], k['state']) for k in slot['kits']], [(ANY, BASE)])
 
+    def test_the_page_does_not_blame_the_piece(self):
+        """1.70.0 (ieth0n on Discord): a shirt refused for how it's worn read "A PS5 showed this piece hiding a whole outfit"."""
+        js = (pathlib.Path(X.__file__).resolve().parents[1] / 'ui' / 'app.js').read_text(encoding='utf-8')
+        self.assertIn("if (has('bad_state')) return {k: 'no', why: 'state'};", js)
+        self.assertIn("st.why === 'state' ? ['is-no', 'sign-caution', 'Unknown way of wearing it'", js)
+
     def test_apply_refuses_a_bad_state(self):
         self.assertEqual(code(lambda: X.apply(self.b, edit(True, BAD_STATE))), 'bad_state')
 

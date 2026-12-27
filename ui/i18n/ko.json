@@ -11542,14 +11542,14 @@
 "Weapons removed (Jason)": "제거한 무기 (Jason)",
 "Weapons removed (Lucia)": "제거한 무기 (Lucia)",
 "Remove weapons": "무기 제거",
-"Takes weapons Jason keeps in the car and the lockers out of the save, with their kits and parts.": "Jason이 차와 보관함에 둔 무기를 키트 및 부품과 함께 세이브에서 제거합니다.",
-"Takes weapons Lucia keeps in the car and the lockers out of the save, with their kits and parts.": "Lucia가 차와 보관함에 둔 무기를 키트 및 부품과 함께 세이브에서 제거합니다.",
+"Takes weapons Jason keeps in the car and the lockers out of the save, with their kits and parts. Ones he carries that have no place in a locker, like the Coil Shocker, are in the list too.": "Jason이 차와 보관함에 둔 무기를 키트 및 부품과 함께 세이브에서 제거합니다. Coil Shocker처럼 들고 다니지만 보관함에 넣을 수 없는 무기도 목록에 있습니다.",
+"Takes weapons Lucia keeps in the car and the lockers out of the save, with their kits and parts. Ones she carries that have no place in a locker, like the Coil Shocker, are in the list too.": "Lucia가 차와 보관함에 둔 무기를 키트 및 부품과 함께 세이브에서 제거합니다. Coil Shocker처럼 들고 다니지만 보관함에 넣을 수 없는 무기도 목록에 있습니다.",
 "Keep the melee weapons": "근접 무기 유지",
 "Pick all melee weapons": "근접 무기 모두 선택",
 "Weapons to remove": "제거할 무기",
 "Weapons picked:": "선택한 무기:",
 "Inventory slots this frees:": "비워지는 인벤토리 칸:",
-"A weapon the character carries stays. To take it out too, put it in the locker in the game first, then save.": "캐릭터가 들고 다니는 무기는 남습니다. 그것도 제거하려면 먼저 게임에서 보관함에 넣은 다음 저장하세요.",
+"A weapon in the character’s hand or on the body stays, and so do grenades and other thrown weapons. To take a gun out too, put it in the locker in the game first, then save.": "캐릭터가 손에 들고 있거나 몸에 지닌 무기는 남고, 수류탄과 다른 투척 무기도 남습니다. 총도 빼려면 먼저 게임에서 보관함에 넣은 다음 저장하세요.",
 "Reward weapons and the ones from an edition may not be for sale in the game, so keep the save from before. Not tested on a PS5 yet.": "보상 무기와 에디션 무기는 게임에서 팔지 않을 수 있으니 이전 세이브를 보관해 두세요. 아직 PS5에서 테스트하지 않았습니다.",
 "Include weapons and weapon parts": "무기와 무기 부품 포함",
 "Adds every weapon, the melee ones too, and parts for all of them. That is hundreds of items, and the weapon wheel fills up.": "근접 무기를 포함한 모든 무기와 그 부품을 추가합니다. 수백 개의 아이템이며 무기 휠이 가득 찹니다.",
@@ -11901,5 +11901,8 @@
 "Copies a gun the other character carries, along with its kit and parts, to the character who doesn’t have it yet. The first character keeps theirs.": "다른 캐릭터가 가진 무기를 키트와 부품까지 함께 아직 없는 캐릭터에게 복사해요. 원래 캐릭터의 것은 그대로 남아요.",
 "Everything: every gun, finish and part": "전부: 모든 무기, 마감, 부품",
 "Raises every stat below that has a limit up to it, in one step: {0} to raise. A value above its limit stays as it is. Check the new values, then save the edits.": "아래에서 한도가 있는 모든 통계를 한 번에 한도까지 올려요: 올릴 항목 {0}개. 한도를 넘는 값은 그대로 둬요. 새 값을 확인한 다음 수정 사항을 저장하세요.",
-", {0} bytes": ", {0}바이트"
+", {0} bytes": ", {0}바이트",
+"carried or picked up": "소지 중이거나 주운 것",
+"Unknown way of wearing it": "알 수 없는 착용 방식",
+"The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.": "이 의상은 Save Garage가 게임에서 본 적이 없는 방식으로 이 아이템을 착용하고 있어서 저장할 수 없습니다."
 }

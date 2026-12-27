@@ -11542,14 +11542,14 @@
 "Weapons removed (Jason)": "Wapens verwijderd (Jason)",
 "Weapons removed (Lucia)": "Wapens verwijderd (Lucia)",
 "Remove weapons": "Wapens verwijderen",
-"Takes weapons Jason keeps in the car and the lockers out of the save, with their kits and parts.": "Haalt wapens die Jason in de auto en de kluisjes heeft uit de save, met hun kits en onderdelen.",
-"Takes weapons Lucia keeps in the car and the lockers out of the save, with their kits and parts.": "Haalt wapens die Lucia in de auto en de kluisjes heeft uit de save, met hun kits en onderdelen.",
+"Takes weapons Jason keeps in the car and the lockers out of the save, with their kits and parts. Ones he carries that have no place in a locker, like the Coil Shocker, are in the list too.": "Haalt wapens die Jason in de auto en de kluisjes heeft uit de save, met hun kits en onderdelen. Wapens die hij draagt en die niet in een locker passen, zoals de Coil Shocker, staan ook in de lijst.",
+"Takes weapons Lucia keeps in the car and the lockers out of the save, with their kits and parts. Ones she carries that have no place in a locker, like the Coil Shocker, are in the list too.": "Haalt wapens die Lucia in de auto en de kluisjes heeft uit de save, met hun kits en onderdelen. Wapens die zij draagt en die niet in een locker passen, zoals de Coil Shocker, staan ook in de lijst.",
 "Keep the melee weapons": "Slagwapens houden",
 "Pick all melee weapons": "Alle slagwapens kiezen",
 "Weapons to remove": "Wapens om te verwijderen",
 "Weapons picked:": "Gekozen wapens:",
 "Inventory slots this frees:": "Inventarisplekken die vrijkomen:",
-"A weapon the character carries stays. To take it out too, put it in the locker in the game first, then save.": "Een wapen dat het personage bij zich draagt, blijft. Wil je dat ook weg, leg het dan eerst in het spel in het kluisje en sla op.",
+"A weapon in the character’s hand or on the body stays, and so do grenades and other thrown weapons. To take a gun out too, put it in the locker in the game first, then save.": "Een wapen in de hand of op het lichaam van het personage blijft, net als granaten en andere werpwapens. Wil je ook een vuurwapen eruit halen, leg het dan eerst in de game in de locker en sla daarna op.",
 "Reward weapons and the ones from an edition may not be for sale in the game, so keep the save from before. Not tested on a PS5 yet.": "Beloningswapens en die van een editie zijn in het spel misschien niet te koop, dus bewaar de save van ervoor. Nog niet getest op een PS5.",
 "Include weapons and weapon parts": "Ook wapens en wapenonderdelen",
 "Adds every weapon, the melee ones too, and parts for all of them. That is hundreds of items, and the weapon wheel fills up.": "Voegt elk wapen toe, ook de slagwapens, en onderdelen voor allemaal. Dat zijn honderden items, en het wapenwiel raakt vol.",
@@ -11901,5 +11901,8 @@
 "Copies a gun the other character carries, along with its kit and parts, to the character who doesn’t have it yet. The first character keeps theirs.": "Kopieert een wapen dat het andere personage draagt, met kit en onderdelen, naar het personage dat het nog niet heeft. De eerste houdt het zijne.",
 "Everything: every gun, finish and part": "Alles: elk wapen, elke afwerking en elk onderdeel",
 "Raises every stat below that has a limit up to it, in one step: {0} to raise. A value above its limit stays as it is. Check the new values, then save the edits.": "Verhoogt in één stap elke waarde hieronder die een limiet heeft tot die limiet: {0} te verhogen. Een waarde boven de limiet blijft zoals die is. Controleer de nieuwe waarden en sla dan de bewerkingen op.",
-", {0} bytes": ", {0} bytes"
+", {0} bytes": ", {0} bytes",
+"carried or picked up": "gedragen of opgeraapt",
+"Unknown way of wearing it": "Onbekende manier van dragen",
+"The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.": "De outfit draagt dit stuk op een manier die Save Garage nog nooit in het spel heeft gezien, dus het kan niet worden opgeslagen."
 }

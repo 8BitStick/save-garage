@@ -11542,14 +11542,14 @@
 "Weapons removed (Jason)": "Armas quitadas (Jason)",
 "Weapons removed (Lucia)": "Armas quitadas (Lucia)",
 "Remove weapons": "Quitar armas",
-"Takes weapons Jason keeps in the car and the lockers out of the save, with their kits and parts.": "Saca de la partida las armas que Jason guarda en el coche y en las taquillas, con sus kits y piezas.",
-"Takes weapons Lucia keeps in the car and the lockers out of the save, with their kits and parts.": "Saca de la partida las armas que Lucia guarda en el coche y en las taquillas, con sus kits y piezas.",
+"Takes weapons Jason keeps in the car and the lockers out of the save, with their kits and parts. Ones he carries that have no place in a locker, like the Coil Shocker, are in the list too.": "Saca de la partida las armas que Jason guarda en el coche y en las taquillas, con sus kits y piezas. Las que él lleva encima y no tienen sitio en una taquilla, como el Coil Shocker, también están en la lista.",
+"Takes weapons Lucia keeps in the car and the lockers out of the save, with their kits and parts. Ones she carries that have no place in a locker, like the Coil Shocker, are in the list too.": "Saca de la partida las armas que Lucia guarda en el coche y en las taquillas, con sus kits y piezas. Las que ella lleva encima y no tienen sitio en una taquilla, como el Coil Shocker, también están en la lista.",
 "Keep the melee weapons": "Conservar las armas cuerpo a cuerpo",
 "Pick all melee weapons": "Elegir todas las armas cuerpo a cuerpo",
 "Weapons to remove": "Armas para quitar",
 "Weapons picked:": "Armas elegidas:",
 "Inventory slots this frees:": "Espacios de inventario que se liberan:",
-"A weapon the character carries stays. To take it out too, put it in the locker in the game first, then save.": "Un arma que el personaje lleva encima se queda. Para quitarla también, déjala antes en la taquilla dentro del juego y guarda.",
+"A weapon in the character’s hand or on the body stays, and so do grenades and other thrown weapons. To take a gun out too, put it in the locker in the game first, then save.": "Un arma en la mano o en el cuerpo del personaje se queda, igual que las granadas y las demás armas arrojadizas. Para quitar también un arma de fuego, guárdala primero en la taquilla del juego y luego guarda la partida.",
 "Reward weapons and the ones from an edition may not be for sale in the game, so keep the save from before. Not tested on a PS5 yet.": "Las armas de recompensa y las de una edición quizá no se vendan en el juego, así que conserva la partida anterior. Aún no probado en una PS5.",
 "Include weapons and weapon parts": "Incluir armas y piezas de armas",
 "Adds every weapon, the melee ones too, and parts for all of them. That is hundreds of items, and the weapon wheel fills up.": "Añade todas las armas, también las de cuerpo a cuerpo, y piezas para todas. Son cientos de objetos, y la rueda de armas se llena.",
@@ -11901,5 +11901,8 @@
 "Copies a gun the other character carries, along with its kit and parts, to the character who doesn’t have it yet. The first character keeps theirs.": "Copia un arma que lleva el otro personaje, con su kit y sus piezas, al personaje que aún no la tiene. El primero conserva la suya.",
 "Everything: every gun, finish and part": "Todo: todas las armas, acabados y piezas",
 "Raises every stat below that has a limit up to it, in one step: {0} to raise. A value above its limit stays as it is. Check the new values, then save the edits.": "Sube hasta el límite, en un solo paso, cada estadística de abajo que lo tenga: {0} por subir. Un valor por encima de su límite se queda como está. Revisa los valores nuevos y luego guarda los cambios.",
-", {0} bytes": ", {0} bytes"
+", {0} bytes": ", {0} bytes",
+"carried or picked up": "la lleva o la recogió",
+"Unknown way of wearing it": "Forma de llevarlo desconocida",
+"The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.": "El conjunto lleva esta pieza de una forma que Save Garage nunca ha visto en el juego, así que no se puede guardar."
 }

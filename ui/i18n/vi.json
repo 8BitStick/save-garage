@@ -11542,14 +11542,14 @@
 "Weapons removed (Jason)": "Vũ khí đã gỡ (Jason)",
 "Weapons removed (Lucia)": "Vũ khí đã gỡ (Lucia)",
 "Remove weapons": "Gỡ vũ khí",
-"Takes weapons Jason keeps in the car and the lockers out of the save, with their kits and parts.": "Lấy các vũ khí Jason cất trong xe và tủ đồ ra khỏi bản lưu, cùng bộ kit và phụ kiện của chúng.",
-"Takes weapons Lucia keeps in the car and the lockers out of the save, with their kits and parts.": "Lấy các vũ khí Lucia cất trong xe và tủ đồ ra khỏi bản lưu, cùng bộ kit và phụ kiện của chúng.",
+"Takes weapons Jason keeps in the car and the lockers out of the save, with their kits and parts. Ones he carries that have no place in a locker, like the Coil Shocker, are in the list too.": "Lấy các vũ khí Jason cất trong xe và tủ đồ ra khỏi bản lưu, cùng bộ kit và phụ kiện của chúng. Những vũ khí anh ấy mang theo mà không cất được vào tủ, như Coil Shocker, cũng có trong danh sách.",
+"Takes weapons Lucia keeps in the car and the lockers out of the save, with their kits and parts. Ones she carries that have no place in a locker, like the Coil Shocker, are in the list too.": "Lấy các vũ khí Lucia cất trong xe và tủ đồ ra khỏi bản lưu, cùng bộ kit và phụ kiện của chúng. Những vũ khí cô ấy mang theo mà không cất được vào tủ, như Coil Shocker, cũng có trong danh sách.",
 "Keep the melee weapons": "Giữ lại vũ khí cận chiến",
 "Pick all melee weapons": "Chọn tất cả vũ khí cận chiến",
 "Weapons to remove": "Vũ khí để gỡ",
 "Weapons picked:": "Vũ khí đã chọn:",
 "Inventory slots this frees:": "Số ô kho đồ được giải phóng:",
-"A weapon the character carries stays. To take it out too, put it in the locker in the game first, then save.": "Vũ khí nhân vật đang mang theo sẽ ở lại. Muốn gỡ cả nó, hãy cất vào tủ trong trò chơi trước rồi lưu.",
+"A weapon in the character’s hand or on the body stays, and so do grenades and other thrown weapons. To take a gun out too, put it in the locker in the game first, then save.": "Vũ khí trên tay hoặc trên người nhân vật sẽ được giữ lại, lựu đạn và các vũ khí ném khác cũng vậy. Để lấy cả súng ra, trước tiên hãy cất súng vào tủ trong game rồi lưu lại.",
 "Reward weapons and the ones from an edition may not be for sale in the game, so keep the save from before. Not tested on a PS5 yet.": "Vũ khí thưởng và vũ khí đi kèm phiên bản có thể không được bán trong trò chơi, nên hãy giữ bản lưu trước đó. Chưa thử trên PS5.",
 "Include weapons and weapon parts": "Gồm cả vũ khí và phụ kiện vũ khí",
 "Adds every weapon, the melee ones too, and parts for all of them. That is hundreds of items, and the weapon wheel fills up.": "Thêm mọi vũ khí, kể cả cận chiến, và phụ kiện cho tất cả. Đó là hàng trăm món, và vòng chọn vũ khí sẽ đầy.",
@@ -11901,5 +11901,8 @@
 "Copies a gun the other character carries, along with its kit and parts, to the character who doesn’t have it yet. The first character keeps theirs.": "Sao chép súng nhân vật kia đang mang, cùng bộ và các bộ phận, cho nhân vật chưa có. Nhân vật đầu vẫn giữ súng của mình.",
 "Everything: every gun, finish and part": "Tất cả: mọi súng, lớp hoàn thiện và bộ phận",
 "Raises every stat below that has a limit up to it, in one step: {0} to raise. A value above its limit stays as it is. Check the new values, then save the edits.": "Tăng mọi chỉ số bên dưới có giới hạn lên đến mức đó, trong một bước: {0} chỉ số cần tăng. Giá trị vượt giới hạn được giữ nguyên. Kiểm tra giá trị mới rồi lưu chỉnh sửa.",
-", {0} bytes": ", {0} byte"
+", {0} bytes": ", {0} byte",
+"carried or picked up": "đang mang hoặc nhặt được",
+"Unknown way of wearing it": "Cách mặc không rõ",
+"The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.": "Bộ đồ mặc món này theo cách mà Save Garage chưa từng thấy trong game, nên không thể lưu."
 }

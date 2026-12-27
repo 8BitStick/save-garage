@@ -11545,14 +11545,14 @@
 "Weapons removed (Jason)": "已移除的武器（Jason）",
 "Weapons removed (Lucia)": "已移除的武器（Lucia）",
 "Remove weapons": "移除武器",
-"Takes weapons Jason keeps in the car and the lockers out of the save, with their kits and parts.": "将 Jason 放在车里和储物柜中的武器连同套件和配件一起从存档中移除。",
-"Takes weapons Lucia keeps in the car and the lockers out of the save, with their kits and parts.": "将 Lucia 放在车里和储物柜中的武器连同套件和配件一起从存档中移除。",
+"Takes weapons Jason keeps in the car and the lockers out of the save, with their kits and parts. Ones he carries that have no place in a locker, like the Coil Shocker, are in the list too.": "将 Jason 放在车里和储物柜中的武器连同套件和配件一起从存档中移除。他随身携带、无法放进储物柜的武器（如 Coil Shocker）也在列表中。",
+"Takes weapons Lucia keeps in the car and the lockers out of the save, with their kits and parts. Ones she carries that have no place in a locker, like the Coil Shocker, are in the list too.": "将 Lucia 放在车里和储物柜中的武器连同套件和配件一起从存档中移除。她随身携带、无法放进储物柜的武器（如 Coil Shocker）也在列表中。",
 "Keep the melee weapons": "保留近战武器",
 "Pick all melee weapons": "选择所有近战武器",
 "Weapons to remove": "要移除的武器",
 "Weapons picked:": "已选武器：",
 "Inventory slots this frees:": "可释放的物品栏位：",
-"A weapon the character carries stays. To take it out too, put it in the locker in the game first, then save.": "角色随身携带的武器会保留。若也要移除，请先在游戏中把它放进储物柜，然后存档。",
+"A weapon in the character’s hand or on the body stays, and so do grenades and other thrown weapons. To take a gun out too, put it in the locker in the game first, then save.": "角色手中或身上的武器会保留，手雷和其他投掷武器也会保留。若要把枪也移除，请先在游戏中把它放进储物柜，然后存档。",
 "Reward weapons and the ones from an edition may not be for sale in the game, so keep the save from before. Not tested on a PS5 yet.": "奖励武器和版本附带的武器在游戏中可能买不到，因此请保留之前的存档。尚未在 PS5 上测试。",
 "Include weapons and weapon parts": "包含武器和武器配件",
 "Adds every weapon, the melee ones too, and parts for all of them. That is hundreds of items, and the weapon wheel fills up.": "添加所有武器（包括近战武器）及其全部配件。这是数百件物品，武器轮盘会被塞满。",
@@ -11904,5 +11904,8 @@
 "Copies a gun the other character carries, along with its kit and parts, to the character who doesn’t have it yet. The first character keeps theirs.": "把另一个角色携带的武器连同套件和配件复制给还没有它的角色。原角色保留自己的那把。",
 "Everything: every gun, finish and part": "全部：所有武器、涂装和配件",
 "Raises every stat below that has a limit up to it, in one step: {0} to raise. A value above its limit stays as it is. Check the new values, then save the edits.": "一步将下面所有有上限的统计提升到上限：共 {0} 项要提升。超过上限的数值保持不变。检查新数值，然后保存修改。",
-", {0} bytes": "，{0} 字节"
+", {0} bytes": "，{0} 字节",
+"carried or picked up": "随身携带或捡到的",
+"Unknown way of wearing it": "未知的穿着方式",
+"The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.": "这套服装穿着此单品的方式是 Save Garage 从未在游戏中见过的，因此无法保存。"
 }

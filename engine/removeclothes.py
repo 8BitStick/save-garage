@@ -44,10 +44,13 @@ WORN BUT NOT MARKED WORN (1.58.0, 'wornFix'; items.py WORN NOW: olireed's T-shir
   Unlock all clothing gives it again once the character wears something else. Experimental, not tested on a PS5.
 
 WEAPONS (1.70.0, GitHub #858: Add everything on the clothing page had put every melee weapon in; 'guns')
-  status lists per character 'guns': {'stored': {<8 hex>: rows}, 'carried': [<8 hex>]}: the catalogue's weapons it keeps
+  status lists per character 'guns': {'stored': {<8 hex>: rows}, 'loose': {<8 hex>: rows}, 'carried': [<8 hex>]}: the
+  catalogue's weapons it keeps
   in the car's trunk and the lockers (Locations 0), each with the rows it takes with its kits and parts, and the ones it
   carries. {'guns': [{'owner', 'item'}]} takes stored ones out (items.remove_guns: the gun, its kits and their parts).
-  One being carried stays, and the log says so ('carried'). A gun's row is named nowhere else in a save (59 saves read).
+  'loose': carried or picked up ones that aren't in the hand or on the body (items.py LOOSE: the Coil Shocker, melee
+  weapons and guns no locker takes), taken out with {'owner', 'item', 'loose': true}; the stored ones of the same weapon
+  stay then. Any other being carried stays, and the log says so ('carried'). A gun's row is named nowhere else in a save (59 saves read).
   Not offered: anything the catalogue doesn't call a weapon (fists, binoculars, the balls and tools). The compendium, the
   history of owned weapons and the unlock lists stay as they are. Experimental, not tested on a PS5.
 
@@ -161,7 +164,7 @@ def status(b):
 
 
 def gun_status(b):
-    """{who: {'stored': {<8 hex>: rows}, 'carried': [<8 hex>]}} (WEAPONS); a character whose guns can't be read is left out."""
+    """{who: {'stored': {<8 hex>: rows}, 'loose': {<8 hex>: rows}, 'carried': [<8 hex>]}} (WEAPONS); a character whose guns can't be read is left out."""
     try:
         _, invs = guns._inventories(fl.Save(b).text(money.SEC_INV))
     except (fl.FeatureError, money.SaveError, ValueError, KeyError, TypeError, IndexError):
@@ -170,32 +173,36 @@ def gun_status(b):
     out = {}
     for who, _, nth in items.CHARACTERS:
         try:
-            stored, carried = {}, set()
+            stored, loose, carried = {}, {}, set()
             for h in {x['item'] for x in guns._view(invs[nth], who)['rows'] if x['list'] == 3 and x['item'] in weapons}:
-                drop, _, take, kept = items._gun_plan(invs[nth], who, {h})
-                carried.update(kept)
+                drop, _, take, _ = items._gun_plan(invs[nth], who, {h})
                 if take:
                     stored['%08x' % h] = sum(len(v) for v in drop.values())
+                drop, _, take, kept = items._gun_plan(invs[nth], who, set(), {h})
+                carried.update(kept)
+                if take:
+                    loose['%08x' % h] = sum(len(v) for v in drop.values())
         except (fl.FeatureError, money.SaveError, ValueError, KeyError, TypeError, IndexError):
             continue
-        out[who] = {'stored': stored, 'carried': sorted('%08x' % h for h in carried)}
+        out[who] = {'stored': stored, 'loose': loose, 'carried': sorted('%08x' % h for h in carried)}
     return out
 
 
 def _guns(b, picks):
     """The 'guns' part of apply -> (new bytes, log)."""
-    want = {}
+    want, loose = {}, {}
     for e in picks:
-        if not isinstance(e, dict) or set(e) != {'owner', 'item'} or e['owner'] not in items.NTH:
+        if (not isinstance(e, dict) or set(e) - {'loose'} != {'owner', 'item'} or e['owner'] not in items.NTH
+                or not isinstance(e.get('loose', False), bool)):
             raise fl.FeatureError('bad_request')
         h = items._hex(e['item'])
         if items.ITEMS.get(h, {}).get('k') != 'weapon':
             raise fl.FeatureError('not_offered', '%s is not a weapon Save Garage can take out' % items._what(h))
-        want.setdefault(e['owner'], set()).add(h)
-    if not want:
+        (loose if e.get('loose') else want).setdefault(e['owner'], set()).add(h)
+    if not want and not loose:
         return b, []
     s = fl.Save(b)
-    t, res = items.remove_guns(s.text(money.SEC_INV), want)
+    t, res = items.remove_guns(s.text(money.SEC_INV), want, loose)
     if not any(x['removed'] for x in res.values()):
         return b, []
     s.set_text(money.SEC_INV, t)

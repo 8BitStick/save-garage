@@ -11542,14 +11542,14 @@
 "Weapons removed (Jason)": "Удалённое оружие (Jason)",
 "Weapons removed (Lucia)": "Удалённое оружие (Lucia)",
 "Remove weapons": "Удалить оружие",
-"Takes weapons Jason keeps in the car and the lockers out of the save, with their kits and parts.": "Убирает из сохранения оружие, которое Jason хранит в машине и шкафчиках, вместе с комплектами и деталями.",
-"Takes weapons Lucia keeps in the car and the lockers out of the save, with their kits and parts.": "Убирает из сохранения оружие, которое Lucia хранит в машине и шкафчиках, вместе с комплектами и деталями.",
+"Takes weapons Jason keeps in the car and the lockers out of the save, with their kits and parts. Ones he carries that have no place in a locker, like the Coil Shocker, are in the list too.": "Убирает из сохранения оружие, которое Jason хранит в машине и шкафчиках, вместе с комплектами и деталями. В списке есть и оружие, которое он носит с собой и которое нельзя положить в шкафчик, например Coil Shocker.",
+"Takes weapons Lucia keeps in the car and the lockers out of the save, with their kits and parts. Ones she carries that have no place in a locker, like the Coil Shocker, are in the list too.": "Убирает из сохранения оружие, которое Lucia хранит в машине и шкафчиках, вместе с комплектами и деталями. В списке есть и оружие, которое она носит с собой и которое нельзя положить в шкафчик, например Coil Shocker.",
 "Keep the melee weapons": "Оставить оружие ближнего боя",
 "Pick all melee weapons": "Выбрать всё оружие ближнего боя",
 "Weapons to remove": "Оружие для удаления",
 "Weapons picked:": "Выбрано оружия:",
 "Inventory slots this frees:": "Освободится мест в инвентаре:",
-"A weapon the character carries stays. To take it out too, put it in the locker in the game first, then save.": "Оружие, которое персонаж носит с собой, остаётся. Чтобы убрать и его, сначала положите его в игре в шкафчик и сохранитесь.",
+"A weapon in the character’s hand or on the body stays, and so do grenades and other thrown weapons. To take a gun out too, put it in the locker in the game first, then save.": "Оружие в руке или на теле персонажа остаётся, как и гранаты и другое метательное оружие. Чтобы убрать и огнестрельное оружие, сначала положите его в игре в шкафчик, а затем сохранитесь.",
 "Reward weapons and the ones from an edition may not be for sale in the game, so keep the save from before. Not tested on a PS5 yet.": "Наградного оружия и оружия из изданий может не быть в продаже в игре, поэтому сохраните прежнее сохранение. На PS5 ещё не проверено.",
 "Include weapons and weapon parts": "Включить оружие и детали оружия",
 "Adds every weapon, the melee ones too, and parts for all of them. That is hundreds of items, and the weapon wheel fills up.": "Добавляет всё оружие, включая оружие ближнего боя, и детали для него. Это сотни предметов, и колесо оружия заполнится.",
@@ -11901,5 +11901,8 @@
 "Copies a gun the other character carries, along with its kit and parts, to the character who doesn’t have it yet. The first character keeps theirs.": "Копирует оружие другого персонажа вместе с комплектом и деталями тому персонажу, у которого его ещё нет. У первого персонажа оно остаётся.",
 "Everything: every gun, finish and part": "Всё: каждое оружие, отделка и деталь",
 "Raises every stat below that has a limit up to it, in one step: {0} to raise. A value above its limit stays as it is. Check the new values, then save the edits.": "Одним шагом поднимает до предела каждый показатель ниже, у которого он есть. Нужно поднять: {0}. Значение выше предела остаётся как есть. Проверь новые значения, затем сохрани изменения.",
-", {0} bytes": ", {0} байт"
+", {0} bytes": ", {0} байт",
+"carried or picked up": "при себе или подобрано",
+"Unknown way of wearing it": "Неизвестный способ ношения",
+"The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.": "В этом наряде вещь надета так, как Save Garage ещё ни разу не видел в игре, поэтому сохранить её нельзя."
 }

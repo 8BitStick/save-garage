@@ -5510,7 +5510,7 @@
     if (a.restoreSafehouse?.experimental === true) d.restoreSafehouse = gaHouseEdit(a.restoreSafehouse);      // saved with Jason's house brought back (safehouse.py)
     if (a.removeClothing) d.removeClothes = {all: [...(a.removeClothing.all || [])], pick: Object.fromEntries((a.removeClothing.remove || []).map(p => [`${p.owner}:${p.item}`, p])),
       ...(Array.isArray(a.removeClothing.wornFix) && a.removeClothing.wornFix.length ? {wornFix: [...a.removeClothing.wornFix]} : {}),
-      ...(a.removeClothing.guns?.length ? {guns: Object.fromEntries(a.removeClothing.guns.map(p => [`${p.owner}:${p.item}`, p]))} : {})};
+      ...(a.removeClothing.guns?.length ? {guns: Object.fromEntries(a.removeClothing.guns.map(p => [`${p.owner}:${p.item}${p.loose ? ':loose' : ''}`, p]))} : {})};
     if (a.fixVariants === true) d.fixVariants = true;              // saved with the weapon variants made equippable
     if (Array.isArray(a.giveTools?.give) && a.giveTools.give.length) d.giveTools = [...a.giveTools.give];
     if (Array.isArray(a.fixInventory?.characters)) d.fixInventory = [...a.fixInventory.characters];   // saved with an inventory repaired
@@ -8565,7 +8565,7 @@
     if (has('not_compatible')) return {k: 'no', why: 'other'};
     if (has('unverified_garment')) return {k: 'no', why: guess.why === 'npc' ? 'npc' : 'x'};
     if (has('unowned_garment')) return {k: 'no', why: 'own'};
-    if (has('bad_state')) return {k: 'no', why: 'hides'};
+    if (has('bad_state')) return {k: 'no', why: 'state'};
     if (has('unwritten_garment')) return guess.why === 'npc' ? {k: 'allowed', why: 'npc'} : {k: 'allowed'};
     if (has('unknown_state')) return ack ? {k: 'allowed'} : {k: 'untested'};
     if (has('untested_state')) return {k: 'guess'};
@@ -8589,6 +8589,7 @@
       : st.k === 'untested' ? ['is-no', 'sign-caution', 'Not tested yet', esc('Save Garage doesn’t know yet how the game wears this piece in an outfit, so saving is refused. Experimental options can let it through: turn them on, then “Allow pieces with an untested way of wearing” under Advanced options.')]
       : st.k === 'guess' ? ['is-allowed', 'sign-caution', 'Untested: may not show in the game', esc('No outfit the game wrote shows how it wears this piece, so Save Garage uses the way other colours of it are worn, or the usual one. You allowed such pieces under Advanced options. The game may hide the whole outfit, or show the piece differently.')]
       : st.why === 'hides' ? ['is-no', 'sign-caution', 'Won’t show in the game', esc('A PS5 showed this piece hiding a whole outfit, so it can’t be saved.')]
+      : st.why === 'state' ? ['is-no', 'sign-caution', 'Unknown way of wearing it', esc('The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.')]
       : st.why === 'dropped' ? ['is-no', 'sign-caution', 'Won’t show in the game', esc('A PS5 dropped this piece from the wardrobe after loading a save, so it can’t be saved.')]
       : st.why === 'noshow' ? ['is-no', 'sign-caution', 'Won’t show in the game', esc('Doesn’t show in the game (player test): the game never showed this piece on the character, so it can’t be saved.')]
       : st.why === 'other' ? ['is-no', 'sign-caution', 'Won’t show in the game', esc('This piece is made for the other character, so it can’t be saved.')]
@@ -9778,24 +9779,25 @@
         <p class="note">${keptN ? `${keptN === 1 ? '1 garment stays' : `${nf.format(keptN)} garments stay`}: ` : ''}Save Garage never removes clothing the story gives you, because the game won’t give it again and a later mission may need it. It also keeps garments being worn and garments in a saved outfit. Not tested on a PS5 yet.</p></div>`;
   }
   // "Remove weapons" (1.70.0, GitHub #858, engine removeclothes.py WEAPONS; experimental): the weapons a character keeps in
-  // the car's trunk and the lockers, picked one by one or all the melee ones at once. A carried one can't be taken out.
-  const rgStored = (file, who) => Object.keys(S.items[file]?.removableClothing?.[who]?.guns?.stored || {});
-  const rgMelee = id => WDX?.byId.get(id)?.wt === 'melee';
+  // the car's trunk and the lockers, picked one by one or all the melee ones at once. A carried or picked up one that isn't
+  // in the hand or on the body is a line of its own (loose): the Coil Shocker and most melee weapons have no locker.
+  const rgStored = (file, who) => { const G = S.items[file]?.removableClothing?.[who]?.guns; return ['stored', 'loose'].flatMap(k => Object.entries(G?.[k] || {}).map(([id, rows]) => ({id, rows, loose: k === 'loose', key: id + (k === 'loose' ? ':loose' : '')}))); };
+  const rgMelee = e => WDX?.byId.get(e.id)?.wt === 'melee';
   function wdRemoveGuns(s, who) {
-    const G = S.items[s.file]?.removableClothing?.[who]?.guns, ids = rgStored(s.file, who);
-    if (!ids.length) return '';
-    const r = draftOf(s.file).removeClothes?.guns || {}, on = id => !!r[`${who}:${id}`];
-    const list = ids.map(id => ({id, name: WDX?.byId.get(id)?.name || id})).sort((a, b) => a.name.localeCompare(b.name));
-    const twice = new Set(list.filter((e, i) => list.some((x, j) => j !== i && x.name === e.name)).map(e => e.id));
-    const n = list.filter(e => on(e.id)).length, rows = list.reduce((t, e) => t + (on(e.id) ? G.stored[e.id] : 0), 0);
-    const melee = ids.filter(rgMelee), all = melee.length && melee.every(on);
-    const row = e => `<li><label class="check"><input type="checkbox" data-act="rc-gun" data-who="${who}" data-item="${esc(e.id)}" ${on(e.id) ? 'checked' : ''}><span data-no-i18n>${esc(e.name)}${twice.has(e.id) ? ` <small>${esc(e.id)}</small>` : ''}</span></label></li>`;
+    const G = S.items[s.file]?.removableClothing?.[who]?.guns, guns = rgStored(s.file, who);
+    if (!guns.length) return '';
+    const r = draftOf(s.file).removeClothes?.guns || {}, on = e => !!r[`${who}:${e.key}`];
+    const list = guns.map(e => ({...e, name: WDX?.byId.get(e.id)?.name || e.id})).sort((a, b) => a.name.localeCompare(b.name) || a.loose - b.loose);
+    const twice = new Set(list.filter(e => list.some(x => x.id !== e.id && x.name === e.name)).map(e => e.id));
+    const n = list.filter(on).length, rows = list.reduce((t, e) => t + (on(e) ? e.rows : 0), 0);
+    const melee = guns.filter(rgMelee), all = melee.length && melee.every(on);
+    const row = e => `<li><label class="check"><input type="checkbox" data-act="rc-gun" data-who="${who}" data-item="${esc(e.key)}" ${on(e) ? 'checked' : ''}><span data-no-i18n>${esc(e.name)}${twice.has(e.id) ? ` <small>${esc(e.id)}</small>` : ''}${e.loose ? ` <small>${esc(T('carried or picked up'))}</small>` : ''}</span></label></li>`;
     return `<div class="wd-foot wd-rmclothes wd-rmguns"><h3 class="h4">Remove weapons ${riskTag('experimental')}</h3>
-        <p class="note">${esc(who === 'jason' ? T('Takes weapons Jason keeps in the car and the lockers out of the save, with their kits and parts.') : T('Takes weapons Lucia keeps in the car and the lockers out of the save, with their kits and parts.'))}</p>
+        <p class="note">${esc(who === 'jason' ? T('Takes weapons Jason keeps in the car and the lockers out of the save, with their kits and parts. Ones he carries that have no place in a locker, like the Coil Shocker, are in the list too.') : T('Takes weapons Lucia keeps in the car and the lockers out of the save, with their kits and parts. Ones she carries that have no place in a locker, like the Coil Shocker, are in the list too.'))}</p>
         ${melee.length > 1 ? `<div class="row"><button class="btn small${all ? ' quiet' : ''}" type="button" data-act="rc-melee" data-who="${who}" aria-pressed="${!!all}">${ic(all ? 'restore' : 'trash')}${all ? 'Keep the melee weapons' : 'Pick all melee weapons'}</button></div>` : ''}
         ${wd3Fold('wd3-rmguns', T('Weapons to remove'), `<ul class="rc-list">${list.map(row).join('')}</ul>`)}
         ${n ? `<p class="note"><span>${esc(T('Weapons picked:'))}</span> ${nf.format(n)}. <span>${esc(T('Inventory slots this frees:'))}</span> ${nf.format(rows)}.</p>` : ''}
-        <p class="note">${G.carried.length ? `<span>${esc(T('A weapon the character carries stays. To take it out too, put it in the locker in the game first, then save.'))}</span> ` : ''}<span>${esc(T('Reward weapons and the ones from an edition may not be for sale in the game, so keep the save from before. Not tested on a PS5 yet.'))}</span></p></div>`;
+        <p class="note">${G.carried.length ? `<span>${esc(T('A weapon in the character’s hand or on the body stays, and so do grenades and other thrown weapons. To take a gun out too, put it in the locker in the game first, then save.'))}</span> ` : ''}<span>${esc(T('Reward weapons and the ones from an edition may not be for sale in the game, so keep the save from before. Not tested on a PS5 yet.'))}</span></p></div>`;
   }
   // 1.58.0 (olireed, PS5: after "add all clothes" the game's wardrobe ticked a T-shirt as worn under a Hawaiian shirt, and
   // picking it left Jason shirtless): garments the outfit the character has on holds whose wardrobe rows aren't marked
@@ -9826,8 +9828,8 @@
     else if (a === 'rc-wornfix') { const w = r.wornFix || []; r.wornFix = w.includes(who) ? w.filter(x => x !== who) : [...w, who]; if (!r.wornFix.length) delete r.wornFix; }
     else if (a === 'rc-pick') { const k = `${who}:${b.dataset.item}`; if (r.pick[k]) delete r.pick[k]; else r.pick[k] = {owner: who, item: b.dataset.item}; }
     else if (a === 'rc-gun' || a === 'rc-melee') {
-      const ids = a === 'rc-gun' ? [b.dataset.item] : rgStored(s.file, who).filter(rgMelee), g = r.guns ||= {}, on = ids.length && ids.every(id => g[`${who}:${id}`]);
-      for (const id of ids) { const k = `${who}:${id}`; if (on) delete g[k]; else g[k] = {owner: who, item: id}; }
+      const ids = a === 'rc-gun' ? [b.dataset.item] : rgStored(s.file, who).filter(rgMelee).map(e => e.key), g = r.guns ||= {}, on = ids.length && ids.every(id => g[`${who}:${id}`]);
+      for (const id of ids) { const k = `${who}:${id}`; const [item, loose] = id.split(':'); if (on) delete g[k]; else g[k] = {owner: who, item, ...(loose ? {loose: true} : {})}; }
       if (!Object.keys(g).length) delete r.guns;
     }
     else if (a === 'rc-mudstall') {
@@ -18179,7 +18181,7 @@
     const d = draftOf(file), R = S.items[file], rc = d.removeClothes;
     let n = rc?.all?.includes(who) ? R?.removableClothing?.[who]?.count || 0 : Object.values(rc?.pick || {}).filter(p => p.owner === who).length;
     if (rc?.wornFix?.includes(who)) n += R?.removableClothing?.[who]?.wornUnmarked?.length || 0;   // 1.58.0
-    for (const p of Object.values(rc?.guns || {})) if (p.owner === who) n += R?.removableClothing?.[who]?.guns?.stored?.[p.item] || 0;   // a gun with its kits and parts
+    for (const p of Object.values(rc?.guns || {})) if (p.owner === who) n += R?.removableClothing?.[who]?.guns?.[p.loose ? 'loose' : 'stored']?.[p.item] || 0;   // a gun with its kits and parts
     n += Object.values(d.removeItems || {}).filter(p => p.owner === who).length;
     if (d.slotsCleanup?.bankRows?.includes(who)) n += R?.slots?.[who]?.bankRows || 0;
     return n;

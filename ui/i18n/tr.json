@@ -11542,14 +11542,14 @@
 "Weapons removed (Jason)": "Kaldırılan silahlar (Jason)",
 "Weapons removed (Lucia)": "Kaldırılan silahlar (Lucia)",
 "Remove weapons": "Silahları kaldır",
-"Takes weapons Jason keeps in the car and the lockers out of the save, with their kits and parts.": "Jason’ın arabada ve dolaplarda tuttuğu silahları, kitleri ve parçalarıyla birlikte kayıttan çıkarır.",
-"Takes weapons Lucia keeps in the car and the lockers out of the save, with their kits and parts.": "Lucia’nın arabada ve dolaplarda tuttuğu silahları, kitleri ve parçalarıyla birlikte kayıttan çıkarır.",
+"Takes weapons Jason keeps in the car and the lockers out of the save, with their kits and parts. Ones he carries that have no place in a locker, like the Coil Shocker, are in the list too.": "Jason’ın arabada ve dolaplarda tuttuğu silahları, kitleri ve parçalarıyla birlikte kayıttan çıkarır. Üzerinde taşıdığı ve dolaba konamayan silahlar da, örneğin Coil Shocker, listededir.",
+"Takes weapons Lucia keeps in the car and the lockers out of the save, with their kits and parts. Ones she carries that have no place in a locker, like the Coil Shocker, are in the list too.": "Lucia’nın arabada ve dolaplarda tuttuğu silahları, kitleri ve parçalarıyla birlikte kayıttan çıkarır. Üzerinde taşıdığı ve dolaba konamayan silahlar da, örneğin Coil Shocker, listededir.",
 "Keep the melee weapons": "Yakın dövüş silahlarını tut",
 "Pick all melee weapons": "Tüm yakın dövüş silahlarını seç",
 "Weapons to remove": "Kaldırılacak silahlar",
 "Weapons picked:": "Seçilen silahlar:",
 "Inventory slots this frees:": "Boşalacak envanter yerleri:",
-"A weapon the character carries stays. To take it out too, put it in the locker in the game first, then save.": "Karakterin üzerinde taşıdığı silah kalır. Onu da çıkarmak için önce oyunda dolaba koyun, sonra kaydedin.",
+"A weapon in the character’s hand or on the body stays, and so do grenades and other thrown weapons. To take a gun out too, put it in the locker in the game first, then save.": "Karakterin elindeki veya üzerindeki silah kalır, el bombaları ve diğer atılan silahlar da öyle. Bir ateşli silahı da çıkarmak için önce oyunda dolaba koyun, sonra kaydedin.",
 "Reward weapons and the ones from an edition may not be for sale in the game, so keep the save from before. Not tested on a PS5 yet.": "Ödül silahları ve bir sürümle gelenler oyunda satılmıyor olabilir, bu yüzden önceki kaydı saklayın. Henüz bir PS5’te test edilmedi.",
 "Include weapons and weapon parts": "Silahları ve silah parçalarını dahil et",
 "Adds every weapon, the melee ones too, and parts for all of them. That is hundreds of items, and the weapon wheel fills up.": "Yakın dövüş silahları dahil her silahı ve hepsi için parçaları ekler. Bu yüzlerce öğe demektir ve silah çarkı dolar.",
@@ -11901,5 +11901,8 @@
 "Copies a gun the other character carries, along with its kit and parts, to the character who doesn’t have it yet. The first character keeps theirs.": "Diğer karakterin taşıdığı bir silahı, kiti ve parçalarıyla birlikte, ona henüz sahip olmayan karaktere kopyalar. İlk karakterinki kalır.",
 "Everything: every gun, finish and part": "Her şey: tüm silahlar, kaplamalar ve parçalar",
 "Raises every stat below that has a limit up to it, in one step: {0} to raise. A value above its limit stays as it is. Check the new values, then save the edits.": "Aşağıda sınırı olan her istatistiği tek adımda sınıra yükseltir: yükseltilecek {0}. Sınırın üstündeki değer olduğu gibi kalır. Yeni değerleri kontrol edin, sonra düzenlemeleri kaydedin.",
-", {0} bytes": ", {0} bayt"
+", {0} bytes": ", {0} bayt",
+"carried or picked up": "taşınan veya yerden alınan",
+"Unknown way of wearing it": "Bilinmeyen giyme şekli",
+"The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.": "Kıyafet bu parçayı Save Garage’ın oyunda hiç görmediği bir şekilde giyiyor, bu yüzden kaydedilemez."
 }

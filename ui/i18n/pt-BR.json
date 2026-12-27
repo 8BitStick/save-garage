@@ -11542,14 +11542,14 @@
 "Weapons removed (Jason)": "Armas removidas (Jason)",
 "Weapons removed (Lucia)": "Armas removidas (Lucia)",
 "Remove weapons": "Remover armas",
-"Takes weapons Jason keeps in the car and the lockers out of the save, with their kits and parts.": "Tira do save as armas que o Jason guarda no carro e nos armários, com os kits e as peças delas.",
-"Takes weapons Lucia keeps in the car and the lockers out of the save, with their kits and parts.": "Tira do save as armas que a Lucia guarda no carro e nos armários, com os kits e as peças delas.",
+"Takes weapons Jason keeps in the car and the lockers out of the save, with their kits and parts. Ones he carries that have no place in a locker, like the Coil Shocker, are in the list too.": "Tira do save as armas que o Jason guarda no carro e nos armários, com os kits e as peças delas. As que ele carrega e que não têm lugar no armário, como o Coil Shocker, também estão na lista.",
+"Takes weapons Lucia keeps in the car and the lockers out of the save, with their kits and parts. Ones she carries that have no place in a locker, like the Coil Shocker, are in the list too.": "Tira do save as armas que a Lucia guarda no carro e nos armários, com os kits e as peças delas. As que ela carrega e que não têm lugar no armário, como o Coil Shocker, também estão na lista.",
 "Keep the melee weapons": "Manter as armas brancas",
 "Pick all melee weapons": "Escolher todas as armas brancas",
 "Weapons to remove": "Armas para remover",
 "Weapons picked:": "Armas escolhidas:",
 "Inventory slots this frees:": "Espaços de inventário liberados:",
-"A weapon the character carries stays. To take it out too, put it in the locker in the game first, then save.": "Uma arma que o personagem está carregando fica. Para tirar essa também, guarde-a antes no armário dentro do jogo e salve.",
+"A weapon in the character’s hand or on the body stays, and so do grenades and other thrown weapons. To take a gun out too, put it in the locker in the game first, then save.": "Uma arma na mão ou no corpo do personagem fica, assim como granadas e outras armas de arremesso. Para tirar uma arma de fogo também, coloque-a primeiro no armário dentro do jogo e depois salve.",
 "Reward weapons and the ones from an edition may not be for sale in the game, so keep the save from before. Not tested on a PS5 yet.": "Armas de recompensa e as de uma edição podem não estar à venda no jogo, então guarde o save de antes. Ainda não testado em um PS5.",
 "Include weapons and weapon parts": "Incluir armas e peças de armas",
 "Adds every weapon, the melee ones too, and parts for all of them. That is hundreds of items, and the weapon wheel fills up.": "Adiciona todas as armas, inclusive as brancas, e peças para todas elas. São centenas de itens, e a roda de armas fica cheia.",
@@ -11901,5 +11901,8 @@
 "Copies a gun the other character carries, along with its kit and parts, to the character who doesn’t have it yet. The first character keeps theirs.": "Copia uma arma que o outro personagem carrega, junto com o kit e as peças, para o personagem que ainda não a tem. O primeiro personagem continua com a dele.",
 "Everything: every gun, finish and part": "Tudo: todas as armas, acabamentos e peças",
 "Raises every stat below that has a limit up to it, in one step: {0} to raise. A value above its limit stays as it is. Check the new values, then save the edits.": "Sobe até o limite cada atributo abaixo que tem um, em um só passo: {0} para subir. Um valor acima do limite fica como está. Confira os novos valores e depois salve as edições.",
-", {0} bytes": ", {0} bytes"
+", {0} bytes": ", {0} bytes",
+"carried or picked up": "carregada ou recolhida",
+"Unknown way of wearing it": "Jeito de usar desconhecido",
+"The outfit wears this piece in a way Save Garage has never seen in the game, so it can’t be saved.": "O traje usa esta peça de um jeito que o Save Garage nunca viu no jogo, então não dá para salvar."
 }
