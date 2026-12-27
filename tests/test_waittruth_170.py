@@ -107,5 +107,29 @@ class Page(unittest.TestCase):
         self.assertIn('About 2 minutes ago', out[3])
 
 
+class StallBehindKeys(unittest.TestCase):
+    """lemjed271_94999, 27 Dec 2026: "nothing is wrong with your PS5", and under it a checklist about VPN and IPv6."""
+
+    def test_the_network_checklist_waits_for_the_keys(self):
+        import shutil
+        import subprocess
+        node = shutil.which('node')
+        if not node:
+            self.skipTest('no node')
+        cut = lambda a, b: JS[JS.index(a):JS.index(b, JS.index(a))]
+        code = ('const S = {noFiles: null, stall: null};\n' + cut('  const KEY_FROM = [', '  const KEY_WAIT_STAGES')
+                + cut('  function trackStall(job) {', '\n  }\n') + """\n  }
+const job = (busy, ...log) => ({id: 1, kind: 'upload', status: 'running', stage: 'console_connected', keyBusy: busy, log: log.map(m => ({m}))});
+const out = [], see = j => { trackStall(j); out.push(!!S.stall); };
+see(job(false));
+see(job(true, 'Key service: rate limited by GarlicSaves (no retry time given)', "Key service: GarlicSaves' request failed, so the Save Garage relay is asked too"));
+see(job(true, "Key service: Save Garage's backup key service answered in 1.2 s"));
+see(job(false, 'Key service: answered in 0.8 s'));
+console.log(JSON.stringify(out));""")
+        r = subprocess.run([node, '-e', code], capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(json.loads(r.stdout), [True, False, True, True])
+
+
 if __name__ == '__main__':
     unittest.main()

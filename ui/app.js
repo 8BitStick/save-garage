@@ -2321,6 +2321,9 @@
   // that saw it), so renderStall can show the network checklist after about a minute (issue #31)
   function trackStall(job) {
     if (job.kind !== 'upload' || job.status !== 'running' || job.stage !== 'console_connected' || S.noFiles?.id === job.id) S.stall = null;   // a refusal is the problem then
+    // 1.70.0 (Discord, 27 December 2026: lemjed271_94999): the keys are what the send waits for, and the note above says so. The
+    // network checklist (VPN, IPv6) under "nothing is wrong with your PS5" sent players looking in the wrong place
+    else if (job.keyBusy && !sendKeys(job)?.by) S.stall = null;
     else if (S.stall?.id !== job.id) S.stall = {id: job.id, since: Date.now()};
   }
 
