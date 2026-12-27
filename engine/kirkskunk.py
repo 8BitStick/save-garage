@@ -28,8 +28,6 @@ WHAT IT WRITES
 WHEN IT IS OFFERED
   ENDED finished, all three attempts recorded, OPEN active, and nothing else of DONE and NEXT in either list.
 """
-import json
-
 import featurelib as fl
 import socialposts
 
@@ -90,33 +88,5 @@ def apply(b):
         return b, []
     if state != 'stuck':
         raise fl.FeatureError('fix_not_applicable', detail=state)
-    t = s.text(sf.SEC)
-    cmds_s, nodes_s, cmds, nodes = sf._lists(t)
-    orders = {tuple(c[4]) for c in cmds}
-    if len(orders) != 1 or nodes_s < cmds_s or not sf._sorted_unique([c[0] for c in cmds]) or not sf._sorted_unique([n[0] for n in nodes]):
-        raise fl.FeatureError('layout_changed')
-    keys = orders.pop()
-    gone = {sf._s32(x) for x in OPEN}
-    new_cmds = {c[0]: bytes(t[c[3][0]:c[3][1]]) for c in cmds if c[0] not in gone}
-    new_cmds.update({sf._s32(x): sf._record(keys, {'flow': x, 'activationCount': 1, 'triggeredResults': 0}) for x in NEXT})
-    new_nodes = {n[0]: bytes(t[n[1][0]:n[1][1]]) for n in nodes}
-    new_nodes.update({sf._s32(x): b'{"%s":%d}' % (sf.K_ID.encode(), sf._s32(x)) for x in DONE})
-    cmds_e, nodes_e = fl.value_end(t, cmds_s), fl.value_end(t, nodes_s)
-    new = fl.splice(t, nodes_s, nodes_e, b'[' + b','.join(new_nodes[k] for k in sorted(new_nodes)) + b']')
-    new = fl.splice(new, cmds_s, cmds_e, b'[' + b','.join(new_cmds[k] for k in sorted(new_cmds)) + b']')
-    # read back: the old lists with exactly these steps moved, sorted, and every byte around them the same
-    c2, n2, got_cmds, got_nodes = sf._lists(new)
-    want_cmds = sorted([(c[0], c[1], c[2]) for c in cmds if c[0] not in gone] + [(sf._s32(x), 1, 0) for x in NEXT])
-    want_nodes = sorted([n[0] for n in nodes] + [sf._s32(x) for x in DONE])
-    if [(c[0], c[1], c[2]) for c in got_cmds] != want_cmds or [n[0] for n in got_nodes] != want_nodes or c2 != cmds_s \
-            or new[:c2] != t[:cmds_s] or new[fl.value_end(new, c2):n2] != t[cmds_e:nodes_s] or new[fl.value_end(new, n2):] != t[nodes_e:]:
-        raise fl.FeatureError('verify_failed')
-    json.loads(bytes(new))
-    s.set_text(sf.SEC, new)
-    out = s.build()
-    s0, s2 = fl.Save(b), fl.Save(out)
-    at = s0.index(sf.SEC)
-    if [e[0] for e in s0.ents] != [e[0] for e in s2.ents] or len(s0.secs) != len(s2.secs) \
-            or any(y != (new if n == at else x) for n, (x, y) in enumerate(zip(s0.secs, s2.secs))) or _look(s2) != 'armed':
-        raise fl.FeatureError('verify_failed')
+    out = sf.move_steps(b, OPEN, NEXT, DONE, lambda x: _look(x) == 'armed')
     return out, [{'what': 'story_fix', 'fix': KEY, 'label': 'Story fix: ' + NAME, 'name': NAME, 'from': 'stuck', 'to': 'armed'}]
