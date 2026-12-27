@@ -28,7 +28,8 @@ WHAT IT IS
   charlookscache's built entries and the working saves' own) and both outfit pointers on the worn record, exactly as
   a preset's drawn piece. A hash without an entry is worn without one: the log and the page say it was written
   without the game's drawing data (as mmchar's hairstyles are, and the game wrote one for itself on a save on hand).
-  The skin tone and the hair colour stay in the look records only, as every preset writes them, and so does a kit of
+  The skin tone stays in the look records only, as every preset writes it (the hair colour too until 1.70.0, which puts
+  it into the outfit worn when that holds a hairstyle: charlooks.py A CHARACTER'S OWN HAIR COLOUR), and so does a kit of
   the player's own (no preset and no game-written save wears one there): in the worn record it only takes out what
   it replaces. Nothing else is written: not the barber's hairstyle row (so a barber row the save holds stays, and
   the game may draw its style over a custom hairstyle: a look's Hair part takes the row out), not a saved outfit,
@@ -603,7 +604,7 @@ def _put(who, kits, e, hashes, worn=False):
     if part == 'overlay' and kit in makeups.KITS:  # 1.70.0: the game draws one make-up, so it takes the other's place
         kits = [x for x in kits if x[0] == kit or x[0] not in makeups.KITS]
     have = [k for k, _ in kits]
-    mine = worn and kit in C.OWN[who]
+    mine = worn and kit in C.OWN[who] and part != 'haircolour'
     if part in ADD_PARTS:
         if kit in have or mine:
             return _restate(kits, kit, e)
@@ -664,6 +665,9 @@ def worn(who, kits, custom, hashes, bare=False):
     for e in custom:
         if e['part'] in worn_parts(who):
             out = _put(who, out, e, hashes, worn=True)
+    colour = next((e for e in custom if e['part'] == 'haircolour'), None)      # 1.70.0 (npchair): with a character's
+    if colour and any(L.is_style_kit(who, k) for k, _ in out):                 # hair worn there, its colour too
+        out = _put(who, out, colour, hashes, worn=True)
     return out
 
 

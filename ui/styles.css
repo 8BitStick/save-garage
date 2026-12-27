@@ -1380,6 +1380,13 @@ html:has(.wdx-shell[data-wdx-full="true"]) { overflow: hidden; }
 .bb-src.is-npc { border-style: dashed; }
 .bb-card.is-keep .sh-media .icon { opacity: .45; }
 .bb-cols { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr)); gap: var(--sg-space-2); }
+.bb-npcc { display: grid; gap: var(--sg-space-2); margin-top: var(--sg-space-4); padding-top: var(--sg-space-4); border-top: 1px solid var(--sg-line-1); }
+.bb-npcc > h4 { margin: 0; font-size: 1rem; font-weight: 650; color: var(--sg-text-1); }
+.bb-npcc > .note { margin: 0; }
+.bb-npcc .bb-cols > li { display: grid; }
+.bb-npcc .bb-col { align-content: center; }
+.bb-npcc .bb-col:not(:has(> .sub)) { grid-template-areas: "r s n"; }
+.bb-npcc .bb-col > .sub { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .bb-col { display: grid; grid-template-columns: auto auto minmax(0, 1fr); grid-template-areas: "r s n" "r s t"; align-items: center; column-gap: .6rem; row-gap: .1rem;
   min-height: 3.25rem; padding: .45rem .7rem; border-radius: var(--sg-radius-md); border: 1px solid var(--sg-line-1); background: var(--sg-surface-sunken); cursor: pointer;
   transition: border-color var(--sg-dur-fast), background-color var(--sg-dur-fast); }

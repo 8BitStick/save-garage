@@ -204,13 +204,22 @@ class Data(unittest.TestCase):
         self.assertIsNone(m['player_lucia']['working'])
 
 
+def coloured(pid, kits):
+    """What a working save holds with the character's own hair colour as 1.70.0 writes it: Vicki's black and magenta
+    2ad6cf0d behind her hair (test_npchair_170.py), and no Light Blonde, which came from Mandy's save."""
+    if pid != 'vicki':
+        return list(kits)
+    out = [k for k in kits if k != '18661102']
+    return out[:out.index('49ac91c5') + 1] + ['2ad6cf0d'] + out[out.index('49ac91c5') + 1:] if '49ac91c5' in out else out
+
+
 class Write(unittest.TestCase):
     def check_look(self, b, out, pid):
         w = WORKING[pid]
         for slot in (LOOK, LOOK2):
             new = kits(out, slot)
             if slot == LOOK:                                    # LOOK2 holds her face and hair only: those groups
-                self.assertTrue(set(ids(w['look'])) <= set(new), (pid, slot))
+                self.assertTrue(set(coloured(pid, ids(w['look']))) <= set(new), (pid, slot))
             old = kits(b, slot)
             for k in old:                                       # every kit of hers the working saves keep stays
                 if k in ids(w['kept']) or k in ('343c3d48', '27297d1b'):
@@ -226,20 +235,21 @@ class Write(unittest.TestCase):
             b = save(ptr=SAVED)                                 # she wears a saved outfit: the pointers move to 9d26590d
             out, log = go(b, preset=pid)
             self.check_look(b, out, pid)
-            self.assertEqual(kits(out, WORN), ids(WORKING[pid]['worn']))            # her clothes there: the look's
+            self.assertEqual(kits(out, WORN), coloured(pid, ids(WORKING[pid]['worn'])))            # her clothes there: the look's
             e = ent(out)
             self.assertEqual((e[L.K_ACTIVE]['$data'], e[L.K_LAST]['$data']), ('0x9d26590d', '0x9d26590d'))
             c = cache_ids(out)
             self.assertEqual(unfitted(out)[:L.CACHE_A], cache_ids(b)[:L.CACHE_A])   # the first zone: its own as it was
-            self.assertEqual(c[L.CACHE_A:L.CACHE_A + L.CACHE_B], ids(WORKING[pid]['zone']))
+            zone = coloured(pid, ids(WORKING[pid]['zone']))
+            self.assertEqual(c[L.CACHE_A:L.CACHE_A + L.CACHE_B], zone[:L.CACHE_B])
             self.assertEqual(c[L.CACHE_A + L.CACHE_B], '00000000')
             looked = CW.LOOKS[pid]['looked']                    # look kits the working save has an entry for (1.58.0)
             tail = ids(WORKING[pid]['after']) + looked
             if pid in L.CW_ORDER:                               # 1.69.0: in the working save's own order
                 self.assertEqual(sorted(tail), sorted(L.CW_ORDER[pid]))
                 tail = list(L.CW_ORDER[pid])
-            self.assertEqual(c[L.CACHE_A + L.CACHE_B + 1:], ['%08x' % HAT] + tail)
-            self.assertEqual(len(c), L.CACHE_N + 1 + len(ids(WORKING[pid]['after'])) + len(looked))   # the hat, then the rest after 22
+            self.assertEqual(c[L.CACHE_A + L.CACHE_B + 1:], zone[L.CACHE_B:] + ['%08x' % HAT] + tail)
+            self.assertEqual(len(c), L.CACHE_N + 1 + len(zone[L.CACHE_B:]) + len(ids(WORKING[pid]['after'])) + len(looked))   # the hat, then the rest after 22
             for x in e[L.K_CACHE]:
                 k = x[P.K_KIT]['$data'][2:]
                 if k in CW.LOOKS[pid]['cache']:             # the working save's entry (1.62.0: Vicki's bun with

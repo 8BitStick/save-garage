@@ -123,7 +123,7 @@ class Data(unittest.TestCase):
             for h, ps in by_head.items():
                 if len(ps) < 2:
                     continue
-                self.assertTrue(any(p['id'] in new or p['id'] in exp for p in ps), (h, [p['id'] for p in ps]))
+                self.assertTrue(any(p['id'] in new or p['id'] in exp or p['id'] == L.ROXY_BOB_ID for p in ps), (h, [p['id'] for p in ps]))
                 for i, a in enumerate(ps):
                     for b in ps[i + 1:]:
                         ka, kb = kits(a), kits(b)

@@ -99,7 +99,7 @@ class Note(unittest.TestCase):
         d = L.LOOK_NOTES[('lucia', 'vicki')]
         note = d['note']
         self.assertEqual(d['tattoos'], frozenset())             # Vicki's own decals are not offered for removal
-        for s in ('Vicki', 'own skin', 'carry over', 'own look back', 'magenta',
+        for s in ('Vicki', 'own skin and tattoos', 'own look back', 'magenta',
                   'black', 'not tested'):                        # 1.64.0: her own two-tone, no Light Blonde / Barber
             self.assertIn(s, note, s)
         self.assertNotIn('Light Blonde', note)

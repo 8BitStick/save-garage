@@ -250,6 +250,29 @@ VICKI'S HAIR COLOUR (1.62.0, vickihair-162; Discord thread 1581871338828603516, 
   the hair-colour entry 103632d5 in the first render-cache zone, which only the off-by-default first-zone redraw does
   (EXPERIMENTAL FIRST-ZONE REDRAW); the tint-0 bun restores her tattoos regardless. Not re-tested on a console after
   this change yet; the look's row says so (LOOK_NOTES).
+  1.70.0: both explanations above were wrong about the colour (A CHARACTER'S OWN HAIR COLOUR below). The tint isn't it
+  and neither is 103632d5, the strand colour of her brows: the bun has no colour of its own, and black is what the game
+  gives hair without one.
+
+A CHARACTER'S OWN HAIR COLOUR (1.70.0, npchair; dari.anis on Discord: "Please add Vicki's hair streak, and Roxy's hair
+  streak", man.icure and _bobby_23145 before)
+  A hair colour is a kit of its own (331 for the hair on the head, npchaircolours.HEAD), and what it colours with is a
+  set of four colour ramps, one for each kind of strand: that is what streaks are. Vicki's (2ad6cf0d) has three black
+  ramps and a magenta one, Roxy's (44cdc064) black ones and a blonde one, and both were made for that character alone.
+  Players' saves (24 to 26 December 2026) show what one needs to be seen:
+   * the kit in every look record with hair, and in the outfit worn too when that holds a hairstyle. adam.blaze's save
+     of 25 December, magenta in his picture, has the salon colour 5a9576b6 in all four; ours left it out of the outfit
+     worn, where Vicki's hair is drawn from, and she came out black. None of 327 untouched saves has a hair colour in
+     the outfit worn, and none has a hairstyle there either;
+   * an entry of its own in the render cache, inside the 23 the game keeps, unless a shop sells it. adam.blaze's save of
+     26 December, black with magenta streaks in his picture, has the entry of 2ad6cf0d (his outfit worn holds no hair,
+     so no colour), and so do zpd3's and jeff_mike's. The one built here is the same byte for byte. Until 1.70.0 two of
+     the 331 had one. Others found the same for the rest of these colours (boyley, about Raina's).
+  So a look's hair colour goes right behind its hairstyle, in the outfit worn and in the cache (_rank), and the
+  four characters with a colour to themselves have theirs (OWN_COLOUR). Roxy's look had the straight bob of 4 of her 23 outfits
+  in plain black; it now has the curly braid of 18, with her colour. The looks of working saves (Mandy, Sexyy Red,
+  Valentina, Nicole) are left as those saves hold them. Vicki's colour is seen on a PS5; the others are written the
+  same way and not tested.
 
 A LOOK WRITTEN WITHOUT ITS RENDER-CACHE ENTRIES (1.59.0; GitHub #328)
   1.58.0's looksfix writes the look without its cache entries where the cache can't be changed safely (CACHE_SKIP),
@@ -517,6 +540,7 @@ import charlookscache as CC
 import charlookscachex as CCX                              # Boyley1996 (local change): extra Custom-hash drawing data
 import charlooksdata as C
 import charlooksnpc as NPC
+import npchaircolours as NHC                              # 1.70.0 (npchair): hair colours only NPCs wear
 import npcbodydata as NPCB                               # 1.70.0 (npcbody): the crowd people's own body and skin
 import charlooksworn as CW
 import forcelooksdata as FLD
@@ -627,6 +651,7 @@ OWN_ONE = ('eyecaps', 'teeth')                             # one per look: the l
 # again, byte-identical to SARC0007. This is a pure correction back to the confirmed save, not a new unconfirmed output.
 # 18661102 stays in the look records exactly as SARC0007 holds it - it has NO render-cache entry, so it is never the
 # drawn colour; the lever was the tint, not the kit list. tinted()/hair_tints() stay as the (now inert) machinery.
+# 1.70.0: the tint 0 is right, the reason above isn't (module docstring, A CHARACTER'S OWN HAIR COLOUR).
 HAIR_TINT = frozenset()                                    # was {'49ac91c5'}; see the 1.64.0 note above
 _TINT0 = b'"$0xc4d75d79":0,"$0xf4fb3dec":0,"$0xab5d2a85":0,'
 _TINT255 = b'"$0xc4d75d79":255,"$0xf4fb3dec":255,"$0xab5d2a85":255,'
@@ -711,7 +736,8 @@ def _players(entry, p):
 # 1.59.0 (jasonlook): two kits of Farm Monster Man's (cs_kyle_monster) listed outfit that the game-written Hulk save
 # holds in Jason's look records and the generated look lacked (SAVE_LOOKS): a body decal (layer dca820f7, decorations
 # only), worn and cached; and a skin set kit (tag 179c8d5c), held only
-SAVE_ROLES = {'17438c7f': 'bodydecal', '3ad03430': 'skinset'}
+SAVE_ROLES = {'17438c7f': 'bodydecal', '3ad03430': 'skinset', 'b2d1cedf': 'hair',    # 1.70.0 (npchair): ROXY_BRAID
+              '2ad6cf0d': 'haircolour', '44cdc064': 'haircolour'}                       # and OWN_COLOUR
 GROUP.update({'bodydecal': 'body', 'skinset': 'body'})
 # 1.63.1 (vickibody; Discord thread 1581871338828603516, dari.anis and "a lot of us", GitHub #400/#424): two body-shape
 # control kits the confirmed full-body Vicki save (saves/SARC0007) holds in Lucia's base look record. They carry no
@@ -739,6 +765,26 @@ JASON_ZONE_ROLES = ('hair', 'brows', 'head', 'eyes', 'feet', 'hands', 'bodydecal
 
 def worn_roles(who):
     return JASON_WORN_ROLES if who == 'jason' else WORN_ROLES
+
+
+# 1.70.0 (npchair; module docstring, A CHARACTER'S OWN HAIR COLOUR): the head hair colour of a look goes into the outfit
+# the character wears too, right behind the hairstyle, and its render-cache entry behind the hairstyle's.
+def head_colour(kit):
+    """Whether a kit is a head hair colour (npchaircolours.HEAD); the strand colours of brows and lashes are not."""
+    return kit in NHC.HEAD
+
+
+def drawn_colour(kit):
+    """Whether a head hair colour shows only with a render-cache entry: every one but the shops' and the players' own."""
+    return head_colour(kit) and kit in ALL_CACHE
+
+
+def _rank(roles, kit):
+    """A kit's place in WORN_ROLES or ZONE_ROLES (either character's), None when it has none."""
+    if head_colour(kit):
+        return roles.index('hair') + 0.5
+    r = ROLES.get(kit)
+    return roles.index(r) if r in roles else None
 
 
 def zone_roles(who):
@@ -905,11 +951,15 @@ LOOK_NOTES[('jason', 'drequan')] = {
 # so the row names it alongside the hand mark. Still display only; the look writes the same bytes.
 LOOK_NOTES[('lucia', 'vicki')] = {
     'tattoos': frozenset(),
-    'note': 'Vicki is written with her own skin and her own magenta and black two-tone hair, the way her confirmed save '
-            'holds it, so her tattoos carry over instead of her loading blonde. This is experimental and console '
-            'dependent: it is not tested on every console, and on some you may still see her blonde with no tattoos. To '
-            'take everything off again, put Lucia’s own look back. Thanks to dari.anis for testing this with us and '
-            'sticking with it.'}
+    'note': 'Vicki is written with her own skin and tattoos and her black hair with the magenta streaks. The streaks are '
+            'written the way players’ saves hold them that show them on a PS5. It is not tested on every console. To take '
+            'everything off again, put Lucia’s own look back. Thanks to dari.anis for testing this with us and sticking '
+            'with it.'}
+LOOK_NOTES[('lucia', 'nastydimez_roxyrashad')] = {             # 1.70.0 (npchair)
+    'tattoos': frozenset(),
+    'note': 'Roxy comes with her curly braid and its blonde streaks. The streaks are written the way Vicki’s are, but '
+            'nobody has tried Roxy’s in the game yet. The straight black bob she had here before is a look of its own, '
+            'right beside this one.'}
 # 1.63.0 (mandydecal; GitHub #424, EstVsq): the two skin decals Mandy's make-up carries (bdee046e and a28df068, a mark
 # on the right hand among them). The community Mandy save and the Lucia looks built on it (Mandy, Sexyy Red, Valentina,
 # Vicki and Nicole) draw them in the Face and make-up part, in the look records' face group, not as tattoo kits (their
@@ -1010,8 +1060,13 @@ def worn_candidates(p):
     if p.get('cw') or p['id'] == 'own' or p.get('src') == 'story':
         return []
     own, order = C.OWN[p['who']], worn_roles(p['who'])
-    kits = [(k, s) for g in GROUPS for k, s in p.get(g) or [] if k not in own and ROLES.get(k) in order]
-    return [list(x) for x in sorted(kits, key=lambda x: order.index(ROLES[x[0]]))]
+    # 1.70.0 (npchair): the look's hair colour goes with another character's hair, also when it is one of the player's own
+    # (Darianna's 2a47de63): without a colour there the game gives that hair the one it was made with. Where no such
+    # hair is worn (a hat, the player's own hair) the look records and the cache have it, as in the players' saves.
+    hair = any(ROLES.get(k) == 'hair' and k not in own for k, _ in p.get('hair') or [])
+    kits = [(k, s) for g in GROUPS for k, s in p.get(g) or []
+            if (hair if head_colour(k) else k not in own) and _rank(order, k) is not None]
+    return [list(x) for x in sorted(kits, key=lambda x: _rank(order, x[0]))]
 
 
 def face_only(p):
@@ -1025,8 +1080,9 @@ def face_only(p):
 
 
 def worn_of(p):
-    """worn_candidates() that have a render-cache entry (charlookscache.SKIPPED: the rest stay in the look only)."""
-    return [x for x in worn_candidates(p) if x[0] in ALL_CACHE]
+    """worn_candidates() that have a render-cache entry (charlookscache.SKIPPED: the rest stay in the look only), and the
+    hair colours (1.70.0: the ones the shops sell show without an entry, as in the players' saves)."""
+    return [x for x in worn_candidates(p) if x[0] in ALL_CACHE or head_colour(x[0])]
 
 
 # 1.65.0 (cachecover): the cache-coverage preview (CACHE-COVERAGE PREVIEW, module docstring). A spawned ped draws a
@@ -1259,6 +1315,39 @@ for _fid in ('alien_npc15', 'mangrove_npc15'):
     LOOK_NOTES[('lucia', _fid)] = {'tattoos': frozenset(), 'note': _FORCE_NOTE}
 
 
+# 1.70.0 (npchair): the hair colours the game made for one character (their colour sets carry the character's name) and
+# the looks that wear them. Raina's look already lists hers (33b76c1a).
+OWN_COLOUR = {('lucia', 'vicki'): '2ad6cf0d', ('lucia', 'nastydimez_roxyrashad'): '44cdc064',
+              ('lucia', 'nastydimez_baelux'): '7d779edb', ('lucia', 'raina_koleva'): '33b76c1a'}
+OWN_COLOUR_NAMES = {'2ad6cf0d': 'Vicki', '44cdc064': 'Roxy', '7d779edb': 'Baelux', '33b76c1a': 'Raina'}
+CW_COLOURED = {'2ad6cf0d': '49ac91c5'}                     # a working save's look: its colour, and the hair it goes behind
+# Roxy's curly French braid (18 of her 23 outfits, and the one with her colour). Until 1.70.0 her look had the straight
+# bob of 4 outfits in plain black; it stays on offer as a look of its own, as it was.
+ROXY, ROXY_BRAID, ROXY_BOB = ('lucia', 'nastydimez_roxyrashad'), 'b2d1cedf', ('14544470', 'ab69479f')
+ROXY_BOB_ID = 'nastydimez_roxyrashad_hair2'
+
+
+# Andrés had two hair colours; this one belongs to the long hair of his cowboy outfits, not to his own short hair. Two in
+# one record make the Barber refuse it, and which one the game takes nobody knows.
+ONE_COLOUR = {('jason', 'andres_deleon'): 'c658913f'}
+
+
+def _own_colour(p):
+    """A look with its character's own hair colour (OWN_COLOUR) in place of the head hair colour it had."""
+    colour = OWN_COLOUR.get((p['who'], p['id']))
+    if not colour:
+        return p
+    hair = [[k, s] for k, s in p['hair'] if not head_colour(k)]
+    if (p['who'], p['id']) == ROXY:
+        hair = [[ROXY_BRAID if k == ROXY_BOB[0] else k, s] for k, s in hair]
+    p = {**p, 'hair': hair + [[colour, BASE]]}
+    style = CW_COLOURED.get(colour)
+    if p.get('cw') and style:                              # a working save's look keeps its own order
+        at = next(i for i, (k, _) in enumerate(p['worn']) if k == style)
+        p['worn'] = p['worn'][:at + 1] + [[colour, BASE]] + p['worn'][at + 1:]
+    return p
+
+
 def _presets():
     out = {}
     for p in C.PRESETS:
@@ -1270,7 +1359,10 @@ def _presets():
             if extra:
                 have = {k for k, _ in p['body']}
                 p['body'] = p['body'] + [[k, BASE] for k in extra if k not in have]
+            p = _own_colour(p)
         elif p['src'] != 'story':                          # the story disguises are her own pieces: look records only
+            if (p['who'], p['id']) in ONE_COLOUR:          # 1.70.0 (npchair)
+                p = {**p, 'hair': [x for x in p['hair'] if x[0] != ONE_COLOUR[p['who'], p['id']]]}
             p = {**p, 'worn': worn_of(p), 'faceOnly': face_only(p)}
         out[(p['who'], p['id'])] = p
     gen = {(p['who'], p['id']): p for p in _npc()}
@@ -1295,6 +1387,11 @@ def _presets():
         fix = SAVE_LOOKS.get((p['who'], p['id']))
         if fix:                                            # as a working community save holds it (1.59.0)
             p.update({g: [[k, BASE] for k in fix[g]] for g in GROUPS}, save=True)
+        if (p['who'], p['id']) == ROXY:
+            bob = {**p, 'id': ROXY_BOB_ID, 'name': p['name'] + ', Straight bob', 'outfits': 4}
+            bob['worn'], bob['faceOnly'] = worn_of(bob), face_only(bob)
+            out.setdefault((p['who'], ROXY_BOB_ID), bob)
+        p = _own_colour(p)
         p['worn'], p['faceOnly'] = worn_of(p), face_only(p)
         pc = LOOK_PIECES.get((p['who'], p['id']))
         if pc:                                             # pieces of its outfit its 'outfit' part wears (1.60.0)
@@ -1327,7 +1424,10 @@ for _p in PRESETS.values():
 # takes back out of it, and what tells the page the worn record isn't her own any more
 WORN_KITS = CW_LOOK | {k for p in PRESETS.values() if not p.get('cw') for k, _ in p.get('worn') or []} | {
     k for p in PRESETS.values() if p.get('community') for g in GROUPS for k, _ in p[g] if k not in C.OWN[p['who']]} | (
-    PIECE_KITS) | {k for ks in LEGACY.values() for k in ks}   # 1.60.0: Kodak's chain; the 1.59.1 Niko Bellic's kits
+    PIECE_KITS) | {k for ks in LEGACY.values() for k in ks} | (   # 1.60.0: Kodak's chain; the 1.59.1 Niko Bellic's kits
+    NHC.HEAD - {k for w in WHO for k in OWN_LOOK[w]['hair']})
+# 1.70.0 (npchair): any hair colour, the Barber's too, but the two of the story (a few saves hold her whole face in the
+# outfit worn, b9691420 with it): no other is there in 327 untouched saves
 # 1.69.0: the order a working save's game holds a look's entries in, worn or not, outside entries 12-21 (SARC0007, the
 # only game-drawn Vicki save on hand). 'after' and 'looked' (charlooksworn.py) lost it: the skin (3f39c350) and body
 # b6eb5ca8, which that save has before the decals 9349b1d7 and 56c8472f, were written after them. Players (Discord,
@@ -1492,6 +1592,8 @@ def keeps_own(who, kit, preset):
         return r not in roles
     if (r in KEEP_ROLES or kit in OWN_KEEP[who]) and kit not in dropped_keep(who, preset):
         return True
+    if drawn_colour(kit) and kit not in C.OWN[who]:      # 1.70.0 (npchair): the colour of a look worn before goes with it
+        return False
     k = _bkind(who, kit)
     return k in OWN_BARBER[who] and k not in kinds
 
@@ -2430,23 +2532,28 @@ def cache_for(entries, worn, who='lucia', look=None, gone=(), cache=None):
     # the places of the working save these kits come from (looks share kits: Valentina wears Mandy's hands and lashes)
     d = max(CW.LOOKS.values(), key=lambda d: len(set(d['zone'] + d['after']) & set(ours)), default=None)
     order = next((CW_ORDER[i] for i, x in CW.LOOKS.items() if x is d and i in CW_ORDER and d['zone'][0] in ours), ())
-    if d and set(ours) <= set(CW_CACHE):                  # a working save's look: as before (1.57.0)
+    if d and set(ours) <= set(CW_CACHE) | set(OWN_COLOUR.values()):   # a working save's look: as before (1.57.0)
         zr = {k: i for i, k in enumerate(d['zone'])}
+        style = next((i for i, k in enumerate(d['zone']) if ROLES.get(k) == 'hair'), 0)
         ar = {k: i for i, k in enumerate(order or d['after'])}
+        # 1.70.0 (npchair): behind her hair, but where the working save has it (Valentina's 1a3985c4)
+        zr.update({k: style + 0.5 for k in ours if head_colour(k) and k not in d.get('looked', []) and k not in ar})
         inzone = lambda k: k in zr if k in zr or k in ar else k in _ZRANK  # noqa: E731
         zone = sorted((k for k in ours if inzone(k)), key=lambda k: (zr.get(k, 99), _ZRANK.get(k, 99)))
         after = sorted((k for k in ours if not inzone(k)), key=lambda k: (ar.get(k, 99), _ARANK.get(k, 99)))
     else:                                                  # any other look: by the role of each piece (1.59.0: Jason's
         wr, zr = worn_roles(who), zone_roles(who)          # in the Hulk save's order)
-        rank = lambda k: wr.index(ROLES[k]) if ROLES.get(k) in wr else 99  # noqa: E731
-        zone = sorted((k for k in ours if ROLES.get(k) in zr), key=lambda k: zr.index(ROLES[k]))
+        rank = lambda k: 99 if _rank(wr, k) is None else _rank(wr, k)  # noqa: E731
+        zone = sorted((k for k in ours if _rank(zr, k) is not None), key=lambda k: _rank(zr, k))
         # 1.69.0 (GitHub #636): the clothes of a custom hash come before the look's decals and tattoos, the order a write
         # of the clothes and then of the look gives. On a PS5 what came past entry 22 wasn't drawn: a look keeps showing
         # without a decal there, but not a pair of trousers.
         # with a custom hash on a working save's look, the look's own pieces keep their order and the rest comes behind
         ar = {k: i for i, k in enumerate(order)}
-        after = sorted((k for k in ours if ROLES.get(k) not in zr),
+        after = sorted((k for k in ours if _rank(zr, k) is None),
                        key=lambda k: (not _garment(k), ar.get(k, len(ar)), rank(k)))
+    if look and look.get('id') != 'own':
+        zone, after = _garments_kept(entries, zone, after, gone, cache)
     return _cache_seq(entries, zone, after, src, gone, cache)
 
 
@@ -2473,6 +2580,23 @@ def closed(entries, cache=None):
     if any(_kitid(e) in cache for e in rest):              # a look's entries: not the game's own cache
         return None
     return _cache_seq(entries, [], [], cache, cache=cache)
+
+
+def _garments_kept(entries, zone, after, gone, cache):
+    """(zone, after) of a look that leave the clothes of an earlier custom hash inside the 23 entries (1.70.0, npchair: a
+    look has one entry more now, its hair colour): the last piece of the look's zone goes to `after` instead, when the
+    first zone has the free entries for it and the rest of `after` (_fit puts them there). One piece for the colour, no
+    more: the other pieces keep the places they had before."""
+    second = entries[CACHE_A:CACHE_A + CACHE_B]
+    user = [_kitid(e) for e in second if _kitid(e) != '00000000' and _kitid(e) not in cache and _kitid(e) not in gone]
+    last = max((i for i, k in enumerate(user) if _garment(k)), default=-1)
+    over = min(len(zone) + last + 1 - CACHE_B, sum(1 for k in zone if head_colour(k)))
+    free = 0
+    while free < CACHE_A and entries[CACHE_A - 1 - free] == EMPTY_ENTRY:
+        free += 1
+    if last < 0 or over < 1 or over + len(after) > free:
+        return zone, after
+    return zone[:-over], zone[-over:] + after
 
 
 def _cache_seq(entries, zone, after, src, gone=(), cache=None):
@@ -2593,7 +2717,7 @@ FIT_SHAPES = ('shape', 'build')                                             # th
 # What counts most first: the tattoo, overlay and decal entries the working saves on Discord hold (4ddc4266 85de0416
 # c05b9e31 9349b1d7 56c8472f), then the body marks and make-up (None) those saves do without, and the marks of Mandy's
 # that Vicki's look brings along, or players take off (MAKEUP_DECALS, BODY_DECALS). The colours, which the game keeps
-# without an entry, come last.
+# without an entry, come last (the colours of the hair on the head first: only the shops' are known to it).
 FIT_ROLES = ('tattoo', 'overlay', 'decal', None, 'bodydecal', 'haircolour', 'complexion')     # None: a body mark
 
 
@@ -2601,6 +2725,8 @@ def _fit_key(kit):
     role = ROLES.get(kit)
     if kit in MAKEUP_DECALS or kit in BODY_DECALS:
         return FIT_ROLES.index('haircolour') - 0.5, kit
+    if head_colour(kit):                                   # 1.70.0 (npchair): the game knows only the shops' colours
+        return -1, kit
     return (FIT_ROLES.index(role) if role in FIT_ROLES and kit in ALL_CACHE else -1, kit)      # a custom hash's first
 
 
@@ -2720,6 +2846,11 @@ def worn_styles_out(who, kits, p):
     return [(k, s) for k, s in kits if k in mine or not is_style_kit(who, k)]
 
 
+def _worn_group(kit):
+    """The group of a look's kit in the worn record: any head hair colour there goes with the hair (1.70.0, npchair)."""
+    return 'hair' if head_colour(kit) else _PRESET_KITS.get(kit)
+
+
 def worn_for(who, kits, choice):
     """The worn record's new kits for a choice (module docstring), or None when it doesn't change."""
     kind, arg, _size = choice[:3]
@@ -2751,7 +2882,7 @@ def worn_for(who, kits, choice):
         # this look's own pieces held that way stay where they are, its drawn pieces go to the end in the worn order
         ks = {k for k, _ in worn}
         new = [(k, s) for k, s in kits if not ((k in WORN_KITS or (k in _PRESET_KITS and k not in C.OWN[who]))
-                                              and _PRESET_KITS.get(k) in groups and (k in ks or k not in mine))]
+                                              and _worn_group(k) in groups and (k in ks or k not in mine))]
         if 'face' in groups and p['id'] != 'own':   # the player's own facial hair goes with the face (GitHub #312)
             new = own_grooming_out(who, new, p)
         if takes_piercings(p, groups):              # 1.61.0 (GitHub #400): her shop face piercings go with the face
@@ -2894,9 +3025,9 @@ def extras(t, who, choice):
     # 1.69.0 (npcoutfits): the entries of those hashes only (custom_cache)
     takes_custom = (kind == 'restore' and len(choice) > 6 and choice[6]) or (kind == 'preset' and arg[0].get('hashes'))
     cache = custom_cache(_unsaved(t, who, takes_custom, new)) if takes_custom else ALL_CACHE
-    if not whole:
-        have = {k for k, _ in looked}
-        looked += [x for x in unworn(t, who, st, drawn, gone, cache, choice) if x[0] not in have]
+    have = {k for k, _ in looked}
+    looked += [x for x in unworn(t, who, st, drawn, gone, cache, choice) if x[0] not in have
+               and (not whole or drawn_colour(x[0]))]
     _cache_extras(t, who, st, new, drawn, looked, arg[0] if kind == 'preset' else None, whole, out, info, gone, cache)
     if kind == 'preset' and arg[0].get('id') == 'own' and 'face' in arg[1]:
         _own_eyes_drawn(who, st, out, info)
@@ -2944,7 +3075,7 @@ def _cache_extras(t, who, st, new, drawn, looked, look, whole, out, info, gone=(
         if ours is None:
             if any(k in cache for k, _ in drawn):
                 info['cacheSkipped'] = 'entry'
-        elif any(k in cache for k, _ in drawn) or any(k in cache for k in ours) or blank != entries:
+        elif any(k in cache for k, _ in drawn + looked) or any(k in cache for k in ours) or blank != entries:
             why = None
             if len(entries) < CACHE_N:
                 why = 'short'
@@ -2961,7 +3092,7 @@ def _cache_extras(t, who, st, new, drawn, looked, look, whole, out, info, gone=(
                     if cache_for(got, back, who, cache=cache) not in ok:
                         why = 'layout'
             if why:
-                if any(k in cache for k, _ in drawn):
+                if any(k in cache for k, _ in drawn) or any(drawn_colour(k) for k, _ in looked):
                     info['cacheSkipped'] = why
             else:
                 # EXPERIMENTAL first-zone redraw (vickiredraw2-164): place a confirmed look's hair-colour and body/shape
@@ -2976,7 +3107,7 @@ def _cache_extras(t, who, st, new, drawn, looked, look, whole, out, info, gone=(
         info['cacheSkipped'] = 'missing'
 
 
-def unworn(t, who, st, drawn, gone=(), cache=None, choice=None):
+def unworn(t, who, st, drawn, gone=(), cache=None, choice=None, coloured=False):
     """[(kit, state)]: the kits the character's look records hold without wearing them whose entry the render cache has
     now, for cache_for beside the worn ones. A working save's look has such entries (its 'looked': Vicki's body and
     hair colour, Valentina's hands). 1.69.0: a custom hash, a hairstyle of Character glitches or the hair of another
@@ -2993,11 +3124,20 @@ def unworn(t, who, st, drawn, gone=(), cache=None, choice=None):
     except fl.FeatureError:
         return []
     recs = {slot: kits for slot, _, kits in records(t, who)}
+    before = set() if coloured else {k for kits in recs.values() for k, _ in kits or []}
     if choice is not None:
         recs.update({slot: new for slot, _, _, new in plan(t, who, choice)})
     held = {k for kits in recs.values() for k, _ in kits or []} - {k for k, _ in drawn} - set(gone) - set(C.OWN[who])
+    # 1.70.0 (npchair): a hair colour no shop sells needs its entry wherever it is held, also when the outfit worn has no
+    # hair of its own (the player's own hairstyle, coloured in the Barber). One this write didn't bring (coloured: the
+    # Barber's just did) and that has no entry yet is left alone: a working save shows without it
+    colour = [k for k in dict.fromkeys(k for kits in recs.values() for k, _ in kits or [])
+              if k in held and drawn_colour(k) and (k in have or k not in before)]
     if choice is not None and choice[0] == 'preset':
-        held -= {k for g in choice[1][1] for k, _ in choice[1][0].get(g) or []}
+        mine = {k for g in choice[1][1] for k, _ in choice[1][0].get(g) or []}
+        held -= mine
+        if choice[1][0].get('cw'):                         # the working saves show theirs as they are (Valentina)
+            colour = [k for k in colour if k not in mine]
     if choice is not None and choice[0] in ('preset', 'restore'):
         looked = {k for d in CW.LOOKS.values() for k in d['looked']}
         # 1.70.0 (Discord, 26 December 2026): once the game has saved over a look, its worn record can hold the clothes
@@ -3006,7 +3146,8 @@ def unworn(t, who, st, drawn, gone=(), cache=None, choice=None):
         if choice[0] == 'preset' and set(choice[1][1]) < set(GROUPS):
             looked |= {k for k in held if ROLES.get(k)}
         held &= looked
-    return [(k, BASE) for k in dict.fromkeys(have) if k in held and k in cache and not grooming(who, k)]
+    return [(k, BASE) for k in dict.fromkeys(have) if (k in held and k in cache and not grooming(who, k)) or k in colour
+            ] + [(k, BASE) for k in colour if k not in have]
 
 
 def _ptr_extras(st, want, out, info):
@@ -3017,6 +3158,27 @@ def _ptr_extras(st, want, out, info):
             sp = st['ptr'][k][0]
             out.append((sp[0], sp[1], b'{"$data":"0x%s"}' % v.encode()))
             info.setdefault('ptr', {})[k] = v
+
+
+def colour_drawn(t, who):
+    """(1.70.0, npchair) The render cache after the Barber changed a hair colour in the look records and the outfit worn:
+    [(start, end, new bytes)] and info as extras() gives them, ([], {}) when neither the looks nor the cache hold a colour
+    that needs an entry. The new colour's entry goes in, one no look holds any more comes out."""
+    st = worn_state(t, who)
+    try:
+        had = {_kitid(e) for e in st['cache'][1]} if st['cache'] is not None else set()
+    except fl.FeatureError:
+        had = set()
+    held = {k for _, _, kits in records(t, who) for k, _ in kits or []}
+    if not any(drawn_colour(k) for k in (had | held) - set(C.OWN[who])) or st['kits'] is None or st['kits'][1] is None:
+        return [], {}
+    out, info = [], {}
+    new = st['kits'][1]
+    drawn = [x for x in new if x[0] in had or not grooming(who, x[0])]
+    cache = custom_cache(npc_worn(st, new))
+    _cache_extras(t, who, st, new, drawn, unworn(t, who, st, drawn, (), cache, coloured=True), None, None, out, info,
+                  cache=cache, custom=True)
+    return out, info
 
 
 def worn_hair(t, who, hair):
@@ -3545,7 +3707,7 @@ def read(b, lazy=False):
                 # kits a slider layer holds that the sliders don't offer), so the page can offer Reset to default
                 c['shapeAny'] = any(SHAPE_LAYER.get(k) in SLIDER_LAYERS for _, _, kits in recs if kits for k, _ in kits)
                 c['lookTattoos'] = look_tattoos(who, recs)
-                c['now'] = now(who, recs) or ('own' if not any(_PRESET_KITS.get(k) and k not in C.OWN[who]
+                c['now'] = now(who, recs) or ('own' if not any(_PRESET_KITS.get(k) and k not in C.OWN[who] and not head_colour(k)
                                                                for _, _, kits in recs for k, _ in kits) else 'mixed')
                 if c['now'] not in (None, 'own'):
                     c['cacheMissing'] = cache_missing(t, who)

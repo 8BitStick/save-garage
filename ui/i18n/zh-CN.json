@@ -10107,7 +10107,6 @@
 "Your network is set to Public, so rules for private networks alone don’t let the PS5 in. Set it to Private, as shown below, or turn on Also allow Save Garage on Public networks.": "你的网络被设为公用，所以只有专用网络的规则无法让 PS5 连进来。请按下方所示设为专用，或打开“同时在公用网络上允许 Save Garage”。",
 "This outfit has a Body Armor vest. The game treats it as the armour you wear: it can take the vest off when the armour runs out, put a vest you buy in its place, and keep a worn vest on when you change into another outfit, at the car trunk too. If the vest goes, put this outfit on again at a wardrobe, or add the vest again here.": "这套服装带有防弹衣背心。游戏把它当作你穿着的护甲：护甲耗尽时可能会脱下背心，用你买的背心替换它，换成另一套服装时（在后备箱换装也一样）也可能让你继续穿着这件背心。如果背心不见了，请在衣柜重新穿上这套服装，或在这里再次添加背心。",
 "The game often takes novelty heads and masks off, such as the mascot heads and the animal masks: players found them gone after a load or when the outfit was put on, even at the car trunk. Save Garage writes the mask as you pick it, and nothing in the save can make the game keep it on.": "游戏经常会摘掉装扮用的头套和面具，比如吉祥物头套和动物面具：玩家发现它们在读档后或穿上服装时就不见了，即使在汽车后备箱换装也一样。Save Garage 会按你的选择写入面具，但存档里没有任何东西能让游戏一直保留它。",
-"This hair comes with another character’s look from NPC swap, and this look has no hair colour the Barber can change. An NPC swap look that comes with its own hair colour can be recoloured here after you write it. To recolour this hair, put the character’s own look back in NPC swap, or pick a Barber hairstyle first.": "这个发型来自 NPC 换装中另一个角色的外观，而这个外观没有理发店能更改的发色。带有自己发色的 NPC 换装外观，在写入之后可以在这里改色。要给这个发型改色，请在 NPC 换装中恢复该角色自己的外观，或先选一个理发店的发型。",
 "Put Lucia’s own look back in NPC swap, then try again.": "请在 NPC 换装中恢复 Lucia 自己的外观，然后重试。",
 "Put Jason’s own look back in NPC swap, then try again.": "请在 NPC 换装中恢复 Jason 自己的外观，然后重试。",
 "Hair from another character’s look": "来自另一个角色外观的头发",
@@ -10508,7 +10507,6 @@
 "To change your hair, the Story hairstyle picker writes the look safely. Go on?": "为了更换发型，剧情发型选择器会安全地写入造型。要继续吗？",
 "Police spec for this car": "这辆车的警用规格",
 "This car’s record isn’t laid out the way the game writes one, so it can’t be switched to the police spec here.": "这辆车的记录不是游戏写入的格式，所以无法在这里切换到警用规格。",
-"Vicki is written with her own skin and her own magenta and black two-tone hair, the way her confirmed save holds it, so her tattoos carry over instead of her loading blonde. This is experimental and console dependent: it is not tested on every console, and on some you may still see her blonde with no tattoos. To take everything off again, put Lucia’s own look back. Thanks to dari.anis for testing this with us and sticking with it.": "Vicki 会按照她已确认的存档所保存的样子，使用她自己的皮肤和她自己的品红与黑色双色头发来写入，这样她的纹身就能显示出来，而不是加载成金发。这是实验性的，并且因主机而异：它并未在每台主机上测试过，在某些主机上你可能仍会看到她是金发且没有纹身。若要再次全部移除，请还原 Lucia 本来的外观。感谢 dari.anis 与我们一起测试并坚持到底。",
 "Vicki": "Vicki",
 "Vicki’s street look": "薇琪的街头造型",
 "Vicki’s beach look": "薇琪的沙滩造型",
@@ -11965,5 +11963,12 @@
 "Passenger side rear door in replacement colour": "副驾驶一侧后门使用替换颜色",
 "Police liveries and light bars come with the police cars.": "警车涂装和警灯条随警车一起提供。",
 "Add one under Police & emergency.": "请在“警察与紧急车辆”中添加一辆。",
-"For a police car already in your garage, look under Lights and siren in Customize.": "如果警车已经在你的车库里，请看“改装”中的“警灯和警笛”。"
+"For a police car already in your garage, look under Lights and siren in Customize.": "如果警车已经在你的车库里，请看“改装”中的“警灯和警笛”。",
+"Colours other characters wear": "其他角色的发色",
+"With streaks": "带挑染",
+"Search by character": "按角色搜索",
+"Vicki is written with her own skin and tattoos and her black hair with the magenta streaks. The streaks are written the way players’ saves hold them that show them on a PS5. It is not tested on every console. To take everything off again, put Lucia’s own look back. Thanks to dari.anis for testing this with us and sticking with it.": "Vicki 会以她自己的皮肤、纹身和带洋红色挑染的黑发写入。挑染的写入方式与在 PS5 上能显示它的玩家存档相同。并未在每种主机上测试。要全部去掉，请恢复 Lucia 自己的外观。感谢 dari.anis 一直坚持和我们一起测试。",
+"Roxy comes with her curly braid and its blonde streaks. The streaks are written the way Vicki’s are, but nobody has tried Roxy’s in the game yet. The straight black bob she had here before is a look of its own, right beside this one.": "Roxy 带有她的卷发辫子和金色挑染。挑染的写入方式与 Vicki 的相同，但还没有人在游戏中试过 Roxy 的。她之前在这里的黑色直发波波头现在是单独的外观，就在旁边。",
+"No barber sells these. They go on any hairstyle, an NPC’s too.": "没有任何理发店出售这些颜色。它们可用于任何发型，包括 NPC 的发型。",
+"Vicki’s magenta streaks show in players’ saves on a PS5. The others are written the same way, but nobody has tried them in the game yet. Keep a backup of your save.": "Vicki 的洋红色挑染在玩家的 PS5 存档中能正常显示。其他颜色以同样方式写入，但还没有人在游戏中试过。请保留存档备份。"
 }

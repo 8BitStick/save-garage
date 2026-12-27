@@ -42,9 +42,9 @@ class CacheSuperset(unittest.TestCase):
     def test_existing_entries_unchanged_and_extra_is_separate(self):
         base, extra = CC.entries(), CCX.entries()
         # the extra data never alters an existing charlookscache.py entry (since 1.70.0 it repeats the ones the tattoo
-        # artists' hairstyles and the crowd's own bodies brought there, the same bytes)
+        # artists' hairstyles, the crowd's own bodies and the characters' hair colours brought there, the same bytes)
         both = set(base) & set(extra)
-        self.assertLessEqual(len(both), 80)
+        self.assertLessEqual(len(both), 320)
         for k in both:
             self.assertEqual(base[k], extra[k], k)
         # ALL_CACHE is unchanged by the add: every ALL_CACHE entry is in CUSTOM_CACHE byte for byte

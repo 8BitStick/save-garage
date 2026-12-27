@@ -113,6 +113,7 @@ import hairdata
 import hairkits
 import items
 import money
+import npchaircolours
 import outfitdata as D
 import player as P
 
@@ -240,8 +241,9 @@ def is_style(h):
 
 def is_colour(h):
     """Whether a KitName is a hair colour: a catalogue hair item at the colour slot, the story colour, or one of the
-    game's hair colours (hairdata.COLOURS)."""
-    return (h == STORY_COLOUR or h in hairdata.COLOURS or _catalogue_slot(h) == COLOUR_SLOT) and not _never_hair(h, COLOUR_SLOT)
+    game's hair colours (hairdata.COLOURS; 1.70.0: the ones only the game's own characters wear too, npchaircolours)."""
+    return (h == STORY_COLOUR or h in hairdata.COLOURS or '%08x' % h in npchaircolours.HEAD
+            or _catalogue_slot(h) == COLOUR_SLOT) and not _never_hair(h, COLOUR_SLOT)
 
 
 def name(h):

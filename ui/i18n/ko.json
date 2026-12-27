@@ -10104,7 +10104,6 @@
 "Your network is set to Public, so rules for private networks alone don’t let the PS5 in. Set it to Private, as shown below, or turn on Also allow Save Garage on Public networks.": "네트워크가 공용으로 설정되어 있어 개인 네트워크용 규칙만으로는 PS5가 들어올 수 없습니다. 아래처럼 개인으로 설정하거나 ‘공용 네트워크에서도 Save Garage 허용’을 켜세요.",
 "This outfit has a Body Armor vest. The game treats it as the armour you wear: it can take the vest off when the armour runs out, put a vest you buy in its place, and keep a worn vest on when you change into another outfit, at the car trunk too. If the vest goes, put this outfit on again at a wardrobe, or add the vest again here.": "이 의상에는 방탄복 조끼가 있어요. 게임은 이것을 착용 중인 방탄복으로 다뤄요. 방탄복이 다 닳으면 조끼를 벗기거나, 구입한 조끼로 바꾸거나, 다른 의상으로 갈아입어도 입고 있던 조끼를 그대로 남겨 둘 수 있어요(차 트렁크에서도 마찬가지예요). 조끼가 사라지면 옷장에서 이 의상을 다시 입거나 여기서 조끼를 다시 추가하세요.",
 "The game often takes novelty heads and masks off, such as the mascot heads and the animal masks: players found them gone after a load or when the outfit was put on, even at the car trunk. Save Garage writes the mask as you pick it, and nothing in the save can make the game keep it on.": "게임은 마스코트 머리나 동물 마스크 같은 코스튬 머리와 마스크를 자주 벗겨요. 로드한 뒤나 의상을 입을 때, 차 트렁크에서도 사라졌다는 플레이어 보고가 있어요. Save Garage는 고른 그대로 마스크를 기록하지만, 세이브 안의 어떤 것도 게임이 마스크를 계속 씌우게 만들 수는 없어요.",
-"This hair comes with another character’s look from NPC swap, and this look has no hair colour the Barber can change. An NPC swap look that comes with its own hair colour can be recoloured here after you write it. To recolour this hair, put the character’s own look back in NPC swap, or pick a Barber hairstyle first.": "이 머리는 NPC 교체로 적용한 다른 캐릭터의 외형에 포함되어 있고, 이 외형에는 이발소에서 바꿀 수 있는 머리 색이 없습니다. 자체 머리 색을 포함한 NPC 교체 외형은 적용한 뒤 이발소에서 색을 바꿀 수 있습니다. 이 머리의 색을 바꾸려면 NPC 교체에서 캐릭터 본인의 외형으로 되돌리거나, 먼저 이발소 헤어스타일을 고르세요.",
 "Put Lucia’s own look back in NPC swap, then try again.": "NPC 교체에서 Lucia 본인의 외형으로 되돌린 뒤 다시 시도하세요.",
 "Put Jason’s own look back in NPC swap, then try again.": "NPC 교체에서 Jason 본인의 외형으로 되돌린 뒤 다시 시도하세요.",
 "Hair from another character’s look": "다른 캐릭터 외형의 머리",
@@ -10505,7 +10504,6 @@
 "To change your hair, the Story hairstyle picker writes the look safely. Go on?": "머리를 바꾸기 위해, 스토리 헤어스타일 선택기가 룩을 안전하게 기록합니다. 계속할까요?",
 "Police spec for this car": "이 차의 경찰 사양",
 "This car’s record isn’t laid out the way the game writes one, so it can’t be switched to the police spec here.": "이 차의 기록이 게임이 쓰는 형태가 아니어서 여기서 경찰 사양으로 바꿀 수 없습니다.",
-"Vicki is written with her own skin and her own magenta and black two-tone hair, the way her confirmed save holds it, so her tattoos carry over instead of her loading blonde. This is experimental and console dependent: it is not tested on every console, and on some you may still see her blonde with no tattoos. To take everything off again, put Lucia’s own look back. Thanks to dari.anis for testing this with us and sticking with it.": "Vicki는 확인된 세이브에 담긴 그대로 본인의 피부와 본인의 마젠타와 검정 투톤 머리로 기록되어, 금발로 불러와지는 대신 그녀의 문신이 반영됩니다. 이는 실험적이며 콘솔에 따라 다릅니다. 모든 콘솔에서 검증되지는 않았고, 일부에서는 여전히 금발에 문신이 없는 모습으로 보일 수 있습니다. 전부 다시 되돌리려면 Lucia 본래의 모습으로 되돌리세요. 함께 검증하고 끝까지 함께해 준 dari.anis에게 감사드립니다.",
 "Vicki": "Vicki",
 "Vicki’s street look": "비키의 스트리트 룩",
 "Vicki’s beach look": "비키의 비치 룩",
@@ -11962,5 +11960,12 @@
 "Passenger side rear door in replacement colour": "조수석 쪽 뒷도어를 교체 색상으로",
 "Police liveries and light bars come with the police cars.": "경찰 도색과 경광등 바는 경찰차에 함께 들어 있습니다.",
 "Add one under Police & emergency.": "“경찰 및 긴급 차량”에서 추가하세요.",
-"For a police car already in your garage, look under Lights and siren in Customize.": "이미 차고에 있는 경찰차는 “커스터마이즈”의 “경광등과 사이렌”에서 찾아보세요."
+"For a police car already in your garage, look under Lights and siren in Customize.": "이미 차고에 있는 경찰차는 “커스터마이즈”의 “경광등과 사이렌”에서 찾아보세요.",
+"Colours other characters wear": "다른 캐릭터의 머리 색",
+"With streaks": "브리지 있음",
+"Search by character": "캐릭터로 검색",
+"Vicki is written with her own skin and tattoos and her black hair with the magenta streaks. The streaks are written the way players’ saves hold them that show them on a PS5. It is not tested on every console. To take everything off again, put Lucia’s own look back. Thanks to dari.anis for testing this with us and sticking with it.": "Vicki는 자신의 피부와 문신, 마젠타 브리지가 들어간 검은 머리로 기록됩니다. 브리지는 PS5에서 브리지가 보이는 플레이어의 세이브와 같은 방식으로 기록됩니다. 모든 콘솔에서 테스트한 것은 아닙니다. 모두 되돌리려면 Lucia의 원래 모습으로 되돌리세요. 끝까지 함께 테스트해 준 dari.anis 님께 감사드립니다.",
+"Roxy comes with her curly braid and its blonde streaks. The streaks are written the way Vicki’s are, but nobody has tried Roxy’s in the game yet. The straight black bob she had here before is a look of its own, right beside this one.": "Roxy는 곱슬곱슬한 땋은 머리와 금발 브리지로 나옵니다. 브리지는 Vicki와 같은 방식으로 기록되지만, 게임에서 Roxy의 브리지를 써 본 사람은 아직 없습니다. 전에 여기 있던 검은 생머리 단발은 바로 옆에 별도의 모습으로 있습니다.",
+"No barber sells these. They go on any hairstyle, an NPC’s too.": "이 색은 어떤 이발소에서도 팔지 않습니다. NPC의 헤어스타일을 포함해 어떤 헤어스타일에도 쓸 수 있습니다.",
+"Vicki’s magenta streaks show in players’ saves on a PS5. The others are written the same way, but nobody has tried them in the game yet. Keep a backup of your save.": "Vicki의 마젠타 브리지는 PS5 플레이어의 세이브에서 보입니다. 나머지도 같은 방식으로 기록되지만, 게임에서 써 본 사람은 아직 없습니다. 세이브 백업을 보관하세요."
 }

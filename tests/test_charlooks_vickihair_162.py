@@ -87,13 +87,13 @@ class Tints(unittest.TestCase):
             self.assertEqual(v, next(d['cache'][k] for d in CW.LOOKS.values() if k in d['cache']).encode(), k)
 
     def test_vicki_write(self):
-        """The Vicki look's write: the bun worn, its entry at tint 0 (the magenta/black two-tone); Light Blonde stays
-        in the look records (as SARC0007 holds it) but has no render-cache entry, so it is never the drawn colour."""
+        """The Vicki look's write: the bun worn, its entry at tint 0 (as SARC0007 has it); 1.70.0: her own colour in
+        place of the Light Blonde of that save, in the look and with an entry of its own (test_npchair_170.py)."""
         out, log = TC.go(TC.save(), preset='vicki')
         self.assertTrue(log[0]['cache'])
         self.assertEqual(tints(entries(out)[BUN]), (0, 0, 0))
-        self.assertIn(LIGHT_BLONDE, [k for k, _ in TC.kits(out, 'lucia', TC.LOOK)])
-        self.assertNotIn(LIGHT_BLONDE, entries(out))           # Light Blonde is not a render-cache entry
+        self.assertNotIn(LIGHT_BLONDE, [k for k, _ in TC.kits(out, 'lucia', TC.LOOK)])
+        self.assertIn('2ad6cf0d', entries(out))
 
     def test_corrects_an_old_255_write(self):
         """A save written the 1.62-1.63 way (bun tint 255): writing Vicki again brings the bun back to tint 0 (the one
@@ -117,7 +117,8 @@ class Tints(unittest.TestCase):
         out, log = B.apply(b, {'lucia': {'colour': COLOUR}})
         self.assertEqual(B.read(out)['characters'][0]['current']['colour']['id'], COLOUR)
         self.assertNotIn('hairTint', log[0])
-        self.assertEqual(entries(out), entries(b))             # the bun's two-tone (and every entry) is left as it is
+        gone = {k: e for k, e in entries(b).items() if k != '2ad6cf0d'}
+        self.assertEqual(entries(out), gone)                   # every entry but the one of the colour that went out
         self.assertEqual(tints(entries(out)[BUN]), (0, 0, 0))
         self.assertEqual(B.apply(out, {'lucia': {'colour': COLOUR}}), (out, []))
 

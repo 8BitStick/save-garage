@@ -34,7 +34,7 @@ EN = [
 ]
 
 REDNECK = 'redneck17b'
-REDNECK_HAIR_MISSING = ['2610cc2d', 'b729b424']   # her two hair-colour kits, neither in ALL_CACHE
+REDNECK_HAIR_MISSING = ['b729b424']   # not in ALL_CACHE (her hair colour 2610cc2d is since 1.70.0, npchair)
 
 
 def coverage_of(who, pid):

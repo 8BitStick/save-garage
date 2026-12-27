@@ -396,7 +396,6 @@
     // 1.61.0 (GitHub #400, engine barber.py HAIR FROM A CHARACTER LOOK): hair that came with an NPC swap look.
     // 1.63.0 (hairrecolour-162): the message fires only when the look carries no Barber hair colour; an NPC swap
     // look that comes with its own hair colour (the confirmed Vicki/Mandy looks hold Light Blonde) can be recoloured.
-    save_barber_look_hair: 'This hair comes with another character’s look from NPC swap, and this look has no hair colour the Barber can change. An NPC swap look that comes with its own hair colour can be recoloured here after you write it. To recolour this hair, put the character’s own look back in NPC swap, or pick a Barber hairstyle first.',
     save_barber_look_face: 'This character wears another character’s look from NPC swap, and the Barber can’t tell which part of it is the hair, so the hair is left as it is.',
     // Character looks (charlooks.py)
     save_npc_look_on: 'Jason is wearing another character’s look, and the fursuit only fits his own body. Take the look off first (NPC swap), save, then try the fursuit again.',
@@ -10843,12 +10842,33 @@
     }));
   }
   // a colour's swatch: one tone, or the base and its highlight (approximate, from the shade's name in the game's text)
-  function bbSwatch(R, id) {
+  function bbSwatch(R, id, streaks = false) {
     const sw = R?.swatches?.[id];
     if (!sw) return `<span class="bb-sw is-none" aria-hidden="true"></span>`;
     const [a, b] = sw, ok = v => /^#[0-9a-f]{6}$/.test(v || '');
     if (!ok(a)) return `<span class="bb-sw is-none" aria-hidden="true"></span>`;
+    if (streaks && ok(b)) return `<span class="bb-sw" aria-hidden="true" style="background:linear-gradient(115deg, ${a} 0 34%, ${b} 34% 46%, ${a} 46% 60%, ${b} 60% 68%, ${a} 68%)"></span>`;
     return `<span class="bb-sw" aria-hidden="true" style="background:${ok(b) ? `linear-gradient(135deg, ${a} 0 50%, ${b} 50% 100%)` : a}"></span>`;
+  }
+  // 1.70.0 (dari.anis and others on Discord: Vicki's and Roxy's hair streaks): the hair colours only other characters wear
+  // (engine npchaircolours.py), the ones with streaks first; the search looks through all of them
+  function bbNpcColours(R, who, list, pick, radio, isNow) {
+    if (!list.length) return '';
+    const W = S.wd, q = (W.bbcQ || '').toLowerCase().split(/\s+/).filter(Boolean), all = W.bbcF === 'all', nS = list.filter(x => x.streaks).length;
+    let shown = list.filter(x => q.length ? q.every(w => [x.name, ...(x.worn || [])].join(' ').toLowerCase().includes(w)) : all || x.streaks);
+    const total = shown.length, lim = W.bbcLimit || BB_PAGE;
+    if (pick && !shown.slice(0, lim).some(x => x.id === pick)) { const p = list.find(x => x.id === pick); if (p) shown = [p, ...shown.filter(x => x !== p)]; }
+    const pill = (k, label, n) => `<button type="button" class="ga-pill${(all ? 'all' : 'streaks') === k ? ' is-on' : ''}" data-act="bb-cf" data-f="${k}" aria-pressed="${(all ? 'all' : 'streaks') === k}"><span>${esc(label)}</span><span class="n" data-no-i18n>${nf.format(n)}</span></button>`;
+    const row = x => `<li><label class="bb-col${pick === x.id ? ' on' : ''}">${radio(x.id, pick === x.id)}${bbSwatch(R, x.id, true)}<span class="bb-col-nm" data-no-i18n>${esc(x.name)}</span>${isNow(x) ? `<span class="sub">${esc('Has it now')}</span>`
+      : x.worn?.length ? `<span class="sub" title="${esc(x.worn.join(' · '))}"><span>Worn by</span> <span data-no-i18n>${esc(x.worn.slice(0, 2).join(' · '))}</span></span>` : ''}</label></li>`;
+    return `<div class="bb-npcc"><h4 id="bb-h-npcc">${esc('Colours other characters wear')}</h4>
+      <p class="note">${esc('No barber sells these. They go on any hairstyle, an NPC’s too.')}</p>
+      <p class="note">${riskTag('experimental')} ${esc('Vicki’s magenta streaks show in players’ saves on a PS5. The others are written the same way, but nobody has tried them in the game yet. Keep a backup of your save.')}</p>
+      <div class="bb-tools"><div class="wd-mode-bar" role="group" aria-label="${esc(T('Colours other characters wear'))}">${pill('streaks', 'With streaks', nS)}${pill('all', 'All', list.length)}</div>
+        <div class="finder wd-tools"><span class="search">${ic('search')}<input type="search" placeholder="Search by character" aria-label="Search by character" value="${esc(W.bbcQ || '')}" data-bb-cq autocomplete="off" spellcheck="false"></span></div></div>
+      <ul class="bb-cols" aria-labelledby="bb-h-npcc">${shown.slice(0, lim).map(row).join('')}</ul>
+      ${total > lim ? `<div class="row"><button type="button" class="btn small quiet" data-act="bb-cmore">${esc(`Show more (${nf.format(total - lim)} left)`)}</button></div>` : ''}
+      ${total ? '' : `<p class="note">${esc('Nothing matches that search.')}</p>`}</div>`;
   }
   function bbSection(s, who, kind, R, c, on) {
     const W = S.wd, d = draftOf(s.file), pick = d.barber?.[who]?.[kind] || '', cur = c.current?.[kind];
@@ -10866,15 +10886,12 @@
     const srcTag = x => x.source === 'barber' ? `<span class="bb-src is-barber">${esc('Barber')}</span>`
       : x.source === 'npc' ? `<span class="bb-src is-npc">${esc('Other characters')}</span>` : `<span class="bb-src is-story">${esc('Story')}</span>`;
     const isNow = x => cur && (cur.id === x.wears || cur.id === x.id);
-    // 1.61.0 (#400): the hair of an NPC swap look whose colour no barber sells can't take a barber colour, unless a
-    // barber hairstyle is picked with it (engine barber.py HAIR FROM A CHARACTER LOOK)
-    const lookHair = kind === 'colour' && c.lookHair && !c.lookHair.recolour && !d.barber?.[who]?.style;
     if (kind === 'colour' || kind === 'beardColour') {
-      const opts = lookHair ? '' : list.map(x => `<li><label class="bb-col${pick === x.id ? ' on' : ''}">${radio(x.id, pick === x.id)}${bbSwatch(R, x.id)}<span class="bb-col-nm"${x.source === 'barber' ? ' data-no-i18n' : ''}>${esc(x.name)}</span>${isNow(x) ? `<span class="sub">${esc('Has it now')}</span>` : ''}${x.source === 'story' ? srcTag(x) : ''}</label></li>`).join('');
+      const opts = list.filter(x => x.source !== 'npc').map(x => `<li><label class="bb-col${pick === x.id ? ' on' : ''}">${radio(x.id, pick === x.id)}${bbSwatch(R, x.id)}<span class="bb-col-nm"${x.source === 'barber' ? ' data-no-i18n' : ''}>${esc(x.name)}</span>${isNow(x) ? `<span class="sub">${esc('Has it now')}</span>` : x.source === 'story' ? srcTag(x) : ''}</label></li>`).join('');
       return `<section class="group bb-sec" aria-labelledby="bb-h-${kind}"><div class="section-head"><h3 id="bb-h-${kind}">${esc(BB_HEAD[kind])}</h3></div>${now}${code}
-        ${lookHair ? `<p class="note">${esc(ERR.save_barber_look_hair)}</p>` : ''}
         <ul class="bb-cols" aria-labelledby="bb-h-${kind}"><li><label class="bb-col is-keep${pick ? '' : ' on'}">${radio('', !pick)}<span class="bb-sw is-keep" aria-hidden="true">${ic('restore')}</span><span class="bb-col-nm">${esc(keepLbl)}</span></label></li>${opts}</ul>
-        ${lookHair ? '' : '<p class="note">The swatches are close to the game’s colours, not exact.</p>'}
+        <p class="note">The swatches are close to the game’s colours, not exact.</p>
+        ${kind === 'colour' ? bbNpcColours(R, who, list.filter(x => x.source === 'npc'), pick, radio, isNow) : ''}
         ${kind === 'beardColour' ? '<p class="note">These are the five beard colours the barber sells. The game writes each as its own beard colour and four matching shades, copied here from game saves.</p>' : ''}</section>`;
     }
     // hairstyles, beards, brows and lashes: a picture card each (the hair pictures of the Save Garage assets, else
@@ -35375,6 +35392,13 @@
       $('[data-act="bb-reset"]')?.focus({preventScroll: true});
       return;
     }
+    if (a === 'bb-cf' || a === 'bb-cmore') {     // the Barber: the hair colours other characters wear
+      if (a === 'bb-cf') { S.wd.bbcF = b.dataset.f === 'all' ? 'all' : 'streaks'; S.wd.bbcLimit = BB_PAGE; }
+      else S.wd.bbcLimit = (S.wd.bbcLimit || BB_PAGE) + BB_PAGE;
+      wdRender(true);
+      $(a === 'bb-cf' ? `[data-act="bb-cf"][data-f="${S.wd.bbcF}"]` : '[data-act="bb-cmore"]')?.focus({preventScroll: true});
+      return;
+    }
     if (a === 'bb-src' || a === 'bb-more') {     // the Barber: where the hairstyles come from, and the next page of them
       if (a === 'bb-src') { S.wd.bbSrc = ['all', 'barber', 'story', 'npc'].includes(b.dataset.src) ? b.dataset.src : 'all'; S.wd.bbLimit = BB_PAGE; }
       else S.wd.bbLimit = (S.wd.bbLimit || BB_PAGE) + BB_PAGE;
@@ -36227,6 +36251,12 @@
       clearTimeout(oeTimer);
       oeTimer = setTimeout(() => { S.wd.bbQ = el.value; S.wd.bbLimit = BB_PAGE; const pos = el.selectionStart; wdRender(true);
         const n = $('[data-bb-q]'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }, 250);
+      return;
+    }
+    if (el.dataset?.bbCq !== undefined) {            // and its search through the hair colours other characters wear
+      clearTimeout(oeTimer);
+      oeTimer = setTimeout(() => { S.wd.bbcQ = el.value; S.wd.bbcLimit = BB_PAGE; const pos = el.selectionStart; wdRender(true);
+        const n = $('[data-bb-cq]'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }, 250);
       return;
     }
     if (el.dataset?.nlQ !== undefined) {             // the nail salon's owned-polish search (per kind)

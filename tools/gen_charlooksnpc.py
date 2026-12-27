@@ -417,9 +417,13 @@ def _finish(vs, kinds, who, look, many, shop):
         look[g] = [k for k in look[g] if k[0] not in shop]
     # one hair colour: an outfit of a few models wears two of the Barber's colours (Bank Teller Mid (F), Yoga Sport (F),
     # Gym Staff High YH (F)); a look writes its hair group into every look record, and two colours there make the
-    # Barber's colour refuse the record (save_barber_layout two_colours). The first stays.
+    # Barber's colour refuse the record (save_barber_layout two_colours). The first stays. 1.70.0 (npchair): the first
+    # that an outfit wears together with the look's hairstyle (Kat, Bret Vogel and Cameron had another one before it).
     cols = [k for k, _ in look['hair'] if BB._kind(who, int(k, 16)) == 'colour']
-    look['hair'] = [k for k in look['hair'] if k[0] not in cols[1:]]
+    if len(cols) > 1:
+        style = next((k for k, _ in look['hair'] if kinds[k][0] == 'hair'), None)
+        both = [c for c in cols if any({style, c} <= {it['item'] for it in v['items']} for v in vs)]
+        look['hair'] = [k for k in look['hair'] if k[0] not in cols or k[0] == (both or cols)[0]]
     have = {kinds[i][0] for i, _ in look['face']}
     for r, ks in FILL[who].items():
         if r not in have:

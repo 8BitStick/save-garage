@@ -44,8 +44,8 @@ class InTheTwentyThree(unittest.TestCase):
     def test_vicki_keeps_what_the_game_dropped(self):
         out = go(MS.save(), preset='vicki', parts=PARTS)
         self.assertLessEqual(DROPPED | {'103632d5', '3f39c350'}, set(ids(out)[:L.CACHE_N]))
-        out = go(MS.save(), preset='vicki')                          # with her clothes: all but the complexion, which
-        self.assertLessEqual(DROPPED | {'103632d5'}, set(ids(out)[:L.CACHE_N]))         # the game knows without an entry
+        out = go(MS.save(), preset='vicki')                          # with her clothes and her hair colour: all but the
+        self.assertLessEqual(DROPPED | {'2ad6cf0d'}, set(ids(out)[:L.CACHE_N]))         # two the game knows without one
 
     def test_every_look_of_ours(self):
         """The proven looks and a sample of the others: none leaves a kit the game would drop past entry 22 while there is an empty place in front of it."""
@@ -103,7 +103,8 @@ class BackAgain(unittest.TestCase):
     def test_a_hash_beside_it_keeps_them(self):
         out = go(MS.save(), preset='vicki')
         more = go(out, custom=[{'hash': '1060aa2d', 'part': 'piece'}])
-        self.assertLessEqual(DROPPED, set(ids(more)[:L.CACHE_N]))
+        # one place short with her hair colour in: the mark on her arm that Mandy's look left there (BODY_DECALS)
+        self.assertLessEqual(DROPPED - {'d7ecebfc'} | {'2ad6cf0d', '1060aa2d'}, set(ids(more)[:L.CACHE_N]))
 
     def test_a_first_zone_the_game_drew_is_left_alone(self):
         shape = next(k for k in ids(go(MS.save(), preset='vicki')) if L.ROLES.get(k) == 'shape')

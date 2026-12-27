@@ -106,7 +106,8 @@ class Data(unittest.TestCase):
         # 1.65.0 (forcelooks-165): the raw-worn experimental looks (Alien, Mangrove) have no model of their own (they
         # come from a community NPC-cache dump with no model, and the raw-worn apply path needs none), so they are
         # exempt from the one-look-per-model rule, which is about generated looks resolved to a ped model.
-        models = [p['model'] for p in GEN if p['id'] not in NPC.HAIR and p['id'] not in NPC.FACE
+        # 1.70.0 (npchair): Roxy's bob is a second look of her model
+        models = [p['model'] for p in GEN if p['id'] not in NPC.HAIR and p['id'] not in NPC.FACE and p['id'] != L.ROXY_BOB_ID
                   and (p['who'], p['id']) not in L.RAWWORN_IDS]
         self.assertEqual(len(models), len(set(models)))   # 1.62.0: a model's other hairstyles (gangpeds), dancer faces (npcwants)
         self.assertFalse(set(models) & set(HAND))
@@ -125,7 +126,8 @@ class Data(unittest.TestCase):
             self.assertEqual(q['name'], p['name'])
             if not q.get('confirmed'):
                 for g in ('face', 'hair', 'body', 'outfit'):
-                    self.assertEqual(q[g], p[g], (p['id'], g))
+                    gone = L.ONE_COLOUR.get((p['who'], p['id'])) if g == 'hair' else None      # 1.70.0 (npchair)
+                    self.assertEqual(q[g], [x for x in p[g] if x[0] != gone], (p['id'], g))
         self.assertEqual(len(C.PRESETS), 33)
 
     def test_whole_looks(self):
@@ -160,7 +162,7 @@ class Data(unittest.TestCase):
         for who in L.WHO:
             seen = {}
             for (w, pid), p in L.PRESETS.items():
-                if (w != who or pid == 'own' or p.get('src') == 'story' or p.get('community') or pid in NPC.SHARED
+                if (w != who or pid == 'own' or p.get('src') == 'story' or p.get('community') or pid in NPC.SHARED or pid == L.ROXY_BOB_ID
                         or (w, pid) in L.EXPERIMENTAL_IDS):
                     continue                     # 1.62.0: SHARED, told apart by their kits (test_gangpeds_162); 1.64.0:
                     # the hand-added experimental looks (redneck17b-164) may share a head, told apart the same way
@@ -534,7 +536,8 @@ class GameData(unittest.TestCase):
             # 1.64.0 (npcadds): a BIGBODY face-only look does the same when its data has no hairstyle (Francisco Delgado)
             own = set(N.OWN_HAIR[p['who']]) if p['model'] in N.BALD | N.BIGBODY else set()
             for g in ('face', 'hair', 'body', 'outfit'):
-                self.assertFalse([k for k, _ in p[g] if k not in have and k not in fill | own], (p['id'], g))
+                colour = {L.OWN_COLOUR.get((p['who'], p['id']))}                   # 1.70.0 (npchair): made for her alone
+                self.assertFalse([k for k, _ in p[g] if k not in have and k not in fill | own | colour], (p['id'], g))
             # no beard or stubble of Jason's that isn't the character's own (GitHub #312)
             self.assertFalse([k for k, _ in p['face'] if int(k, 16) in L._BEARD and k not in have], p['id'])
             kinds = G.classify(vs, {})
