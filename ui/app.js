@@ -264,6 +264,9 @@
   // players stayed up for it with everything on (Discord, 26 Dec 2026)
   const RATE_LIMITED_OFF = 'You can close Save Garage and turn off this computer and the PS5 while you wait. Your saves and the edits you saved stay on this computer.';
   const SAFE_HERE = 'Your saves are safe on this computer.';
+  // 1.70.0 (korikswaga, Russia, Discord, 27 Dec 2026): two days of "can't reach GarlicSaves" with everything else online.
+  // GarlicSaves sits behind Cloudflare, which some Russian providers slow down or cut off
+  const GS_BLOCKED = 'If it stays like this and garlicsaves.com doesn’t open in your browser either, your internet provider may be blocking it, as some in Russia do. Another network or a VPN can help then.';
   // 1.60.0 (sendkeys-160): about how long a PS5 waits on its Data Transfer screen for its transfer keys (players' reports
   // on 1.59.x, NW-102254-4 after it; not measured). The engine's PS5_KEY_MINUTES
   const PS5_KEY_MINUTES = 8;
@@ -979,7 +982,7 @@
     busy: {tone: 'warn', title: 'Save Garage is still busy', why: 'Another task is still running.', steps: ['Wait for it to finish.', 'Try again.']},
     // GarlicSaves and the sign-in
     garlic_unreachable: {title: 'Can’t reach GarlicSaves', why: 'Save Garage needs the internet to reach GarlicSaves, the service that unlocks your saves. It got no answer: this computer may be offline, or GarlicSaves may be down. Your saves are safe on this computer.',
-      steps: ['Check that this computer is online: open any website.', 'Turn off a VPN or proxy if you use one.', 'If other websites work, GarlicSaves is probably down: wait a few minutes.', 'Try again.'], fix: {retry: true}},
+      steps: ['Check that this computer is online: open any website.', 'Turn off a VPN or proxy if you use one.', 'If other websites work, GarlicSaves is probably down: wait a few minutes.', GS_BLOCKED, 'Try again.'], fix: {retry: true}},
     // Windows' revocation check was blocked (engine/garlic.py revoke_args, revocation_failure): curl 7.70+ carries on
     // with --ssl-revoke-best-effort, so this is an older Windows curl on a network that blocks the revocation server
     tls_revocation_check: {title: 'Windows couldn’t check the security certificate',
