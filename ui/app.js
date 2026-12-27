@@ -2163,6 +2163,18 @@
     return {connect: true, signin: !!st.garlic, pair: !!st.console, download: !!(st.console && st.paired), edit: !!st.hasSession, send: !!st.hasSession}[id];
   }
 
+  // 1.70.0 (Discord, 27 December 2026: dingleberrymudslide, "wont let me pick the send back option, its grayed out"): why a step
+  // can't be opened yet, for its tooltip and for a click on it. '' when it can
+  function stepWhy(id, st) {
+    if (running()) return T('Another task is running. Wait for it to finish.');
+    if (available(id, st)) return '';
+    if (st.localEdit) return T('A save file from this computer is open.') + ' '
+      + (id === 'send' ? T('To send it to your PS5, choose Send to PS5 in the box “A save file on this computer”.') : T('Choose Close the file to use the other steps.'));
+    if (id === 'edit' || id === 'send') return T('No save downloaded yet.') + ' ' + T('Download a save from your PS5, or open one on this computer.');
+    if (id === 'signin') return T('Checking GarlicSaves…');
+    return T(st.console ? 'Pair your PS5 first' : 'Choose your PS5 first');
+  }
+
   // ---- a new version under an open page (issue #84). "Restart now" installs an update while this page stays open, and
   // the page used to carry on as it was: the old app.js, i18n.js and stylesheets against the new engine, so the new
   // version's data showed in the old layout (1.43.7's own Consumables tab never appeared; its picks still counted on
@@ -2540,7 +2552,8 @@
       const done = st.localEdit ? false            // a file open on its own went through none of the steps
         : id === 'signin' ? !!(st.garlic?.signedIn && !st.garlic.refused)
         : i < idx || (id === 'pair' && st.paired) || (id === 'connect' && st.console) || (id === 'download' && st.hasSession);
-      return `<li><button class="step ${id === view ? 'current' : done ? 'done' : ''}" data-act="go" data-view="${id}" ${available(id, st) && !running() ? '' : 'disabled'} aria-current="${id === view ? 'step' : 'false'}"><span class="n">${i + 1}</span>${name}</button></li>`;
+      const why = stepWhy(id, st);
+      return `<li><button class="step ${id === view ? 'current' : done ? 'done' : ''}" data-act="go" data-view="${id}" ${why ? `aria-disabled="true" title="${esc(why)}"` : ''} aria-current="${id === view ? 'step' : 'false'}"><span class="n">${i + 1}</span>${name}</button></li>`;
     }).join('');
     const ol = routeEl.querySelector('ol');
     if (ol.dataset.html !== html) {             // only real changes: a step button keeps its focus between polls
@@ -4248,6 +4261,15 @@
     const el = $('[data-plat-out="local"] [data-act="vodka-write"]') || $('[data-plat-out="local"]');
     el?.scrollIntoView({block: 'center', behavior: motionOK() ? 'smooth' : 'auto'});
     if (el && !el.disabled) el.focus({preventScroll: true});
+  }
+  // 1.70.0: from a grey step at the top, with a file from the computer open: the box that sends or closes it (All tasks)
+  function localGoto(step) {
+    if (step === 'send' && !vodkaSave()) platState('local').dest = 'ps5';
+    S.keep.localFile = true; S.tab = 'overview'; S.manualView = 'edit'; S.mainKey = '';
+    renderRoute(); renderMain(); renderPending(); platRedraw();
+    const el = (step === 'send' && $('.local-file [data-act="local-return"]')) || $('.local-file [data-act="local-close"]');
+    el?.scrollIntoView({block: 'center', behavior: motionOK() ? 'smooth' : 'auto'});
+    el?.focus({preventScroll: true});
   }
   async function vodkaOpen(b) {
     if (running() || vodkaBusy) return;
@@ -34624,6 +34646,9 @@
     if (a === 'lightbox-close') { lightboxDlg?.close(); return; }
     if (a === 'go') {
       const v = b.dataset.view;
+      if (b.matches('.step[aria-disabled="true"]')) { const why = stepWhy(v, S.state || {}); if (why) toast(why);   // 1.70.0: a grey step says why
+        if (S.state?.localEdit && !running()) localGoto(v);
+        return; }
       // Send back opens at once, and a full check of the backup follows (about a second for a whole download), which
       // redraws it if the backup doesn't match; sending checks it again on the server anyway (pull request #34)
       if (v === 'send') api('/api/state?verifyBackup=1').then(st => { if (S.manualView === 'send') onState(st); }).catch(() => {});

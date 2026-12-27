@@ -119,9 +119,9 @@ body:has(.edit-nav) .mast { position: relative; }
 .step.done .n::after { content: "\2713"; color: var(--sg-coral); font-size: .8rem; }
 .step.current { color: var(--sg-text-1); background: var(--sg-surface-2); }
 .step.current .n { color: var(--sg-text-on-accent); background: var(--sg-coral); border-color: var(--sg-coral); }
-@media (hover: hover) and (pointer: fine) { .step:hover:not(:disabled) { color: var(--sg-text-1); background: var(--sg-surface-1); } }
-.step:disabled { cursor: default; color: var(--sg-text-3); opacity: .55; }
-.step:disabled .n { opacity: .7; }
+@media (hover: hover) and (pointer: fine) { .step:hover:not(:disabled):not([aria-disabled="true"]) { color: var(--sg-text-1); background: var(--sg-surface-1); } }
+.step:disabled, .step[aria-disabled="true"] { cursor: default; color: var(--sg-text-3); opacity: .55; }
+.step:disabled .n, .step[aria-disabled="true"] .n { opacity: .7; }
 
 /* the live status (PS5 chosen? GarlicSaves sign-in): small flat chips at the end of the stepper row */
 .status { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4rem; order: 11; flex: 0 0 auto; margin-inline-start: auto; }
@@ -184,7 +184,7 @@ body:has(.edit-nav) .mast { position: relative; }
 [data-nav="b"] .step .n { display: none; }                     /* names only: the segment track carries the sequence */
 [data-nav="b"] .step.current { background: var(--sg-coral); color: var(--sg-text-on-accent); }
 [data-nav="b"] .step.current .n { background: none; }
-@media (hover: hover) and (pointer: fine) { [data-nav="b"] .step:hover:not(:disabled):not(.current) { background: var(--sg-surface-2); } }
+@media (hover: hover) and (pointer: fine) { [data-nav="b"] .step:hover:not(:disabled):not([aria-disabled="true"]):not(.current) { background: var(--sg-surface-2); } }
 [data-nav="b"] .status { order: 3; }
 [data-nav="b"] .find-pill.mast-pill { order: 4; }
 [data-nav="b"] .nav-links { order: 5; }
