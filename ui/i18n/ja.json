@@ -11459,5 +11459,7 @@
 "Send again from the start.": "最初から送り直してください。",
 "If Save Garage still says it is sending, choose Cancel. Then click Send save to PS5 again, and tick User data only on the PS5.": "Save Garageがまだ送信中と表示している場合は、「キャンセル」を選びます。そのあともう一度「セーブデータをPS5に送る」をクリックし、PS5ではユーザーデータだけにチェックを入れてください。",
 "Connect the PS5 the other way.": "PS5を別の方法で接続してください。",
-"If it is on a network cable, try Wi-Fi, and the other way round, on the same router. For one player it failed every time by cable and went through on Wi-Fi.": "LANケーブルなら同じルーターのWi-Fiに、Wi-FiならLANケーブルに変えてみてください。あるプレイヤーは、ケーブルでは毎回失敗し、Wi-Fiでは成功しました。"
+"If it is on a network cable, try Wi-Fi, and the other way round, on the same router. For one player it failed every time by cable and went through on Wi-Fi.": "LANケーブルなら同じルーターのWi-Fiに、Wi-FiならLANケーブルに変えてみてください。あるプレイヤーは、ケーブルでは毎回失敗し、Wi-Fiでは成功しました。",
+"make-up, a skin overlay or a tattoo (your own is kept)": "メイク、肌のオーバーレイ、またはタトゥー（自分のものが残ります）",
+"clothing, jewellery or nails Save Garage can’t add yet": "Save Garageがまだ追加できない服、アクセサリー、ネイル"
 }

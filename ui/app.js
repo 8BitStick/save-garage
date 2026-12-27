@@ -12497,7 +12497,8 @@
   const ADDC_CLOTHES = 'The look brings the face, hair and body. Its clothes are not put on with it: pick them under Clothes made for a character once it is added. Make-up and kits Save Garage doesn’t know are left out and listed.';
   const ADDC_SESSION = 'Added characters stay in this list on this computer, after a restart or an update too, until you remove them. They go into your save only when you pick one and save your edits.';
   const ADDC_NOTKEPT = 'Save Garage couldn’t write them to this computer, so they go when you close it.';
-  const ADDC_DROP = {unknown: 'not a kit Save Garage knows', outfit: 'clothing (pick it under Clothes made for a character)', skin: 'make-up or a skin overlay (your own is kept)', tattoo: 'a tattoo (add it under Custom hash if you want it)'};
+  const ADDC_DROP = {unknown: 'not a kit Save Garage knows', outfit: 'clothing (pick it under Clothes made for a character)', skin: 'make-up or a skin overlay (your own is kept)', tattoo: 'a tattoo (add it under Custom hash if you want it)',
+    mark: 'make-up, a skin overlay or a tattoo (your own is kept)', cloth: 'clothing, jewellery or nails Save Garage can’t add yet'};
   function addcDropHtml(dropped) {
     if (!Array.isArray(dropped) || !dropped.length) return '';
     const by = {};
