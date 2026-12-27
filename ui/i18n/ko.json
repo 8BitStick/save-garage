@@ -11447,5 +11447,17 @@
 "You’re in chapter 1. Before chapter 2 starts, the story takes the money in the bank, the wallets and the bed stash. Family Savings stay. If you want a lot of money, wait until chapter 2.": "지금은 챕터 1이에요. 챕터 2가 시작되기 전에 스토리에서 은행, 지갑, 침대 은닉처의 돈이 사라져요. 가족 저축은 남아요. 돈을 많이 넣고 싶다면 챕터 2까지 기다리세요.",
 "Read with 0 and 1 in place of the letters o, i and l. A hash has only the digits 0 to 9 and the letters a to f.": "글자 o, i, l을 0과 1로 읽었어요. 해시에는 숫자 0~9와 글자 a~f만 들어가요.",
 "This list is only for going back: a save from it goes to your Xbox as it was then. Edits you haven’t sent aren’t in it. To put your edits on your Xbox, choose Open editor on the Edit step, save your edits, then choose Send to Xbox on the Send back step.": "이 목록은 이전 상태로 되돌릴 때만 쓰세요. 여기서 고른 세이브는 그때 상태 그대로 Xbox에 들어갑니다. 아직 보내지 않은 편집은 들어 있지 않습니다. 편집한 내용을 Xbox에 넣으려면 ‘편집’ 단계에서 ‘편집기 열기’를 선택하고 편집을 저장한 다음, ‘보내기’ 단계에서 ‘Xbox로 보내기’를 선택하세요.",
-"A preset adds to what is on the car: parts it doesn’t name, such as a part of another car, stay on. To get as close as possible to the car it was made on, choose Back to factory first.": "프리셋은 차에 이미 있는 것에 더해집니다. 프리셋에 없는 부품(다른 차의 부품 등)은 그대로 남습니다. 원래 만든 차와 최대한 비슷하게 하려면 먼저 ‘순정으로 되돌리기’를 선택하세요."
+"A preset adds to what is on the car: parts it doesn’t name, such as a part of another car, stay on. To get as close as possible to the car it was made on, choose Back to factory first.": "프리셋은 차에 이미 있는 것에 더해집니다. 프리셋에 없는 부품(다른 차의 부품 등)은 그대로 남습니다. 원래 만든 차와 최대한 비슷하게 하려면 먼저 ‘순정으로 되돌리기’를 선택하세요.",
+"The story saves in this download are empty": "이번에 내려받은 스토리 세이브가 비어 있어요",
+"The PS5 sent the save slots, but GTA VI hasn’t saved anything in them. Nothing is wrong with your PS5 or Save Garage.": "PS5가 세이브 슬롯을 보냈지만 GTA VI가 아직 아무것도 저장하지 않았어요. PS5나 Save Garage에는 문제가 없어요.",
+"In the game, make a manual save, then close the game fully.": "게임에서 수동 저장을 한 다음 게임을 완전히 종료하세요.",
+"If you play on another PS5 account, choose that account when you download.": "다른 PS5 계정으로 플레이한다면 내려받을 때 그 계정을 선택하세요.",
+"Did you have progress in these saves before?": "전에 이 세이브에 진행 상황이 있었나요?",
+"Every download stays on this computer. Choose Open a save on this computer, pick the newest download that still has your progress, and send it back.": "내려받은 세이브는 모두 이 컴퓨터에 남아 있어요. ‘이 컴퓨터의 세이브 열기’를 선택하고, 그 전에 내려받은 것 중 가장 최근 것을 골라 다시 보내세요.",
+"The PS5 reaches 100%, then says it can’t transfer data (CE-107189-6)": "PS5가 100%까지 간 뒤 데이터를 전송할 수 없다고 나와요(CE-107189-6)",
+"The files went over, but the connection broke off at the very end. We don’t know the cause yet. Your saves are safe on this computer. Try these, in this order:": "파일은 전송됐지만 맨 마지막에 연결이 끊겼어요. 원인은 아직 몰라요. 세이브는 이 컴퓨터에 안전하게 있어요. 다음을 이 순서대로 해 보세요:",
+"Send again from the start.": "처음부터 다시 보내세요.",
+"If Save Garage still says it is sending, choose Cancel. Then click Send save to PS5 again, and tick User data only on the PS5.": "Save Garage에 아직 보내는 중이라고 나오면 취소를 선택하세요. 그런 다음 ‘PS5로 세이브 보내기’를 다시 클릭하고 PS5에서 사용자 데이터만 선택하세요.",
+"Connect the PS5 the other way.": "PS5를 다른 방식으로 연결하세요.",
+"If it is on a network cable, try Wi-Fi, and the other way round, on the same router. For one player it failed every time by cable and went through on Wi-Fi.": "네트워크 케이블을 쓰고 있다면 같은 공유기의 Wi-Fi로, Wi-Fi라면 케이블로 바꿔 보세요. 한 플레이어는 케이블로는 매번 실패했지만 Wi-Fi로는 성공했어요."
 }

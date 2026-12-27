@@ -1067,6 +1067,11 @@
       steps: [PB_HOME, 'Close anything else on the PS5 that uses Data Transfer.', 'Try again.'], fix: {retry: true}, help: ['download', 'no-answer']},
     no_gta_save: {tone: 'warn', title: 'No GTA VI save on this PS5', why: 'Save Garage found no GTA VI save on the PS5.', steps: ['Start GTA VI and save once in story mode.', 'Quit to the PS5 home screen.', 'Download again.'], fix: {retry: true}},
     no_story_slot: {tone: 'warn', title: 'No story save found', why: 'The download has no story mode save.', steps: ['Start GTA VI and save once in story mode.', 'Download again.'], fix: {go: {view: 'download'}, label: 'Go to Download'}},
+    // 1.70.0 (krovix_vr, Discord: "Something went wrong" over the reason, and "what happens to my save, everything gone")
+    story_slots_empty: {tone: 'warn', title: 'The story saves in this download are empty', why: 'The PS5 sent the save slots, but GTA VI hasn’t saved anything in them. Nothing is wrong with your PS5 or Save Garage.',
+      steps: ['In the game, make a manual save, then close the game fully.', ['Download again.', 'If you play on another PS5 account, choose that account when you download.'],
+        ['Did you have progress in these saves before?', 'Every download stays on this computer. Choose Open a save on this computer, pick the newest download that still has your progress, and send it back.']],
+      fix: {retry: true}, help: ['download', 'empty']},
     no_pending_download: {tone: 'warn', title: 'Nothing is waiting to be unlocked', why: 'There is no downloaded save waiting for GarlicSaves.', steps: ['Download your saves from the PS5.'], fix: {go: {view: 'download'}, label: 'Go to Download'}},
     download_failed: {title: 'The download didn’t finish', why: 'The PS5 stopped sending your saves.', steps: [PB_HOME, 'Download again.', PB_SUPPORT], fix: {retry: true}, help: ['download']},
     download_no_files: {tone: 'warn', title: 'The PS5 sent no save files', why: 'The PS5 listed a GTA VI save, but sent none of its files.', steps: ['Start GTA VI, save once, then quit to the home screen.', 'Download again.'], fix: {retry: true}},
@@ -31599,6 +31604,13 @@
         para('The PS5 stopped waiting for the transfer keys. GarlicSaves makes those keys, and this happens when its key service is slow or busy. Nothing is wrong with your PS5 or Save Garage.',
           'Your saves are safe on this computer. Nothing has to be edited again.',
           'Keep this page open, wait a few minutes, then pick Save Garage on the PS5 again. If it keeps happening, try again later in the day.')],
+      // 1.70.0: CE-107189-6 after 100% (lfc.bren, 8 Dec 2026, "connection ended" with every file sent: Wi-Fi in place of the
+      // cable did it; j7am; stefonlywins)
+      ['ce-107189', 'The PS5 reaches 100%, then says it can’t transfer data (CE-107189-6)',
+        para('The files went over, but the connection broke off at the very end. We don’t know the cause yet. Your saves are safe on this computer. Try these, in this order:')
+        + howList([['Send again from the start.', 'If Save Garage still says it is sending, choose Cancel. Then click Send save to PS5 again, and tick User data only on the PS5.'],
+          ['Connect the PS5 the other way.', 'If it is on a network cable, try Wi-Fi, and the other way round, on the same router. For one player it failed every time by cable and went through on Wi-Fi.'],
+          PAIR_NETWORK])],
       // 1.70.0 (CE-107174-0: #218, #319, #755; still being asked on Discord, once with the PS5 save already deleted)
       ['cloud-copy', 'The PS Plus cloud copy won’t download (CE-107174-0)',
         para('PS Plus cloud storage sometimes refuses to give back a copy of an edited save. The save on the PS5 itself can still be fine and load in the game, so don’t delete it.',

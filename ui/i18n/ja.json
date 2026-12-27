@@ -11447,5 +11447,17 @@
 "You’re in chapter 1. Before chapter 2 starts, the story takes the money in the bank, the wallets and the bed stash. Family Savings stay. If you want a lot of money, wait until chapter 2.": "現在は第1章です。第2章が始まる前に、ストーリーで銀行、財布、ベッドの隠し場所のお金がなくなります。家族の貯金は残ります。大金がほしい場合は、第2章まで待ってください。",
 "Read with 0 and 1 in place of the letters o, i and l. A hash has only the digits 0 to 9 and the letters a to f.": "文字のo、i、lを0と1として読み取りました。ハッシュに使われるのは0から9の数字とaからfの文字だけです。",
 "This list is only for going back: a save from it goes to your Xbox as it was then. Edits you haven’t sent aren’t in it. To put your edits on your Xbox, choose Open editor on the Edit step, save your edits, then choose Send to Xbox on the Send back step.": "この一覧は以前の状態に戻すためのものです。ここから選んだセーブは、当時のまま Xbox に入ります。まだ送信していない編集は含まれません。編集を Xbox に反映するには、「編集」のステップで「エディターを開く」を選び、編集を保存してから、「送り返す」のステップで「Xbox に送信」を選んでください。",
-"A preset adds to what is on the car: parts it doesn’t name, such as a part of another car, stay on. To get as close as possible to the car it was made on, choose Back to factory first.": "プリセットは、今の車の状態に追加されます。プリセットに含まれないパーツ（ほかの車のパーツなど）はそのまま残ります。作成元の車にできるだけ近づけるには、先に「工場出荷時に戻す」を選んでください。"
+"A preset adds to what is on the car: parts it doesn’t name, such as a part of another car, stay on. To get as close as possible to the car it was made on, choose Back to factory first.": "プリセットは、今の車の状態に追加されます。プリセットに含まれないパーツ（ほかの車のパーツなど）はそのまま残ります。作成元の車にできるだけ近づけるには、先に「工場出荷時に戻す」を選んでください。",
+"The story saves in this download are empty": "このダウンロードのストーリーのセーブデータは空です",
+"The PS5 sent the save slots, but GTA VI hasn’t saved anything in them. Nothing is wrong with your PS5 or Save Garage.": "PS5からセーブスロットは送られましたが、GTA VIはまだ何も保存していません。PS5にもSave Garageにも問題はありません。",
+"In the game, make a manual save, then close the game fully.": "ゲーム内で手動セーブをしてから、ゲームを完全に終了してください。",
+"If you play on another PS5 account, choose that account when you download.": "別のPS5アカウントで遊んでいる場合は、ダウンロードするときにそのアカウントを選んでください。",
+"Did you have progress in these saves before?": "以前、これらのセーブデータに進行状況がありましたか？",
+"Every download stays on this computer. Choose Open a save on this computer, pick the newest download that still has your progress, and send it back.": "ダウンロードはすべてこのコンピューターに残っています。「このコンピューターのセーブデータを開く」を選び、それより前の一番新しいダウンロードを選んで送り返してください。",
+"The PS5 reaches 100%, then says it can’t transfer data (CE-107189-6)": "PS5が100%まで進んだあと、データを転送できないと表示される（CE-107189-6）",
+"The files went over, but the connection broke off at the very end. We don’t know the cause yet. Your saves are safe on this computer. Try these, in this order:": "ファイルは送られましたが、最後の最後で接続が切れました。原因はまだわかっていません。セーブデータはこのコンピューターに安全に残っています。次の方法を順に試してください：",
+"Send again from the start.": "最初から送り直してください。",
+"If Save Garage still says it is sending, choose Cancel. Then click Send save to PS5 again, and tick User data only on the PS5.": "Save Garageがまだ送信中と表示している場合は、「キャンセル」を選びます。そのあともう一度「セーブデータをPS5に送る」をクリックし、PS5ではユーザーデータだけにチェックを入れてください。",
+"Connect the PS5 the other way.": "PS5を別の方法で接続してください。",
+"If it is on a network cable, try Wi-Fi, and the other way round, on the same router. For one player it failed every time by cable and went through on Wi-Fi.": "LANケーブルなら同じルーターのWi-Fiに、Wi-FiならLANケーブルに変えてみてください。あるプレイヤーは、ケーブルでは毎回失敗し、Wi-Fiでは成功しました。"
 }

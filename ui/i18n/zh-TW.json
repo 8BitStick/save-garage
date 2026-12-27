@@ -11447,5 +11447,17 @@
 "You’re in chapter 1. Before chapter 2 starts, the story takes the money in the bank, the wallets and the bed stash. Family Savings stay. If you want a lot of money, wait until chapter 2.": "你正處於第 1 章。第 2 章開始之前，劇情會拿走銀行、錢包和床底藏款。家庭儲蓄會保留。如果想要很多錢，請等到第 2 章。",
 "Read with 0 and 1 in place of the letters o, i and l. A hash has only the digits 0 to 9 and the letters a to f.": "已將字母 o、i 和 l 讀作數字 0 和 1。雜湊只包含數字 0 到 9 和字母 a 到 f。",
 "This list is only for going back: a save from it goes to your Xbox as it was then. Edits you haven’t sent aren’t in it. To put your edits on your Xbox, choose Open editor on the Edit step, save your edits, then choose Send to Xbox on the Send back step.": "此清單僅用於恢復到以前：從這裡選的存檔會以當時的樣子放回你的 Xbox，不包含你尚未傳送的修改。要把修改放到 Xbox 上，請在「修改」步驟選擇「開啟編輯器」，儲存修改，然後在「傳回」步驟選擇「傳送至 Xbox」。",
-"A preset adds to what is on the car: parts it doesn’t name, such as a part of another car, stay on. To get as close as possible to the car it was made on, choose Back to factory first.": "預設會疊加在車輛現有的內容上：預設中沒有的部件（例如來自其他車輛的部件）會保留。要盡可能接近製作該預設的車輛，請先選擇「恢復原廠」。"
+"A preset adds to what is on the car: parts it doesn’t name, such as a part of another car, stay on. To get as close as possible to the car it was made on, choose Back to factory first.": "預設會疊加在車輛現有的內容上：預設中沒有的部件（例如來自其他車輛的部件）會保留。要盡可能接近製作該預設的車輛，請先選擇「恢復原廠」。",
+"The story saves in this download are empty": "這次下載的劇情存檔是空的",
+"The PS5 sent the save slots, but GTA VI hasn’t saved anything in them. Nothing is wrong with your PS5 or Save Garage.": "PS5 傳來了存檔欄位，但 GTA VI 還沒有在裡面儲存任何內容。你的 PS5 和 Save Garage 都沒有問題。",
+"In the game, make a manual save, then close the game fully.": "在遊戲中手動存檔，然後完全關閉遊戲。",
+"If you play on another PS5 account, choose that account when you download.": "如果你用另一個 PS5 帳號遊玩，請在下載時選擇那個帳號。",
+"Did you have progress in these saves before?": "這些存檔之前有進度嗎？",
+"Every download stays on this computer. Choose Open a save on this computer, pick the newest download that still has your progress, and send it back.": "每次下載都會保留在這臺電腦上。選擇「開啟這臺電腦上的存檔」，選取在那之前最新的一次下載，然後傳回去。",
+"The PS5 reaches 100%, then says it can’t transfer data (CE-107189-6)": "PS5 到 100% 後顯示無法傳輸資料（CE-107189-6）",
+"The files went over, but the connection broke off at the very end. We don’t know the cause yet. Your saves are safe on this computer. Try these, in this order:": "檔案已經傳過去了，但連線在最後一刻中斷。我們還不知道原因。你的存檔安全地保存在這臺電腦上。請依序嘗試以下方法：",
+"Send again from the start.": "從頭再傳一次。",
+"If Save Garage still says it is sending, choose Cancel. Then click Send save to PS5 again, and tick User data only on the PS5.": "如果 Save Garage 仍顯示正在傳送，請選擇「取消」。然後再次點選「將存檔傳回 PS5」，並在 PS5 上只勾選「使用者資料」。",
+"Connect the PS5 the other way.": "換一種方式連接 PS5。",
+"If it is on a network cable, try Wi-Fi, and the other way round, on the same router. For one player it failed every time by cable and went through on Wi-Fi.": "如果用的是網路線，就試試同一台路由器的 Wi-Fi，反之亦然。有一位玩家用網路線每次都失敗，用 Wi-Fi 就成功了。"
 }
