@@ -211,7 +211,7 @@ class ThePage(unittest.TestCase):
         self.assertEqual(self.out['sent'], {'drives': [{'key': '11112222', 'set': RALLY}], 'experimental': True})
         self.assertEqual(self.out['count'], [1, 0, True])
         self.assertEqual(self.out['kept'], {'11112222': RALLY})
-        self.assertEqual(self.out['picked'], [1, True, ['Weight 1,000 kg (1,300)', 'Engine 268 Nm', 'Top speed 233 km/h', 'Front brakes 62.6% (61.5)']])
+        self.assertEqual(self.out['picked'], [1, True, ['Weight 1,000 kg (1,300)', 'Engine 268 Nm', 'Top speed 233 km/h', 'Front brakes 62.6% (61.5)', 'Tyre grip 1.77 (1.82)']])
         self.assertEqual(self.out['feel'], [False, True])      # another car's setup says how it will drive; its own doesn't
         self.assertEqual({k: self.out['stats'][0][k] for k in ('mass', 'torque', 'drive')}, {'mass': 1000, 'torque': 268, 'drive': 0.5})
         self.assertIsNone(self.out['stats'][1])                                              # a car on its own set: the model's

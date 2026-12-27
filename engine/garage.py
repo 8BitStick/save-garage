@@ -4211,7 +4211,7 @@ def _drives_view(states):
     for w in named:
         x = gdr.info(w)
         sets[fl.hexid(w)] = {'label': x['name'] or model_label(J(x['base'])), 'model': fl.hexid(J(x['base'])),
-                             **{k: x[k] for k in ('share', 'mass', 'torque', 'top', 'brakes')}}
+                             **{k: x[k] for k in ('share', 'mass', 'torque', 'top', 'brakes', 'tyre')}}
     return {'experimental': True, 'tested': False, 'sets': sets,
             'offers': {fl.hexid(mh): [fl.hexid(w) for w in ws] for mh, ws in offers.items()}}
 
