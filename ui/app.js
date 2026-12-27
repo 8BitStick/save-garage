@@ -28892,7 +28892,7 @@
         ${cp3Fold('compMore', S.keep.compMore, 'Every option, part by part', 'The same edits in finer steps, and extras',
           `<p class="note">The same edits in finer steps, plus extras the checklist doesn’t count: map discoveries, gym memberships, convenience-store robberies, single challenge categories, and the experiments.</p>${stuntGroups(s)}${compParts(s)}`,
           !!(d.discovery || d.gyms || d.robberies?.lines?.includes('convenience') || (d.challenges && d.challenges.categories !== 'all') || S.stuntPick[s.file]?.size))}
-        ${cp3Fold('compLeft', S.keep.compLeft, 'What’s left to play in the game', '', leftToPlay(s) || '<p class="note">Not available for this save.</p>')}
+        ${cp3Fold('compLeft', S.keep.compLeft, 'What’s left to play in the game', '', (houseRepairs(s) + leftToPlay(s)) || '<p class="note">Not available for this save.</p>')}
         ${cp3Fold('compExport', S.keep.compExport, 'Export progress', 'For map and checklist trackers', progressExportPart())}
         </div></section>`;
   }
@@ -29489,6 +29489,16 @@
   }
 
   // optional tasks and gang operations can't be completed by editing the save: show what's left to play
+  // the five repairs at Jason's Key Lento house, his punching bag and Dolores (engine/houserepairs.py, GitHub #637): read only
+  function houseRepairs(s) {
+    const h = S.comp[s.file].houseRepairs;
+    if (!h || h.problem) return '';
+    const rows = h.repairs.map(r => [r.name, r.done ? T('Done') : T('Not done')]);
+    if (h.punchingBag != null) rows.push([T('Hang the punching bag'), h.punchingBag ? T('Done') : T('Not done')]);
+    if (h.snakeMinutes != null) rows.push([T('Feed Dolores the snake'), h.snakeMinutes ? T(`Again in about ${nf.format(h.snakeMinutes)} min of play`) : T('Can be fed now')]);
+    return `<div class="group" id="house-repairs"><div class="section-head"><h3>Repairs at Jason’s Key Lento house</h3><p><span>${h.done} of ${h.total} done.</span> <span>Done in the game, at the house itself. The five repairs together count as one optional task.</span></p></div>
+      <table class="raw"><thead><tr><th>Job</th><th>State</th></tr></thead><tbody>${rows.map(([n, st], i) => `<tr><td${i < h.repairs.length ? ' data-no-i18n' : ''}>${esc(n)}</td><td>${esc(st)}</td></tr>`).join('')}</tbody></table></div>`;
+  }
   function leftToPlay(s) {
     const C = S.comp[s.file], t = C.tasks, g = C.gangs;
     if (!t || !g) return '';
