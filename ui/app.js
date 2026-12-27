@@ -2132,13 +2132,14 @@
     if (xboxUI()) return window.SGXboxFlow.getStep();
     if (st.xboxCloudSession && S.manualView === 'connect') return 'connect';
     if (st.localEdit) return 'edit';
-    const job = st.job || {};
+    // a GarlicSaves backup (pull request #852) runs in the list of downloads and never moves the steps, also after an error
+    const job = st.job?.kind === 'garlic-backup' ? {} : st.job || {};
     // a Re-pack from "Check my saves for cloud problems" runs where that check is, on the Send back step, so its progress
     // shows in the check's own job box (1.52.0: it went to the Edit step, where nothing showed it)
     // 1.57.0 (pendslot-157): one save's edits undone from the Edit step's bar (state.job.slotFiles) stay on the Edit step
     if (job.status === 'running' && job.kind === 'restore' && Array.isArray(job.slotFiles) && S.manualView !== 'send') return 'edit';
     // retrydec-161: a download decrypted from Open a save on this computer runs where that list is, on the step shown
-    if (job.status === 'running' && job.kind !== 'redecrypt' && job.kind !== 'garlic-backup') return {pair: 'pair', download: 'download', patch: 'edit', restore: 'send', upload: 'send', repack: 'send', 'send-prep': 'send'}[job.kind] || 'edit';
+    if (job.status === 'running' && job.kind !== 'redecrypt') return {pair: 'pair', download: 'download', patch: 'edit', restore: 'send', upload: 'send', repack: 'send', 'send-prep': 'send'}[job.kind] || 'edit';
     const ok = id => available(id, st), mv = SIDE.includes(S.manualView) ? S.sideFrom : S.manualView;   // under Credits or Help: the step it was opened from
     if (mv && ok(mv)) return mv;
     if (!st.console) return 'connect';

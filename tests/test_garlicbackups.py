@@ -193,6 +193,7 @@ class Backups(unittest.TestCase):
         self.assertIn("title: i || restored.has(id) ? '' : 'Latest download'", listing)
         self.assertIn('Restored from GarlicSaves', listing)
         self.assertNotIn('modified version of Save Garage', page)
+        self.assertIn("const job = st.job?.kind === 'garlic-backup' ? {} : st.job || {};", page)       # never moves the steps
         for path in (ROOT / 'ui/i18n').glob('*.json'):
             words = json.loads(path.read_text('utf-8'))
             for text in ('Back up to GarlicSaves', 'Restore from GarlicSaves', 'Restored from GarlicSaves',

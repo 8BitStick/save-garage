@@ -15,9 +15,8 @@ JS = (ROOT / 'ui' / 'app.js').read_text('utf-8')
 
 def routing():
     """flowView's {job kind: step} table for a running job, as written in ui/app.js."""
-    # retrydec-161: a redecrypt job (Open a save on this computer) stays on its own step, so the line also says so,
-    # and so does a GarlicSaves backup (1.70.0)
-    m = re.search(r"if \(job\.status === 'running'(?: && job\.kind !== '(?:redecrypt|garlic-backup)')*\) return (\{[^}]*\})\[job\.kind\] \|\| '(\w+)';", JS)
+    # retrydec-161: a redecrypt job (Open a save on this computer) stays on its own step, so the line also says so
+    m = re.search(r"if \(job\.status === 'running'(?: && job\.kind !== 'redecrypt')?\) return (\{[^}]*\})\[job\.kind\] \|\| '(\w+)';", JS)
     return m
 
 

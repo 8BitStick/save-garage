@@ -421,7 +421,7 @@ class KeptRetryDecryptPageTest(unittest.TestCase):
         for card in ('${queueBox(job)}', '${cryptoLines(job)}', '${backupNote(job)}', '${lineBox(job)}'):
             self.assertIn(card, job)
         # it never sends the player to the Download step, which needs a PS5
-        self.assertIn("if (job.status === 'running' && job.kind !== 'redecrypt' && job.kind !== 'garlic-backup') return {pair: 'pair'", UI)
+        self.assertIn("if (job.status === 'running' && job.kind !== 'redecrypt') return {pair: 'pair'", UI)
         done = ui_block('  function jobDone(job) {', '  // an upload that sits at')
         self.assertIn("passed('Save decrypted', 'Choose it in the list to edit it.');", done)
         self.assertIn('backupsAgain(job.target?.backup);', done)
