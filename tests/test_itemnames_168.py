@@ -43,6 +43,8 @@ class CommunityNames(unittest.TestCase):
     def test_garage_label(self):
         """The Diablo Roofing garage now has a name in the Garage tab (it had an empty label in garagedata)."""
         self.assertEqual(garage.property_label(0x242f09fb), 'Diablo Roofing')
+        # GitHub #848: it is a reward in the game, so the page doesn't tag it as seen in edited saves only
+        self.assertEqual(garage.PROPERTIES[0x242f09fb]['layout'], 'game')
 
     def test_item_labels_sorted(self):
         """ITEM_LABELS stays sorted by hash, the way the table is kept (the new rows included)."""
