@@ -19168,6 +19168,7 @@
           <ol class="ga-drive-stops" aria-hidden="true">${stops.map((x, i) => `<li style="--at:${stops.length > 1 ? Math.round(i / (stops.length - 1) * 1e4) / 100 : 0}" class="${x.own ? 'is-own' : ''}${i === n ? ' is-at' : ''}"><b data-no-i18n>${nf.format(Math.round(x.rear))}%</b>${mark[x.rear] ? `<span>${esc(mark[x.rear])}</span>` : ''}</li>`).join('')}</ol></div></div>
       ${gaExpOn(file) ? '' : `<p class="ga-mod-note ga-drive-exp">${esc(T('Turn on Experimental at the top of this tab.'))}</p>`}
       ${on && own && now !== v.model ? `<div class="ga-parts-list">${num('Weight', 'mass', ' kg')}${num('Engine', 'torque', ' Nm')}${num('Top speed', 'top', ' km/h')}${num('Front brakes', 'brakes', '%', 10)}</div>
+      <p class="ga-mod-note ga-drive-feel">${esc(T('It will drive like the car this setup comes from. A car you built for drifting can end up with a lot more grip.'))}</p>
       <p class="ga-mod-note">${esc(T('In brackets: this car’s own. A share code for this car doesn’t carry its drive.'))}</p>` : ''}
       <dl class="ga-drive-how" id="${sid}-n">${GA_DRIVE_HOW.map(([q, a]) => `<div><dt>${esc(T(q))}</dt><dd>${esc(T(a))}</dd></div>`).join('')}</dl>
       <p class="ga-mod-note">${esc(T(GA_DRIVE_TEST))}</p></div>`;
