@@ -311,7 +311,7 @@ AMMO_LABELS = {t: _AMMO_TEXT.get(t) or _sentence(itemnames.ITEM_LABELS.get(h, t.
 SLOT_AMMO = joaat('slotid_ammo')
 # A full load of each ammo type: the game won't sell or refill past these, and nothing in it raises them. Pistol,
 # shotgun, tactical rifle, assault rifle and sniper are published figures; the rest are what a full refill of every
-# standard type leaves in a real save. The full amount of grenades, sticky bombs, RPG and speargun ammo isn't known.
+# standard type leaves in a real save. Launcher and throwable ammo: AMMO_CAP below.
 AMMO_FULL = {'pistol': 100, 'shotgun': 100, 'marksman': 120, 'rifle': 300, 'sniper': 80,
              'revolver': 100, 'smg': 300, 'mg': 200, 'minigun': 300, 'sporting': 200}
 # 1.57.0: non-lethal ammo (ammo_pistol_rubber, ammo_rifle_rubber, ammo_sniper_non_lethal; the game's text names them
@@ -322,8 +322,12 @@ AMMO_FULL = {'pistol': 100, 'shotgun': 100, 'marksman': 120, 'rifle': 300, 'snip
 # which that save also holds (100) but the game's text never names. Kept apart from AMMO_FULL, so ammo.py's standard
 # types stay as they are.
 AMMO_NONLETHAL = {'pistol_rubber': 100, 'rifle_rubber': 300, 'sniper_non_lethal': 80}
-# The most Save Garage writes where the full load isn't known. Where it is, the full load is the limit: tested on a PS5,
-# the game cut 9,999 rounds back to a full load when it loaded the save.
+# GitHub #617 (1.70.0): StackTheFennec wrote 9,999 of each of these, loaded the save on a PS5 and saved again: the game had
+# cut every row back to these amounts. The 300 game-written saves here hold up to exactly the same and never more.
+AMMO_CAP = {'launched_grenade': 12, 'launched_rpg': 5, 'special_flare': 6, 'special_stun': 12, 'speargun': 10,
+            'thrown_grenade': 5, 'thrown_bomb': 5, 'molotov': 5, 'thrown_flashbang': 5}
+# For a type without a known full load (none now). Where it is known, the full load is the limit: tested on a PS5, the
+# game cut 9,999 rounds back to a full load when it loaded the save.
 AMMO_MAX = 9999
 
 
@@ -336,13 +340,15 @@ def ammo(sec_txt):
         for r, item in enumerate(v['item']):
             if item & M32 in AMMO_ITEMS and v['slot'][r] & M32 == SLOT_AMMO:
                 t = AMMO_ITEMS[item & M32]
-                full = AMMO_FULL.get(t) or AMMO_NONLETHAL.get(t)
+                full = AMMO_FULL.get(t) or AMMO_NONLETHAL.get(t) or AMMO_CAP.get(t)
                 out.append({'inv': n, 'idx': r, 'type': t, 'label': AMMO_LABELS[t], 'value': v['qty'][r],
                             'full': full, 'max': full or AMMO_MAX})
     return out
 
 
 def _apply_ammo(txt, changes):
+    """A new amount of 0 takes the ammo type away: the game keeps no row at 0. Its row still has its old amount here, and
+    _drop_ammo takes it out after the money edits, which name their rows by index too."""
     current = {(a['inv'], a['idx']): a for a in ammo(txt)}
     log = []
     for ch in changes:
@@ -353,13 +359,21 @@ def _apply_ammo(txt, changes):
         if isinstance(nv, bool) or not isinstance(nv, (int, float)) or (isinstance(nv, float) and not nv.is_integer()):
             raise SaveError('bad_value')
         nv = int(nv)
-        if not 1 <= nv <= a['max']:
+        if not 0 <= nv <= a['max']:
             raise SaveError('out_of_range')
         if nv == a['value']:
             continue
-        txt = money._set(txt, money._qty_span(txt, a['inv']), a['idx'], a['value'], nv)
+        if nv:
+            txt = money._set(txt, money._qty_span(txt, a['inv']), a['idx'], a['value'], nv)
         log.append({'what': 'ammo', 'inv': a['inv'], 'type': a['type'], 'label': a['label'], 'from': a['value'], 'to': nv})
     return txt, log
+
+
+def _drop_ammo(txt, gone):
+    """gone: [(inventory, ammo type)] whose rows go, found again by type (GitHub #617)."""
+    for n in {n for n, _ in gone}:
+        txt = money._remove_rows(txt, n, [a['idx'] for a in ammo(txt) if a['inv'] == n and (n, a['type']) in gone])
+    return txt, []
 
 
 # ---------------------------------------------------------------- whole-file
@@ -676,7 +690,7 @@ def _apply(b, edits, items0):
         log += dlog
     comp = edits.get('completion') or {}
     if comp:
-        import compendium, discovery, challenges, gyms, activities, checklist, robberies, fencing, activities2, hoops, vehicles_compendium, socialposts, storyfixes, tasks, gangs, sidemissions, hideoutwatches, heistprep, shopintros, rangerewards, storyblock, encounters, racetrials, trackraces, stylescans
+        import compendium, discovery, challenges, gyms, activities, checklist, robberies, fencing, activities2, hoops, vehicles_compendium, socialposts, storyfixes, tasks, gangs, sidemissions, hideoutwatches, heistprep, shopintros, rangerewards, storyblock, encounters, restock, racetrials, trackraces, stylescans
         import collectibles2 as collectibles
         steps = [('compendium', compendium.apply), ('discovery', discovery.apply), ('challenges', challenges.apply),
                  ('cheats', challenges.apply_cheats), ('awards', challenges.apply_awards), ('gyms', gyms.apply),
@@ -692,7 +706,8 @@ def _apply(b, edits, items0):
                  ('styleScans', stylescans.apply),         # magazines and posters set by set, after collectibles
                  ('missedEvents', socialposts.apply), ('storyFixes', storyfixes.apply),
                  ('hideoutWatches', hideoutwatches.apply), ('heistPrep', heistprep.apply), ('shopIntros', shopintros.apply),
-                 ('storyBlock', storyblock.apply), ('encounters', encounters.apply)]
+                 ('storyBlock', storyblock.apply), ('encounters', encounters.apply),
+                 ('restock', restock.apply)]
         steps = [(k, fn, comp.get(k)) for k, fn in steps]
         if comp.get('stuntDiscovery'):         # the stunt categories in the map's Discovery section follow the stunts
             try:
@@ -784,6 +799,9 @@ def _apply_core(b, edits):
         except (KeyError, ValueError, TypeError, IndexError) as e:
             raise _bad('money', e) from e
         mlog = [dict(x, what='money' if x.get('what') == 'inventory' else x.get('what')) for x in mlog]
+    gone = {(x['inv'], x['type']) for x in alog if x['to'] == 0}
+    if gone:
+        b, _ = _apply_section(b, money.SEC_INV, _drop_ammo, gone, 'ammo')
     if edits.get('stats'):
         b, slog = _apply_section(b, money.SEC_STAT, _apply_stats, edits['stats'], 'stats')
     return b, mlog + alog + slog
@@ -1089,8 +1107,10 @@ COMPLETION_PARTS = ('compendium', 'discovery', 'challenges', 'gyms', 'activities
 # save hasn't finished still has to give or sell, for a mission stuck on them; it changes no 100% line either.
 # 'encounters' (encounters.py, 1.58.0, experimental, GitHub #193) puts a street encounter family's never-ending cooldown
 # records back to 0 so the game can start it again (the Dumpster Lawyer); it changes no 100% line either.
+# 'restock' (restock.py, 1.70.0, experimental, GitHub #662) makes recently robbed places count as robbed long ago, so the
+# game fills them again; it changes no 100% line either.
 COMPLETION_KEYS = COMPLETION_PARTS + ('stuntDiscovery', 'cheats', 'missedEvents', 'awards', 'storyFixes', 'hideoutWatches', 'heistPrep',
-                                      'shopIntros', 'rangeRewards', 'storyBlock', 'encounters')
+                                      'shopIntros', 'rangeRewards', 'storyBlock', 'encounters', 'restock')
 # Discovery section categories for each stunt type (their found bits mirror numfound.<type> in every game save)
 STUNT_DISCOVERY = {'jumps': 0x07b59c95, 'base': 0xec841e35, 'bridges': 0x0f25b442, 'knife': 0xc8c1866f}
 STUNT_DISCOVERY_IDS = {'jumps': ('jumps',), 'base': ('base',), 'bridges': ('bridges', 'knife')}

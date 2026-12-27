@@ -447,7 +447,7 @@
     save_safehouse_story_not_finished: 'Jason’s house can only be restored once the story is finished. Play to the end of The End of the Road, then download the save again.',
     save_safehouse_layout: 'Jason’s house wasn’t restored: this save’s story records aren’t laid out the way the game writes them. Nothing was changed.',
     save_garage_has_cars: 'A car belongs to that garage. Move it to another garage in the game first, then download the save again.',
-    save_not_given_by_save_garage: 'That garage stays: the save doesn’t show that Save Garage gave it, so it may have been bought in the game.',
+    save_not_given_by_save_garage: 'That garage stays: it was bought in the game, and its price isn’t paid back.',
     save_unknown_model: 'A vehicle in the edit isn’t one Save Garage knows. Reload the page and try again.',
     save_unknown_property: 'A property in the edit isn’t one Save Garage knows. Reload the page and try again.',
     save_award_condition: 'An award in this save has a condition Save Garage doesn’t know yet, so the awards are left as they are.',
@@ -5654,9 +5654,9 @@
   const sbCount = c => (c?.storyBlock?.missions || []).length;
   // the street encounter resets (encounters.py, 1.58.0, #193): one change per encounter
   const ecCount = c => (c?.encounters?.families || []).length;
-  const compCount = (c, file) => partCount(c) + meCount(c) + sfCount(c) + hwCount(c) + hpCount(c) + siCount(c) + rrCount(c) + sbCount(c) + ecCount(c) + (c?.awards ? 1 : 0) + cheatPick(c?.cheats, S.comp[file]?.cheats).filter(Boolean).length;
+  const compCount = (c, file) => partCount(c) + meCount(c) + sfCount(c) + hwCount(c) + hpCount(c) + siCount(c) + rrCount(c) + sbCount(c) + ecCount(c) + (c?.restock ? 1 : 0) + (c?.awards ? 1 : 0) + cheatPick(c?.cheats, S.comp[file]?.cheats).filter(Boolean).length;
   // what the checklist preview works with: the cheats, the missed events and the story fixes change no 100% line, so they're left out of it
-  const checklistPicks = c => Object.fromEntries(Object.entries(c || {}).filter(([k]) => k !== 'cheats' && k !== 'missedEvents' && k !== 'storyFixes' && k !== 'hideoutWatches' && k !== 'heistPrep' && k !== 'shopIntros' && k !== 'rangeRewards' && k !== 'storyBlock' && k !== 'encounters' && k !== 'awards'));
+  const checklistPicks = c => Object.fromEntries(Object.entries(c || {}).filter(([k]) => k !== 'cheats' && k !== 'missedEvents' && k !== 'storyFixes' && k !== 'hideoutWatches' && k !== 'heistPrep' && k !== 'shopIntros' && k !== 'rangeRewards' && k !== 'storyBlock' && k !== 'encounters' && k !== 'restock' && k !== 'awards'));
   // World edits: each key is one change, except a character's object ({meter, skills, profile, vest}), where each counts,
   // and the levels and capacities ({lucia: {muscle, cardio, focus}, jason: {...}}), where each value counts
   // (1.55.0: phone contacts count one per contact put back or added)
@@ -6052,7 +6052,7 @@
         const id = `mg3-a-${a.inv}-${a.idx}`;
         return `<div class="field mg3-card mg3-ammo"><div class="mg3-card-head"><span class="mg3-name" id="${id}">${esc(a.label)}</span></div>
             <p class="mg3-now"><span>In the save now:</span> <b class="fig">${a.full ? `${nf.format(a.value)} of ${nf.format(a.full)}` : nf.format(a.value)}</b></p>
-            <div class="inputs" data-scope="ammo-${inv}">${cell({kind: 'ammo', key: `${a.inv}:${a.idx}`, label: /^(thrown|molotov)/.test(a.type) ? 'How many' : 'Rounds', value: a.value, display: String(a.value), unit: 'count', type: 'int', min: 1, max: a.max,
+            <div class="inputs" data-scope="ammo-${inv}">${cell({kind: 'ammo', key: `${a.inv}:${a.idx}`, label: /^(thrown|molotov)/.test(a.type) ? 'How many' : 'Rounds', value: a.value, display: String(a.value), unit: 'count', type: 'int', min: 0, max: a.max,
               attrs: `data-inv="${a.inv}" data-idx="${a.idx}" data-label="${esc(a.label + ', ' + who)}" data-full="${a.full || ''}" data-max="${a.max}"`,
               extra: a.full ? `<button class="btn small" data-act="fill" data-to="${a.full}" aria-describedby="${id}">Full</button>` : `<button class="btn small" data-act="fill" data-to="${a.max}" aria-describedby="${id}">Max</button>`})}</div>
             ${a.full ? '' : `<p class="help">Can go up to ${nf.format(a.max)}. The game’s full load for this isn’t known yet.</p>`}
@@ -6064,7 +6064,8 @@
     const any = toFill(0) + toFill(1);
     const hero = d.ammo.length ? `<div class="mg3-hero"><button class="btn primary mg3-big" data-act="mg3-ammo-all" ${any ? '' : 'disabled'}>${ic('ammo')}<span>Fill all ammo</span></button>
         <ul class="mg3-status" id="mg3-ammo-status" tabindex="-1">${[[0, 'lucia', 'Lucia'], [1, 'jason', 'Jason']].filter(([inv]) => by(inv).length).map(([inv, k, n]) => `<li>${person(k, n)}<span>${status(inv)}</span></li>`).join('')}</ul>
-        <p class="mg3-line is-ok">${sign('tested')}<span>Tested on a PS5. The game keeps up to a full load and cuts larger amounts back to it.</span></p></div>` : '';
+        <p class="mg3-line is-ok">${sign('tested')}<span>Tested on a PS5. The game keeps up to a full load and cuts larger amounts back to it.</span></p>
+        <p class="note">0 takes an ammo type away from the character, as the game does when it runs out.</p></div>` : '';
     return `<div class="mg3 mg3-guns"><div class="section-head"><h2>Guns and ammo</h2>${testedBadge('guns')}
         <p class="mg3-lead">Fill up Lucia’s and Jason’s ammo, and give them guns they don’t have yet.</p></div>
       ${hero}
@@ -6107,7 +6108,8 @@
     const left = open.filter(([who, id]) => !nonLethal.has(id) && !(picks[who] || []).includes(id)).length;
     const head = `<div class="group consumables" id="missing-ammo"><div class="section-head">
         <p>Adds ordinary ammo types a character isn’t carrying yet, at a full load. Each type takes one inventory slot, up to ${nf.format((M?.itemMax ?? ITEM_SEEN) + (M?.itemHeadroom ?? ITEM_HEADROOM))} in all. Grenades, sticky bombs, Molotovs and Flash Grenades come with their weapons under Add guns, so they aren’t listed here.</p>
-        <p class="note">New in this version, not tested on a PS5 yet: grenade launcher, flare gun, RPG and speargun ammo and the Coil Shocker charge. Their full load isn’t known, so they come with as many as a game save holds.</p>
+        <p class="note">Grenade launcher, flare gun, RPG and speargun ammo and the Coil Shocker charge come with the most the game keeps, as a player measured on a PS5.</p>
+        <p class="note">Before chapter 4 the game takes grenade launcher, RPG, minigun and non-lethal ammo away again from the character you are playing.</p>
         <p class="note">Also new and not tested on a PS5 yet: the non-lethal ammo some chapter 5 missions hand out (rubber pistol and assault rifle ammo, and non-lethal sniper rifle ammo). Only a save from another console holds it, and whether your guns can load it outside those missions isn’t known, so it isn’t added with all the others. Add it one type at a time.</p></div>`;
     if (!M) return head + '<div class="callout">This part of the save can’t be read yet.</div></div>';
     const acts = `<div class="row cons-acts"><button class="btn small" data-act="mammo-all" ${left ? '' : 'disabled'}>Add all missing</button>
@@ -6226,7 +6228,7 @@
         const count = `<span class="vh" id="${id}-ql">How many</span><input type="number" class="cons-q" id="${id}-q" inputmode="numeric" min="0" max="${Math.max(x.max, x.value)}" step="1" value="${now}" data-cons-q data-who="${c.key}" data-id="${x.id}" aria-labelledby="${id}-ql ${names}" ${full ? 'disabled' : ''}>`;
         const ctl = [count, now < x.max ? btn('cons-max', 'b', 'Max', '', full) : on ? '' : '<span class="cons-done">Maxed out</span>',
           now > 0 ? btn('cons-zero', 'r', 'Remove', ' quiet') : '', on ? btn('cons-undo', 'u', 'Undo', ' quiet') : ''].join('');
-        return `<li class="${on ? 'on' : ''}${on && now === 0 ? ' gone' : ''}"><span class="nm" id="${id}-n"><span data-no-i18n>${esc(x.label)}</span>${x.experimental ? ` <span class="wd-tag mammo-new">${esc(T('Never seen in a save'))}</span>` : ''}</span>
+        return `<li class="${on ? 'on' : ''}${on && now === 0 ? ' gone' : ''}"><span class="nm" id="${id}-n"><span data-no-i18n>${esc(x.label)}</span>${x.experimental ? ` <span class="wd-tag mammo-new">${esc(T(x.unseen ? 'Doesn’t show in the game' : 'Never seen in a save'))}</span>` : ''}</span>
           <span class="mg3-bar" aria-hidden="true"><i style="--f: ${x.max ? Math.min(1, now / x.max).toFixed(3) : 0}"></i></span>
           <span class="n">${nf.format(now)} of ${nf.format(x.max)}</span><span class="was">${on ? `was ${nf.format(x.value)}` : ''}</span><span class="cons-ctl">${ctl}</span></li>`;
       }).join('');
@@ -18414,6 +18416,14 @@
       const x = gaArt(m); return x ? `<img src="art/vehicles/${esc(x[1])}" alt="" loading="lazy" decoding="async">` : ic(m ? gaIcon(m) : 'car'); };
     const gcard = (key, title, sub, pic, extra = '', cls = '') => `<li><button type="button" class="ga3-gcard${gk === key ? ' is-on' : ''}${cls}" data-act="ga-gfilter" data-key="${esc(key)}" aria-pressed="${gk === key}">
         <span class="ga3-gcard-pic" aria-hidden="true">${pic}</span><span class="ga3-gcard-txt"><span class="ga3-gcard-t">${title}</span><span class="ga3-gcard-sub">${sub}</span>${extra}</span></button></li>`;
+    // GitHub #420: which vehicles stand in it, by name; the picture shows only the first one
+    const inside = spots => {
+      const names = new Map();
+      for (const {car} of spots) { const x = car?.v || car?.pick; if (!x) continue;
+        const m = X.byId.get(x.model), n = m?.label || m?.name || x.label || x.model; names.set(n, (names.get(n) || 0) + 1); }
+      const all = [...names].map(([n, k]) => k > 1 ? `${n} ×${k}` : n), more = all.length - 4;
+      return all.length > 1 ? `<span class="ga3-gcard-cars" data-no-i18n title="${esc(all.join(', '))}">${esc(all.slice(0, 4).join(', '))}${more > 0 ? ` +${more}` : ''}</span>` : '';
+    };
     const allWait = [...plan.spots.values()].reduce((n, o) => n + (ga3SpotWaiting(s.file, o) ? 1 : 0), 0);
     const cards = [
       gcard('', '<span>All garages</span>', `<span>${esc(`${nf.format((G.vehicles || []).length)} vehicles`)}</span>`, ic('grid'), waitTag(allWait)),
@@ -18431,7 +18441,7 @@
         const pct = tot ? Math.round(100 * used / tot) : 0;
         const meter = tot && grp.head.kind !== 'impound' ? `<span class="ga-bar ga3-gcard-bar" aria-hidden="true"><span class="${free ? 'is-cool' : 'is-warn'}" style="width:${pct}%"></span></span>` : '';
         const parkSub = park.length && grp.head.kind !== 'impound' ? `<span> · </span><span>Parking</span><span data-no-i18n>: </span>${parkFree ? `<span>${esc(`${nf.format(parkFree)} of ${nf.format(park.length)} free`)}</span>` : '<span>Full</span>'}` : '';
-        return gcard(grp.pid, `${gaPropIn(grp.head.prop)}${!grp.main ? '<span> · </span><span>Parking</span>' : ''}`, sub + parkSub + kind, thumb(first), meter + waitTag(wait) + (grp.planned ? '<span class="ga3-wait">Will be given</span>' : '')
+        return gcard(grp.pid, `${gaPropIn(grp.head.prop)}${!grp.main ? '<span> · </span><span>Parking</span>' : ''}`, sub + parkSub + kind, thumb(first), meter + inside(grp.allSpots) + waitTag(wait) + (grp.planned ? '<span class="ga3-wait">Will be given</span>' : '')
           + ((grp.head.prop?.inGame === false) ? `<span class="ga3-wait ga-noingame">${GA_NOT_IN_GAME_TAG}</span>` : ''), grp.planned ? ' is-new' : '');
       }),
       looseCount ? gcard('__loose', '<span>Not in a garage</span>', `<span>${esc(`${nf.format(looseCount)} vehicles`)}</span>`, ic('phone'),
@@ -26729,8 +26739,8 @@
     const card = p => {
       const r = p.removal, on = !!g.unown?.[p.id];
       const stays = r.why === 'not_given_by_save_garage'
-        ? (r.origin === 'bought' ? 'It stays: it was bought in the game, the price isn’t paid back, and it isn’t tested that Vice City Real Estate sells it again.'
-          : 'It stays: the save doesn’t show that Save Garage gave it, so it may have been bought in the game.')
+        ? 'It stays: it was bought in the game, the price isn’t paid back, and it isn’t tested that Vice City Real Estate sells it again.'
+        : r.unsure ? 'It may have been bought in the game. If it was, the price isn’t paid back. Keep a copy of your save.'
         : r.why === 'garage_layout' ? 'It stays: its records aren’t the way the game writes this garage.' : '';
       const cars = r.why === 'garage_has_cars' && r.cars?.length ? `<p class="note">${r.cars.length === 1 ? 'A car belongs to this garage. Move it to another garage in the game first, then download the save again:' : 'Cars belong to this garage. Move them to another garage in the game first, then download the save again:'}
           <span data-no-i18n>${esc(r.cars.map(c => `${c.label} (${c.place})`).join(', '))}</span></p>` : '';
@@ -26745,7 +26755,7 @@
           <pre class="ga-unown-log" tabindex="0" data-no-i18n>${esc((res.log || []).map(x => `${x.label}${x.from !== undefined && x.from !== '' ? `: ${x.from} -> ${x.to}` : ''}`).join('\n'))}</pre></div>`
       : `<div class="callout danger"><p>${esc(ERR['save_' + (res?.refused || '')] || 'Save Garage couldn’t check this removal.')}</p>${res?.detail ? `<p class="note" data-no-i18n>${esc(res.detail)}</p>` : ''}</div>`;
     return `<div class="ga-unown" id="ga-unown"><div class="section-head"><h4>Remove a garage</h4>${riskTag('experimental')}
-        <p>Takes back a Vice City Real Estate garage that Save Garage gave, so it isn’t yours any more and you can buy it in the game. It removes exactly what giving it wrote: the garage’s records, one off the Properties owned count, and a $0 Vice City Real Estate entry in the bank history. Garages the story or an edition gives can’t be removed. Not tested on a PS5 yet.</p></div>
+        <p>Takes back a Vice City Real Estate garage you didn’t buy, so it isn’t yours any more. It removes what giving it wrote: the garage’s records, one off the Properties owned count, and the $0 Vice City Real Estate entry in the bank history if there is one. Garages the story or an edition gives can’t be removed. Not tested on a PS5 yet.</p></div>
       ${exp ? '<p class="note">Tick the garages to remove, then select Save edits at the bottom of the page.</p>' : '<p class="note">Turn on Experimental at the top of the Garage tab to remove a garage.</p>'}
       <ul class="ga-prop-grid">${list.map(card).join('')}</ul>
       <p class="note">A garage you bought in the game stays, as does one the save can’t show Save Garage gave: the bank history doesn’t say which garage a purchase was for. No car is ever deleted: a garage with a car in it, or one a car belongs to, stays until you move the car out in the game.</p>
@@ -27807,7 +27817,7 @@
   function compExpOn(file) {
     if (!(file in S.compExp)) S.compExp[file] = !!compExpKept()[file];
     const c = S.drafts[file]?.completion;
-    return S.compExp[file] || !!S.stuntTick?.[file]?.size || !!(c?.sidemissions?.experimental || c?.gangs?.experimental || c?.encounters?.experimental || c?.activities2?.experimental
+    return S.compExp[file] || !!S.stuntTick?.[file]?.size || !!(c?.sidemissions?.experimental || c?.gangs?.experimental || c?.encounters?.experimental || c?.restock?.experimental || c?.activities2?.experimental
       || c?.collectibles?.experimental?.some(x => ['cardsets', 'wymanshells', 'hideoutwatches', 'cardsback', 'magstyleunlock', 'magstylesback', 'kentonback'].includes(x)));
   }
   function compExpSet(file, on) {
@@ -28794,6 +28804,19 @@
         ${o.families ? `<p class="note">${esc(`Other encounter families in this save: ${nf.format(o.families)}. Their records: ${nf.format(o.records)}, never ending: ${nf.format(o.never)}. They aren’t offered, because none of them is tested yet.`)}</p>` : ''}</div>`;
   }
 
+  // robbed places full again (engine/restock.py, 1.70.0, #662, experimental)
+  function restockPlaces(s) {
+    const R = S.comp[s.file].restock;
+    if (!R) return '<p class="note">This part of the save can’t be read yet.</p>';
+    if (R.problem) return `<div class="callout">${esc(ERR['save_' + R.problem] || ERR.save_layout_changed)}</div>`;
+    const exp = compExpOn(s.file), on = !!draftOf(s.file).completion.restock;
+    return `<div class="group"><div class="section-head"><h3>Fill robbed places again</h3>${riskTag('experimental')}
+        <p><span>After a robbery, the game waits before it puts goods and cash back. This makes every place you robbed in the last two weeks of game time count as robbed a month ago, so stores and banks should be full again right away.</span> <span>Your 100% checklist and the places you have fully hit stay as they are.</span></p></div>
+        ${exp ? '' : cp3Problem(esc('This is an experiment, and experiments are off.'), esc('Turn on Experimental at the top of this tab.')) + compExpBtn()}
+        <div class="fields"><div class="field"><div class="name"><span>Places robbed in the last two weeks</span><span class="help">${esc(`${nf.format(R.recent)} of ${nf.format(R.places)}`)}</span></div>
+          <div class="inputs">${!R.recent ? '<span class="note">Nothing to fill in this save.</span>' : !exp ? '' : `<label class="toggle"><input type="checkbox" role="switch" data-act="restock-pick" ${on ? 'checked' : ''}><span class="track" aria-hidden="true"></span> Fill them again</label>`}</div></div></div></div>`;
+  }
+
   // a fold of the tab, drawn as a card: its title, and its state in plain words so it needn't be opened to know
   const cp3Fold = (key, open, title, state, body, picked) => `<details class="more-opts cp3-fold${picked ? ' is-picked' : ''}" data-keep="${key}" ${open ? 'open' : ''}>
       <summary><span class="cp3-sum-t">${title}</span>${picked ? '<span class="cp3-sum-s is-picked">Picked. Save edits to apply it.</span>' : state ? `<span class="cp3-sum-s">${state}</span>` : ''}</summary>
@@ -28843,6 +28866,7 @@
         ${rr ? cp3Fold('compRangeRewards', S.keep.compRangeRewards ?? (rrPick || !!rr.canGive), 'Shooting range rewards', rr.problem ? '' : !rr.missing ? 'All given' : exp ? `${nf.format(rr.missing)} not given yet` : 'Only with Experimental on', rangeRewards(s), rrPick) : ''}
         ${C.stunts ? cp3Fold('compStuntTicks', S.keep.compStuntTicks ?? (stPick || stAgain), 'Stunt challenges on the map', !stLeft ? 'All ticked' : stAgain ? 'A repair is offered for this save' : exp ? `${nf.format(stLeft)} not ticked yet` : 'Only with Experimental on', stuntTicks(s), stPick) : ''}
         ${ec ? cp3Fold('compEncounters', S.keep.compEncounters ?? ecPick, 'Street encounters', ec.problem ? '' : !ecOk ? 'Nothing to reset in this save' : !exp ? 'Only with Experimental on' : ecOk === 1 ? '1 can be reset' : `${nf.format(ecOk)} can be reset`, encounterReset(s), ecPick) : ''}
+        ${C.restock ? cp3Fold('compRestock', S.keep.compRestock ?? !!d.restock, 'Fill robbed places again', C.restock.problem ? '' : !C.restock.recent ? 'Nothing to fill in this save.' : !exp ? 'Only with Experimental on' : `${nf.format(C.restock.recent)} can be filled`, restockPlaces(s), !!d.restock) : ''}
         </div></section>`;
   }
 
@@ -29488,13 +29512,17 @@
   // 1.53.0 (rd3): the World tab is "Lucia and Jason" on the Edit home, so it opens on them: two columns side by side, one
   // at a time on a phone (a Lucia or Jason switch), each field a calm card with one plain line, the control, and the
   // full text under Show details. Health, armour, the relationship, the time of day and the map follow.
+  const worldBack = (c, t) => !t.days && t.hour * 60 + t.minute < c.hour * 60 + c.minute;    // GitHub #522: the timers would wait longer
   function panelWorld(s) {
     const w = S.world[s.file], d = draftOf(s.file).world, c = w.clock;
     const t = d.time || {hour: c.hour, minute: c.minute};
     const hp = d.health ?? w.health;
-    const time = worldField('Time of day', 'tested', `Now ${two(c.hour)}:${two(c.minute)} on ${c.day} ${monthName(c.month)} ${c.year} in the game. The date stays the same.`,
+    const time = worldField('Time of day', 'tested', `Now ${two(c.hour)}:${two(c.minute)} on ${c.day} ${monthName(c.month)} ${c.year} in the game.`,
       `<div class="cell narrow ${d.time ? 'changed' : ''}"><label for="w-hour">Hour</label><span class="with-unit"><input id="w-hour" type="number" min="0" max="23" step="1" value="${t.hour}" data-world="hour"></span><span class="pp3-range-note">0 to 23</span></div>
-        <div class="cell narrow ${d.time ? 'changed' : ''}"><label for="w-min">Minute</label><span class="with-unit"><input id="w-min" type="number" min="0" max="59" step="1" value="${two(t.minute)}" data-world="minute"></span><span class="pp3-range-note">0 to 59</span></div>`);
+        <div class="cell narrow ${d.time ? 'changed' : ''}"><label for="w-min">Minute</label><span class="with-unit"><input id="w-min" type="number" min="0" max="59" step="1" value="${two(t.minute)}" data-world="minute"></span><span class="pp3-range-note">0 to 59</span></div>
+        <div class="cell narrow ${d.time?.days ? 'changed' : ''}"><label for="w-days">Days later</label><span class="with-unit"><input id="w-days" type="number" min="0" max="${w.daysMax || 0}" step="1" value="${t.days || 0}" data-world="days"></span><span class="pp3-range-note">${esc(T(`0 to ${w.daysMax || 0}`))}</span></div>
+        <p class="note" id="w-back" ${worldBack(c, t) ? '' : 'hidden'}>This is earlier than now, so cooldowns and restocks in the game take longer. Choose 1 day later to go forward instead.</p>
+        <p class="help">${riskTag('experimental')} <span>With 0 days the date stays the same. Days later moves the game’s clock forward, as sleeping does: cooldowns and restocks run out, and fitness, food and energy can drop too.</span></p>`);
     const health = worldField('Health', 'tested', `Now ${nf2.format(w.health)}. Up to ${nf.format(w.healthMax)}; above 100 is overpowered health.`,
       `<div class="cell pp3-slide ${d.health != null ? 'changed' : ''}"><label for="w-hp">Health</label><span class="with-unit"><input id="w-hp" type="number" min="1" max="${w.healthMax}" step="any" value="${hp}" data-world="health" data-was="${esc(nf2.format(w.health))}">
           <button class="btn small" data-act="world-fill" data-what="health">Max</button></span>
@@ -30457,7 +30485,7 @@
     if (!s || !S.world[s.file]) return;
     const w = S.world[s.file], d = draftOf(s.file).world, c = w.clock;
     const what = el.dataset.world, v = Number(el.value);
-    if (what === 'hour' || what === 'minute') {
+    if (what === 'hour' || what === 'minute' || what === 'days') {
       // An invalid edit clears d.time. Read both fields so the next edit can't
       // silently bring back the saved hour or minute.
       const hourInput = $('#w-hour'), minuteInput = $('#w-min');
@@ -30466,8 +30494,12 @@
       const minuteOK = Number.isInteger(minute) && minute >= 0 && minute <= 59;
       hourInput.setAttribute('aria-invalid', String(!hourOK));
       minuteInput.setAttribute('aria-invalid', String(!minuteOK));
-      if (!hourOK || !minuteOK || (hour === c.hour && minute === c.minute)) delete d.time;
-      else d.time = {hour, minute};
+      const daysInput = $('#w-days'), days = daysInput.valueAsNumber, daysOK = Number.isInteger(days) && days >= 0 && days <= (w.daysMax || 0);
+      daysInput.setAttribute('aria-invalid', String(!daysOK));
+      if (!hourOK || !minuteOK || !daysOK || (hour === c.hour && minute === c.minute && !days)) delete d.time;
+      else d.time = {hour, minute, ...(days ? {days} : {})};
+      setHidden($('#w-back'), !d.time || !worldBack(c, d.time));
+      daysInput.closest('.cell')?.classList.toggle('changed', !!d.time?.days);
       for (const x of [hourInput, minuteInput]) x.closest('.cell')?.classList.toggle('changed', !!d.time);
     } else if (what === 'health') {
       const ok = el.value !== '' && v >= 1 && v <= w.healthMax;
@@ -31981,7 +32013,7 @@
     fixInventory: 'Wardrobe and gear', storyHair: 'Wardrobe and gear', tattoos: 'Wardrobe and gear', barber: 'Barber', charLooks: 'Character looks', lookPiercings: 'Character looks', npcDress: 'Outfit editor', npcWear: 'Wardrobe and gear', mmChar: 'Wardrobe and gear', fixVariants: 'Weapon variants', giveTools: 'Give tools early', consumables: 'Consumables',
     missingAmmo: 'Ammo', ammo: 'Ammo', money: 'Money', stats: 'Stats', raw: 'Save data', outfits: 'Saved outfits',
     outfitEditor: 'Outfit editor', equip: 'Equip item by hash', 'completion.missedEvents': 'Missed events', 'completion.raceTrials': 'Race trials', 'completion.trackRaces': 'Races won at a track', 'completion.styleScans': 'Magazine and poster scans',
-    'completion.storyFixes': 'Story fixes', 'completion.hideoutWatches': 'Hideout watch repair', 'completion.heistPrep': 'Heist prep', 'completion.shopIntros': 'Mod shop intros', 'completion.rangeRewards': 'Shooting range rewards', 'completion.storyBlock': 'Stuck story missions', 'completion.encounters': 'Street encounters', 'world.radio': 'Radio tracks', 'world.contacts': 'Phone contacts', 'world.news': 'News articles', 'world.season': 'Season and colours', 'completion.cheats': 'Cheats', 'completion.sidemissions': 'Record optional tasks', 'world.teleport': 'Teleport', 'world.builder': 'Map builder', 'world.fog': 'Map',
+    'completion.storyFixes': 'Story fixes', 'completion.hideoutWatches': 'Hideout watch repair', 'completion.heistPrep': 'Heist prep', 'completion.shopIntros': 'Mod shop intros', 'completion.rangeRewards': 'Shooting range rewards', 'completion.storyBlock': 'Stuck story missions', 'completion.encounters': 'Street encounters', 'completion.restock': 'Fill robbed places again', 'world.radio': 'Radio tracks', 'world.contacts': 'Phone contacts', 'world.news': 'News articles', 'world.season': 'Season and colours', 'completion.cheats': 'Cheats', 'completion.sidemissions': 'Record optional tasks', 'world.teleport': 'Teleport', 'world.builder': 'Map builder', 'world.fog': 'Map',
     'world.levels': 'Strength, cardio and focus', 'world.growth': 'Health, stamina, melee and focus bars'};
   function badRequestMessage(part, field) {
     const p = String(part);
@@ -33984,6 +34016,7 @@
     const w = d.world || {}, now = S.world[s.file], P = now?.player, F = now?.fog;
     const who = k => P?.characters?.find(x => x.key === k);
     const worldList = [w.time && {label: 'Time of day', value: now?.clock ? `${two(now.clock.hour)}:${two(now.clock.minute)}` : '', newValue: `${two(w.time.hour)}:${two(w.time.minute)}`},
+      w.time?.days && {label: 'Days later', value: 0, newValue: w.time.days},
       w.health != null && {label: 'Health', value: now ? now.health : '', newValue: w.health},
       w.armour && {label: 'Armour', value: now ? now.armour : '', newValue: 'full'},
       w.radio?.vault && {label: 'Radio station: The Vault Radio', value: 'locked', newValue: 'unlocked'},
@@ -34053,6 +34086,7 @@
       ...(cp.heistPrep?.crates ? [{label: 'Company Property crates (The Cartel Heist)', value: '', newValue: 'added'}] : []),
       ...(cp.shopIntros?.mark ? [{label: 'Mod shop intros seen (experimental)', value: S.comp[s.file]?.shopIntros?.seen ?? '', newValue: S.comp[s.file]?.shopIntros?.shops?.length ?? 'all'}] : []),
       ...(cp.rangeRewards?.give ? [{label: 'Shooting range rewards given (experimental)', value: S.comp[s.file]?.rangeRewards?.given ?? '', newValue: S.comp[s.file]?.rangeRewards?.total ?? 'all'}] : []),
+      ...(cp.restock ? [{label: 'Robbed places full again (experimental)', value: S.comp[s.file]?.restock?.recent ?? '', newValue: 0}] : []),
       ...(cp.encounters?.families || []).map(id => { const f = S.comp[s.file]?.encounters?.families?.find(x => x.id === id); return {label: 'Street encounter reset: ' + (f?.name || id) + ' (experimental)', value: f ? f.never : '', newValue: 0}; }),
       ...(cp.storyBlock?.missions || []).map(id => ({label: 'Stuck mission fix: ' + (S.comp[s.file]?.storyBlock?.missions?.find(m => m.id === id)?.title || id), value: '', newValue: 'its items removed'})),
       ...(cp.hideoutWatches?.locations || []).map(o => ({label: 'Hideout watch repair: ' + (S.comp[s.file]?.hideoutWatches?.locations?.find(x => x.owner === o)?.label || o), value: '', newValue: 'watch removed'})),
@@ -34322,6 +34356,7 @@
       if (!b.checked && draftOf(S.slot).completion.sidemissions) { delete draftOf(S.slot).completion.sidemissions; renderPending(); renderCounts(); }
       if (!b.checked && draftOf(S.slot).completion.shopIntros) { delete draftOf(S.slot).completion.shopIntros; renderPending(); renderCounts(); }   // shopintros.py
       if (!b.checked && draftOf(S.slot).completion.encounters) { delete draftOf(S.slot).completion.encounters; renderPending(); renderCounts(); }   // encounters.py
+      if (!b.checked && draftOf(S.slot).completion.restock) { delete draftOf(S.slot).completion.restock; renderPending(); renderCounts(); }   // restock.py
       if (!b.checked && draftOf(S.slot).completion.rangeRewards) { delete draftOf(S.slot).completion.rangeRewards; renderPending(); renderCounts(); }   // rangerewards.py
       if (!b.checked && draftOf(S.slot).completion.heistPrep) { delete draftOf(S.slot).completion.heistPrep; renderPending(); renderCounts(); }   // heistprep.py: towers, intel and crates
       const sfx = draftOf(S.slot).completion.storyFixes;
@@ -35066,6 +35101,12 @@
     if (a === 'si-mark') {                      // mod shop intros recorded as seen, or the pick taken back (shopintros.py)
       const d = draftOf(S.slot).completion;
       if (b.checked && compExpOn(S.slot)) d.shopIntros = {experimental: true, mark: 'all'}; else delete d.shopIntros;
+      S.mainKey = ''; renderMain(); renderPending(); renderCounts();
+      return;
+    }
+    if (a === 'restock-pick') {                 // robbed places full again, or not (restock.py, #662)
+      const d = draftOf(S.slot).completion;
+      if (b.checked && compExpOn(S.slot)) d.restock = {experimental: true, all: true}; else delete d.restock;
       S.mainKey = ''; renderMain(); renderPending(); renderCounts();
       return;
     }

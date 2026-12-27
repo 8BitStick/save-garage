@@ -4694,6 +4694,7 @@ code.pb-sub { width: fit-content; max-width: 100%; margin-top: .3rem; padding: .
 .ga3-gcard-t .ga-pn, .ga3-gcard-t .nm { font: inherit; color: inherit; margin: 0; }
 .ga3-gcard-sub { font-size: var(--sg-text-label); color: var(--sg-text-3); }
 .ga3-gcard-bar { height: 4px; max-width: 9rem; }
+.ga3-gcard-cars { font-size: var(--sg-text-label); line-height: 1.35; color: var(--sg-text-2); overflow-wrap: anywhere; }   /* GitHub #420: what stands in it */
 .ga3-wait { justify-self: start; display: inline-flex; align-items: center; gap: .3rem; padding: .1rem .5rem; border-radius: var(--sg-radius-pill);
   background: rgb(251 210 107 / .14); border: 1px solid rgb(251 210 107 / .45); color: var(--sg-text-projected); font-size: .72rem; font-weight: 700; }
 .ga3-wait::before { content: ""; width: .42rem; height: .42rem; border-radius: 50%; background: var(--sg-sun-gold); }

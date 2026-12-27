@@ -112,7 +112,7 @@ REMOVING A GARAGE (properties.remove; GitHub #313, LauraWalker07; 1.58.0, EXPERI
   never on sale: the story or an edition gives them); garage_has_cars (a car stands in it, or a car anywhere names it
   in its Properties column, a phone-list, personal or impounded car whose garage it is: the cars are listed in the
   detail; move them in the game first, as moving a car to another garage is not offered (other_garage); a car is
-  never deleted); not_given_by_save_garage (_garage_origins can't show Save Garage, or another editor, gave it);
+  never deleted); not_given_by_save_garage (_garage_origins shows that it was bought);
   garage_layout (its rows are not the game's layout); bad_spot (an add or move names a spot in it in the same edit);
   bad_request (the same garage given and removed). A garage the save doesn't own is a clean no-op.
   WHO GAVE IT (_garage_origins): the ledger doesn't say which garage an entry was for, so the origin is shown when the
@@ -126,8 +126,10 @@ REMOVING A GARAGE (properties.remove; GitHub #313, LauraWalker07; 1.58.0, EXPERI
     entry: nothing was bought;
   * 'bought', 'paid_entries': the full history holds as many paid Real Estate entries as the garages left;
   * 'unknown' otherwise.
-  Only a 'given' garage is removed: for a bought one the price isn't refunded and no PS5 has shown the website sells
-  it again, so it stays (not_given_by_save_garage), as does one the save can't tell.
+  A 'bought' garage stays (not_given_by_save_garage): its price isn't refunded and no PS5 has shown the website sells it
+  again. One the save can't tell ('unknown') can go since 1.70.0 (GitHub #865: two garages without a name that a player
+  wanted out), marked 'unsure' so the page says that a price paid for it doesn't come back; the bank history then stays
+  as it is, because no $0 entry is known to be this garage's.
 
 SHARED CARS (experimental; two cars tested on one PS5, 6 Dec 2026; vehicleshare.py, docs/vehicle-share.md)
   "shared": [{"code": "SGV2-..." (or SGV1-...)} or {"car": {...}}, with "spot" or "replace" and optionally "plate" and "name"] puts a
@@ -6990,7 +6992,6 @@ UNOWN_WHY = {
 }
 UNOWN_ORIGIN_WHY = {
     'bought': 'bought in the game: the price isn’t refunded and it isn’t tested that the website sells it again',
-    'unknown': 'the save doesn’t show who gave it, so it may have been bought in the game',
 }
 
 
@@ -7145,18 +7146,18 @@ def _unown_plan(v, recs, pid, origins=None, recover=False):
     car_rows = {r['guid'] for c in v['vehicles'] if c['parent_guid'] in sub for r in _subtree(v, c['guid'])}
     own = [r for r in rows if r['guid'] not in car_rows]
     plan = {'removable': False, 'why': None, 'detail': None, 'origin': origin, 'evidence': evidence, 'cars': cars,
-            'rows': own}
+            'rows': own, 'unsure': False}
     label = property_label(pid)
     if why is not None:
         plan.update(why='not_removable', detail='%s: %s' % (label, UNOWN_WHY[why]))
     elif not o['shape_ok'] or len(own) != layout or any(r['list'] != 1 for r in own):
         plan.update(why='garage_layout', detail='%s: its rows are not the game’s layout' % label)
-    elif not recover and origin != 'given':
-        plan.update(why='not_given_by_save_garage', detail='%s: %s' % (label, UNOWN_ORIGIN_WHY.get(origin, UNOWN_ORIGIN_WHY['unknown'])))
+    elif not recover and origin == 'bought':
+        plan.update(why='not_given_by_save_garage', detail='%s: %s' % (label, UNOWN_ORIGIN_WHY['bought']))
     elif cars:
         plan.update(why='garage_has_cars', detail='%s: %s' % (label, ', '.join('%s (%s)' % (c['label'], c['place']) for c in cars)))
     else:
-        plan['removable'] = True
+        plan.update(removable=True, unsure=not recover and origin != 'given')
     return plan
 
 
@@ -7241,8 +7242,9 @@ def _apply_unown(b, req, recover=False):
         if isinstance(old, int) and not isinstance(old, bool) and old >= counted:
             st.set('propertiesowned', 0, old - counted, 'Properties owned')
     # the ledger: one $0 Real Estate entry each, the newest first (never for RECOVERY: the bank history stays untouched)
-    if not recover and req['ledger'] and ev['zero'] and lt is not None:
-        zero = sorted(ev['zero'], key=lambda e: -e[money.K_ENTRY])[:len(targets)]
+    given = [pid for pid in targets if not plans[pid]['unsure']]
+    if not recover and req['ledger'] and ev['zero'] and lt is not None and given:
+        zero = sorted(ev['zero'], key=lambda e: -e[money.K_ENTRY])[:len(given)]
         drop = {e[money.K_ENTRY] for e in zero}
         lt2 = _write_ledger_drop(lt, drop)
         book2 = _ledger(lt2)
@@ -7251,7 +7253,7 @@ def _apply_unown(b, req, recover=False):
                 {k: x for k, x in book.items() if k != money.LEDGER_CHECKING}:
             raise fl.FeatureError('verify_failed')
         s.set_text(SEC_LEDGER, lt2)
-        for pid, e in zip(targets, zero):
+        for pid, e in zip(given, zero):
             entries[pid]['ledger'] = {'entry': e[money.K_ENTRY], 'amount': 0, 'balance': e[money.K_BALANCE]}
     for pid in targets:
         x = entries[pid]
@@ -8478,7 +8480,7 @@ def read(b):
             if pid in PROPERTIES:
                 pl = _unown_plan(v, recs_list, pid, origins)
                 removal[pid] = {'removable': pl['removable'], 'why': pl['why'], 'detail': pl['detail'],
-                                'reason': _unown_refusal(pid), 'origin': pl['origin'], 'evidence': pl['evidence'],
+                                'reason': _unown_refusal(pid), 'unsure': pl['unsure'], 'origin': pl['origin'], 'evidence': pl['evidence'],
                                 'cars': pl['cars'], 'rows': len(pl['rows'])}
                 # RECOVERY (#544): for a story safehouse / unavailable / NOT_IN_GAME garage that Remove a garage refuses,
                 # whether the recovery could take it back out (never the Y Hotel, whose valet is kept)
