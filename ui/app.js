@@ -28402,6 +28402,15 @@
   SF_AFTER.kirkSkunk = 'After loading the save: look for “Help Kirk find Mr. Mangrove” on the map and visit the effigies. Keep the save from before.';
   SF_CREDIT.kirkSkunk = 'Experimental: PedroFMBranco worked it out, and played on to the end of the next mission with it on one PS5.';
   SF_EXP.push('kirkSkunk');
+  const SF_KYLE = {stuck: 'This save counts the mission as finished after less than two minutes of play.',   // kylebuddy.py
+                   not_reached: 'Kyle’s mission isn’t in this save yet.',
+                   armed: 'Not stuck: the mission is waiting on the map.',
+                   done: 'Not stuck: the mission is done in this save.'};
+  SF_HELP.kyleBuddy = 'Kyle’s mission “Buddy...?” (Chapter 3) starts as soon as Jason comes near it. Drive away again and the game can count it as finished: the marker is gone and the phone says it has expired.';
+  SF_WHAT.kyleBuddy = 'What it changes: the mission’s story step, its completion record and its place on the list of open activities go back to how they were while it was on the map. Everything else stays as it is.';
+  SF_AFTER.kyleBuddy = 'After loading the save: look for the mission on the map as Jason, and stay with it until it ends. Keep the save from before.';
+  SF_CREDIT.kyleBuddy = 'Experimental: built from el-smeagel’s saves from before and after. Nobody has tried it in the game yet.';
+  SF_EXP.push('kyleBuddy');
   function storyFixes(s) {
     const C = S.comp[s.file].storyFixes;
     if (!C) return '<p class="note">This part of the save can’t be read yet.</p>';
@@ -28411,7 +28420,7 @@
       const picked = !!d[f.key], can = !!f.canFix, wyman = f.key === 'wymanCars';
       const cars = (l, names) => names?.length ? `<span class="note"><span>${l}</span> <span>${esc(names.join(', '))}</span></span>` : '';
       let body = wyman && can ? cars('Sold or registered:', f.gone) + cars('Still in the yard:', f.inYard) : f.key === 'wymanMissing' && can ? `<span class="note">${esc(SF_WYMAN_MISSING.stuck)}</span>` + cars('Missing:', f.missing) : f.state === 'no_sign' && !can ? cp3Problem(esc('This save doesn’t show the known sign of this bug, so the fix isn’t offered.'), esc('The call may still come: play as Lucia for a few minutes.'))
-        : `<span class="${can ? 'note' : 'why'}">${esc(({mosesList: SF_MOSES, mosesLostCar: SF_LOST, wymanCars: SF_WYMAN, wymanMissing: SF_WYMAN_MISSING, heistRestart: SF_HEIST, kirkSkunk: SF_KIRK}[f.key] || {})[f.state] || SF_STATE[f.state] || SF_STATE.unknown)}</span>`;
+        : `<span class="${can ? 'note' : 'why'}">${esc(({mosesList: SF_MOSES, mosesLostCar: SF_LOST, wymanCars: SF_WYMAN, wymanMissing: SF_WYMAN_MISSING, heistRestart: SF_HEIST, kirkSkunk: SF_KIRK, kyleBuddy: SF_KYLE}[f.key] || {})[f.state] || SF_STATE[f.state] || SF_STATE.unknown)}</span>`;
       if (can && SF_EXP.includes(f.key) && !compExpOn(s.file) && !picked) body += cp3Problem(esc('This is an experiment, and experiments are off.'), esc('Turn on Experimental at the top of this tab.')) + compExpBtn();
       else if (can) body += (f.photoShoot === false ? `<span class="note">Photo/Shoot isn’t done in this save yet. Guides say Raul calls after it and after Abe’s fee is paid, so finish those first if you can.</span>` : '')
         + `<label class="toggle"><input type="checkbox" role="switch" data-act="sf-pick" data-fix="${esc(f.key)}" ${picked ? 'checked' : ''}><span class="track" aria-hidden="true"></span> ${wyman ? 'Put them back' : 'Fix this'}</label>`
