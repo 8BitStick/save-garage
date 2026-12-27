@@ -12760,6 +12760,9 @@
   function clSent(c) {
     if (c?.feature !== 'charlooks' || !['lucia', 'jason'].includes(c.character)) return null;
     if (c.look === 'sliders' && c.reset) return {label: `${whoName(c.character)}: ${T('Reset to default')}`, value: T(CL_SL_STATUS)};   // resetsliders-164: body sliders reset
+    // 1.70.0 (junebay_82): edits saved before 1.69 kept no count, and an update later they read "0 body sliders" here
+    if (c.look === 'sliders' && c.sliders == null) return {label: `${whoName(c.character)}: ${T('Body sliders')}`, value: T(CL_SL_STATUS)};
+    if (c.look === 'custom' && !Array.isArray(c.custom)) return {label: `${whoName(c.character)}: ${T('Custom hash')}`, value: T('Experimental, not tested yet')};
     if (c.look === 'sliders') return clSentSl(c.character, c.sliders || 0);
     if (c.look === 'custom') { const n = (c.custom || []).length; return {label: T(`${whoName(c.character)}: ${nf.format(n)} custom ${n === 1 ? 'hash' : 'hashes'}`), value: T('Experimental, not tested yet')}; }   // 1.62.0 (anyhash-162)
     const m = /^(.+) look \((?:Lucia|Jason)\)$/.exec(String(c.label || ''));
