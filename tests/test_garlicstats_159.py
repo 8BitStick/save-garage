@@ -312,6 +312,8 @@ class PageAsks(unittest.TestCase):
         # 1.70.0: seven more on 24 Dec read the count and not the sentence under it, so there is no count at the limit
         self.assertNotIn('waiting</span>', out['limited'])
         self.assertIn('So you aren’t waiting in a queue', out['limited'])
+        self.assertIn('https://garlicsaves.com/account', out['limited'])          # 1.70.0: where it says when it resets
+        self.assertNotIn('garlicsaves.com', out['queued'])
         self.assertIn('<span>0 waiting</span>', out['queued'])
         self.assertIn("gsLine(undefined, q.status === 'limited')", JS)
         self.assertIn("q.status === 'limited' ? 'Waiting for GarlicSaves’ limit to pass'", JS)
@@ -395,7 +397,9 @@ class NoPriority(unittest.TestCase):
     def test_never_named(self):
         # 1.60.0 (GitHub #344): only in the words for an account GarlicSaves says has Priority (gsPrio), never an offer
         self.assertNotIn('riorit', but_for_holders(GS_BLOCK).lower())
-        self.assertNotIn('http', GS_BLOCK)                               # no link anywhere
+        # no link but the player's own account page, which says when the limit resets (1.70.0)
+        self.assertEqual(GS_BLOCK.count('https://garlicsaves.com/account'), 1)
+        self.assertNotIn('http', GS_BLOCK.replace('https://garlicsaves.com/account', ''))
         eng = (ROOT / 'engine' / 'garlicstats.py').read_text('utf-8')
         code = '\n'.join(l for l in eng.splitlines() if not l.lstrip().startswith('#'))
         self.assertNotIn("'priority", code)                              # only the docstring says it is left out

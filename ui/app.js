@@ -1469,9 +1469,12 @@
   // queue at all. "0 waiting" under it read as a broken app, so the line says what is really being waited for. 1.70.0:
   // seven more people read the count and not the sentence under it, so the queue isn't shown at all then
   const GS_LIMITED = 'GarlicSaves limits how much one sign-in can ask for, and yours reached that limit. So you aren’t waiting in a queue, and other people’s place in it doesn’t matter. The limit lifts by itself, but on a very busy day it can come back for hours. Save Garage carries on as soon as it can.';
+  // 1.70.0: GarlicSaves' account page shows when the limit resets (GarlicSaves, Discord, 27 Dec 2026); Save Garage isn't
+  // told that time itself
+  const gsReset = () => `<p class="detail gs-reset"><a href="https://garlicsaves.com/account" target="_blank" rel="noopener noreferrer">${esc(T('See when your limit resets'))}</a> ${esc(T('Sign in there with the account you use here.'))}</p>`;
   function gsLine(cls = 'detail gs-live', limited = false) {
     gsWant(false);
-    if (limited) return `<p class="detail gs-why">${esc(T(GS_LIMITED))}</p>`;
+    if (limited) return `<p class="detail gs-why">${esc(T(GS_LIMITED))}</p>${gsReset()}`;
     const d = gsNow();
     const parts = gsParts(d);
     if (!parts.length) return '';
@@ -1557,7 +1560,7 @@
     // 1.70.0 (Discord, thegoobermd: "0 waiting" on the card, "then why is Save Garage lying"): at the sign-in's limit the
     // request never got into the queue, so an open queue's count isn't shown, and a send that got no keys says it was the limit
     const lateLimit = raw === 'send_keys_late' && /rate limited/.test(e.detail || '');
-    if (lateLimit) { p.why = RATE_LIMITED; p.steps = [...p.steps.slice(0, -1), RATE_LIMITED_AGAIN, RATE_LIMITED_OFF]; }
+    if (lateLimit) { p.limited = true; p.why = RATE_LIMITED; p.steps = [...p.steps.slice(0, -1), RATE_LIMITED_AGAIN, RATE_LIMITED_OFF]; }
     if ((lateLimit || LIMIT_CODES_PB.includes(raw)) && !gs?.closed && !gs?.cooldown) p.live = [];
     if (raw === 'garlic_unreachable' && GS_STUCK_RE.test(e.detail || '')) { p.title = GS_STUCK.title; p.why = GS_STUCK.why; p.steps = [...GS_STUCK.steps]; }
     if (LIMIT_CODES_PB.includes(raw) && e.until) {
@@ -1743,6 +1746,7 @@
       <div class="pb-say" role="alert"><div class="pb-head"><span class="pb-sign" aria-hidden="true">${sign(p.tone === 'warn' ? 'caution' : 'danger')}</span>
         <h${lvl} class="pb-title" id="${id}"><span class="vh">${p.tone === 'warn' ? 'Needs your attention:' : 'Problem:'} </span><span>${esc(title)}</span></h${lvl}></div>
         ${why ? `<div class="pb-why"><span class="pb-label">Why this happened</span><p>${why}</p>${pbWhere(p)}</div>` : ''}</div>
+      ${LIMIT_CODES_PB.includes(p.code) || p.limited ? gsReset() : ''}
       ${['key_rate_limited', 'send_keys_late', 'key_gate_cap'].includes(p.code) ? vipLinkHint(true) : ''}
       ${steps.length ? `<div class="pb-fix"><span class="pb-label">How to fix it</span><ol class="pb-steps">${steps.map(li).join('')}</ol></div>` : ''}
       ${acts ? `<div class="pb-acts">${acts}</div>` : ''}
@@ -33118,7 +33122,7 @@
     const k = sendKeys(job);
     if (k?.by) return KEY_SOURCE_NOTE[k.by] ? `<p class="note key-from" role="status">${ic('check-circle')}<span>${esc(KEY_SOURCE_NOTE[k.by])}</span></p>` : '';
     return `${sources}
-      ${job.keyBusy && sendLimited(job) ? `<div class="callout key-slow"><div>${esc(RATE_LIMITED)}</div><div>${esc(RATE_LIMITED_AGAIN)}</div></div>` : job.keyBusy ? `<div class="callout key-slow"><div>GarlicSaves’ key service is slow or busy right now, so the PS5 may give up and show NW-102254-4. Nothing is wrong with your PS5 or Save Garage.</div>
+      ${job.keyBusy && sendLimited(job) ? `<div class="callout key-slow"><div>${esc(RATE_LIMITED)}</div><div>${esc(RATE_LIMITED_AGAIN)}</div>${gsReset()}</div>` : job.keyBusy ? `<div class="callout key-slow"><div>GarlicSaves’ key service is slow or busy right now, so the PS5 may give up and show NW-102254-4. Nothing is wrong with your PS5 or Save Garage.</div>
         <div>Keep this page open, wait a few minutes, then pick Save Garage on the PS5 again. Show details lists each try.</div></div>` : ''}`;
   }
   function keySourceLine(job) {

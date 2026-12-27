@@ -17,12 +17,20 @@ const fn = n => { const a = js.indexOf(`\n  function ${n}(`); return js.slice(a,
 const a = js.indexOf('  const vipLinkHint = '), hint = js.slice(a, js.indexOf('</div>`;', a) + 8).replace('const', 'var');
 let prio = false; const gsPrio = () => prio, S = {state: {garlic: {stored: true}}};
 const esc = String, ic = () => '', sign = () => '', GS_CODES = [], gsWant = () => {}, pbHash = () => 'x', pbWhere = () => '', helpLink = () => '', guideLink = () => '', problemOf = () => null;
-eval(hint + fn('problemCard'));
+const LIMIT_CODES_PB = ['key_rate_limited', 'garlic_rate_limited'], T = String;
+const b = js.indexOf('  const gsReset = '), reset = js.slice(b, js.indexOf('</p>`;', b) + 6).replace('const', 'var');
+eval(hint + reset + fn('problemCard'));
 const card = code => problemCard({pb: 1, code, title: 't', why: 'w', steps: ['s'], tone: 'warn'});
 for (const c of ['key_rate_limited', 'send_keys_late', 'key_gate_cap']) assert.ok(card(c).includes('Do you have VIP on the Save Garage Discord?'), c);
 assert.ok(!card('console_not_found').includes('VIP'));                       // another problem: nothing about VIP
 prio = true; assert.ok(!card('send_keys_late').includes('VIP'));             // the account has Priority already
 prio = false; S.state.garlic.stored = false; assert.ok(!card('send_keys_late').includes('VIP'));   // no sign-in kept here
+// where to see when the limit resets: on the limit's own cards, and on a send without keys only when the limit was why
+const link = 'https://garlicsaves.com/account';
+prio = true;
+assert.ok(card('key_rate_limited').includes(link) && card('garlic_rate_limited').includes(link));
+assert.ok(!card('send_keys_late').includes(link) && !card('console_not_found').includes(link));
+assert.ok(problemCard({pb: 1, code: 'send_keys_late', title: 't', why: 'w', steps: ['s'], tone: 'warn', limited: true}).includes(link));
 console.log('ok');
 """
 
