@@ -2588,6 +2588,8 @@ def start_job(kind, fn, slots=None, target=None):
         job_id = JOB['id']
     if kind != 'garlic-backup':
         LINE.warm()                             # the Save Garage line's light, read now so no GarlicSaves job waits for it
+        if account_priority() is not True:
+            account_recheck()                   # 1.70.0: Priority bought since the last check counts for this job already
     t0 = time.monotonic()
 
     def clock_first(code, detail):
@@ -3065,6 +3067,9 @@ def sign_out():
 # put in the job log when it comes, and again when a save job goes to the backup service or back to GarlicSaves.
 # 1.69.0 (GitHub #764, Priority bought while a save waited, seen only after a restart): an account that had no Priority
 # is asked about every ACCOUNT_RETRY while a task or a decrypt needs the sign-in, not every ACCOUNT_EVERY.
+# 1.70.0 (many players on Discord: "restart Save Garage after buying Priority"): and at the start of every job
+# (start_job). Until then a player who bought it after a failed send pressed Send again and was still treated as a free
+# account for up to 15 minutes. When the answer changes to Priority, a rate limit kept from before is dropped.
 ACCOUNT_INFO = {'run': 0, 'info': None, 'at': None, 'busy': False, 'live': False, 'ok': False, 'check': None}
 ACCOUNT_EVERY, ACCOUNT_RETRY = 6 * 3600, 15 * 60
 ACCOUNT_ASKED_GAP = 15          # 1.70.0: the Sign in step's Check again asks GarlicSaves at most this often (seconds)
@@ -3172,6 +3177,7 @@ def account_check(force=True, waiting=False):
             if G.key != key:
                 ACCOUNT_INFO['busy'] = False
                 return                          # another sign-in since: its own answer stands
+            before = priority_status()[0]
             said = info is not None and isinstance(info.get('priority'), bool)
             if said:
                 ACCOUNT_INFO['info'] = info
@@ -3179,6 +3185,8 @@ def account_check(force=True, waiting=False):
                 ACCOUNT_INFO['info'] = info     # its name, with nothing said of Priority
             ACCOUNT_INFO.update(ok=said, at=time.monotonic(), check=line)
         try:
+            if said and info['priority'] and before is False:
+                G.forget_limit()                # 1.70.0: the limit was the free account's; nothing went out until it ended
             if line:
                 log(line)                       # Show details: what GarlicSaves answered, never a value (GitHub #342)
             with LOCK:                          # 1.59.3 (GitHub #348): kept with the sign-in, while it is still this one

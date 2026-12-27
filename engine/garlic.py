@@ -1581,6 +1581,13 @@ class Garlic:
         self.limited_until = self.limit_seen + (RATE_WINDOW if wait is None else wait)
         self._keep('limited', self.limited_until)
 
+    def forget_limit(self):
+        """Drop the rate limit GarlicSaves announced (1.70.0): the account has just got Priority, so what it was told
+        without it no longer says anything. If GarlicSaves still limits it, its next answer says so again."""
+        if self.limited():
+            self.limited_until = 0.0
+            self._keep('limited', 0.0)
+
     @staticmethod
     def detect_proxy(server=DEFAULT_SERVER, with_source=False):
         """The proxy the environment sets for the server's scheme, as curl picks it: https_proxy (or HTTPS_PROXY) for an

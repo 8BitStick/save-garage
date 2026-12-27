@@ -38,6 +38,9 @@ class Recheck(unittest.TestCase):
             def refused(self):
                 return False
 
+            def forget_limit(self):
+                pass
+
             def account(self, report=None):
                 go.wait(5)
                 return {'username': 'pow', 'priority': True, 'until': None}
@@ -55,6 +58,56 @@ class Recheck(unittest.TestCase):
                 time.sleep(0.01)
             got = app.garlic_state()
             self.assertEqual((got['priority'], got['checking']), (True, False))
+
+
+class JobStart(unittest.TestCase):
+    """Priority bought after a failed send counts for the next one, without a restart of Save Garage."""
+
+    def start(self, prio, kind='upload'):
+        with patch.object(app, 'account_check') as check, patch.object(app, 'account_priority', lambda: prio), \
+                patch.object(app, 'LINE'), patch.object(app.threading, 'Thread'), \
+                patch.dict(app.ACCOUNT_INFO, {'at': time.monotonic() - 60}), patch.dict(app.JOB, {'status': 'idle'}):
+            app.start_job(kind, lambda: None)
+            return check.call_count
+
+    def test_a_job_asks_again_unless_priority_is_known(self):
+        self.assertEqual([self.start(p) for p in (False, None, True)], [1, 1, 0])
+        self.assertEqual(self.start(False, 'garlic-backup'), 0)
+
+    def answer(self, before, now):
+        """The rate limit left (seconds) after an account check that says `now`, with `before` known until then."""
+        import garlic
+        g = garlic.Garlic.__new__(garlic.Garlic)
+        g.key, g.limits, g.limited_until, g.refused_key = 'k', None, time.monotonic() + 3000, None
+        g.account = lambda report=None: {'username': 'pow', 'priority': now, 'until': None}
+        info = None if before is None else {'username': 'pow', 'priority': before}
+        with patch.object(app, 'G', g), patch.object(app, 'DEV_KEY', None), patch.object(app, 'remember_priority'), \
+                patch.object(g, 'refused', lambda: False, create=True), \
+                patch.dict(app.ACCOUNT, {'signin': {'key': 'k', 'username': 'pow'}}), \
+                patch.dict(app.ACCOUNT_INFO, {'run': 1, 'info': info, 'at': None, 'busy': False, 'live': False, 'ok': True, 'check': None}):
+            app.account_check()
+            for _ in range(200):
+                if not app.ACCOUNT_INFO['busy']:
+                    break
+                time.sleep(0.01)
+            return g.limit_left()
+
+    def test_new_priority_drops_the_old_limit(self):
+        self.assertEqual(self.answer(False, True), 0)
+        for before, now in ((True, True), (None, True), (False, False), (True, False)):
+            self.assertGreater(self.answer(before, now), 2900, (before, now))
+
+    def test_the_kept_limit_goes_too(self):
+        import garlic
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            store = garlic.LimitStore(Path(d) / 'garlic-limits.json')
+            g = garlic.Garlic.__new__(garlic.Garlic)
+            g.limits, g.limited_until = store, 0.0
+            g._note_limit(1800)
+            self.assertIn('limited', store.load())
+            g.forget_limit()
+            self.assertEqual((g.limited(), store.load()), (False, {}))
 
 
 @unittest.skipUnless(shutil.which('node'), 'Node.js is not installed')
