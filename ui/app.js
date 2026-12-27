@@ -3371,6 +3371,8 @@
   const STORY_SLOTS = [...Array.from({length: 15}, (_, i) => 'SARC' + String(i).padStart(4, '0')), 'SARC0015'];
   const otherPlatform = p => !!p && p !== 'ps5';
   // a platform's name as a tag the translation leaves alone: a console, or a computer for the PC builds
+  // 1.70.0 (Albabit, GitHub #663): a VODKA save sent to a stock PS5 works, five trophies included, so it isn't "not tested yet"
+  const platRisk = p => riskTag(p === 'vodka' ? 'vodka' : 'platform');
   const platTag = p => `<span class="plat-tag" data-no-i18n>${ic(p === 'xbox' || p === 'ps5' ? 'console' : 'pc')}${esc(PLAT[p] || p)}</span>`;
   // a story slot as the game numbers it: SARC0015 is the Autosave on every platform
   const slotText = slot => slot === 'SARC0015' ? 'Autosave' : /^SARC[0-9]{4}$/.test(slot || '') ? slotLabel(slot) : '';
@@ -3441,7 +3443,7 @@
         ${x.percent != null ? `<span class="pct" data-no-i18n>${esc(nf2.format(x.percent))}%</span>` : ''}${saved(timeOf(x), newest, unixIso(x.time) ? 'Saved' : 'File date')}</button>`;
     const why = saves.filter(x => !x.supported);
     return `<div class="found" tabindex="-1" aria-labelledby="found-h">
-        <div class="found-head" id="found-h">${platTag(from)}<span class="found-kind">${kindText(f.kind, from)}</span>${otherPlatform(from) || froms.length ? riskTag('platform') : ''}</div>
+        <div class="found-head" id="found-h">${platTag(from)}<span class="found-kind">${kindText(f.kind, from)}</span>${otherPlatform(from) || froms.length ? platRisk(from) : ''}</div>
         ${f.fileName ? `<p class="found-file"><span class="fn" data-no-i18n>${esc(f.fileName)}</span></p>` : ''}
         ${froms.length > 1 && ok.length ? `<fieldset class="plat-from"><legend>Where is it from?</legend>
           <div class="plat-picks">${froms.map(p => `<label class="plat-pick"><input type="radio" name="plat-from" id="pf-from-${p}" value="${p}" data-plat-from ${p === from ? 'checked' : ''}>${platTag(p)}</label>`).join('')}</div>
@@ -3700,7 +3702,7 @@
       // Data Transfer first; then the file as a jailbroken PS5 keeps it, for Garlic Manager (target ps5-container). The
       // decrypted file of Export the file is not what the game reads there, so the page says so.
       const image = slot === 'SARC0015' ? 'sdimg_sce_sdmemory' : 'sdimg_SAVEDATA' + slot, inner = slot === 'SARC0015' ? 'memory.dat' : slot;
-      return `${otherPlatform(src) ? `<p class="plat-risk">${riskTag('caution')}<span>An Xbox Autosave has been loaded on a jailbroken PS5 through Garlic Manager. Sending one with Data Transfer hasn’t been tested yet.</span></p>${journey('pick', src)}`
+      return `${otherPlatform(src) ? `<p class="plat-risk">${src === 'vodka' ? `${platRisk(src)}<span>A player sent VODKA saves to a normal PS5 with Data Transfer, and they loaded.</span>` : `${riskTag('caution')}<span>An Xbox Autosave has been loaded on a jailbroken PS5 through Garlic Manager. Sending one with Data Transfer hasn’t been tested yet.</span>`}</p>${journey('pick', src)}`
           : `<p class="detail">Send your edited save straight to your PS5 (any unsaved edits are saved first), or export the file.</p>${st.localFrom && (!st.console?.hostId || fromHere({console: st.console}, st.localFrom))   // sendloop-162: another PS5's download can't take it
             ? '<p class="note">This save is from a download kept on this computer. Send to PS5 puts it back in that download, so no new download is needed.</p>'
             : '<p class="note">Sending needs one download from your PS5: the PS5 takes a save back only inside its own copy of your saves. Without one, the next step makes it, and your edits stay as they are.</p>'}`}
@@ -3920,7 +3922,7 @@
     // is one line that opens on tap; on a computer it starts open. Opened or closed by hand, it stays that way
     const open = S.keep.localFile ?? !matchMedia('(max-width: 600px)').matches;
     return `<section class="panel local-file" aria-labelledby="lf-h"><details class="lf-fold" data-keep="localFile" ${open ? 'open' : ''}>
-      <summary class="lf-head"><h2 class="h3" id="lf-h">A save file on this computer</h2>${platTag(src)}${otherPlatform(src) ? riskTag('platform') : ''}<span class="lf-hint">Send, export or close</span>${ic('chevron-down')}</summary>
+      <summary class="lf-head"><h2 class="h3" id="lf-h">A save file on this computer</h2>${platTag(src)}${otherPlatform(src) ? platRisk(src) : ''}<span class="lf-hint">Send, export or close</span>${ic('chevron-down')}</summary>
       <div class="lf-body">
       ${at ? `<p class="detail lf-from"><span>${kindText(p.kind, src)}</span>${p.fileName ? ` <span class="fn" data-no-i18n>${esc(p.fileName)}</span>` : ''}</p>` : ''}
       <p class="detail">${otherPlatform(src) ? 'You’re editing a copy on this computer. Save your edits, then choose where you’ll play it.' : 'You’re editing a decrypted copy, without the PS5.'}</p>
@@ -4073,9 +4075,9 @@
         <button class="save" type="button" data-act="return-pick" data-file="${esc(x.file)}" aria-pressed="${x.file === target?.file}">
           <span class="k">${slotTag(x)}${slotIdTag(x)}</span>${pendingDec(x) && !missionName(x) ? '<span class="t dec-name">name shows once decrypted</span>' : `<span class="t" data-no-i18n>${esc(missionName(x))}</span>`}</button>`).join('')}</div>` : '';
     const saveLine = x => `<span>${slotLabel(x.inner)}</span>${slotIdTag(x)}${missionName(x) ? `: <span data-no-i18n>${esc(missionName(x))}</span>` : ''}${noteTag(x)}`;
-    return `<section class="panel return-file" aria-labelledby="rf-h"><div class="lf-head"><h2 class="h3" id="rf-h">Send your edited file to the PS5</h2>${from ? `${platTag(from)}${riskTag('caution')}` : ''}</div>
+    return `<section class="panel return-file" aria-labelledby="rf-h"><div class="lf-head"><h2 class="h3" id="rf-h">Send your edited file to the PS5</h2>${from ? `${platTag(from)}${from === 'vodka' ? platRisk(from) : riskTag('caution')}` : ''}</div>
       <p class="detail">${offer ? 'This download has one save.' : 'Choose the save your file replaces below.'} Your file takes that save’s place and keeps its mission title on the PS5. The other saves of this download go back as they are.</p>
-      ${from ? `<p class="detail">Sending a save from an Xbox, VIctory or Whiplash with Data Transfer hasn’t been tested yet.</p>${journey('pick', from, true)}` : ''}
+      ${from ? `<p class="detail">${from === 'vodka' ? 'A player sent VODKA saves to a normal PS5 with Data Transfer, and they loaded.' : 'Sending a save from an Xbox, VIctory or Whiplash with Data Transfer hasn’t been tested yet.'}</p>${journey('pick', from, true)}` : ''}
       <dl class="from-to"><div><dt>Your file</dt><dd><span>${slotLabel(returnFile.name)}</span> <span data-no-i18n>(${esc(returnFile.name)})</span></dd></div>
         <div><dt>Replaces</dt><dd>${into ? saveLine(into) : '<span>Choose a save below.</span>'}</dd></div></dl>
       ${offer ? `<p class="rf-offer"><strong>${offer.inner === 'memory.dat' ? 'Replace the Autosave with your file?' : `Replace ${slotLabel(offer.inner)} with your file?`}</strong>${slotIdTag(offer)}</p>` : pick}

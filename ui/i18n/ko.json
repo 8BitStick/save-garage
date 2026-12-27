@@ -11537,5 +11537,6 @@
 "What it changes: the characters who die in this mission leave the save’s list of dead characters. Everyone else on that list stays, and nothing else in the save changes.": "바뀌는 것: 이 미션에서 죽는 캐릭터가 세이브의 사망자 목록에서 빠집니다. 목록의 다른 캐릭터는 그대로이고, 세이브의 다른 부분은 바뀌지 않습니다.",
 "After loading the save: start VCIA Takedown again from the beginning. Keep the save from before.": "세이브를 불러온 뒤: VCIA Takedown을 처음부터 다시 시작하세요. 이전 세이브는 보관하세요.",
 "Experimental: xPiwi found it, and the mission runs again with it on one PS5.": "실험적: xPiwi가 찾아냈고, PS5 한 대에서 미션이 다시 진행됩니다.",
-"If it stays like this and garlicsaves.com doesn’t open in your browser either, your internet provider may be blocking it, as some in Russia do. Another network or a VPN can help then.": "계속 이 상태이고 브라우저에서도 garlicsaves.com이 열리지 않으면, 러시아의 일부 업체처럼 인터넷 제공업체가 차단하고 있을 수 있습니다. 그럴 때는 다른 네트워크나 VPN이 도움이 될 수 있습니다."
+"If it stays like this and garlicsaves.com doesn’t open in your browser either, your internet provider may be blocking it, as some in Russia do. Another network or a VPN can help then.": "계속 이 상태이고 브라우저에서도 garlicsaves.com이 열리지 않으면, 러시아의 일부 업체처럼 인터넷 제공업체가 차단하고 있을 수 있습니다. 그럴 때는 다른 네트워크나 VPN이 도움이 될 수 있습니다.",
+"A player sent VODKA saves to a normal PS5 with Data Transfer, and they loaded.": "한 플레이어가 VODKA 세이브를 Data Transfer로 일반 PS5에 보냈고, 정상적으로 불러와졌습니다."
 }

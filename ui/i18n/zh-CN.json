@@ -11540,5 +11540,6 @@
 "What it changes: the characters who die in this mission leave the save’s list of dead characters. Everyone else on that list stays, and nothing else in the save changes.": "会更改什么：在这个任务中死亡的角色会从存档的死亡名单中移除。名单上的其他角色保持不变，存档的其他内容也不变。",
 "After loading the save: start VCIA Takedown again from the beginning. Keep the save from before.": "加载存档后：从头重新开始 VCIA Takedown。请保留之前的存档。",
 "Experimental: xPiwi found it, and the mission runs again with it on one PS5.": "实验性：由 xPiwi 发现，在一台 PS5 上任务用它又能正常进行了。",
-"If it stays like this and garlicsaves.com doesn’t open in your browser either, your internet provider may be blocking it, as some in Russia do. Another network or a VPN can help then.": "如果一直这样，而且浏览器也打不开 garlicsaves.com，可能是你的网络运营商屏蔽了它，俄罗斯的一些运营商就是如此。这时换一个网络或使用 VPN 可能有用。"
+"If it stays like this and garlicsaves.com doesn’t open in your browser either, your internet provider may be blocking it, as some in Russia do. Another network or a VPN can help then.": "如果一直这样，而且浏览器也打不开 garlicsaves.com，可能是你的网络运营商屏蔽了它，俄罗斯的一些运营商就是如此。这时换一个网络或使用 VPN 可能有用。",
+"A player sent VODKA saves to a normal PS5 with Data Transfer, and they loaded.": "有玩家用 Data Transfer 把 VODKA 存档发送到普通 PS5，并成功加载。"
 }

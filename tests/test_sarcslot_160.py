@@ -52,7 +52,7 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '
 const T = s => s, dateLang = () => 'en-GB', ymdhm = d => d.toISOString();
 const nf = new Intl.NumberFormat('en'), nf2 = new Intl.NumberFormat('en', {maximumFractionDigits: 2});
 const ic = id => `<svg data-i="${id}"></svg>`, problemCard = () => '<div class="pb"></div>';
-const keysReady = () => true, running = () => false, platErr = c => c, kindText = () => 'kind', riskTag = () => '';
+const keysReady = () => true, running = () => false, platErr = c => c, kindText = () => 'kind', riskTag = () => '', platRisk = () => '';
 const platTag = p => `<span class="plat-tag">${p}</span>`, keysBody = () => '';
 const XBOX_FORMAT = ['xbox', 'victory', 'whiplash', 'pcport'];
 const pendingDec = s => !!s?.decrypt;
