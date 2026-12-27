@@ -5850,7 +5850,8 @@
     const restCount = rest.length + missingCash.length;
     return `
       <div class="group mg3 mg3-money mx-page"><header class="mx-head"><p class="mx-eyebrow">Edit${testedBadge('money')}</p><h2 class="mx-title">Money</h2>
-        <p class="mx-lead">Change how much money is in your bank and the other places money is kept.</p></header>
+        <p class="mx-lead">Change how much money is in your bank and the other places money is kept.</p>
+        ${items.length && s.firstChapter ? `<p class="note warn mg3-ch1">You’re in chapter 1. Before chapter 2 starts, the story takes the money in the bank, the wallets and the bed stash. Family Savings stay. If you want a lot of money, wait until chapter 2.</p>` : ''}</header>
       ${!items.length ? empty('This save has no money balances to edit.', 'cash') + `<details class="mx-fold mx-learn"><summary>${ic('chevron-down')}<span>Why money might not show in the game</span></summary>${limits}</details>`
         : `<section class="mx-primary">${bank ? card(bank) : ''}</section>
           ${restCount ? `<details class="mx-fold mx-more" data-keep="mgMoreMoney" ${S.keep['mgMoreMoney'] ? 'open' : ''}><summary>${ic('chevron-down')}<span>More places money is kept</span><em class="mx-count">${restCount}</em></summary>

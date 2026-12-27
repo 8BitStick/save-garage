@@ -11443,5 +11443,6 @@
 "Start pairing on the Pair step, or Send save to PS5 when you send back. The PS5 can connect only while that step waits for it. If the PS5 already shows the error, go back and open Data Transfer again.": "‘페어링’ 단계에서는 페어링 시작, 다시 보낼 때는 PS5로 세이브 보내기예요. PS5는 그 단계가 기다리는 동안에만 연결할 수 있어요. PS5에 이미 오류가 표시되어 있다면 뒤로 가서 데이터 전송을 다시 여세요.",
 "GarlicSaves didn’t accept this request": "GarlicSaves가 이 요청을 받아들이지 않았어요",
 "GarlicSaves answered that something in the request was invalid. It can be about this one save only, while your other saves still open. Your sign-in is fine, and your saves are safe on this computer.": "GarlicSaves가 요청에 잘못된 부분이 있다고 답했어요. 이 세이브만의 문제이고 다른 세이브는 그대로 열릴 수도 있어요. 로그인에는 문제가 없고, 세이브는 이 컴퓨터에 안전하게 있어요.",
-"If only this save is refused: save into an empty slot in the game, close the game, then download again and use the new save.": "이 세이브만 거부된다면: 게임에서 빈 슬롯에 저장하고 게임을 종료한 다음, 다시 내려받아 새 세이브를 사용하세요."
+"If only this save is refused: save into an empty slot in the game, close the game, then download again and use the new save.": "이 세이브만 거부된다면: 게임에서 빈 슬롯에 저장하고 게임을 종료한 다음, 다시 내려받아 새 세이브를 사용하세요.",
+"You’re in chapter 1. Before chapter 2 starts, the story takes the money in the bank, the wallets and the bed stash. Family Savings stay. If you want a lot of money, wait until chapter 2.": "지금은 챕터 1이에요. 챕터 2가 시작되기 전에 스토리에서 은행, 지갑, 침대 은닉처의 돈이 사라져요. 가족 저축은 남아요. 돈을 많이 넣고 싶다면 챕터 2까지 기다리세요."
 }

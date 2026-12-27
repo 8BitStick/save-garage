@@ -11443,5 +11443,6 @@
 "Start pairing on the Pair step, or Send save to PS5 when you send back. The PS5 can connect only while that step waits for it. If the PS5 already shows the error, go back and open Data Transfer again.": "「ペアリング」のステップでは「ペアリングを開始」、送り返すときは「セーブデータをPS5に送る」です。PS5が接続できるのは、そのステップが待機している間だけです。PS5にすでにエラーが表示されている場合は、戻ってもう一度データ転送を開いてください。",
 "GarlicSaves didn’t accept this request": "GarlicSavesがこのリクエストを受け付けませんでした",
 "GarlicSaves answered that something in the request was invalid. It can be about this one save only, while your other saves still open. Your sign-in is fine, and your saves are safe on this computer.": "GarlicSavesから、リクエストに無効な内容があると返答がありました。このセーブデータだけの問題で、ほかのセーブデータは開ける場合があります。サインインに問題はなく、セーブデータはこのコンピューターに安全に保存されています。",
-"If only this save is refused: save into an empty slot in the game, close the game, then download again and use the new save.": "このセーブデータだけが拒否される場合：ゲーム内で空のスロットにセーブし、ゲームを終了してから、もう一度ダウンロードして新しいセーブデータを使ってください。"
+"If only this save is refused: save into an empty slot in the game, close the game, then download again and use the new save.": "このセーブデータだけが拒否される場合：ゲーム内で空のスロットにセーブし、ゲームを終了してから、もう一度ダウンロードして新しいセーブデータを使ってください。",
+"You’re in chapter 1. Before chapter 2 starts, the story takes the money in the bank, the wallets and the bed stash. Family Savings stay. If you want a lot of money, wait until chapter 2.": "現在は第1章です。第2章が始まる前に、ストーリーで銀行、財布、ベッドの隠し場所のお金がなくなります。家族の貯金は残ります。大金がほしい場合は、第2章まで待ってください。"
 }

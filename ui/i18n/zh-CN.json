@@ -11446,5 +11446,6 @@
 "Start pairing on the Pair step, or Send save to PS5 when you send back. The PS5 can connect only while that step waits for it. If the PS5 already shows the error, go back and open Data Transfer again.": "在“配对”步骤点击“开始配对”，传回时点击“将存档传回 PS5”。只有在该步骤等待时，PS5 才能连接。如果 PS5 已经显示错误，请返回并重新打开数据传输。",
 "GarlicSaves didn’t accept this request": "GarlicSaves 没有接受这个请求",
 "GarlicSaves answered that something in the request was invalid. It can be about this one save only, while your other saves still open. Your sign-in is fine, and your saves are safe on this computer.": "GarlicSaves 回复说请求中有无效的内容。可能只是这一个存档的问题，而你的其他存档仍能打开。你的登录没有问题，你的存档也安全地保存在这台电脑上。",
-"If only this save is refused: save into an empty slot in the game, close the game, then download again and use the new save.": "如果只有这个存档被拒绝：在游戏中保存到一个空槽位，关闭游戏，然后重新下载并使用新的存档。"
+"If only this save is refused: save into an empty slot in the game, close the game, then download again and use the new save.": "如果只有这个存档被拒绝：在游戏中保存到一个空槽位，关闭游戏，然后重新下载并使用新的存档。",
+"You’re in chapter 1. Before chapter 2 starts, the story takes the money in the bank, the wallets and the bed stash. Family Savings stay. If you want a lot of money, wait until chapter 2.": "你正处于第 1 章。第 2 章开始之前，剧情会拿走银行、钱包和床下藏钱处的钱。家庭储蓄会保留。如果想要很多钱，请等到第 2 章。"
 }

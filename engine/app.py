@@ -4043,6 +4043,20 @@ def entry_row(meta, new_id, target, title, total):
 SLOT_RE = re.compile(r'sdimg_(SAVEDATASARC\d+|sce_sdmemory)')
 
 
+def in_first_chapter(data):
+    """Whether a save is in the story's first chapter, for the Money section's note (1.70.0; mfuery on Discord, 27 Dec
+    2026, Xbox): the story takes the bank, the wallets and the bed stash before chapter 2, and Family Savings stay. The
+    decrypted saves read agree: one player's bank holds 7,234 at the end of chapter 1 and 1,335 at the start of chapter
+    2, and the 5,000 in Family Savings are still there. False when the save doesn't say its chapter."""
+    try:
+        import featurelib as fl
+        import socialposts
+        now = socialposts.chapter(fl.Save(data))
+        return bool(now) and now[0] == 1
+    except Exception:
+        return False
+
+
 def read_slot(name, top, standalone=False):
     """Read a save slot's balances from its decrypted folder, and when the PS5 last wrote it (savedAt, from its param.sfo:
     savetimes.py; None for a file on its own, which has none)."""
@@ -4057,7 +4071,7 @@ def read_slot(name, top, standalone=False):
         ammo = savedit.ammo(savedit.section(data, money.SEC_INV))
     except Exception:
         ammo = []
-    return {'file': name, 'inner': inner, 'subtitle': sfo.get('SUBTITLE', ''), 'revision': sfo.get('SAVEDATA_REVISION', b'').hex() if isinstance(sfo.get('SAVEDATA_REVISION'), bytes) else '',
+    return {'file': name, 'inner': inner, 'firstChapter': in_first_chapter(data), 'subtitle': sfo.get('SUBTITLE', ''), 'revision': sfo.get('SAVEDATA_REVISION', b'').hex() if isinstance(sfo.get('SAVEDATA_REVISION'), bytes) else '',
             'dir': str(top), 'account': sfo['_account'], 'items': info['items'], 'ledger': info['ledger'], 'ammo': ammo,
             'size': len(data), 'sizeLimit': savedit.AUTOSAVE_MAX if name == savedit.AUTOSAVE_FILE else None,
             'savedAt': savetimes.from_params(sfo.get('PARAMS')), 'modified': False, 'changes': [], 'applied': None,
