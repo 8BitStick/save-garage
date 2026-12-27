@@ -22282,7 +22282,7 @@
     if (a === 'st-exit') {
       ST.on = false; ST.slot = ''; ST.all = false; document.body.classList.remove('st-open');
       // to: 'merge' the Merge Cars Workbench, 'trunks' the car's trunk (the Trunks tab); else the tab it came from
-      S.ga.sub = b.dataset.to === 'merge' ? 'merge' : b.dataset.to === 'trunks' ? 'trunks' : ST_BACK.includes(ST.from) ? ST.from : 'mine';
+      S.ga.sub = ['merge', 'trunks', 'police'].includes(b.dataset.to) ? b.dataset.to : ST_BACK.includes(ST.from) ? ST.from : 'mine';
       if (b.dataset.to === 'trunks' && b.dataset.guid) S.ga.trunkGuid = b.dataset.guid;   // 1.57.1: the Trunks tab on this car
       if (b.dataset.to === 'merge') MMT.tab = 'donor';
       gaRender(); $(`#ga-tab-${S.ga.sub}`)?.focus({preventScroll: true});
@@ -23265,9 +23265,13 @@
     for (const x of t) { x.of = per.get(x.ci); x.k = (at.get(x.ci) || 0) + 1; at.set(x.ci, x.k); }
     return g.t = t;
   }
+  // 1.70.0 (messwavei: typed POL here on a Tempesta, looking for its police livery): the police liveries and light bars
+  // aren't in these lists, so a search for them says where they are
+  const ST_POLICE_Q = /(^|\s)(?!poli?sh)pol(i|í|\s|$)|sheriff|slicktop|siren|(^|\s)cops?(\s|$)|полиц|警|경찰|شرطة|cảnh sát/i;
+  const stPoliceNote = () => !ST_POLICE_Q.test(ST.gq || '') ? '' : `<div class="st-police-find"><p>${esc(T('Police liveries and light bars come with the police cars.'))} ${esc(T('Add one under Police & emergency.'))} ${esc(T('For a police car already in your garage, look under Lights and siren in Customize.'))}</p><button type="button" class="st-chip" data-act="st-exit" data-to="police">${esc(T('Police & emergency'))}</button></div>`;
   function stSearch(s, car, hq, CH, X) {
     const head = n => `<div class="st-ph"><button type="button" class="st-back" data-act="st-gclose" aria-label="Back">${ic('chevron-right')}</button><h3>${esc(T(ST.gOwn && STS.cars?.includes(car.model) ? 'Search: this car' : 'Search: every vehicle'))}</h3>${n == null ? '' : `<span class="st-ph-n">${nf.format(n)}</span>`}</div>`;
-    if (!stsLoad()) return `${head()}<div class="st-list st-wide"><p class="st-note">${esc(T(STS.state === 'none' ? 'The list of every vehicle’s parts isn’t on this PC yet. Import 3D models, at the top, makes it from the high-quality car files.' : 'Loading the part names…'))}</p></div>`;
+    if (!stsLoad()) return `${head()}<div class="st-list st-wide">${stPoliceNote()}<p class="st-note">${esc(T(STS.state === 'none' ? 'The list of every vehicle’s parts isn’t on this PC yet. Import 3D models, at the top, makes it from the high-quality car files.' : 'Loading the part names…'))}</p></div>`;
     const res = stsFind(pmNorm(ST.gq), ST.gNo3d), cur = STS.cars.indexOf(car.model), mine = cur >= 0 ? stsMine(cur) : new Set();
     const can = !!CH, hex = w => (w >>> 0).toString(16).padStart(8, '0');
     const nm = STS.nm ||= STS.cars.map(h => stCarNameHq(X, h));
@@ -23335,6 +23339,7 @@
         return secHead(g) + own.map((wi, i) => one(g, {ci: cur, wi}, own.length > 1 ? `${g.name} · ${T('variant')} ${i + 1} ${T('of')} ${own.length}` : g.name, g.cat)).join(''); }).join('');
     const chips = `<div class="st-chips st-g-f"><button type="button" class="st-chip${ownOnly ? '' : ' is-on'}" data-act="st-gown" data-v="" aria-pressed="${!ownOnly}">${esc(T('Every vehicle'))}</button><button type="button" class="st-chip${ownOnly ? ' is-on' : ''}" data-act="st-gown" data-v="1" aria-pressed="${ownOnly}" ${cur >= 0 ? '' : 'disabled'}>${esc(T('This car only'))}</button><button type="button" class="st-chip st-g-no3d${ST.gNo3d ? ' is-on' : ''}" data-act="st-gno3d" aria-pressed="${ST.gNo3d}" title="${esc(T('Parts with no 3D don’t show in the editor but may show in the game.'))}">${ST.gNo3d ? ic('check') : ''}${esc(T('Show parts with no 3D'))} (${nf.format(nNo3d)})</button></div>`;
     return `${head(total + looks.length)}${chips}<div class="st-list st-wide" role="list" aria-label="${esc(T('Parts found'))}">
+      ${stPoliceNote()}
       <p class="st-note">${esc(T(!can ? 'A click opens the vehicle that has the part. Putting it on this car from here needs this car’s high-quality files.' : ownOnly ? 'This car’s own parts with that name, list by list. Click one to put it on; the arrow opens its list.' : 'Rest the pointer on a part to see it on the car, click to put it on. This car’s own parts are picked, parts of other vehicles go on through Merge. The arrow opens the vehicle and the list it is in; the star keeps a part in Favourites. Sorted by section, then list and name.'))}</p>
       <p class="st-note st-g-note3d">${esc(T('Parts with no 3D don’t show in the editor but may show in the game.'))}${ST.gNo3d ? '' : ` ${esc(T('Left out here'))}: ${nf.format(nNo3d)}.`}</p>
       ${lookRows ? `<h4 class="st-gh">${PM_BADGE} ${esc(T('One-click looks'))} <span class="st-only">${nf.format(looks.length)}</span></h4>${lookRows}${rows ? `<h4 class="st-gh">${esc(T('Parts'))} <span class="st-only">${nf.format(total)}</span></h4>` : ''}` : ''}
@@ -24214,20 +24219,20 @@
   function stLightList(s, car, M) {
     const k = ST.light, grp = [...ST_LIGHT, ST_PAINT_GRP, ST_DOOR_GRP].find(g => g[2].some(r => r[0] === k)), row = grp[2].find(r => r[0] === k);
     const now = stLightNow(s, car, M, k), opts = stLightFor(M, k), saved = stLightSaved(car, k)[0] ?? null, none = T(stLightNone(k));
-    const nameOf = w => (w == null ? none : T((opts.find(o => o[0] === w) || stLightOpts(k).find(o => o[0] === w))?.[1] || (stDoorIs(k) ? 'As the model comes' : `#${(w >>> 0).toString(16).padStart(8, '0')}`)));
+    const nameOf = w => (w == null ? none : stOptT((opts.find(o => o[0] === w) || stLightOpts(k).find(o => o[0] === w))?.[1] || (stDoorIs(k) ? 'As the model comes' : `#${(w >>> 0).toString(16).padStart(8, '0')}`)));
     const list = [[null, none, null], ...opts];
-    return `<div class="st-ph"><button type="button" class="st-back" data-act="st-light" data-k="" aria-label="Back">${ic('chevron-right')}</button><h3>${esc(T(row[1]))}</h3><span class="st-ph-n">${nf.format(opts.length)}</span></div>
+    return `<div class="st-ph"><button type="button" class="st-back" data-act="st-light" data-k="" aria-label="Back">${ic('chevron-right')}</button><h3>${esc(stPaintHead(row))}</h3><span class="st-ph-n">${nf.format(opts.length)}</span></div>
       <p class="st-note">${esc(T(grp[1]))} ${esc(T('Pick the one that is on again to go back to what your save has.'))}</p>
       ${car.kind === 'car' ? `<div class="st-was"><span>${esc(T('In your save'))}: <b data-no-i18n>${esc(nameOf(saved))}</b></span></div>` : ''}
       ${pmWrites(s.file, car) ? '' : `<p class="st-note">${esc(T('Shown only: this car isn’t parked in a garage of this save, so its parts can’t be written.'))}</p>`}
       ${(() => {
         const swN = opts.filter(o => o[2]).length, swCan = swN >= 6 && swN >= opts.length * 0.6, grid = swCan && !ST.swList, onW = now ? now.w : null;
         const btn = o => { const on = onW === o[0];
-          return `<button type="button" class="st-opt${on ? ' is-on' : ''}" role="option" aria-selected="${on}" data-act="st-light-pick" data-k="${k}" data-w="${o[0] ?? ''}">${o[2] ? `<span class="st-swd" style="--sw:#${mmHex(o[2])}"></span>` : ''}<span class="st-opt-n" data-no-i18n>${esc(o[0] == null ? o[1] : T(o[1]))}</span>${on ? `<span class="st-check">${ic('check')}</span>` : ''}</button>`; };
+          return `<button type="button" class="st-opt${on ? ' is-on' : ''}" role="option" aria-selected="${on}" data-act="st-light-pick" data-k="${k}" data-w="${o[0] ?? ''}">${o[2] ? `<span class="st-swd" style="--sw:#${mmHex(o[2])}"></span>` : ''}<span class="st-opt-n" data-no-i18n>${esc(o[0] == null ? o[1] : stOptT(o[1]))}</span>${on ? `<span class="st-check">${ic('check')}</span>` : ''}</button>`; };
         const sw = o => { const on = onW === o[0];
-          return `<button type="button" class="st-swo${on ? ' is-on' : ''}" data-act="st-light-pick" data-k="${k}" data-w="${o[0]}" style="--sw:#${mmHex(o[2])}" title="${esc(T(o[1]))}" aria-label="${esc(T(o[1]))}" aria-pressed="${on}"></button>`; };
+          return `<button type="button" class="st-swo${on ? ' is-on' : ''}" data-act="st-light-pick" data-k="${k}" data-w="${o[0]}" style="--sw:#${mmHex(o[2])}" title="${esc(stOptT(o[1]))}" aria-label="${esc(stOptT(o[1]))}" aria-pressed="${on}"></button>`; };
         const mode = swCan ? `<div class="st-chips st-g-f"><button type="button" class="st-chip" data-act="st-swmode" title="${esc(T('Colours as a grid of swatches, or as a list of names'))}">${esc(T(ST.swList ? 'Swatches' : 'Names'))}</button></div>` : '';
-        return `${mode}<div class="st-list ${grid || opts.some(o => String(o[1]).length > 26) ? 'st-wide' : 'st-down'}" style="--n:${Math.ceil(list.length / 2)}" role="listbox" aria-label="${esc(T(row[1]))}">${grid
+        return `${mode}<div class="st-list ${grid || opts.some(o => String(o[1]).length > 26) ? 'st-wide' : 'st-down'}" style="--n:${Math.ceil(list.length / 2)}" role="listbox" aria-label="${esc(stPaintHead(row))}">${grid
           ? `<div class="st-pvn" data-st-pvn data-no-i18n data-now="${esc(nameOf(onW))}">${esc(nameOf(onW))}</div>${list.filter(o => !o[2]).map(btn).join('')}<div class="st-swg">${list.filter(o => o[2]).map(sw).join('')}</div>`
           : list.map(btn).join('')}</div>`;
       })()}`;
@@ -24262,7 +24267,25 @@
   const ST_PAINT_LAY = [['P', 'Primary'], ['S', 'Secondary'], ['T', 'Tertiary'], ['Q', 'Fourth'], ['V', 'Fifth']];
   const ST_PAINT_ROW = [['c', 'colour'], ['f', 'finish'], ['s', 'highlight colour']];
   const ST_PAINT_GRP = ['Body paint', 'The paint as the save keeps it: every layer has a colour, a finish and a highlight colour, which is what a metallic paint reflects and what a pearl turns to at a glancing angle. Picking a colour also picks the highlight of the same name, the way the game pairs them; pick another highlight after it for a two-tone pearl.',
-    ST_PAINT_LAY.flatMap(([l, n]) => ST_PAINT_ROW.map(([r, t]) => ['p' + l + r, `${n} ${t}`]))];
+    ST_PAINT_LAY.flatMap(([l, n]) => ST_PAINT_ROW.map(([r, t]) => ['p' + l + r, `${n} ${t}`, n, t]))];
+  // 1.70.0 (messwavei, a French screenshot): the finishes and door options in the player's language. Their names are put
+  // together ("Pearl shift 0.25, large flake", "Coated metal, rough, second pattern · 1 (2)"), so each part is looked
+  // up by itself and the numbers stay. A name with a part not in the lists (the carbon weaves, the paint colours) stays
+  // the game's own
+  const ST_FLAKES = {large: 'large flake', medium: 'medium flake', small: 'small flake'};
+  function stOptT(n) {
+    const s = String(n ?? ''), whole = T(s);
+    if (whole !== s) return whole;
+    let m = /^Pearl shift ([\d.]+)(?:, (large|medium|small) flake)?$/.exec(s);
+    if (m) return `${T('Pearl shift')} ${m[1]}${m[2] ? `, ${T(ST_FLAKES[m[2]])}` : ''}`;
+    m = /^(.+?)( \d+)?(?:, (second pattern|second kind))?( · \d+)?( \(\d+\))?$/.exec(s);
+    return m ? `${T(m[1])}${m[2] || ''}${m[3] ? `, ${T(m[3])}` : ''}${m[4] || ''}${m[5] || ''}` : s;
+  }
+  // the heading of a body paint list: "Primary finish" in English, "Primaire : finition" in a language that has both words
+  function stPaintHead(row) {
+    const [, label, lay, what] = row, a = lay ? T(lay) : '', b = what ? T(what) : '';
+    return !lay || (a === lay && b === what) ? T(label) : `${a}: ${b}`;
+  }
   let stPtMemo = null;
   // word -> [layer, 0 finish | 1 colour | 2 highlight, its number in that list]
   function stPtMap() {
@@ -24285,12 +24308,12 @@
   function stPaintUi(s, car, M) {
     const row = (k, label) => {
       const now = stLightNow(s, car, M, k), o = now && now.w != null ? stLightOpts(k).find(x => x[0] === now.w) : null;
-      const val = o ? `${o[2] ? `<span class="st-swd" style="--sw:#${mmHex(o[2])}"></span>` : ''}${esc(T(o[1]))}` : esc(T('Not set'));
+      const val = o ? `${o[2] ? `<span class="st-swd" style="--sw:#${mmHex(o[2])}"></span>` : ''}${esc(stOptT(o[1]))}` : esc(T('Not set'));
       return `<button type="button" class="st-row st-row-wide${now?.pending ? ' is-changed' : now ? ' is-mod' : ''}" data-act="st-light" data-k="${k}"><span class="st-row-n">${esc(T(label))}</span><span class="st-row-v" data-no-i18n>${val}</span>${ic('chevron-right')}</button>`;
     };
     const cell = (k, cap) => {
       const now = stLightNow(s, car, M, k), o = now && now.w != null ? stLightOpts(k).find(x => x[0] === now.w) : null;
-      const val = o ? `${o[2] ? `<span class="st-swd" style="--sw:#${mmHex(o[2])}"></span>` : ''}${esc(T(o[1]))}` : esc(T('Not set'));
+      const val = o ? `${o[2] ? `<span class="st-swd" style="--sw:#${mmHex(o[2])}"></span>` : ''}${esc(stOptT(o[1]))}` : esc(T('Not set'));
       return `<button type="button" class="st-row st-layc${now?.pending ? ' is-changed' : now ? ' is-mod' : ''}" data-act="st-light" data-k="${k}"><small>${esc(T(cap))}</small><span class="st-row-v" data-no-i18n>${val}</span></button>`;
     };
     return `<h4 class="st-gh">${PM_BADGE} ${esc(T(ST_PAINT_GRP[0]))} <span class="st-only">${esc(T('Experimental'))}</span></h4><p class="st-note">${esc(T(ST_PAINT_GRP[1]))}</p>`
@@ -24365,7 +24388,7 @@
     if (!MMHQ.game?.door) return '';
     const row = ([k, label]) => {
       const now = stLightNow(s, car, M, k), o = now && now.w != null ? stLightOpts(k).find(x => x[0] === now.w) : null;
-      const val = o ? `${o[2] ? `<span class="st-swd" style="--sw:#${mmHex(o[2])}"></span>` : ''}${esc(T(o[1]))}` : esc(T(now && now.w != null ? 'As the model comes' : 'Not set'));
+      const val = o ? `${o[2] ? `<span class="st-swd" style="--sw:#${mmHex(o[2])}"></span>` : ''}${esc(stOptT(o[1]))}` : esc(T(now && now.w != null ? 'As the model comes' : 'Not set'));
       return `<button type="button" class="st-row st-row-wide${now?.pending ? ' is-changed' : o ? ' is-mod' : ''}" data-act="st-light" data-k="${k}"><span class="st-row-n">${esc(T(label))}</span><span class="st-row-v" data-no-i18n>${val}</span>${ic('chevron-right')}</button>`;
     };
     return `<h4 class="st-gh">${PM_BADGE} ${esc(T(ST_DOOR_GRP[0]))} <span class="st-only">${esc(T('Experimental'))}</span></h4><p class="st-note">${esc(T(ST_DOOR_GRP[1]))}</p>`
@@ -25000,7 +25023,7 @@
     if (!s) return;
     const keepY = () => { const l = main.querySelector('.st .st-list'); ST.y = l ? l.scrollTop : 0; };
     if (a === 'st-enter') { ST.on = true; ST.slot = ''; ST.q = ''; S.ga.ge.want = true; if (b.dataset.car) S.ga.ge.sel = b.dataset.car; S.ga.sub = 'merge'; gaRender(); return; }
-    if (a === 'st-exit') { ST.on = false; ST.slot = ''; if (b.dataset.to === 'workbench') MMT.tab = 'donor'; else S.ga.sub = 'mine'; document.body.classList.remove('st-open'); gaRender(); return; }
+    if (a === 'st-exit') { ST.on = false; ST.slot = ''; if (b.dataset.to === 'workbench') MMT.tab = 'donor'; else S.ga.sub = b.dataset.to === 'police' ? 'police' : 'mine'; document.body.classList.remove('st-open'); gaRender(); return; }
     if (a === 'st-cat') { ST.g = false; ST.find = null; ST.all = false; ST.hand = ''; ST.dec = false; ST.light = ''; ST.cat = b.dataset.cat; ST.slot = ''; ST.ch = 0; ST.q = ''; ST.y = 0; geRefresh(); return; }
     if (a === 'st-chopen') { keepY(); ST.back = ST.y; ST.ch = Number(b.dataset.cat) >>> 0; ST.q = ''; ST.y = 0; geRefresh(); main.querySelector('.st-opt.is-on, .st-swo.is-on')?.scrollIntoView({block: 'center'}); return; }
     if (a === 'st-chclose') { ST.ch = 0; ST.find = null; ST.q = ''; ST.y = ST.back || 0; geRefresh(); return; }

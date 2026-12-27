@@ -342,9 +342,10 @@ const opts = [[1, 'Good', '00ff00'], ...BAD.filter(v => v).map((v, i) => [10 + i
 while (opts.length < 8) opts.push([50 + opts.length, 'More', '123456']);
 const stLightList = new Function('ST', 'ST_LIGHT', 'ST_PAINT_GRP', 'ST_DOOR_GRP', 'stLightNow', 'stLightFor', 'stLightSaved', 'stLightNone',
   'stLightOpts', 'stDoorIs', 'T', 'esc', 'mmHex', 'ic', 'nf', 'pmWrites',
+  'stOptT', 'stPaintHead',
   take('function stLightList(s, car, M) {', '\n  // ') + '; return stLightList;');
 const draw = swList => stLightList({light: 'gA', swList}, [['Tints', 'A note.', [['gA', 'Glass tint']]]], ['', '', []], ['', '', []],
-  () => ({w: 1}), () => opts, () => [1], () => 'Not set', () => opts, () => false, T, esc, mmHex, n => `<i-${n}>`, new Intl.NumberFormat('en'), () => true)
+  () => ({w: 1}), () => opts, () => [1], () => 'Not set', () => opts, () => false, T, esc, mmHex, n => `<i-${n}>`, new Intl.NumberFormat('en'), () => true, T, r => r[1])
   ({file: 'f'}, {kind: 'car'}, {});
 out.grid = draw(false);
 out.rows = draw(true);

@@ -365,6 +365,10 @@ body.st-open #toast { z-index: 960; }
 .st-g-more { justify-self: start; margin-top: var(--sg-space-2); }
 .st-opt.is-found { border-color: var(--sg-text-accent); background: var(--sg-surface-2); }
 .st-note.st-g-note3d { margin-top: 0; }
+/* a search for police words: where the police cars, their liveries and light bars are */
+.st-police-find { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sg-space-2) var(--sg-space-3); padding: var(--sg-space-3); border: 1px solid var(--sg-line-2); border-radius: var(--sg-radius-sm); background: var(--sg-surface-2); }
+.st-police-find p { flex: 1 1 16rem; margin: 0; color: var(--sg-text-1); font-size: var(--sg-text-label); line-height: 1.45; }
+.st-police-find .st-chip { flex: none; }
 /* a part with no 3D model, a plain tag */
 .st-no3d { display: block; color: var(--sg-text-3); font-size: .72rem; font-weight: 500; }
 .st-row .st-no3d { display: inline; margin-inline-start: .4rem; }
