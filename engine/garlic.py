@@ -465,6 +465,12 @@ class BadRequest(GarlicRefused):
     """HTTP 400: GarlicSaves found a value in the request invalid."""
     reason, what = 'bad_request', 'called the request invalid'
 
+    def __init__(self, status, word=None):
+        super().__init__(status)
+        self.word = word
+        if word:                                # what it says is wrong with it, letters only (limit_word), for Show details
+            self.args = ('%s: %s' % (self.args[0], word),)
+
 
 class Unavailable(GarlicError):
     """HTTP 5xx: GarlicSaves, or Cloudflare in front of it, couldn't take the request (down or overloaded). Not a
@@ -868,7 +874,7 @@ def _json_object(body):
 
 
 def limit_word(body):
-    """1.70.0: what kind of limit a 429 names, for Show details: its answer's "code", else its "error", when that is a
+    """1.70.0: what kind of limit a 429 names (and what a 400 calls invalid), for Show details: its answer's "code", else its "error", when that is a
     short word or phrase of letters only (commercial_quota, "Too many requests"), else None. Players at "the limit"
     while GarlicSaves' queue was empty couldn't be told which limit it was. Letters only, so nothing that was sent
     (numbers, IDs, hex) can come back out through it."""
@@ -1686,7 +1692,7 @@ class Garlic:
             self.refused_key = self.key
             raise KeyDisabled(status)
         if status == 400:
-            raise BadRequest(status)
+            raise BadRequest(status, limit_word(body))     # 1.70.0: six players, and nobody could tell what was invalid
         if 200 <= status < 300:
             self.refused_key = None
 

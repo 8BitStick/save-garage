@@ -106,6 +106,14 @@ class Reachable(unittest.TestCase):
             g._refusal(429, {'retry-after': '5'}, b'{}')
         self.assertEqual((str(e.exception), g.limit_word), ('GarlicSaves is limiting requests (HTTP 429, retry after 5 s)', None))
 
+    def test_a_400_says_what_was_invalid_in_letters_only(self):
+        for body, text in ((b'{"error": "Invalid save image"}', 'GarlicSaves called the request invalid (HTTP 400): Invalid save image'),
+                           (b'{"error": "bad account 0123456789abcdef"}', 'GarlicSaves called the request invalid (HTTP 400)'),
+                           (b'<html>', 'GarlicSaves called the request invalid (HTTP 400)')):
+            with self.assertRaises(garlic.BadRequest) as e:
+                garlic.Garlic()._refusal(400, {}, body)
+            self.assertEqual(str(e.exception), text)
+
     def test_5xx_is_not_reachable(self):
         srv = FakeGarlicSaves(503)
         try:
