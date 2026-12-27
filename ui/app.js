@@ -11926,6 +11926,9 @@
   const CL_FACE_FIX = {
     lucia: 'Save Garage can give Lucia her own face, hair and skin back. Press the button, save your edits and send the save back. This hasn’t been tried on a console yet, so keep a copy. A download from before it happened works too.',
     jason: 'Save Garage can give Jason his own face, hair and skin back. Press the button, save your edits and send the save back. This hasn’t been tried on a console yet, so keep a copy. A download from before it happened works too.'};
+  // t1rony (GitHub #696, 27 Dec 2026): a face put back by hand in a tool of his own; after a switch to Lucia, a save and a
+  // restart, the game froze once and once had Jason greyed out
+  const CL_FACE_CHECK = 'Then save in the game, start it again and check that you can still switch to both characters. Keep the old save until you have.';
   const CL_FACE_GO = {lucia: 'Give Lucia her own face back', jason: 'Give Jason his own face back'};
   const CL_FACE_ON = {lucia: 'Lucia gets her own face back when you save your edits.', jason: 'Jason gets his own face back when you save your edits.'};
   const CL_PROBLEM_FIX = 'Load a save the game wrote after the prologue, then try again.';
@@ -11940,7 +11943,7 @@
     return wd3Problem({
       title: noLook ? CL_NO_LOOK_TITLE[who] : (who === 'jason' ? 'Jason’s look can’t be changed in this save' : 'Lucia’s look can’t be changed in this save'),
       what: esc(ERR['save_' + (c?.problem || 'looks_layout')] || ERR.save_looks_layout),
-      fix: esc(mend ? CL_FACE_FIX[who] : noLook ? CL_NO_LOOK_FIX : CL_PROBLEM_FIX),
+      fix: mend ? `<span>${esc(CL_FACE_FIX[who])}</span> <span>${esc(CL_FACE_CHECK)}</span>` : esc(noLook ? CL_NO_LOOK_FIX : CL_PROBLEM_FIX),
       acts: go + (dl ? `<button type="button" class="btn small${mend ? '' : ' primary'}" data-act="pb-go" data-go="${esc(JSON.stringify({view: 'download', open: 'dlEarlier'}))}">${ic('restore')}<span>${esc('Earlier downloads')}</span></button>` : '')})
       + (c?.detail ? `<p class="note" data-no-i18n>${esc(c.problem + ': ' + c.detail)}</p>` : '');
   }

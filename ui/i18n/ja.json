@@ -11525,5 +11525,6 @@
 "This download can’t be opened": "このダウンロードを開けません",
 "Close Save Garage, start it again and open the download once more.": "Save Garageを閉じて起動し直し、もう一度ダウンロードを開いてください。",
 "If it still doesn’t open, choose another one under Earlier downloads.": "それでも開けない場合は、以前のダウンロードから別のものを選んでください。",
-"Don’t delete the save on your PS5 until a download opens.": "いずれかのダウンロードが開けるまで、PS5のセーブデータを削除しないでください。"
+"Don’t delete the save on your PS5 until a download opens.": "いずれかのダウンロードが開けるまで、PS5のセーブデータを削除しないでください。",
+"Then save in the game, start it again and check that you can still switch to both characters. Keep the old save until you have.": "そのあとゲーム内でセーブし、ゲームを起動し直して、2人のキャラクターにまだ切り替えられるか確認してください。確認するまで古いセーブデータは残しておいてください。"
 }
