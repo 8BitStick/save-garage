@@ -73,8 +73,9 @@ export function catalogFrom(manifest, who, names) {
     const g = items[id] || {};
     const gn = typeof g.n === 'string' && g.n ? g.n : '';
     const nm = idx && idx[id] && typeof idx[id].name === 'string' && idx[id].name ? idx[id].name : '';
+    const raw = !gn || gn === id || HEX8.test(gn) || /^garment[_ ]/i.test(gn);
     out.push({id, who, slot: String(g.slot || ''), filter: filterOf(g.slot), body: g.body === true,
-      name: nm || gn || id, hasModel: !!(g.src && g.src.web)});
+      name: nm || (raw ? '' : gn) || id, hasModel: !!(g.src && g.src.web)});
   }
   out.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : a.id < b.id ? -1 : 1));
   return out;
@@ -262,7 +263,13 @@ export function create(ctx = {}) {
   const kitKey = kits => (kits || []).map(k => k[0] + ':' + k[1]).sort().join(',');
   // a worn piece's friendly name (the catalogue's, so a dropped piece is named, not a bare hash), falling back to the hash
   function nameOf(id, who) {
-    try { const hit = catalogue(who).find(e => e.id === id); if (hit && hit.name) return hit.name; } catch { /* hash then */ }
+    try { const hit = catalogue(who).find(e => e.id === id); if (hit && hit.name && hit.name !== id) return hit.name; } catch { /* wear label then */ }
+    try {
+      const offer = (npcInfo() || {})[who]?.offer || [];
+      const row = offer.find(x => x && x.hash === id);
+      if (row && typeof row.label === 'string' && row.label && row.label !== id) return row.label;
+    } catch { /* hash then */ }
+    try { const nm = NAMES && NAMES[id] && NAMES[id].name; if (typeof nm === 'string' && nm && nm !== id) return nm; } catch { /* hash then */ }
     return id;
   }
   // a short, named list of pieces (up to 3, then "and N more"); the names are raw catalogue names, so data-no-i18n

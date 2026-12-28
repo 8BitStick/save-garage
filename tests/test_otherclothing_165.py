@@ -79,6 +79,21 @@ console.log(JSON.stringify({
         self.assertFalse(out['npcOnlyHasModel'], 'a garment with no 3D file is listed but marked no-model')
         self.assertEqual(out['npcOnlyName'], '0d0d0d0d', 'an unnamed garment falls back to its hash')
 
+    def test_index_name_replaces_a_hash_or_raw_garment_code(self):
+        out = node('''
+const man = {items: {jason: {
+  "000e4270": {slot: "bottom", n: "000e4270"},
+  "03b49e0f": {slot: "accessory", n: "garment_beltattachmentpolice_mr1_000_002_001"}
+}}};
+const names = {
+  "000e4270": {name: "Dress pants (worn by Y Hotel Staff Frontdesk YH (M))", cat: "bottom"},
+  "03b49e0f": {name: "Police duty belt", cat: "accessory"}
+};
+const rows = Object.fromEntries(M.catalogFrom(man, "jason", names).map(e => [e.id, e.name]));
+console.log(JSON.stringify(rows));''')
+        self.assertEqual(out['000e4270'], 'Dress pants (worn by Y Hotel Staff Frontdesk YH (M))')
+        self.assertEqual(out['03b49e0f'], 'Police duty belt')
+
     def test_empty_manifest_is_safe(self):
         out = node('console.log(JSON.stringify({a: M.catalogFrom(null, "lucia"), b: M.catalogFrom({}, "jason")}));')
         self.assertEqual(out['a'], [])
