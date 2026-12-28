@@ -12172,5 +12172,7 @@
 "Before you do this, leave the homes in the game, save somewhere else and download that save. Nobody has tested this on a console yet, so keep that download.": "Перед этим выйди в игре из домов, сохранись в другом месте и скачай это сохранение. На консоли это ещё никто не проверял, поэтому не удаляй ту загрузку.",
 "Keep the homes": "Оставить дома",
 "Take the homes out again": "Снова убрать дома",
-"Restored story homes (experimental)": "Восстановленные дома из сюжета (экспериментально)"
+"Restored story homes (experimental)": "Восстановленные дома из сюжета (экспериментально)",
+"A character has no head or no face after NPC swap": "После замены на NPC у персонажа нет головы или лица",
+"In the game, load another save, then the edited one again, two or three times. It can be needed after each start of the game.": "В игре загрузи другое сохранение, затем снова изменённое, два или три раза. Это может понадобиться после каждого запуска игры."
 }

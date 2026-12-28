@@ -12175,5 +12175,7 @@
 "Before you do this, leave the homes in the game, save somewhere else and download that save. Nobody has tested this on a console yet, so keep that download.": "操作前，请先在游戏中离开这些住所，在别处存档，然后下载那个存档。还没有人在主机上测试过，请保留那次下载。",
 "Keep the homes": "保留住所",
 "Take the homes out again": "重新移除住所",
-"Restored story homes (experimental)": "已恢复的剧情住所（实验性）"
+"Restored story homes (experimental)": "已恢复的剧情住所（实验性）",
+"A character has no head or no face after NPC swap": "NPC 换装后角色没有头或没有脸",
+"In the game, load another save, then the edited one again, two or three times. It can be needed after each start of the game.": "在游戏中先加载另一个存档，再加载编辑过的存档，重复两三次。每次启动游戏后可能都需要这样做。"
 }

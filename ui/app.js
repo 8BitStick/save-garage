@@ -33055,6 +33055,8 @@
     ['The hair, make-up or tattoo shop is stuck', 'Take out the hair, make-up and tattoos an older edit filled the save with.', {tab: 'wardrobe', wd: 'tools', find: 'Why the salon may be stuck'}],
     ['Lucia’s look broke after a story hairstyle', 'Put back the piercings and make-up the game expects.', {tab: 'wardrobe', wd: 'tools', find: 'Fix Lucia’s look after a story hairstyle'}],
     ['A look from NPC swap is sunburnt in the game', 'Pick the look again and tick Leave out the skin marks, or keep the own skin.', {tab: 'npcswap'}],
+    // apocv. and koi.leray on Discord (28 Dec 2026), jdpc-dev on GitHub #771: right after the game starts only hair, teeth and clothes show
+    ['A character has no head or no face after NPC swap', 'In the game, load another save, then the edited one again, two or three times. It can be needed after each start of the game.', {tab: 'npcswap'}, 'missing head headless invisible teeth only hair and teeth body gone'],
     ['A mission wants clothes I own taken off', 'Remove owned clothing takes pieces back out of the wardrobe.', {tab: 'wardrobe', wd: 'tools', find: 'Remove owned clothing'}],
     ['The wardrobe in a story mission is empty or only shows Exit', 'Stuck story missions takes the mission’s own clothes out again, so the game can hand them out.', {tab: 'completion', open: 'compStoryBlock', find: 'Stuck story missions'}],
     ['The wardrobe or a weapon finish looks broken', 'The wardrobe shows a repair here when it finds a problem it can fix.', {tab: 'wardrobe', wd: 'clothing'}],
@@ -33074,7 +33076,7 @@
     const list = FIND.map(([t, w, k, go, line]) => ({t, w, k, go, ...(line ? {line} : {})}));
     for (const [g, name, , , answers] of HELP)
       for (const [id, q] of answers) list.push({t: stripTags(q), w: ['Help', name], k: '', go: {help: [g, id]}, help: true});
-    for (const [t, line, go] of FIXES) list.push({t, w: [W_EDIT, 'Fix a problem'], k: fold(line), go, line});
+    for (const [t, line, go, k = ''] of FIXES) list.push({t, w: [W_EDIT, 'Fix a problem'], k: fold(`${line} ${k}`), go, line});
     return list;
   }
   const FIND_START = ['Open a save on this computer', 'Which save should I edit?', 'Bank account', 'Unlock all clothing for both', 'Add a car', 'Import a shared car', 'Import a shared outfit', 'My outfits', 'Play as another character', 'Body sliders', 'Allow Save Garage through Windows Firewall', 'What does Experimental mean?', 'My edits don’t show in the game'];

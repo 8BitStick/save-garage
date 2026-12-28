@@ -12172,5 +12172,7 @@
 "Before you do this, leave the homes in the game, save somewhere else and download that save. Nobody has tested this on a console yet, so keep that download.": "その前に、ゲーム内で住居を出て別の場所でセーブし、そのセーブをダウンロードしてください。まだ誰もゲーム機で試していないので、そのダウンロードを残しておいてください。",
 "Keep the homes": "住居を残す",
 "Take the homes out again": "住居を元に戻す",
-"Restored story homes (experimental)": "復元したストーリーの住居（実験的）"
+"Restored story homes (experimental)": "復元したストーリーの住居（実験的）",
+"A character has no head or no face after NPC swap": "NPCスワップの後、キャラクターに頭や顔がない",
+"In the game, load another save, then the edited one again, two or three times. It can be needed after each start of the game.": "ゲーム内で別のセーブをロードし、もう一度編集したセーブをロードします。これを2、3回繰り返してください。ゲームを起動するたびに必要になることがあります。"
 }

@@ -12172,5 +12172,7 @@
 "Before you do this, leave the homes in the game, save somewhere else and download that save. Nobody has tested this on a console yet, so keep that download.": "Zanim to zrobisz, wyjdź w grze z domów, zapisz gdzie indziej i pobierz ten zapis. Nikt jeszcze nie sprawdził tego na konsoli, więc zachowaj to pobranie.",
 "Keep the homes": "Zostaw domy",
 "Take the homes out again": "Usuń domy",
-"Restored story homes (experimental)": "Przywrócone domy z fabuły (eksperymentalne)"
+"Restored story homes (experimental)": "Przywrócone domy z fabuły (eksperymentalne)",
+"A character has no head or no face after NPC swap": "Po zamianie NPC postać nie ma głowy albo twarzy",
+"In the game, load another save, then the edited one again, two or three times. It can be needed after each start of the game.": "W grze wczytaj inny zapis, a potem znowu ten edytowany, dwa lub trzy razy. Może to być potrzebne po każdym uruchomieniu gry."
 }

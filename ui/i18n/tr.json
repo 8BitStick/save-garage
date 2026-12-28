@@ -12172,5 +12172,7 @@
 "Before you do this, leave the homes in the game, save somewhere else and download that save. Nobody has tested this on a console yet, so keep that download.": "Bunu yapmadan önce oyunda evlerden çık, başka bir yerde kaydet ve o kaydı indir. Bunu henüz kimse konsolda denemedi, bu yüzden o indirmeyi sakla.",
 "Keep the homes": "Evleri tut",
 "Take the homes out again": "Evleri yeniden çıkar",
-"Restored story homes (experimental)": "Geri getirilen hikâye evleri (deneysel)"
+"Restored story homes (experimental)": "Geri getirilen hikâye evleri (deneysel)",
+"A character has no head or no face after NPC swap": "NPC değişiminden sonra karakterin başı veya yüzü yok",
+"In the game, load another save, then the edited one again, two or three times. It can be needed after each start of the game.": "Oyunda başka bir kayıt yükle, sonra yeniden düzenlenen kaydı yükle; bunu iki üç kez yap. Oyunu her başlattığında gerekebilir."
 }

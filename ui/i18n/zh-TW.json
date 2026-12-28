@@ -12172,5 +12172,7 @@
 "Before you do this, leave the homes in the game, save somewhere else and download that save. Nobody has tested this on a console yet, so keep that download.": "操作前，請先在遊戲中離開這些住所，在別處存檔，然後下載那個存檔。還沒有人在主機上測試過，請保留那次下載。",
 "Keep the homes": "保留住所",
 "Take the homes out again": "重新移除住所",
-"Restored story homes (experimental)": "已復原的劇情住所（實驗性）"
+"Restored story homes (experimental)": "已復原的劇情住所（實驗性）",
+"A character has no head or no face after NPC swap": "NPC 換裝後角色沒有頭或沒有臉",
+"In the game, load another save, then the edited one again, two or three times. It can be needed after each start of the game.": "在遊戲中先載入另一個存檔，再載入編輯過的存檔，重複兩三次。每次啟動遊戲後可能都需要這樣做。"
 }

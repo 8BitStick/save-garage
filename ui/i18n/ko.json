@@ -12172,5 +12172,7 @@
 "Before you do this, leave the homes in the game, save somewhere else and download that save. Nobody has tested this on a console yet, so keep that download.": "먼저 게임에서 집을 나와 다른 곳에서 저장하고 그 세이브를 다운로드하세요. 아직 아무도 콘솔에서 테스트하지 않았으니 그 다운로드를 보관하세요.",
 "Keep the homes": "집 유지",
 "Take the homes out again": "집 다시 빼기",
-"Restored story homes (experimental)": "복원한 스토리 집(실험적)"
+"Restored story homes (experimental)": "복원한 스토리 집(실험적)",
+"A character has no head or no face after NPC swap": "NPC 교체 후 캐릭터의 머리나 얼굴이 없음",
+"In the game, load another save, then the edited one again, two or three times. It can be needed after each start of the game.": "게임에서 다른 세이브를 불러온 다음 편집한 세이브를 다시 불러오세요. 두세 번 반복하세요. 게임을 시작할 때마다 필요할 수 있어요."
 }
