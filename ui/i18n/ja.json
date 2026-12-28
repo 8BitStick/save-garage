@@ -3482,7 +3482,6 @@
 "Edit another save, or send them back to Xbox.": "別のセーブを編集するか、Xbox に送り返してください。",
 "Wait for the current operation to finish.": "現在の操作が完了するまで待ってください。",
 "The operation changed. Check its result before retrying.": "操作が変更されました。再試行する前に結果を確認してください。",
-"Confirm your Xbox account first.": "先に Xbox アカウントを確認してください。",
 "No editable GTA VI story saves were found in this download.": "今回のダウンロードには編集できる GTA VI ストーリーセーブがありません。",
 "Download the format keys before opening or sending a story save.": "ストーリーセーブを開く、または送信する前に形式キーをダウンロードしてください。",
 "Only recognised GTA VI story saves can be sent from this editor.": "このエディターで送信できるのは認識済みの GTA VI ストーリーセーブのみです。",
@@ -12322,5 +12321,10 @@
 "If their wrecks are still on your map with nothing found, this puts those treasures back to not found, so you can dive for them.": "その沈没船がまだマップにあり、何も見つかっていない場合、これらの財宝を未発見に戻し、潜って探せるようにします。",
 "Your completion stays as it is.": "達成率はそのままです。",
 "Not known yet: whether the game puts them back at the wrecks after his last mission.": "彼の最後のミッションのあと、ゲームが財宝を沈没船に戻すかどうかはまだわかっていません。",
-"No Kenton treasure in this save was marked by a bulk edit, so there is nothing to undo.": "このセーブには一括編集で発見済みにされたKentonの財宝がないため、元に戻すものはありません。"
+"No Kenton treasure in this save was marked by a bulk edit, so there is nothing to undo.": "このセーブには一括編集で発見済みにされたKentonの財宝がないため、元に戻すものはありません。",
+"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded.": "Save Garage は現在 Xbox アカウントに接続していないため、何も送信もダウンロードもされていません。",
+"Go back to the step you were on and try again.": "元のステップに戻って、もう一度お試しください。",
+"Save Garage isn’t connected to your Xbox account right now.": "Save Garage は現在 Xbox アカウントに接続していません。",
+"Choose Check Xbox account, then Use this account.": "「Xbox アカウントを確認」を選び、次に「このアカウントを使う」を選んでください。",
+"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded. Your edits are still on this computer.": "Save Garage は現在 Xbox アカウントに接続していないため、何も送信もダウンロードもされていません。編集はこのコンピューターに残っています。"
 }

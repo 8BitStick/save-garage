@@ -3482,7 +3482,6 @@
 "Edit another save, or send them back to Xbox.": "繼續編輯其他存檔，或回傳至 Xbox。",
 "Wait for the current operation to finish.": "請等待當前操作完成。",
 "The operation changed. Check its result before retrying.": "當前操作已變化。重試前請檢查其結果。",
-"Confirm your Xbox account first.": "請先確認你的 Xbox 帳號。",
 "No editable GTA VI story saves were found in this download.": "本次下載中未找到可編輯的 GTA VI 劇情存檔。",
 "Download the format keys before opening or sending a story save.": "開啟或回傳劇情存檔前，請先下載格式金鑰。",
 "Only recognised GTA VI story saves can be sent from this editor.": "此編輯器只能回傳已識別的 GTA VI 劇情存檔。",
@@ -12322,5 +12321,10 @@
 "If their wrecks are still on your map with nothing found, this puts those treasures back to not found, so you can dive for them.": "如果它們的沉船還在你的地圖上，並且顯示什麼都沒找到，這會把這些寶藏改回未找到，讓你可以潛水去找。",
 "Your completion stays as it is.": "你的完成度保持不變。",
 "Not known yet: whether the game puts them back at the wrecks after his last mission.": "目前還不清楚遊戲在他的最後一個任務之後會不會把它們放回沉船處。",
-"No Kenton treasure in this save was marked by a bulk edit, so there is nothing to undo.": "此存檔中沒有被批次編輯標記的 Kenton 寶藏，因此沒有可復原的內容。"
+"No Kenton treasure in this save was marked by a bulk edit, so there is nothing to undo.": "此存檔中沒有被批次編輯標記的 Kenton 寶藏，因此沒有可復原的內容。",
+"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded.": "Save Garage 目前沒有連接到你的 Xbox 帳號，所以沒有傳送或下載任何內容。",
+"Go back to the step you were on and try again.": "回到剛才的步驟，再試一次。",
+"Save Garage isn’t connected to your Xbox account right now.": "Save Garage 目前沒有連接到你的 Xbox 帳號。",
+"Choose Check Xbox account, then Use this account.": "請選擇「檢查 Xbox 帳號」，然後選擇「使用此帳號」。",
+"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded. Your edits are still on this computer.": "Save Garage 目前沒有連接到你的 Xbox 帳號，所以沒有傳送或下載任何內容。你的修改仍在這台電腦上。"
 }

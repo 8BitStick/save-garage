@@ -3482,7 +3482,6 @@
 "Edit another save, or send them back to Xbox.": "다른 저장 파일을 편집하거나 Xbox로 다시 보내세요.",
 "Wait for the current operation to finish.": "현재 작업이 끝날 때까지 기다리세요.",
 "The operation changed. Check its result before retrying.": "작업이 변경되었습니다. 재시도 전에 결과를 확인하세요.",
-"Confirm your Xbox account first.": "먼저 Xbox 계정을 확인하세요.",
 "No editable GTA VI story saves were found in this download.": "다운로드한 파일에서 편집 가능한 GTA VI 스토리 저장 파일을 찾지 못했습니다.",
 "Download the format keys before opening or sending a story save.": "스토리 저장 파일을 열거나 보내기 전에 형식 키를 다운로드하세요.",
 "Only recognised GTA VI story saves can be sent from this editor.": "이 편집기에서는 인식된 GTA VI 스토리 저장 파일만 보낼 수 있습니다.",
@@ -12322,5 +12321,10 @@
 "If their wrecks are still on your map with nothing found, this puts those treasures back to not found, so you can dive for them.": "난파선이 아직 지도에 있고 아무것도 찾지 않은 상태라면, 이 보물들을 찾지 않은 상태로 되돌려 잠수해서 찾을 수 있게 합니다.",
 "Your completion stays as it is.": "완료율은 그대로 유지됩니다.",
 "Not known yet: whether the game puts them back at the wrecks after his last mission.": "그의 마지막 임무 뒤에 게임이 보물을 난파선에 다시 놓는지는 아직 알 수 없습니다.",
-"No Kenton treasure in this save was marked by a bulk edit, so there is nothing to undo.": "이 세이브에는 일괄 편집으로 표시된 Kenton의 보물이 없어 되돌릴 것이 없습니다."
+"No Kenton treasure in this save was marked by a bulk edit, so there is nothing to undo.": "이 세이브에는 일괄 편집으로 표시된 Kenton의 보물이 없어 되돌릴 것이 없습니다.",
+"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded.": "Save Garage가 지금 Xbox 계정에 연결되어 있지 않아서 아무것도 보내거나 내려받지 않았어요.",
+"Go back to the step you were on and try again.": "하던 단계로 돌아가 다시 시도하세요.",
+"Save Garage isn’t connected to your Xbox account right now.": "Save Garage가 지금 Xbox 계정에 연결되어 있지 않아요.",
+"Choose Check Xbox account, then Use this account.": "Xbox 계정 확인을 누른 다음 이 계정 사용을 누르세요.",
+"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded. Your edits are still on this computer.": "Save Garage가 지금 Xbox 계정에 연결되어 있지 않아서 아무것도 보내거나 내려받지 않았어요. 수정 사항은 아직 이 컴퓨터에 있어요."
 }

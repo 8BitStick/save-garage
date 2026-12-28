@@ -1292,6 +1292,9 @@
         PB_KEPT], fix: {xboxAct: 'app', label: 'Open Xbox app'}},
     xbox_game_missing: {tone: 'warn', title: 'Check your Xbox account first', why: 'Save Garage hasn’t checked an Xbox account for GTA VI yet.',
       steps: ['Choose Check Xbox account.', 'Then choose Use this account.'], fix: {xbox: 'signin', label: 'Go to Sign in'}},
+    // 1.70.0 (robloxbossees, Discord): sending without a connected account said "Confirm your Xbox account first", then only Try again
+    xbox_not_connected: {tone: 'warn', title: 'Check your Xbox account first', why: 'Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded. Your edits are still on this computer.',
+      steps: ['Choose Check Xbox account.', 'Then choose Use this account.', 'Go back to the step you were on and try again.'], fix: {xbox: 'signin', label: 'Go to Sign in'}},
     // 1.57.0 (jaycippedits, Discord: Open Xbox app gave "Problem: internal ... FileNotFoundError(2, 'The system cannot
     // find the file specified')"): Windows has no Xbox app for this Windows user; Show details names what it couldn't open
     xbox_app_not_found: {title: 'Windows couldn’t find the Xbox app', why: 'Save Garage asked Windows to open the Xbox app, and Windows couldn’t find it for your Windows account. It isn’t installed, or its install is broken. Save Garage needs the Xbox app to reach your Xbox cloud saves.',

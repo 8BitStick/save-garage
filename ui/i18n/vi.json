@@ -3508,7 +3508,6 @@
 "Edit another save, or send them back to Xbox.": "Chỉnh sửa tệp lưu khác hoặc gửi chúng trở lại Xbox.",
 "Wait for the current operation to finish.": "Đợi thao tác hiện tại kết thúc.",
 "The operation changed. Check its result before retrying.": "Hoạt động đã thay đổi. Kiểm tra kết quả của nó trước khi thử lại.",
-"Confirm your Xbox account first.": "Trước tiên hãy xác nhận tài khoản Xbox của bạn.",
 "No editable GTA VI story saves were found in this download.": "Không tìm thấy tệp lưu câu chuyện GTA VI có thể chỉnh sửa nào trong bản tải xuống này.",
 "Download the format keys before opening or sending a story save.": "Tải xuống các khóa định dạng trước khi mở hoặc gửi tệp lưu câu chuyện.",
 "Only recognised GTA VI story saves can be sent from this editor.": "Chỉ các tệp lưu câu chuyện GTA VI được công nhận mới có thể được gửi từ trình chỉnh sửa này.",
@@ -12322,5 +12321,10 @@
 "If their wrecks are still on your map with nothing found, this puts those treasures back to not found, so you can dive for them.": "Nếu xác tàu của chúng vẫn còn trên bản đồ mà chưa tìm thấy gì, tùy chọn này đưa các kho báu đó về trạng thái chưa tìm thấy để bạn có thể lặn tìm.",
 "Your completion stays as it is.": "Tiến độ hoàn thành của bạn giữ nguyên.",
 "Not known yet: whether the game puts them back at the wrecks after his last mission.": "Chưa rõ trò chơi có đặt chúng lại ở xác tàu sau nhiệm vụ cuối của anh ta hay không.",
-"No Kenton treasure in this save was marked by a bulk edit, so there is nothing to undo.": "Không có kho báu nào của Kenton trong bản lưu này bị đánh dấu bởi chỉnh sửa hàng loạt nên không có gì để hoàn tác."
+"No Kenton treasure in this save was marked by a bulk edit, so there is nothing to undo.": "Không có kho báu nào của Kenton trong bản lưu này bị đánh dấu bởi chỉnh sửa hàng loạt nên không có gì để hoàn tác.",
+"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded.": "Save Garage hiện chưa kết nối với tài khoản Xbox của bạn nên chưa có gì được gửi hay tải xuống.",
+"Go back to the step you were on and try again.": "Quay lại bước bạn đang làm và thử lại.",
+"Save Garage isn’t connected to your Xbox account right now.": "Save Garage hiện chưa kết nối với tài khoản Xbox của bạn.",
+"Choose Check Xbox account, then Use this account.": "Chọn Kiểm tra tài khoản Xbox, sau đó chọn Sử dụng tài khoản này.",
+"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded. Your edits are still on this computer.": "Save Garage hiện chưa kết nối với tài khoản Xbox của bạn nên chưa có gì được gửi hay tải xuống. Các chỉnh sửa của bạn vẫn còn trên máy tính này."
 }

@@ -405,7 +405,7 @@
     xbox_windows_required:'Xbox cloud saves need Windows and the Xbox app.',
     xbox_game_missing:'Save Garage hasn’t checked an Xbox account for GTA VI yet. Choose Check Xbox account, then Use this account.',
     xbox_game_not_played:'GTA VI isn’t in this Xbox account’s game history, and its cloud has no GTA VI saves. Check that the Xbox app is signed in to the account you play GTA VI on, then choose Check Xbox account again. Downloads you already made stay on this PC.',
-    xbox_not_connected:'Confirm your Xbox account first.',
+    xbox_not_connected:'Save Garage isn’t connected to your Xbox account right now. Choose Check Xbox account, then Use this account.',
     xbox_no_download:'Download Xbox saves first.',
     xbox_no_story_saves:'No editable GTA VI story saves were found in this download.',
     xbox_save_file_missing:'One of this download’s save files is missing from your computer, so that save couldn’t be opened. Nothing was sent, and no save was changed. Download your Xbox saves again, then try again. If it keeps happening, check whether your antivirus is removing files from the download.',

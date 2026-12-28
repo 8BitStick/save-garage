@@ -3482,7 +3482,6 @@
 "Edit another save, or send them back to Xbox.": "Modifiez une autre sauvegarde ou renvoyez-les vers Xbox.",
 "Wait for the current operation to finish.": "Attendez la fin de l’opération en cours.",
 "The operation changed. Check its result before retrying.": "L’opération a changé. Vérifiez son résultat avant de réessayer.",
-"Confirm your Xbox account first.": "Confirmez d’abord votre compte Xbox.",
 "No editable GTA VI story saves were found in this download.": "Aucune sauvegarde GTA VI du mode histoire modifiable n’a été trouvée dans ce téléchargement.",
 "Download the format keys before opening or sending a story save.": "Téléchargez les clés de format avant d’ouvrir ou d’envoyer une sauvegarde du mode histoire.",
 "Only recognised GTA VI story saves can be sent from this editor.": "Cet éditeur ne peut envoyer que des sauvegardes GTA VI du mode histoire reconnues.",
@@ -12322,5 +12321,10 @@
 "If their wrecks are still on your map with nothing found, this puts those treasures back to not found, so you can dive for them.": "Si leurs épaves sont encore sur ta carte sans rien de trouvé, ceci remet ces trésors en non trouvés pour que tu puisses plonger les chercher.",
 "Your completion stays as it is.": "Ta progression reste telle quelle.",
 "Not known yet: whether the game puts them back at the wrecks after his last mission.": "On ne sait pas encore si le jeu les replace dans les épaves après sa dernière mission.",
-"No Kenton treasure in this save was marked by a bulk edit, so there is nothing to undo.": "Aucun trésor de Kenton de cette sauvegarde n’a été marqué par une modification en masse, il n’y a donc rien à annuler."
+"No Kenton treasure in this save was marked by a bulk edit, so there is nothing to undo.": "Aucun trésor de Kenton de cette sauvegarde n’a été marqué par une modification en masse, il n’y a donc rien à annuler.",
+"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded.": "Save Garage n’est pas connecté à ton compte Xbox pour le moment, donc rien n’a été envoyé ni téléchargé.",
+"Go back to the step you were on and try again.": "Reviens à l’étape où tu étais et réessaie.",
+"Save Garage isn’t connected to your Xbox account right now.": "Save Garage n’est pas connecté à ton compte Xbox pour le moment.",
+"Choose Check Xbox account, then Use this account.": "Choisis Vérifier le compte Xbox, puis Utiliser ce compte.",
+"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded. Your edits are still on this computer.": "Save Garage n’est pas connecté à ton compte Xbox pour le moment, donc rien n’a été envoyé ni téléchargé. Tes modifications sont toujours sur cet ordinateur."
 }

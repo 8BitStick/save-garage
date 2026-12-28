@@ -3482,7 +3482,6 @@
 "Edit another save, or send them back to Xbox.": "Başka bir kaydı düzenleyin veya bunları Xbox’a geri gönderin.",
 "Wait for the current operation to finish.": "Mevcut işlemin bitmesini bekleyin.",
 "The operation changed. Check its result before retrying.": "İşlem değişti. Yeniden denemeden önce sonucunu kontrol edin.",
-"Confirm your Xbox account first.": "Önce Xbox hesabınızı onaylayın.",
 "No editable GTA VI story saves were found in this download.": "Bu indirmede düzenlenebilir GTA VI hikâye kaydı bulunamadı.",
 "Download the format keys before opening or sending a story save.": "Bir hikâye kaydını açmadan veya göndermeden önce biçim anahtarlarını indirin.",
 "Only recognised GTA VI story saves can be sent from this editor.": "Bu düzenleyiciden yalnızca tanınan GTA VI hikâye kayıtları gönderilebilir.",
@@ -12322,5 +12321,10 @@
 "If their wrecks are still on your map with nothing found, this puts those treasures back to not found, so you can dive for them.": "Batıkları hâlâ haritandaysa ve hiçbir şey bulunmamış görünüyorsa, bu işlem o hazineleri bulunmamış duruma getirir; böylece dalıp arayabilirsin.",
 "Your completion stays as it is.": "Tamamlama oranın olduğu gibi kalır.",
 "Not known yet: whether the game puts them back at the wrecks after his last mission.": "Son görevinden sonra oyunun onları batıklara geri koyup koymadığı henüz bilinmiyor.",
-"No Kenton treasure in this save was marked by a bulk edit, so there is nothing to undo.": "Bu kayıtta toplu düzenlemeyle işaretlenmiş Kenton hazinesi yok, bu yüzden geri alınacak bir şey yok."
+"No Kenton treasure in this save was marked by a bulk edit, so there is nothing to undo.": "Bu kayıtta toplu düzenlemeyle işaretlenmiş Kenton hazinesi yok, bu yüzden geri alınacak bir şey yok.",
+"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded.": "Save Garage şu anda Xbox hesabınıza bağlı değil, bu yüzden hiçbir şey gönderilmedi veya indirilmedi.",
+"Go back to the step you were on and try again.": "Bulunduğunuz adıma geri dönüp yeniden deneyin.",
+"Save Garage isn’t connected to your Xbox account right now.": "Save Garage şu anda Xbox hesabınıza bağlı değil.",
+"Choose Check Xbox account, then Use this account.": "Xbox hesabını denetle’yi, sonra Bu hesabı kullan’ı seçin.",
+"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded. Your edits are still on this computer.": "Save Garage şu anda Xbox hesabınıza bağlı değil, bu yüzden hiçbir şey gönderilmedi veya indirilmedi. Düzenlemeleriniz hâlâ bu bilgisayarda."
 }

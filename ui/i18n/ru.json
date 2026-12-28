@@ -3482,7 +3482,6 @@
 "Edit another save, or send them back to Xbox.": "Измените другое сохранение или отправьте их обратно на Xbox.",
 "Wait for the current operation to finish.": "Дождитесь завершения текущей операции.",
 "The operation changed. Check its result before retrying.": "Операция изменилась. Проверьте результат перед повтором.",
-"Confirm your Xbox account first.": "Сначала подтвердите учётную запись Xbox.",
 "No editable GTA VI story saves were found in this download.": "В этой загрузке нет редактируемых сюжетных сохранений GTA VI.",
 "Download the format keys before opening or sending a story save.": "Скачайте ключи формата перед открытием или отправкой сюжетного сохранения.",
 "Only recognised GTA VI story saves can be sent from this editor.": "Этот редактор отправляет только распознанные сюжетные сохранения GTA VI.",
@@ -12322,5 +12321,10 @@
 "If their wrecks are still on your map with nothing found, this puts those treasures back to not found, so you can dive for them.": "Если их затонувшие суда всё ещё на карте и там ничего не найдено, это вернёт сокровища в состояние «не найдено», и за ними можно будет нырнуть.",
 "Your completion stays as it is.": "Твой процент прохождения останется прежним.",
 "Not known yet: whether the game puts them back at the wrecks after his last mission.": "Пока неизвестно, вернёт ли игра их к затонувшим судам после его последней миссии.",
-"No Kenton treasure in this save was marked by a bulk edit, so there is nothing to undo.": "Ни одно сокровище Kenton в этом сохранении не отмечено массовой правкой, поэтому отменять нечего."
+"No Kenton treasure in this save was marked by a bulk edit, so there is nothing to undo.": "Ни одно сокровище Kenton в этом сохранении не отмечено массовой правкой, поэтому отменять нечего.",
+"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded.": "Save Garage сейчас не подключён к твоей учётной записи Xbox, поэтому ничего не отправлено и не скачано.",
+"Go back to the step you were on and try again.": "Вернись к шагу, на котором ты был, и попробуй ещё раз.",
+"Save Garage isn’t connected to your Xbox account right now.": "Save Garage сейчас не подключён к твоей учётной записи Xbox.",
+"Choose Check Xbox account, then Use this account.": "Выбери «Проверить учётную запись Xbox», затем «Использовать эту запись».",
+"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded. Your edits are still on this computer.": "Save Garage сейчас не подключён к твоей учётной записи Xbox, поэтому ничего не отправлено и не скачано. Твои правки остались на этом компьютере."
 }
