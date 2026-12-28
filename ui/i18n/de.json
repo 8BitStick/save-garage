@@ -12337,5 +12337,12 @@
 "There is no email with it.": "Es gibt keine E-Mail dazu.",
 "Sony says it usually emails the reason and how long it lasts. Nobody has shown us one.": "Sony sagt, dass es den Grund und die Dauer normalerweise per E-Mail mitteilt. Niemand hat uns eine gezeigt.",
 "A picture of a screen is easy to make. If you were suspended over a story save edit, please send us the error code and Sony’s email on Discord, with your personal details covered.": "Ein Bild von einem Bildschirm ist schnell gemacht. Wenn dein Konto wegen eines bearbeiteten Story-Spielstands gesperrt wurde, schick uns bitte den Fehlercode und Sonys E-Mail auf Discord, mit verdeckten persönlichen Daten.",
-"Sony’s page about suspended accounts": "Sonys Seite über gesperrte Konten"
+"Sony’s page about suspended accounts": "Sonys Seite über gesperrte Konten",
+"The PS5 can’t join your Wi-Fi after a transfer (NW-102379-2)": "Die PS5 kommt nach einer Übertragung nicht mehr ins WLAN (NW-102379-2)",
+"This message comes from the PS5’s own network settings, and Save Garage doesn’t change those. Still, two players had it after a transfer. This helped one of them:": "Diese Meldung kommt aus den Netzwerkeinstellungen der PS5, und die ändert Save Garage nicht. Trotzdem hatten zwei Spieler sie nach einer Übertragung. Einem von ihnen hat das geholfen:",
+"Forget every saved Wi-Fi network on the PS5, your own too.": "Lösche auf der PS5 alle gespeicherten WLAN-Netzwerke, auch dein eigenes.",
+"You find them in the PS5’s Settings, under Network. Have your Wi-Fi password ready.": "Du findest sie in den Einstellungen der PS5 unter Netzwerk. Halte dein WLAN-Passwort bereit.",
+"Restart the PS5, then join your Wi-Fi again.": "Starte die PS5 neu und verbinde sie dann wieder mit deinem WLAN.",
+"Your saves are not affected.": "Deine Spielstände sind davon nicht betroffen.",
+"For the other player only the {0} GHz network kept failing, and the {1} GHz one worked.": "Beim anderen Spieler ging nur das {0}-GHz-Netz weiterhin nicht, das {1}-GHz-Netz funktionierte."
 }

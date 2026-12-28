@@ -12340,5 +12340,12 @@
 "There is no email with it.": "没有对应的邮件。",
 "Sony says it usually emails the reason and how long it lasts. Nobody has shown us one.": "索尼表示通常会通过邮件告知原因和时长。没有人给我们看过这样的邮件。",
 "A picture of a screen is easy to make. If you were suspended over a story save edit, please send us the error code and Sony’s email on Discord, with your personal details covered.": "画面图片很容易制作。如果你的账号因编辑剧情存档被停用，请在 Discord 上把错误代码和索尼的邮件发给我们，并遮住你的个人信息。",
-"Sony’s page about suspended accounts": "索尼关于被停用账号的页面"
+"Sony’s page about suspended accounts": "索尼关于被停用账号的页面",
+"The PS5 can’t join your Wi-Fi after a transfer (NW-102379-2)": "传输后 PS5 连不上 Wi-Fi（NW-102379-2）",
+"This message comes from the PS5’s own network settings, and Save Garage doesn’t change those. Still, two players had it after a transfer. This helped one of them:": "这条消息来自 PS5 自己的网络设置，Save Garage 不会更改这些设置。不过有两位玩家在传输后遇到了它。下面的方法帮到了其中一位：",
+"Forget every saved Wi-Fi network on the PS5, your own too.": "在 PS5 上删除所有已保存的 Wi-Fi 网络，包括你自己的。",
+"You find them in the PS5’s Settings, under Network. Have your Wi-Fi password ready.": "它们在 PS5 的设置里，位于“网络”下。请先准备好 Wi-Fi 密码。",
+"Restart the PS5, then join your Wi-Fi again.": "重启 PS5，然后重新连接你的 Wi-Fi。",
+"Your saves are not affected.": "你的存档不受影响。",
+"For the other player only the {0} GHz network kept failing, and the {1} GHz one worked.": "另一位玩家只有 {0} GHz 网络仍然连不上，{1} GHz 网络可以用。"
 }

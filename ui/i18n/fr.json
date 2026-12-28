@@ -12337,5 +12337,12 @@
 "There is no email with it.": "Il n’y a pas d’e-mail.",
 "Sony says it usually emails the reason and how long it lasts. Nobody has shown us one.": "Sony dit envoyer en général un e-mail avec la raison et la durée. Personne ne nous en a montré un.",
 "A picture of a screen is easy to make. If you were suspended over a story save edit, please send us the error code and Sony’s email on Discord, with your personal details covered.": "L’image d’un écran est facile à fabriquer. Si ton compte a été suspendu pour une sauvegarde de l’histoire modifiée, envoie-nous sur Discord le code d’erreur et l’e-mail de Sony, en cachant tes données personnelles.",
-"Sony’s page about suspended accounts": "La page de Sony sur les comptes suspendus"
+"Sony’s page about suspended accounts": "La page de Sony sur les comptes suspendus",
+"The PS5 can’t join your Wi-Fi after a transfer (NW-102379-2)": "La PS5 n’arrive plus à rejoindre ton Wi-Fi après un transfert (NW-102379-2)",
+"This message comes from the PS5’s own network settings, and Save Garage doesn’t change those. Still, two players had it after a transfer. This helped one of them:": "Ce message vient des paramètres réseau de la PS5 elle-même, et Save Garage ne les change pas. Deux joueurs l’ont pourtant eu après un transfert. Voici ce qui a aidé l’un d’eux :",
+"Forget every saved Wi-Fi network on the PS5, your own too.": "Oublie tous les réseaux Wi-Fi enregistrés sur la PS5, le tien aussi.",
+"You find them in the PS5’s Settings, under Network. Have your Wi-Fi password ready.": "Tu les trouves dans les paramètres de la PS5, sous Réseau. Garde ton mot de passe Wi-Fi à portée de main.",
+"Restart the PS5, then join your Wi-Fi again.": "Redémarre la PS5, puis reconnecte-la à ton Wi-Fi.",
+"Your saves are not affected.": "Tes sauvegardes ne sont pas touchées.",
+"For the other player only the {0} GHz network kept failing, and the {1} GHz one worked.": "Pour l’autre joueur, seul le réseau {0} GHz ne marchait toujours pas ; celui en {1} GHz fonctionnait."
 }
