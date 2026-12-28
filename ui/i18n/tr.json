@@ -12190,5 +12190,6 @@
 "This 3D view shows the primary colour.": "Bu 3D görünüm birincil rengi gösterir.",
 "Not set: the car wears what its model comes with. Every car in a real save has these colours, so Save Garage only swaps one for another. Still, keep a backup.": "Ayarlanmadı: araba, modelinin geldiği hâliyle kalır. Gerçek bir kayıttaki her arabada bu renkler vardır, Save Garage yalnızca birini diğeriyle değiştirir. Yine de bir yedek sakla.",
 "These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "Bu renkler yalnızca resmi değiştirir, kaydına yazılmaz. Bir rengi kaydetmek için arabalarından birini Car Editor Studio’da aç: gövde boyası Boya altında.",
-"Part of this body code is missing or was changed. Copy the whole code again, from SGBODY1 to its last digit.": "Bu vücut kodunun bir kısmı eksik ya da değiştirilmiş. Kodun tamamını SGBODY1’den son hanesine kadar yeniden kopyala."
+"Part of this body code is missing or was changed. Copy the whole code again, from SGBODY1 to its last digit.": "Bu vücut kodunun bir kısmı eksik ya da değiştirilmiş. Kodun tamamını SGBODY1’den son hanesine kadar yeniden kopyala.",
+"Some faces bring a skin colour of their own, so in the game the face can still have another shade than the body.": "Bazı yüzler kendi ten rengiyle gelir, bu yüzden oyunda yüzün tonu yine de vücuttan farklı olabilir."
 }

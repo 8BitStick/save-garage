@@ -12190,5 +12190,6 @@
 "This 3D view shows the primary colour.": "Questa vista 3D mostra il colore primario.",
 "Not set: the car wears what its model comes with. Every car in a real save has these colours, so Save Garage only swaps one for another. Still, keep a backup.": "Non impostato: l’auto ha quello con cui esce il suo modello. Ogni auto di un salvataggio reale ha questi colori, quindi Save Garage ne scambia solo uno con un altro. Tieni comunque un backup.",
 "These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "Questi colori cambiano solo l’immagine, il tuo salvataggio non li riceve. Per salvare un colore, apri una delle tue auto nel Car Editor Studio: la vernice della carrozzeria è sotto Vernice.",
-"Part of this body code is missing or was changed. Copy the whole code again, from SGBODY1 to its last digit.": "Una parte di questo codice del corpo manca o è stata cambiata. Copia di nuovo il codice intero, da SGBODY1 all’ultima cifra."
+"Part of this body code is missing or was changed. Copy the whole code again, from SGBODY1 to its last digit.": "Una parte di questo codice del corpo manca o è stata cambiata. Copia di nuovo il codice intero, da SGBODY1 all’ultima cifra.",
+"Some faces bring a skin colour of their own, so in the game the face can still have another shade than the body.": "Alcuni volti hanno un proprio colore della pelle, quindi nel gioco il volto può avere ancora una tonalità diversa dal corpo."
 }

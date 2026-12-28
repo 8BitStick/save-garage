@@ -344,7 +344,9 @@ const row = (html, id) => { const i = html.indexOf(`data-clid="${id}"`); return 
   out.sent = A.clEdit(ctx.D.charLooks).lucia;
   let html = A.wdCharLooksStage({file: 'f'}, 'lucia');
   out.box = box(html); out.katRow = row(html, 'kat'); out.mandyRow = row(html, 'mandy');
+  out.faceNote = html.includes('Some faces bring a skin colour of their own');   // 1.70.0 (ridiona)
   A.onCharLooksOwnSkin({dataset: {who: 'lucia'}, checked: false});
+  out.faceNoteOff = A.wdCharLooksStage({file: 'f'}, 'lucia').includes('Some faces bring');
   out.unticked = ctx.D.charLooks.lucia;
   // ticked first, then a look picked: it goes with the pick of a look whose skin is unsure, not with Mandy
   ctx.D = {}; ctx.S.wd = {};
@@ -386,6 +388,7 @@ class PageRun(unittest.TestCase):
         self.assertNotIn('ownSkin', o['plain'])
         self.assertTrue(o['ticked']['ownSkin'])
         self.assertEqual(o['sent'], {'preset': 'kat', 'parts': ['face', 'hair', 'body'], 'ownSkin': True})
+        self.assertEqual((o['faceNote'], o['faceNoteOff']), (True, False))
         self.assertIn(BOX['lucia'], o['box'])
         self.assertIn('checked', o['box'])
         self.assertNotIn('disabled', o['box'])

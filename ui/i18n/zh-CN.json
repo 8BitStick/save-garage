@@ -12193,5 +12193,6 @@
 "This 3D view shows the primary colour.": "此 3D 视图显示第一颜色。",
 "Not set: the car wears what its model comes with. Every car in a real save has these colours, so Save Garage only swaps one for another. Still, keep a backup.": "未设置：车辆保持模型自带的样子。真实存档中的每辆车都有这些颜色，所以 Save Garage 只是把一种换成另一种。不过还是请保留备份。",
 "These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "这些颜色只改变图片，不会写入存档。要保存颜色，请在 Car Editor Studio 中打开你的一辆车：车身涂装在“车漆”里。",
-"Part of this body code is missing or was changed. Copy the whole code again, from SGBODY1 to its last digit.": "这个身体代码缺了一部分或被改动过。请重新复制完整代码，从 SGBODY1 到最后一位。"
+"Part of this body code is missing or was changed. Copy the whole code again, from SGBODY1 to its last digit.": "这个身体代码缺了一部分或被改动过。请重新复制完整代码，从 SGBODY1 到最后一位。",
+"Some faces bring a skin colour of their own, so in the game the face can still have another shade than the body.": "有些脸自带肤色，所以在游戏中脸和身体的色调仍可能不同。"
 }

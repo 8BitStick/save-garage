@@ -12190,6 +12190,8 @@
     && (!!pick.faceFrom || (pick.parts.includes('face') !== pick.parts.includes('body') && clSkinLooks(list, pick).every(p => !clWhole(p))));
   const CL_SKIN_MIX = {lucia: 'The face and the body come from different people here, so the skin can have another shade at the neck. Tick Keep Lucia’s own skin to give both the same one.',
     jason: 'The face and the body come from different people here, so the skin can have another shade at the neck. Tick Keep Jason’s own skin to give both the same one.'};
+  // ridiona on Discord: with the box ticked the burnt skin was gone, but the face had Raul's tone and the body Jason's
+  const CL_OWNSKIN_FACE = 'Some faces bring a skin colour of their own, so in the game the face can still have another shade than the body.';
   function clOwnSkinHtml(who, list, pick, on) {
     if (!list.some(clOwnSkinAvail)) return '';
     const picked = pick?.preset ? list.find(p => p.id === pick.preset) : null, off = !!picked && !clSkinCan(list, pick);
@@ -12197,7 +12199,7 @@
     // skin is from a save, so ticking the box changes a confirmed look); the plain hint for an unsure look or no pick
     const note = off ? CL_OWNSKIN_NONE[who] : picked && !clSkinU(picked) ? CL_OWNSKIN_SAVE : CL_OWNSKIN_NOTE[who];
     return `${clSkinMixed(list, pick) ? `<p class="note warn cl-skinmix">${esc(CL_SKIN_MIX[who])}</p>` : ''}<label class="check cl-ownskin"><input type="checkbox" data-cl-ownskin data-who="${who}" ${clOwnSkinOn(who, pick) && !off ? 'checked' : ''} ${on && !off ? '' : 'disabled'} aria-describedby="cl-ownskin-n-${who}"><span>${esc(CL_OWNSKIN[who])}</span></label>
-      <p class="note cl-ownskin-note${off ? ' cl-ownskin-why' : ''}" id="cl-ownskin-n-${who}">${esc(note)}</p>`;
+      <p class="note cl-ownskin-note${off ? ' cl-ownskin-why' : ''}" id="cl-ownskin-n-${who}">${esc(note)}</p>${pick?.ownSkin && !off && (pick.parts || []).includes('face') ? `<p class="note cl-ownskin-note">${esc(CL_OWNSKIN_FACE)}</p>` : ''}`;
   }
   // EXPERIMENTAL first-zone redraw (vickiredraw2-164; engine charlooks.REDRAW_ZONE1): off by default. For a look the
   // engine marks (its 'redraw': the confirmed Vicki look), copy the look's own hair colour and body render-cache
