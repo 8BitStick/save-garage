@@ -118,6 +118,11 @@
   // glance (1.52.0, the owner: players don't read long text). The 0 of N files line keeps its answer in view.
   // 1.70.0 (gazasaint, Discord, 27 Dec 2026): two test sends used up the free limit, and the real one, with the PS5's save
   // already deleted, was turned down ten times
+  // 1.70.0 (313aj_x and others, 28 Dec 2026): three sends in a row, the PS5's save deleted for the fourth, and only then
+  // the limit. From KEYS_NEAR keys on, the step says how many were asked for and to look before deleting
+  const KEYS_NEAR = 5;
+  const keysNear = () => gsPrio() || !(S.state?.garlic?.keysAsked >= KEYS_NEAR) ? '' : `<div class="keys-near"><p class="note"><strong>${esc(T('Check your GarlicSaves limit before you delete anything on the PS5.'))}</strong>
+      <span>${esc(T('Save Garage asked for {0} transfer keys from this computer in the last 12 hours. If you reach the limit during the send, your save stays on this computer until the limit resets.').replace('{0}', S.state.garlic.keysAsked))}</span></p>${gsReset()}</div>`;
   const sendMusts = total => `<div class="callout danger send-musts${S.mustsWhy ? ' is-why' : ''}" role="note"><strong>Before you send</strong>
     <ul><li><strong>${NO_POWER}</strong> <span class="why">${NO_POWER_WHY}</span></li>
       <li><strong>${USER_DATA_ONLY}</strong> <span class="why">${USER_DATA_WHY}</span></li>
@@ -125,6 +130,7 @@
       <li><strong>${esc(`Stopped at 0 of ${total} files?`)}</strong> <span>Your GTA VI saves are still on the PS5. Delete them on the PS5 first, then send again.</span></li></ul>
     <p class="note send-musts-count">${esc(`The transfer counts ${total} files because that is every save slot inside your one GTA VI save. It does not mean ${total} saves are changed: only the save you edited is changed, the rest go back exactly as they were, and you delete the one GTA VI save on the PS5, not each slot.`)}</p>
     ${gsPrio() ? '' : '<p class="note send-once">Make all your edits first, then send once: a test send uses up GarlicSaves’ limit just like a real one.</p>'}
+    ${keysNear()}
     <button class="link musts-why" type="button" data-act="musts-why" aria-expanded="${!!S.mustsWhy}">${S.mustsWhy ? 'Less help' : 'Why?'}</button></div>`;
   // 1.52.0: an edited Autosave is the one edit players lost (presidentsdaughter, 6 Dec 2026: "Fix Lucia's look" on the
   // Autosave of Credit Check changed nothing on her PS5, the same fix on a manual save of it took the piercings away).

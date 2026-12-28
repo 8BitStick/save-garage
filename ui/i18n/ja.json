@@ -12132,5 +12132,7 @@
 "Go to export": "書き出しへ進む",
 "The page counts “Free PPR derivations”. One transfer uses several of them, so a single send can be enough to reach the limit.": "このページでは「Free PPR derivations」を数えています。1回の転送で複数使うため、1回送るだけで上限に達することがあります。",
 "Open the newest download": "最新のダウンロードを開く",
-"Each download has its own folder there, named by its date and time, so the newest is usually at the bottom.": "ダウンロードごとに日付と時刻の名前が付いたフォルダーがあり、最新のものは通常いちばん下にあります。"
+"Each download has its own folder there, named by its date and time, so the newest is usually at the bottom.": "ダウンロードごとに日付と時刻の名前が付いたフォルダーがあり、最新のものは通常いちばん下にあります。",
+"Check your GarlicSaves limit before you delete anything on the PS5.": "PS5で何かを削除する前に、GarlicSavesの上限を確認してください。",
+"Save Garage asked for {0} transfer keys from this computer in the last 12 hours. If you reach the limit during the send, your save stays on this computer until the limit resets.": "Save Garageは過去12時間にこのコンピューターから転送キーを{0}個リクエストしました。送信中に上限に達すると、上限がリセットされるまでセーブはこのコンピューターに残ります。"
 }

@@ -12132,5 +12132,7 @@
 "Go to export": "Aller à l’export",
 "The page counts “Free PPR derivations”. One transfer uses several of them, so a single send can be enough to reach the limit.": "La page compte les « Free PPR derivations ». Un transfert en utilise plusieurs, un seul envoi peut donc suffire pour atteindre la limite.",
 "Open the newest download": "Ouvrir le dernier téléchargement",
-"Each download has its own folder there, named by its date and time, so the newest is usually at the bottom.": "Chaque téléchargement y a son propre dossier, nommé d’après sa date et son heure, donc le plus récent est en général tout en bas."
+"Each download has its own folder there, named by its date and time, so the newest is usually at the bottom.": "Chaque téléchargement y a son propre dossier, nommé d’après sa date et son heure, donc le plus récent est en général tout en bas.",
+"Check your GarlicSaves limit before you delete anything on the PS5.": "Vérifie ta limite GarlicSaves avant de supprimer quoi que ce soit sur la PS5.",
+"Save Garage asked for {0} transfer keys from this computer in the last 12 hours. If you reach the limit during the send, your save stays on this computer until the limit resets.": "Save Garage a demandé {0} clés de transfert depuis cet ordinateur ces 12 dernières heures. Si tu atteins la limite pendant l’envoi, ta sauvegarde reste sur cet ordinateur jusqu’à la réinitialisation de la limite."
 }

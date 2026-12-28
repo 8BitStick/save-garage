@@ -4373,6 +4373,10 @@ details.caps[open] > summary .icon { transform: rotate(180deg); color: var(--sg-
 details.caps > summary:focus-visible { outline: 2px solid var(--sg-focus); outline-offset: 3px; }
 /* Before you send: the reasons wait under Why? */
 .send-musts:not(.is-why) .why { display: none; }
+/* 1.70.0: close to GarlicSaves' limit, said before the save on the PS5 is deleted */
+.send-musts .keys-near { margin-top: .7rem; padding-top: .7rem; border-top: 1px solid var(--sg-line-1); display: grid; gap: .35rem; }
+.send-musts .keys-near .note, .send-musts .keys-near .detail { margin: 0; }
+.send-musts .keys-near strong { color: var(--sg-text-1); display: block; }
 .send-musts .musts-why { position: relative; margin-top: .5rem; color: var(--sg-text-1); font-weight: 600; }
 .send-musts .musts-why::after { content: ""; position: absolute; inset: -.6rem -.5rem; }
 /* a second warning in view: one line with its first sentence, opened again by a click */

@@ -1335,6 +1335,55 @@ class Health:
         return {'state': self.ORDER[rank], 'kind': kind, 'seconds': int(round(secs)), 'ago': int(ago)}
 
 
+class KeyCount:
+    """How many transfer keys this computer asked GarlicSaves for lately (1.70.0): the time each ppr_derive job was taken,
+    in a file in the data folder, so the Send back step can say so before the save on the PS5 is deleted. GarlicSaves
+    counts a free account's keys over 12 hours, and players used them up on test sends (313aj_x, x503u, gazasaint).
+    Only times are kept, for SPAN seconds, at most MOST of them. A file that can't be read or written is the same as none."""
+    SPAN = 12 * 3600
+    MOST = 500
+
+    def __init__(self, path, wall=time.time):
+        self.path, self.wall = Path(path), wall
+        self._lock = threading.Lock()
+        try:
+            got = json.loads(self.path.read_text('utf-8'))
+        except (OSError, ValueError):
+            got = None
+        got = got.get('at') if isinstance(got, dict) else None
+        self._at = [float(t) for t in got if isinstance(t, (int, float)) and not isinstance(t, bool) and math.isfinite(t)] \
+            if isinstance(got, list) else []
+
+    def _recent(self):
+        now = self.wall()
+        return [t for t in self._at if now - self.SPAN < t <= now + 60][-self.MOST:]    # a clock set back drops the later ones
+
+    def count(self):
+        with self._lock:
+            return len(self._recent())
+
+    def add(self):
+        with self._lock:
+            self._at = self._recent() + [round(self.wall(), 1)]
+            self._write()
+
+    def clear(self):
+        """Another account signs in next: its count starts at none."""
+        with self._lock:
+            self._at = []
+            self._write()
+
+    def _write(self):
+        try:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = self.path.with_name(self.path.name + '.tmp')
+            with os.fdopen(os.open(str(tmp), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), 'w', encoding='utf-8') as fh:
+                fh.write(json.dumps({'at': self._at}))
+            os.replace(tmp, self.path)
+        except OSError:
+            pass
+
+
 class LimitStore:
     """GarlicSaves' rate limit and Save Garage's pauses for it, kept in a file in the data folder (1.56.0), so a restart
     doesn't forget them and ask GarlicSaves again at once: on 30 Nov GarlicSaves asked for an hour (Retry-After 3600,
@@ -1481,6 +1530,7 @@ class Garlic:
     # A job GarlicSaves no longer has, or that failed, is forgotten and the save is sent again. Kept in memory only.
     KEEP_FOR = 6 * 3600         # seconds a kept job is checked again at most
     KEEP_MAX = 64               # jobs kept at most (the oldest go first)
+    key_count = None            # a KeyCount once keep_limits() (engine/app.py) sets one
 
     def job_key(self, fields, src):
         """What identifies one request (a str), or None when its file can't be read (nothing is kept then)."""
@@ -2950,9 +3000,12 @@ class Garlic:
                 try:
                     # waited on until the derivation ends (curl's limit is the time left plus a little, at most 30 s):
                     # after ANSWER seconds another may go out in its place, but a late answer's job is still used
-                    return self._json(['-X', 'POST', self.server + '/api/v1/jobs', '-F', 'operation=ppr_derive',
+                    made = self._json(['-X', 'POST', self.server + '/api/v1/jobs', '-F', 'operation=ppr_derive',
                                        '-F', 'client_value=' + client_hex, '-F', 'server_value=' + server_hex],
                                       timeout=min(40, max(11, deadline - time.monotonic() + 10)))
+                    if self.key_count is not None:
+                        self.key_count.add()        # 1.70.0: GarlicSaves took the job, so it counts towards the limit
+                    return made
                 except RateLimited as e:
                     wait = RATE_WINDOW if e.retry_after is None else e.retry_after
                     if not hold or time.monotonic() + wait >= deadline:

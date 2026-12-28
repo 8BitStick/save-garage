@@ -1452,11 +1452,15 @@ def log_traceback(e):
 LIMITS_FILE = 'garlic-limits.json'             # in the data folder: GarlicSaves' rate limit and pauses (garlic.LimitStore)
 
 
+KEYS_FILE = 'garlic-keys.json'                 # 1.70.0: when this computer's transfer keys were asked for (garlic.KeyCount)
+
+
 def keep_limits():
     """From now on keep GarlicSaves' rate limit, the backup-first span and the key relay's pause in the data folder
     (garlic.LimitStore, 1.56.0), and take up the ones still on from before a restart, so a restart doesn't ask GarlicSaves
     again during a limit. Called once as Save Garage starts (main), before the key relay is made. Says in the log what
     it took up: times only."""
+    G.key_count = garlic.KeyCount(DATA / KEYS_FILE)
     got = G.keep_limits(garlic.LimitStore(DATA / LIMITS_FILE))
     now = time.monotonic()
     words = {'limited': 'GarlicSaves rate limit', 'queueBusy': 'backup first', 'relayPause': 'key relay pause'}
@@ -3054,6 +3058,8 @@ def sign_out():
         G.set_signin(DEV_KEY, None)
         SIGNIN.update(status='idle', error=None, http=None, detail=None)
         ACCOUNT_INFO.update(run=ACCOUNT_INFO['run'] + 1, info=None, at=None, busy=False, ok=False, check=None)
+        if G.key_count is not None:
+            G.key_count.clear()                     # the next sign-in can be another account
 
 
 # 1.59.0: the signed-in account as GarlicSaves gives it (garlic.Garlic.account, GET /api/v1/account): its username and
@@ -3223,6 +3229,7 @@ def garlic_state():
         account_check(force=False, waiting=in_use)   # at most every ACCOUNT_EVERY (ACCOUNT_RETRY after a miss, or while a job waits without Priority), in the background
     waiting, cooling, now = s['status'] == 'waiting', s['status'] == 'cooling', time.monotonic()
     prio, source, prio_at = priority_status()
+    keys = getattr(G, 'key_count', None)
     return {'signedIn': bool(G.key), 'username': (a['username'] or (info or {}).get('username') or None) if a and not DEV_KEY else None,
             'stored': bool(a), 'devKey': bool(DEV_KEY), 'refused': G.refused(),
             # 1.59.0: True only when GarlicSaves says the account has Priority now; None when it hasn't said (never guessed).
@@ -3233,6 +3240,8 @@ def garlic_state():
             'prioritySource': source, 'priorityAt': int(prio_at) if prio_at else None,
             # 1.60.0: the last account check's line for the Sign in step's Show details (garlic.account_report)
             'accountCheck': ACCOUNT_INFO.get('check') if a and not DEV_KEY else None,
+            # 1.70.0: how many transfer keys this computer asked GarlicSaves for in the last 12 hours (garlic.KeyCount)
+            'keysAsked': keys.count() if keys is not None and a and not DEV_KEY else None,
             'checking': bool(ACCOUNT_INFO['busy']),     # 1.70.0: the account is being asked about now (Check again)
             'inUse': in_use,                    # a task or a background decrypt needs the sign-in: Sign out waits for it
             'here': bool(getattr(REQUEST, 'loopback', False)),   # Sign out works from this computer only

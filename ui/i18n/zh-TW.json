@@ -12132,5 +12132,7 @@
 "Go to export": "前往匯出",
 "The page counts “Free PPR derivations”. One transfer uses several of them, so a single send can be enough to reach the limit.": "該頁面統計的是「Free PPR derivations」。一次傳輸會用掉好幾個，所以只傳送一次也可能達到上限。",
 "Open the newest download": "開啟最新的下載",
-"Each download has its own folder there, named by its date and time, so the newest is usually at the bottom.": "每次下載在那裡都有自己的資料夾，以日期和時間命名，所以最新的通常在最下面。"
+"Each download has its own folder there, named by its date and time, so the newest is usually at the bottom.": "每次下載在那裡都有自己的資料夾，以日期和時間命名，所以最新的通常在最下面。",
+"Check your GarlicSaves limit before you delete anything on the PS5.": "在 PS5 上刪除任何內容之前，請先查看你的 GarlicSaves 限額。",
+"Save Garage asked for {0} transfer keys from this computer in the last 12 hours. If you reach the limit during the send, your save stays on this computer until the limit resets.": "過去 12 小時內，Save Garage 從這台電腦請求了 {0} 個傳輸金鑰。如果在傳送過程中達到限額，你的存檔會留在這台電腦上，直到限額重置。"
 }

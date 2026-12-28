@@ -3207,6 +3207,9 @@ built-in key. `state.garlic` says where things are:
   was said), `unknown` (nothing said and nothing remembered: the cards then say "GarlicSaves is very busy right now",
   not that the free queue is closed, and don't claim Priority either), or `null` without a stored sign-in, with a
   development key or a refused key.
+- `keysAsked` (1.70.0): how many transfer keys this computer asked GarlicSaves for in the last 12 hours, or null without a
+  sign-in. The Send back step warns from 5 on when the account has no Priority. Only the times are kept, in
+  `garlic-keys.json` in the data folder; signing out clears them.
 - `accountCheck` (1.60.0): the last account check's line for the Sign in step's Show details: the HTTP status (or why
   there was none), which of the answer's fields were there and of what kind, and whether Priority was found. Never a
   value: no key, no username, no date. Also put in the job log when it comes, and once a job when a save job goes to
