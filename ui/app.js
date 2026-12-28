@@ -3086,6 +3086,7 @@
           <span class="porthole" aria-hidden="true">${ic('send')}</span>
           <div class="fp-text"><strong>Already have a save for your PS5?</strong>
             <p class="note">Put a save you already have (one you edited, or got from somewhere) straight onto your PS5, in place of one of your saves. You don’t have to edit it first.</p>
+            <p class="note">A save from an Xbox, VIctory or Whiplash doesn’t go here. Use “Open a save file” further down.</p>
             ${journey('open', 'ps5', true)}</div>
           <div class="row fp-acts"><label class="btn small file-btn">${ic('upload')}<span>Choose your save file</span><input type="file" data-send-open ${busy}></label></div></div>`}
         <div data-job="garlic-backup" aria-live="polite"></div>
