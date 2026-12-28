@@ -6044,6 +6044,8 @@ button.gg3-sw.gg3-hit, li.gg3-sw.gg3-hit .gg3-chip { outline: 2px dotted var(--s
 
 /* EXPCODES' FORK: Your cars stays at the top while the Mod shop scrolls */
 .ge > .ge-pick { position: sticky; top: var(--pm-top, 6rem); z-index: 4; margin: 0 0 var(--sg-space-3); padding: .35rem 0 .15rem; background: var(--sg-surface-1, #14122e); border-bottom: 1px solid var(--sg-line-1); }
+/* 1.70.0: in a low window the strip scrolls away (app.js pmPin); the 3D view's header still switches cars */
+@media (max-height: 820px) { .ge > .ge-pick { position: static; } }
 .ge > .ge-pick .ge-sec-h { margin: 0; font-size: .95rem; }
 .ge > .ge-pick .ge-cars { padding-bottom: .35rem; }
 .mm-try-row { display: flex; gap: .4rem; }
@@ -6089,7 +6091,7 @@ button.gg3-sw.gg3-hit, li.gg3-sw.gg3-hit .gg3-chip { outline: 2px dotted var(--s
 /* EXPCODES' FORK: WORKBENCH. The Mod shop's right column as one panel with tabs: it stays on screen beside the 3D view and
    only the open tab scrolls (no more scrolling the whole page) */
 .ge-shop.mm-shop { position: sticky; top: var(--pm-top2, var(--pm-top, 6rem)); max-height: calc(100vh - var(--pm-top2, var(--pm-top, 6rem)) - 12px);
-  display: flex; flex-direction: column; gap: .5rem; overflow: hidden; border-radius: 0; padding: .6rem .75rem; }
+  display: flex; flex-direction: column; gap: .5rem; overflow: hidden auto; border-radius: 0; padding: .6rem .75rem; }   /* 1.70.0 (al3ssandr0__o1): in a low window the panel scrolls; it cut its open tab off */
 .mm-shop > * { flex: 0 0 auto; }
 .mm-shop .ge-shop-head .ga-sub { display: flex; align-items: center; gap: .4rem; font-size: 1rem; }
 .mm-shop .pm-search { position: static; padding: 0; border: 0; background: none; }
@@ -6104,7 +6106,7 @@ button.gg3-sw.gg3-hit, li.gg3-sw.gg3-hit .gg3-chip { outline: 2px dotted var(--s
 .mm-tab:hover { opacity: 1; background: rgb(255 255 255 / .04); }
 .mm-tab.is-on { opacity: 1; font-weight: 650; border-bottom-color: currentColor; background: rgb(255 255 255 / .06); }
 .mm-tab b { font-size: .7rem; padding: 0 .35rem; background: rgb(255 255 255 / .16); }
-.mm-pane { flex: 1 1 auto; min-height: 14rem; overflow: auto; overscroll-behavior: auto; display: grid; gap: .7rem; align-content: start; padding: .2rem .3rem .6rem 0; }
+.mm-pane { flex: 1 1 auto; min-height: 14rem; overflow: auto; overscroll-behavior: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; align-content: start; padding: .2rem .3rem .6rem 0; }
 /* 1.60.0: at the pane's end the wheel goes on to the page (overscroll-behavior: contain kept the page from scrolling
    anywhere over the workbench, _sandyyshores_) */
 .mm-pane .pm-cars { max-height: none; overflow: visible; }
@@ -6122,7 +6124,7 @@ button.gg3-sw.gg3-hit, li.gg3-sw.gg3-hit .gg3-chip { outline: 2px dotted var(--s
 .mm-qtile b { font-size: .78rem; font-weight: 600; line-height: 1.2; }
 .mm-qtile.is-on { background: rgb(255 255 255 / .16); border-color: var(--sg-line-2, #6d6a99); }
 .mm-qtile i { position: absolute; top: .3rem; right: .3rem; font-style: normal; font-weight: 700; font-size: .8rem; padding: 0 .3rem; background: rgb(0 0 0 / .7); }
-.mm-card { display: grid; gap: .4rem; padding: .5rem .6rem; border: 1px solid var(--sg-line-1); }
+.mm-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; padding: .5rem .6rem; border: 1px solid var(--sg-line-1); }
 .mm-card h5 { margin: 0; }
 .mm-pane .mm-try { border: 1px solid var(--sg-line-1); padding: .4rem .6rem; }
 @media (max-width: 960px) { .ge-shop.mm-shop { position: static; max-height: none; overflow: visible; } .mm-pane { overflow: visible; } }
@@ -6141,6 +6143,7 @@ button.gg3-sw.gg3-hit, li.gg3-sw.gg3-hit .gg3-chip { outline: 2px dotted var(--s
 .mm-eye, .mm-x { min-width: 1.9rem; padding: .15rem .35rem; border: 1px solid var(--sg-line-1); border-radius: 0; background: none; color: inherit; cursor: pointer; font: inherit; }
 .mm-eye:hover, .mm-x:hover { background: rgb(255 255 255 / .1); }
 .mm-pe-foot { display: flex; flex-wrap: wrap; gap: .4rem; padding: .45rem .6rem; }
+.mm-pe-foot > select { max-width: 100%; }
 .mm-chip-l { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
 .mm-pick { position: absolute; z-index: 6; width: 240px; padding: .55rem .65rem; background: rgb(12 11 30 / .96); border: 1px solid var(--sg-line-2, #6d6a99); box-shadow: 0 8px 24px rgb(0 0 0 / .5); font-size: .82rem; }
 .mm-pick p { margin: 0 0 .4rem; }

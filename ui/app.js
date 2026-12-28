@@ -27073,9 +27073,10 @@
     const h = !nav ? 0 : getComputedStyle(nav).position === 'sticky' ? Math.round(nav.getBoundingClientRect().height) + 8 : 8;   // 1.70.0: on a phone the bar scrolls away (styles.css)
     if (h && document.documentElement.style.getPropertyValue('--pm-top') !== h + 'px') document.documentElement.style.setProperty('--pm-top', h + 'px');
     // EXPCODES' FORK: the Your cars strip sticks under that bar too; the 3D view and the search box stick under the strip
-    const pick = document.querySelector('.ge-pick'), h2 = h + (pick ? Math.round(pick.getBoundingClientRect().height) + 6 : 0);
+    const pick = document.querySelector('.ge-pick'), h2 = h + (pick && getComputedStyle(pick).position === 'sticky' ? Math.round(pick.getBoundingClientRect().height) + 6 : 0);
     if (h && document.documentElement.style.getPropertyValue('--pm-top2') !== h2 + 'px') document.documentElement.style.setProperty('--pm-top2', h2 + 'px');
   }
+  addEventListener('resize', () => { if (main.querySelector('.ge-pick')) pmPin(); });   // 1.70.0: a low window unpins the strip (styles.css)
   // a donor picked from the hits: its parts open, the slot looked for in view and lit
   function pmGoto(b) {
     const car = geCar();
