@@ -10268,7 +10268,16 @@
     if (spinBtn) spinBtn.setAttribute('aria-pressed', String(!!B3.spin));
     if (!msg) return;
     msg.classList.toggle('is-err', !!(B3.failed && B3.failed !== 'none'));
-    msg.textContent = B3.failed ? T(M3D_ERR[B3.failed] || M3D_ERR.offline) : B3.loading ? T('Loading the 3D model…') : '';
+    msg.textContent = B3.failed ? T(M3D_ERR[B3.failed] || M3D_ERR.offline) : B3.loading ? T('Loading the 3D model…')
+      : B3.key && B3.plain ? T('Part of this outfit has no 3D model, so the figure wears a plain top or bottom there. Your save isn’t changed.') : '';
+  }
+  // 1.70.0 (apparentbench27 on Discord: Jason gone on "Wearing now"): the figure needs a top and a bottom, or one piece
+  // for both (body-preview.js, dress). What an outfit lacks, or wears with no model, is stood in for by a plain piece
+  const B3D_PLAIN = {lucia: ['62d2e13b', '7d8094c9'], jason: ['dea658c2', '711ebc42']};
+  function b3dPlain(pieces, plain) {
+    const has = new Set(pieces.map(g => g.slot));
+    if (has.has('full')) return [];
+    return plain.filter(g => g && (g.slot === 'bottom' ? !has.has('bottom') : g.slot === 'top' && !has.has('top') && !has.has('outer')));
   }
   // the viewer made on first open (viewer3d, the Wardrobe's engine), the character's real base body loaded, then the
   // sliders shaped onto it with setPose. A later change re-shapes it live, or swaps the body (Lucia/Jason) or the
@@ -10321,10 +10330,12 @@
         const v = B3.viewer;
         const pieces = ids.map(id => w3dItem(who, id)).filter(g => g && !g.body && !g.hair &&
           ['top', 'bottom', 'full', 'outer', 'feet', 'gloves', 'neck', 'bracelet', 'watch', 'accessory'].includes(g.slot));
+        const plain = look ? [] : b3dPlain(pieces, B3D_PLAIN[who].map(id => w3dItem(who, id)));
+        pieces.push(...plain);
         const fitted = await preview.dress(v, C, {who, model, pieces, assets: S.models3d.assets, baked: w3dLook(who, look),
           tier: t => (plus && (t?.hdp || t?.hd)) || m3dTier(t), signal, disposeTree: mod.disposeTree});
         signal.throwIfAborted();
-        B3.who = who; B3.key = key;
+        B3.who = who; B3.key = key; B3.plain = plain.length > 0;
         B3_POSE = preview.bindControls(v, C, signal, () => b3dLive(who), mod.disposeTree);
         const heels = [...(B3_HEELS?.mid || []), ...(B3_HEELS?.high || [])];
         b3dStance(who, fitted || pieces.some(g => g.slot === 'feet' && heels.includes(g.drawable)));
