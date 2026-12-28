@@ -11,6 +11,7 @@ import nodescript
 ROOT = Path(__file__).resolve().parents[1]
 JS = (ROOT / 'ui' / 'app.js').read_text('utf-8')
 WANT = {
+    'reset race challenge gold medals': 'Race challenge gold medals say Done, but I haven’t won them all',   # eylev, rkebk23, Discord, 28 Dec 2026
     'race gold bugged': 'My race challenges aren’t gold in the game',   # eylev, Discord, 28 Dec 2026
     'cant set gold again': 'My race challenges aren’t gold in the game','advanced editor': 'Outfit editor', 'where do i put the outfit code': 'Outfit editor', 'insert code': 'Outfit editor',
         'how do i move a car to another garage': 'Your garages', 'how to import npc': 'Add a character (Kerosene)',

@@ -5986,7 +5986,6 @@
 "Siren sound part": "警笛音效零件",
 "Its own police livery": "原有警用塗裝",
 "As it is now": "保持現狀",
-"Puts the livery of another police department on the car: the ones the game’s own police cars of this model wear. Not tested on a PS5.": "給這輛車換上另一個警察部門的塗裝：遊戲裡這個車型的警車用的那些。尚未在 PS5 上測試。",
 "The flashing patterns of the car’s lights, from the sets the game gives this model’s police cars. Blue only is the Highway Patrol’s set. Not tested on a PS5.": "車上燈光的閃爍模式，從遊戲給這個車型的警車的幾套裡選。「只有藍色」是公路巡警那一套。尚未在 PS5 上測試。",
 "This car’s parts have no siren sound part. Adds the one the game’s police cars of this model carry. Not tested on a PS5.": "這輛車的零件裡沒有警笛聲零件。加上游戲裡這個車型的警車帶的那個。尚未在 PS5 上測試。",
 "No siren sound in the game? In the game’s data the siren sound comes with the police spec: every police spec has it, no normal spec does.": "遊戲裡警笛沒聲音？在遊戲資料裡，警笛聲跟著警用規格：每個警用規格都有，普通規格都沒有。",
@@ -12215,5 +12214,13 @@
 "My race challenges aren’t gold in the game": "我的比賽挑戰在遊戲裡不是金牌",
 "Finish each trial once in the game with any medal, download again, then set it to gold here.": "在遊戲裡把每項計時賽完成一次，任何獎牌都行，重新下載，然後在這裡設為金牌。",
 "New: this is the car as the game gives it. Before, it was one a player had changed. Not loaded on a console yet.": "新：這是遊戲原本給的車。以前是一位玩家改過的車。還沒有在主機上載入過。",
-"The picture can’t show its paint: in the game it is pink with a blue fade.": "圖片無法顯示它的車漆：在遊戲裡是粉紅色漸層到藍色。"
+"The picture can’t show its paint: in the game it is pink with a blue fade.": "圖片無法顯示它的車漆：在遊戲裡是粉紅色漸層到藍色。",
+"Puts the livery of another police department on the car: the ones the game’s own police cars of this model wear. It may not show in the game: on one player’s PS5, N.O.O.S.E. on the marked ’19 Buffalo didn’t.": "給這輛車換上另一個警察部門的塗裝：遊戲裡這個車型的警車用的那些。遊戲裡可能不顯示：在一位玩家的 PS5 上，帶塗裝的 ’19 Buffalo 換上 N.O.O.S.E. 後沒有顯示。",
+"Count my medals again": "重新計算我的獎牌",
+"Will be counted again": "將重新計算",
+"This was set to done without all the gold medals. Counting again shows how many you really have, so you can win the rest. Your medals stay as they are.": "這一項在金牌不全時被設成了完成。重新計算會顯示你實際有多少面，方便你去贏得其餘的。你的獎牌保持不變。",
+"Gold medals in this save: {0} of {1}.": "這個存檔裡的金牌：{0}/{1}。",
+"Race challenge gold medals say Done, but I haven’t won them all": "比賽挑戰金牌顯示已完成，但我沒有全部贏得",
+"Find the line under Activities and use “Count my medals again”.": "在「活動」下找到這一行，使用「重新計算我的獎牌」。",
+"Race challenge gold medals, counted again (experimental)": "比賽挑戰金牌，重新計算（實驗性）"
 }

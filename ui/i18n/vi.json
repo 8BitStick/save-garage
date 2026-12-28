@@ -6012,7 +6012,6 @@
 "Siren sound part": "Phần âm thanh còi báo động",
 "Its own police livery": "Cảnh sát của riêng nó",
 "As it is now": "Như bây giờ",
-"Puts the livery of another police department on the car: the ones the game’s own police cars of this model wear. Not tested on a PS5.": "Đặt trang phục của một sở cảnh sát khác lên ô tô: những trang phục mà mẫu xe cảnh sát này mặc trong trò chơi. Chưa được thử nghiệm trên PS5.",
 "The flashing patterns of the car’s lights, from the sets the game gives this model’s police cars. Blue only is the Highway Patrol’s set. Not tested on a PS5.": "Các kiểu đèn nhấp nháy của xe, từ các bộ mà trò chơi tặng cho mẫu xe cảnh sát này. Chỉ có màu xanh lam là bộ của Đội tuần tra đường cao tốc. Chưa được thử nghiệm trên PS5.",
 "This car’s parts have no siren sound part. Adds the one the game’s police cars of this model carry. Not tested on a PS5.": "Các bộ phận của xe này không có phần âm thanh còi báo động. Thêm một chiếc xe cảnh sát của mô hình này mang theo. Chưa được thử nghiệm trên PS5.",
 "No siren sound in the game? In the game’s data the siren sound comes with the police spec: every police spec has it, no normal spec does.": "Không có tiếng còi báo động trong trò chơi? Trong dữ liệu của trò chơi, âm thanh còi báo động đi kèm với thông số kỹ thuật của cảnh sát: mọi thông số kỹ thuật của cảnh sát đều có, không có thông số thông thường nào có.",
@@ -12215,5 +12214,13 @@
 "My race challenges aren’t gold in the game": "Thử thách cuộc đua của tôi không phải vàng trong trò chơi",
 "Finish each trial once in the game with any medal, download again, then set it to gold here.": "Hoàn thành mỗi phần đua thử một lần trong trò chơi với huy chương bất kỳ, tải xuống lại, rồi đặt thành vàng ở đây.",
 "New: this is the car as the game gives it. Before, it was one a player had changed. Not loaded on a console yet.": "Mới: đây là chiếc xe đúng như trò chơi tặng. Trước đây là xe một người chơi đã thay đổi. Chưa được tải trên máy chơi game nào.",
-"The picture can’t show its paint: in the game it is pink with a blue fade.": "Hình không thể hiện được màu sơn: trong trò chơi xe màu hồng chuyển dần sang xanh dương."
+"The picture can’t show its paint: in the game it is pink with a blue fade.": "Hình không thể hiện được màu sơn: trong trò chơi xe màu hồng chuyển dần sang xanh dương.",
+"Puts the livery of another police department on the car: the ones the game’s own police cars of this model wear. It may not show in the game: on one player’s PS5, N.O.O.S.E. on the marked ’19 Buffalo didn’t.": "Đặt trang phục của một sở cảnh sát khác lên ô tô: những trang phục mà mẫu xe cảnh sát này mặc trong trò chơi. Có thể không hiện trong trò chơi: trên PS5 của một người chơi, N.O.O.S.E. trên chiếc ’19 Buffalo có sơn cảnh sát đã không hiện.",
+"Count my medals again": "Đếm lại huy chương của tôi",
+"Will be counted again": "Sẽ được đếm lại",
+"This was set to done without all the gold medals. Counting again shows how many you really have, so you can win the rest. Your medals stay as they are.": "Mục này đã được đặt là xong khi chưa đủ huy chương vàng. Đếm lại cho thấy bạn thật sự có bao nhiêu, để bạn giành nốt phần còn lại. Huy chương của bạn giữ nguyên.",
+"Gold medals in this save: {0} of {1}.": "Huy chương vàng trong bản lưu này: {0} trên {1}.",
+"Race challenge gold medals say Done, but I haven’t won them all": "Huy chương vàng thử thách cuộc đua ghi là xong, nhưng tôi chưa giành hết",
+"Find the line under Activities and use “Count my medals again”.": "Tìm dòng này trong Hoạt động và dùng “Đếm lại huy chương của tôi”.",
+"Race challenge gold medals, counted again (experimental)": "Huy chương vàng thử thách cuộc đua, đếm lại (thử nghiệm)"
 }

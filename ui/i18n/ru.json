@@ -5986,7 +5986,6 @@
 "Siren sound part": "Деталь звука сирены",
 "Its own police livery": "Своя полицейская ливрея",
 "As it is now": "Как сейчас",
-"Puts the livery of another police department on the car: the ones the game’s own police cars of this model wear. Not tested on a PS5.": "Ставит на машину ливрею другого полицейского управления: из тех, что носят полицейские машины этой модели в игре. Не проверено на PS5.",
 "The flashing patterns of the car’s lights, from the sets the game gives this model’s police cars. Blue only is the Highway Patrol’s set. Not tested on a PS5.": "Рисунки мигания огней машины, из наборов, которые игра даёт полицейским машинам этой модели. «Только синий» это набор Highway Patrol. Не проверено на PS5.",
 "This car’s parts have no siren sound part. Adds the one the game’s police cars of this model carry. Not tested on a PS5.": "Среди деталей этой машины нет детали звука сирены. Добавляет ту, что есть у полицейских машин этой модели в игре. Не проверено на PS5.",
 "No siren sound in the game? In the game’s data the siren sound comes with the police spec: every police spec has it, no normal spec does.": "Нет звука сирены в игре? В данных игры звук сирены идёт вместе с полицейской спецификацией: он есть у каждой полицейской спецификации и ни у одной обычной.",
@@ -12215,5 +12214,13 @@
 "My race challenges aren’t gold in the game": "Мои гоночные испытания в игре не на золоте",
 "Finish each trial once in the game with any medal, download again, then set it to gold here.": "Пройди каждое испытание один раз в игре с любой медалью, скачай заново, а потом поставь здесь золото.",
 "New: this is the car as the game gives it. Before, it was one a player had changed. Not loaded on a console yet.": "Новое: это машина, какой её даёт игра. Раньше это была машина, которую изменил игрок. На консоли ещё не загружалась.",
-"The picture can’t show its paint: in the game it is pink with a blue fade.": "Картинка не показывает краску: в игре она розовая с переходом в синий."
+"The picture can’t show its paint: in the game it is pink with a blue fade.": "Картинка не показывает краску: в игре она розовая с переходом в синий.",
+"Puts the livery of another police department on the car: the ones the game’s own police cars of this model wear. It may not show in the game: on one player’s PS5, N.O.O.S.E. on the marked ’19 Buffalo didn’t.": "Ставит на машину ливрею другого полицейского управления: из тех, что носят полицейские машины этой модели в игре. В игре она может не появиться: на PS5 одного игрока ливрея N.O.O.S.E. на патрульном Buffalo ’19 не показалась.",
+"Count my medals again": "Пересчитать мои медали",
+"Will be counted again": "Будут пересчитаны",
+"This was set to done without all the gold medals. Counting again shows how many you really have, so you can win the rest. Your medals stay as they are.": "Это отмечено выполненным без всех золотых медалей. Пересчёт покажет, сколько их у тебя на самом деле, чтобы ты мог выиграть остальные. Сами медали не меняются.",
+"Gold medals in this save: {0} of {1}.": "Золотых медалей в этом сохранении: {0} из {1}.",
+"Race challenge gold medals say Done, but I haven’t won them all": "Золотые медали гоночных испытаний отмечены выполненными, но я выиграл не все",
+"Find the line under Activities and use “Count my medals again”.": "Найди эту строку в разделе «Занятия» и нажми «Пересчитать мои медали».",
+"Race challenge gold medals, counted again (experimental)": "Золотые медали гоночных испытаний, пересчитаны (экспериментально)"
 }

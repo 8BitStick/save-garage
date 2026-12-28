@@ -5986,7 +5986,6 @@
 "Siren sound part": "Siren sesi parçası",
 "Its own police livery": "Kendi polis kaplaması",
 "As it is now": "Şu an olduğu gibi",
-"Puts the livery of another police department on the car: the ones the game’s own police cars of this model wear. Not tested on a PS5.": "Arabaya başka bir polis departmanının kaplamasını uygular: oyunun bu modeldeki kendi polis arabalarının giydikleri. Bir PS5’te denenmedi.",
 "The flashing patterns of the car’s lights, from the sets the game gives this model’s police cars. Blue only is the Highway Patrol’s set. Not tested on a PS5.": "Arabanın ışıklarının yanıp sönme desenleri, oyunun bu modelin polis arabalarına verdiği setlerden. Yalnızca mavi, Karayolu Devriyesi’nin setidir. Bir PS5’te denenmedi.",
 "This car’s parts have no siren sound part. Adds the one the game’s police cars of this model carry. Not tested on a PS5.": "Bu arabanın parçalarında siren sesi parçası yok. Oyunun bu modeldeki polis arabalarının taşıdığını ekler. Bir PS5’te denenmedi.",
 "No siren sound in the game? In the game’s data the siren sound comes with the police spec: every police spec has it, no normal spec does.": "Oyunda siren sesi yok mu? Oyunun verisinde siren sesi polis özelliğiyle birlikte gelir: her polis özelliğinde vardır, hiçbir normal özellikte yoktur.",
@@ -12215,5 +12214,13 @@
 "My race challenges aren’t gold in the game": "Yarış meydan okumalarım oyunda altın değil",
 "Finish each trial once in the game with any medal, download again, then set it to gold here.": "Her denemeyi oyunda herhangi bir madalyayla bir kez bitirin, yeniden indirin, sonra burada altına ayarlayın.",
 "New: this is the car as the game gives it. Before, it was one a player had changed. Not loaded on a console yet.": "Yeni: Bu, oyunun verdiği haliyle araba. Önceden bir oyuncunun değiştirdiği bir arabaydı. Henüz bir konsolda yüklenmedi.",
-"The picture can’t show its paint: in the game it is pink with a blue fade.": "Resim boyasını gösteremiyor: Oyunda pembe, maviye geçişli."
+"The picture can’t show its paint: in the game it is pink with a blue fade.": "Resim boyasını gösteremiyor: Oyunda pembe, maviye geçişli.",
+"Puts the livery of another police department on the car: the ones the game’s own police cars of this model wear. It may not show in the game: on one player’s PS5, N.O.O.S.E. on the marked ’19 Buffalo didn’t.": "Arabaya başka bir polis departmanının kaplamasını uygular: oyunun bu modeldeki kendi polis arabalarının giydikleri. Oyunda görünmeyebilir: bir oyuncunun PS5’inde, kaplamalı ’19 Buffalo’daki N.O.O.S.E. görünmedi.",
+"Count my medals again": "Madalyalarımı yeniden say",
+"Will be counted again": "Yeniden sayılacak",
+"This was set to done without all the gold medals. Counting again shows how many you really have, so you can win the rest. Your medals stay as they are.": "Bu, tüm altın madalyalar olmadan bitti olarak ayarlanmış. Yeniden saymak gerçekte kaç tane olduğunu gösterir, böylece kalanları kazanabilirsin. Madalyaların olduğu gibi kalır.",
+"Gold medals in this save: {0} of {1}.": "Bu kayıttaki altın madalyalar: {0}/{1}.",
+"Race challenge gold medals say Done, but I haven’t won them all": "Yarış meydan okumalarındaki altın madalyalar tamam görünüyor, ama hepsini kazanmadım",
+"Find the line under Activities and use “Count my medals again”.": "Aktiviteler altında satırı bul ve “Madalyalarımı yeniden say”ı kullan.",
+"Race challenge gold medals, counted again (experimental)": "Yarış meydan okumalarında altın madalyalar, yeniden sayıldı (deneysel)"
 }

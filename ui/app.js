@@ -19981,7 +19981,7 @@
           ${kit.liveries.some(o => o.hash === cur) ? '' : `<option value=""${cur === '' ? ' selected' : ''}>${cur ? esc(T('As it is now')) : esc(T('None'))}</option>`}
           ${kit.liveries.map(o => `<option value="${esc(o.hash)}"${cur === o.hash ? ' selected' : ''} data-no-i18n>${esc(gaLiveryName(G, o))}</option>`).join('')}
         </select></label></div>
-      <p class="ga-mod-note">Puts the livery of another police department on the car: the ones the game’s own police cars of this model wear. Not tested on a PS5.</p>${base.livery ? '' : `
+      <p class="ga-mod-note">Puts the livery of another police department on the car: the ones the game’s own police cars of this model wear. It may not show in the game: on one player’s PS5, N.O.O.S.E. on the marked ’19 Buffalo didn’t.</p>${base.livery ? '' : `
       <p class="ga-mod-note" data-no-livery>This police car has no livery of its own. On one player’s PS5 a livery put on the unmarked ’19 Buffalo didn’t show. For a livery, add the marked police look of the car.</p>`}`);
     }
     if (kit.lights.length > 1) {
@@ -29028,10 +29028,13 @@
     const again = full && !raise && lineReady(s.file, l.key) && S.comp[s.file].again?.[l.key];
     // the tag beside a pick: the one Experimental mark, or a line not tested yet (every other line is tested on a PS5)
     const tag = exp ? expMark() : TESTED_LINES.has(l.key) ? '' : '<small class="untested">Not tested on a PS5 yet</small>';
-    let act = '', prob = '';
+    let act = '', prob = '', hint2 = '';
     if (full && raise) act = `<button class="btn small pick${picked ? ' on' : ''}" data-act="line-pick" data-line="${esc(l.key)}" aria-pressed="${picked}">${picked ? 'Picked' : 'Raise to gold'}</button>`;
     else if (again && picked) act = `<button class="btn small pick on" data-act="line-pick" data-line="${esc(l.key)}" aria-pressed="true">Picked</button><small class="tested">Will be applied again.</small>`;
     else if (again) act = `<span class="done-mark">Done, can be updated</span> <button class="btn small" data-act="line-again" data-line="${esc(l.key)}">Apply again</button><small class="tested">This version of Save Garage writes more for this line.</small>`;
+    else if (full && l.key === 'racechallenges' && rtOff(s.file)) { const on = !!draftOf(s.file).completion.raceTrials?.recount, C = rtOff(s.file);
+      act = `<span class="done-mark">Done</span> <button class="btn small pick${on ? ' on' : ''}" data-act="rt-recount" aria-pressed="${on}">${on ? RT_RECOUNT.on : RT_RECOUNT.btn}</button>${expMark()}<small class="tested">${esc(`Gold medals in this save: ${nf.format(C.golds)} of ${nf.format(l.of)}.`)}</small>`;
+      hint2 = `<p class="cp3-hint">${sign('caution')}<span>${RT_RECOUNT.why}</span></p>`; }
     else if (full) act = '<span class="done-mark">Done</span>';
     else if (!p) act = `<span class="why">${esc(LINE_WHY[l.key] || 'Not possible from the save yet.')}</span>`;
     else if (!lineReady(s.file, l.key)) prob = cp3Problem(esc('This part of the save can’t be read yet.'), esc(CP3_EARLY));
@@ -29056,7 +29059,7 @@
         <div class="cp3-line-main"><span class="cp3-line-name">${esc(name)}</span>${l.grade === 'partial' ? `<small>${esc(linePartial(s.file, l.key))}</small>` : ''}
           <span class="mini" aria-hidden="true"><span style="width:${pctNow}%"></span>${pctAfter > pctNow ? `<span class="add" style="inset-inline-start:${pctNow}%;width:${pctAfter - pctNow}%"></span>` : ''}</span>
           <span class="cp3-line-meta"><span class="num">${fmt(over ? l.of : l.value, l.of)}</span>${over ? `<small>${esc(`${money ? '$' : ''}${nf.format(l.value)} in this save`)}</small>` : ''}${moved ? `<small class="after">${fmt(a.of == null ? a.value : Math.min(a.value, a.of), a.of)} after</small>` : ''}<small class="cp3-worth">Worth ${l.weight}%</small>${itemsChip(l)}</span></div>
-        <div class="cp3-line-act">${act}${notYet}</div>${hint}${prob}</li>`;
+        <div class="cp3-line-act">${act}${notYet}</div>${hint}${hint2}${prob}</li>`;
   }
 
   // whether the items behind a line (records, map flags, per-item rows) agree with it (checklist.py itemsAgree): shown on
@@ -30303,7 +30306,17 @@
   function rtSet(file, id, p) {
     const d = draftOf(file).completion, all = {...(d.raceTrials?.trials || {})};
     if (p && Object.keys(p).length) all[id] = p; else delete all[id];
-    if (Object.keys(all).length) d.raceTrials = {experimental: true, trials: all}; else delete d.raceTrials;
+    const again = d.raceTrials?.recount ? {recount: true} : {}, some = Object.keys(all).length;
+    if (some || again.recount) d.raceTrials = {experimental: true, ...(some ? {trials: all} : {}), ...again}; else delete d.raceTrials;
+    S.mainKey = ''; renderMain(); renderPending(); renderCounts();
+  }
+  // the count set to 10 of 10 while challenges still lack their gold: put back to the medals won (racetrials.py COUNT AGAIN)
+  const rtOff = file => { const C = S.comp[file]?.raceTrials; return C && C.counted > C.golds && C.golds < 10 ? C : null; };
+  const RT_RECOUNT = {btn: 'Count my medals again', on: 'Will be counted again', why: 'This was set to done without all the gold medals. Counting again shows how many you really have, so you can win the rest. Your medals stay as they are.'};
+  function rtRecount(file) {
+    const d = draftOf(file).completion, p = {...(d.raceTrials || {experimental: true})};
+    if (p.recount) delete p.recount; else p.recount = true;
+    if (p.recount || p.trials) d.raceTrials = p; else delete d.raceTrials;
     S.mainKey = ''; renderMain(); renderPending(); renderCounts();
   }
   function raceTrials(s) {
@@ -33266,6 +33279,7 @@
     ['A look from NPC swap is sunburnt in the game', 'Pick the look again and tick Keep Jason’s own skin (or Lucia’s). Two players say it fixed Raul. To keep the skin of the look, try Leave out the skin marks instead.', {tab: 'npcswap'}, 'sunburn sunburned burnt burned red skin darker tanned wrong skin tone raul vicki mandy drequan cal kat'],
     // apocv. and koi.leray on Discord (28 Dec 2026), jdpc-dev on GitHub #771: right after the game starts only hair, teeth and clothes show
     ['A character has no head or no face after NPC swap', 'In the game, load another save, then the edited one again, two or three times. It can be needed after each start of the game.', {tab: 'npcswap'}, 'missing head headless invisible teeth only hair and teeth teeth and eyes only face doesnt appear body gone'],
+    ['Race challenge gold medals say Done, but I haven’t won them all', 'Find the line under Activities and use “Count my medals again”.', {tab: 'completion', find: 'Race challenge gold medals'}, 'reset race challenge gold medal undo uncheck checkbox retry again set without its items remove completed'],
     ['My race challenges aren’t gold in the game', 'Finish each trial once in the game with any medal, download again, then set it to gold here.', {tab: 'completion', find: 'Trials one at a time'}, 'race challenge gold medals done greyed out cant set gold again bugged reset races red led headlights time trial'],
     ['My modded outfits turn into default clothes in the game', 'Your outfit slots shows which clothes miss their drawing data, and adds it.', {tab: 'wardrobe', wd: 'outfits', ofv: 'slots', find: 'Clothes the game may not show'}, 'xeno outfit fit doesnt load not loading default shorts shirt jumpsuit grey sweats clothes gone missing invisible npc outfit wont show custom outfit reset yellow box 23 items limit'],
     ['A mission wants clothes I own taken off', 'Remove owned clothing takes pieces back out of the wardrobe.', {tab: 'wardrobe', wd: 'tools', find: 'Remove owned clothing'}],
@@ -35092,6 +35106,7 @@
       cp.activities2 && {label: 'Activities: ' + cp.activities2.lines.map(k => k === 'vc' ? "Hit 'n' Run VC" : k).join(', ') + (cp.activities2.courses ? ` (${cp.activities2.courses.length} shooting-range courses)` : cp.activities2.medals ? ` (${Object.keys(cp.activities2.medals).length} shooting-range courses)` : ''), value: '', newValue: 'completed'},
       ...Object.entries(cp.raceTrials?.trials || {}).map(([id, p]) => { const x = S.comp[s.file]?.raceTrials?.trials?.find(q => q.id === id) || {}, say = q => [q.medal && RT_MEDAL[q.medal], q.time && rtMs(q.time), q.score && nf.format(q.score)].filter(Boolean).join(', ');
         return {label: `${x.label || id} (experimental)`, value: say({medal: p.medal && x.medal, time: p.time && x.time, score: p.score && x.score}), newValue: say(p)}; }),
+      cp.raceTrials?.recount && {label: 'Race challenge gold medals, counted again (experimental)', value: String(S.comp[s.file]?.raceTrials?.counted ?? ''), newValue: String(S.comp[s.file]?.raceTrials?.golds ?? '')},
       ...(cp.trackRaces?.tracks || []).map(i => ({label: `Races: ${S.comp[s.file]?.trackRaces?.tracks?.find(q => q.id === i)?.label || i} (experimental)`, value: '', newValue: 'won'})),
       ...Object.entries(cp.trackRaces?.times || {}).map(([i, v]) => { const x = S.comp[s.file]?.trackRaces?.tracks?.find(q => q.id === i); return {label: `${x?.label || i}: best time (experimental)`, value: x?.time ? trMs(x.time) : '', newValue: trMs(v)}; }),
       ...(cp.styleScans?.sets || []).map(i => { const x = S.comp[s.file]?.styleScans?.sets?.find(q => q.id === i) || {}; return {label: `Scans: ${x.label || i} (experimental)`, value: `${x.scanned ?? 0} of ${x.of ?? '?'}`, newValue: `${x.of ?? '?'} of ${x.of ?? '?'}`}; }),
@@ -36000,6 +36015,7 @@
       return;
     }
     if (a === 'rt-gold') { for (const x of S.comp[S.slot].raceTrials.trials) if (x.available && (b.dataset.value === 'all' || b.dataset.value === x.id)) rtMedal(S.slot, x, 'gold'); return; }
+    if (a === 'rt-recount') { rtRecount(S.slot); return; }
     if (a === 'rt-undo') { rtSet(S.slot, b.dataset.value, null); return; }
     if (a === 'tr-pick' || a === 'tr-undo') {
       const set = new Set(draftOf(S.slot).completion.trackRaces?.tracks || []);

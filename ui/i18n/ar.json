@@ -5986,7 +5986,6 @@
 "Siren sound part": "قطعة صوت صفارة الإنذار",
 "Its own police livery": "طلاء الشرطة الخاص بها",
 "As it is now": "كما هو الآن",
-"Puts the livery of another police department on the car: the ones the game’s own police cars of this model wear. Not tested on a PS5.": "يضع على السيارة طلاء قسم شرطة آخر: الطلاءات التي تحملها سيارات الشرطة من هذا الطراز في اللعبة. لم يُختبر على PS5.",
 "The flashing patterns of the car’s lights, from the sets the game gives this model’s police cars. Blue only is the Highway Patrol’s set. Not tested on a PS5.": "أنماط وميض أضواء السيارة، من المجموعات التي تعطيها اللعبة لسيارات الشرطة من هذا الطراز. «أزرق فقط» هي مجموعة دورية الطرق السريعة. لم يُختبر على PS5.",
 "This car’s parts have no siren sound part. Adds the one the game’s police cars of this model carry. Not tested on a PS5.": "لا توجد بين قطع هذه السيارة قطعة صوت صفارة الإنذار. يضيف القطعة التي تحملها سيارات الشرطة من هذا الطراز في اللعبة. لم يُختبر على PS5.",
 "No siren sound in the game? In the game’s data the siren sound comes with the police spec: every police spec has it, no normal spec does.": "لا يوجد صوت لصفارة الإنذار في اللعبة؟ في بيانات اللعبة يأتي صوت صفارة الإنذار مع مواصفات الشرطة: كل مواصفات شرطة فيها هذا الصوت، ولا توجد في أي مواصفات عادية.",
@@ -12215,5 +12214,13 @@
 "My race challenges aren’t gold in the game": "تحديات السباق ليست ذهبية في اللعبة",
 "Finish each trial once in the game with any medal, download again, then set it to gold here.": "أنهِ كل تجربة مرة واحدة في اللعبة بأي ميدالية، ثم نزّل من جديد، وبعدها اضبطها على الذهبية هنا.",
 "New: this is the car as the game gives it. Before, it was one a player had changed. Not loaded on a console yet.": "جديد: هذه هي السيارة كما تعطيها اللعبة. قبل ذلك كانت سيارة غيّرها أحد اللاعبين. لم تُحمَّل على جهاز ألعاب بعد.",
-"The picture can’t show its paint: in the game it is pink with a blue fade.": "لا يمكن للصورة إظهار طلائها: في اللعبة لونها وردي يتدرج إلى الأزرق."
+"The picture can’t show its paint: in the game it is pink with a blue fade.": "لا يمكن للصورة إظهار طلائها: في اللعبة لونها وردي يتدرج إلى الأزرق.",
+"Puts the livery of another police department on the car: the ones the game’s own police cars of this model wear. It may not show in the game: on one player’s PS5, N.O.O.S.E. on the marked ’19 Buffalo didn’t.": "يضع على السيارة طلاء قسم شرطة آخر: الطلاءات التي تحملها سيارات الشرطة من هذا الطراز في اللعبة. قد لا يظهر في اللعبة: على جهاز PS5 لأحد اللاعبين لم يظهر طلاء N.O.O.S.E. على Buffalo ’19 الشرطية.",
+"Count my medals again": "احسب ميدالياتي من جديد",
+"Will be counted again": "سيُحسب من جديد",
+"This was set to done without all the gold medals. Counting again shows how many you really have, so you can win the rest. Your medals stay as they are.": "ضُبط هذا على أنه مكتمل من دون كل الميداليات الذهبية. إعادة الحساب تُظهر كم ميدالية لديك فعلًا، لتفوز بالباقي. تبقى ميدالياتك كما هي.",
+"Gold medals in this save: {0} of {1}.": "الميداليات الذهبية في هذا الحفظ: {0} من {1}.",
+"Race challenge gold medals say Done, but I haven’t won them all": "الميداليات الذهبية لتحديات السباق مكتملة، لكنني لم أفز بها كلها",
+"Find the line under Activities and use “Count my medals again”.": "ابحث عن السطر ضمن الأنشطة واستخدم «احسب ميدالياتي من جديد».",
+"Race challenge gold medals, counted again (experimental)": "ميداليات تحديات السباق الذهبية، محسوبة من جديد (تجريبي)"
 }

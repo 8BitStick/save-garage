@@ -5986,7 +5986,6 @@
 "Siren sound part": "サイレン音のパーツ",
 "Its own police livery": "その車の警察ラッピング",
 "As it is now": "今のまま",
-"Puts the livery of another police department on the car: the ones the game’s own police cars of this model wear. Not tested on a PS5.": "別の警察署のラッピングを車に付けます：ゲーム内でこの車種のパトカーが付けているものです。PS5では未テスト。",
 "The flashing patterns of the car’s lights, from the sets the game gives this model’s police cars. Blue only is the Highway Patrol’s set. Not tested on a PS5.": "車のライトの点滅パターンです。ゲームがこの車種のパトカーに与えるセットから選びます。「青のみ」はハイウェイパトロールのセットです。PS5では未テスト。",
 "This car’s parts have no siren sound part. Adds the one the game’s police cars of this model carry. Not tested on a PS5.": "この車のパーツにはサイレン音のパーツがありません。ゲーム内でこの車種のパトカーが持っているものを追加します。PS5では未テスト。",
 "No siren sound in the game? In the game’s data the siren sound comes with the police spec: every police spec has it, no normal spec does.": "ゲームでサイレンが鳴らない？ゲームのデータでは、サイレン音は警察スペックに付いています：どの警察スペックにもあり、通常のスペックにはありません。",
@@ -12215,5 +12214,13 @@
 "My race challenges aren’t gold in the game": "レースチャレンジがゲーム内で金になっていない",
 "Finish each trial once in the game with any medal, download again, then set it to gold here.": "各トライアルをゲーム内で一度、どのメダルでもいいので完走し、もう一度ダウンロードしてから、ここで金に設定します。",
 "New: this is the car as the game gives it. Before, it was one a player had changed. Not loaded on a console yet.": "新着：ゲームがくれるそのままの車です。以前はプレイヤーが変更した車でした。本体ではまだ読み込んでいません。",
-"The picture can’t show its paint: in the game it is pink with a blue fade.": "画像では塗装を表示できません。ゲーム内ではピンクから青へのグラデーションです。"
+"The picture can’t show its paint: in the game it is pink with a blue fade.": "画像では塗装を表示できません。ゲーム内ではピンクから青へのグラデーションです。",
+"Puts the livery of another police department on the car: the ones the game’s own police cars of this model wear. It may not show in the game: on one player’s PS5, N.O.O.S.E. on the marked ’19 Buffalo didn’t.": "別の警察署のラッピングを車に付けます：ゲーム内でこの車種のパトカーが付けているものです。ゲームに表示されないことがあります：あるプレイヤーのPS5では、ラッピング付きの’19 BuffaloにN.O.O.S.E.が表示されませんでした。",
+"Count my medals again": "メダルを数え直す",
+"Will be counted again": "数え直します",
+"This was set to done without all the gold medals. Counting again shows how many you really have, so you can win the rest. Your medals stay as they are.": "金メダルがそろっていないのに完了に設定されています。数え直すと実際の数が表示されるので、残りを獲得できます。メダルはそのままです。",
+"Gold medals in this save: {0} of {1}.": "このセーブの金メダル：{1}個中{0}個。",
+"Race challenge gold medals say Done, but I haven’t won them all": "レースチャレンジの金メダルが完了になっているが、全部は獲得していない",
+"Find the line under Activities and use “Count my medals again”.": "「アクティビティ」の中でその行を見つけ、「メダルを数え直す」を使ってください。",
+"Race challenge gold medals, counted again (experimental)": "レースチャレンジの金メダル、数え直し（実験的）"
 }

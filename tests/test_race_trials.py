@@ -121,5 +121,35 @@ class Translator(unittest.TestCase):
         self.assertEqual(len(own), 1, own)
 
 
+class CountAgain(unittest.TestCase):
+    """The checklist's line set to 10 of 10 while challenges still lack their gold (eylev, rkebk23)."""
+    def test_the_count_goes_back_to_the_medals(self):
+        b = save(golds=10)
+        got = R.read(b)
+        self.assertEqual((got['counted'], got['golds']), (10, 0))
+        out, log = R.apply(b, {'experimental': True, 'recount': True})
+        self.assertEqual(log[0], {'what': 'race_recount', 'from': 10, 'to': 0, 'confidence': 'experimental'})
+        st = fl.Stats(fl.Save(out).text(fl.STATS))
+        self.assertEqual((st.value('numgoldmedals', 'racechallenges'), st.value('totalprogressmade', 'racechallenges')), (0, 0))
+        self.assertEqual([st.value('highestmedal', c) for c, _ in A.RACE_CHALLENGES],
+                         [fl.Stats(fl.Save(b).text(fl.STATS)).value('highestmedal', c) for c, _ in A.RACE_CHALLENGES])
+        self.assertEqual(ints(out), ints(b))
+        self.assertEqual(R.apply(out, {'experimental': True, 'recount': True}), (out, []))
+
+    def test_with_a_trial_set_to_gold_in_the_same_edit(self):
+        out, _ = R.apply(save(golds=10), dict(pick(**{GIR: {'medal': 'gold'}}), recount=True))
+        got = R.read(out)
+        self.assertEqual((got['counted'], got['golds']), (1, 1))
+
+    def test_refusals(self):
+        for c in ({'experimental': True}, {'experimental': True, 'recount': False}, {'experimental': True, 'recount': 1, 'x': 2}):
+            with self.assertRaises(fl.FeatureError) as e:
+                R.apply(save(golds=10), c)
+            self.assertEqual(str(e.exception), 'bad_request')
+        with self.assertRaises(fl.FeatureError) as e:
+            R.apply(save(golds=10), {'recount': True})
+        self.assertEqual(str(e.exception), 'unverified')
+
+
 if __name__ == '__main__':
     unittest.main()

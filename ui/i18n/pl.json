@@ -5986,7 +5986,6 @@
 "Siren sound part": "Część dźwięku syreny",
 "Its own police livery": "Własne malowanie policyjne",
 "As it is now": "Tak jak teraz",
-"Puts the livery of another police department on the car: the ones the game’s own police cars of this model wear. Not tested on a PS5.": "Nakłada na samochód malowanie innego wydziału policji: te, które noszą radiowozy tego modelu w grze. Nie przetestowano na PS5.",
 "The flashing patterns of the car’s lights, from the sets the game gives this model’s police cars. Blue only is the Highway Patrol’s set. Not tested on a PS5.": "Wzory błyskania świateł samochodu, z zestawów, które gra daje radiowozom tego modelu. Tylko niebieskie to zestaw Highway Patrol. Nie przetestowano na PS5.",
 "This car’s parts have no siren sound part. Adds the one the game’s police cars of this model carry. Not tested on a PS5.": "Wśród części tego samochodu nie ma części dźwięku syreny. Dodaje tę, którą mają radiowozy tego modelu w grze. Nie przetestowano na PS5.",
 "No siren sound in the game? In the game’s data the siren sound comes with the police spec: every police spec has it, no normal spec does.": "Brak dźwięku syreny w grze? W danych gry dźwięk syreny należy do specyfikacji policyjnej: ma go każda specyfikacja policyjna, żadna zwykła.",
@@ -12215,5 +12214,13 @@
 "My race challenges aren’t gold in the game": "Moje wyzwania wyścigowe nie są złote w grze",
 "Finish each trial once in the game with any medal, download again, then set it to gold here.": "Ukończ każdą próbę raz w grze z dowolnym medalem, pobierz ponownie, a potem ustaw ją tutaj na złoto.",
 "New: this is the car as the game gives it. Before, it was one a player had changed. Not loaded on a console yet.": "Nowość: to auto takie, jakie daje gra. Wcześniej było to auto zmienione przez gracza. Jeszcze nie wczytane na konsoli.",
-"The picture can’t show its paint: in the game it is pink with a blue fade.": "Obrazek nie pokazuje lakieru: w grze jest różowy z niebieskim przejściem."
+"The picture can’t show its paint: in the game it is pink with a blue fade.": "Obrazek nie pokazuje lakieru: w grze jest różowy z niebieskim przejściem.",
+"Puts the livery of another police department on the car: the ones the game’s own police cars of this model wear. It may not show in the game: on one player’s PS5, N.O.O.S.E. on the marked ’19 Buffalo didn’t.": "Nakłada na samochód malowanie innego wydziału policji: te, które noszą radiowozy tego modelu w grze. W grze może go nie być widać: na PS5 jednego gracza malowanie N.O.O.S.E. na oznakowanym Buffalo ’19 się nie pojawiło.",
+"Count my medals again": "Policz moje medale ponownie",
+"Will be counted again": "Zostanie policzone ponownie",
+"This was set to done without all the gold medals. Counting again shows how many you really have, so you can win the rest. Your medals stay as they are.": "Ustawiono to jako ukończone bez wszystkich złotych medali. Ponowne liczenie pokaże, ile naprawdę masz, żeby można było zdobyć resztę. Twoje medale zostają bez zmian.",
+"Gold medals in this save: {0} of {1}.": "Złote medale w tym zapisie: {0} z {1}.",
+"Race challenge gold medals say Done, but I haven’t won them all": "Złote medale za wyzwania wyścigowe są oznaczone jako ukończone, ale nie mam wszystkich",
+"Find the line under Activities and use “Count my medals again”.": "Znajdź ten wiersz w Aktywnościach i użyj „Policz moje medale ponownie”.",
+"Race challenge gold medals, counted again (experimental)": "Złote medale za wyzwania wyścigowe, policzone ponownie (eksperymentalne)"
 }

@@ -12,7 +12,11 @@ looked at on the map and showed gold. Ambrosia isn't offered: nobody has written
 TARGETS are what a medal takes, from players' guides and not from the game's files: thegameswiki.com/gta6/wiki/
 racing-challenges, and games.gg for Mount Kalaga and the stunt runs. The page suggests a result from them; nothing here
 refuses one that doesn't fit. One looks wrong: the game gave gold for a Swamp Run of 37.231, where the wiki says 32.
-apply: {'experimental': True, 'trials': {id: {'time': ms or 'score': n, 'medal': 'bronze' | 'silver' | 'gold'}}}, either key or both."""
+apply: {'experimental': True, 'trials': {id: {'time': ms or 'score': n, 'medal': 'bronze' | 'silver' | 'gold'}}}, either key or both.
+COUNT AGAIN ('recount': True, with or without trials; eylev and rkebk23 on Discord): the checklist's line set to 10 of 10
+by hand reads done while challenges still lack their gold, and nothing says which. This puts the counter and its part of
+the 100% back to the challenges whose own medal is gold. The medals stay as they are, and so do the red LED headlights.
+read gives 'counted' (the counter) and 'golds' (those medals); the page offers it while the first is higher."""
 import json
 
 import activities2 as A
@@ -55,6 +59,11 @@ def _ints(t):
     return out
 
 
+def _golds(value):
+    """How many of the race challenges hold gold themselves; value: a reader or an edit's get."""
+    return sum(1 for c, _ in A.RACE_CHALLENGES if (value('highestmedal', c) or 0) >= A.GOLD)
+
+
 def _key(c):
     return 'score' if c in SCORED else 'time'
 
@@ -85,6 +94,7 @@ def read(b):
     except (money.SaveError, KeyError, TypeError, ValueError):
         got = {}
     return {'feature': FEATURE, 'min': TIME_MIN, 'max': TIME_MAX, 'scoreMax': SCORE_MAX,
+            'counted': st.value('numgoldmedals', 'racechallenges') or 0, 'golds': _golds(st.value),
             'trials': [{'id': i, 'label': lab, 'available': i in got, 'medal': NAMES.get(st.value('highestmedal', c)),
                         'mapMedal': NAMES.get(got[i]['medal'][0] + 1) if i in got else None,
                         'time': None, 'score': None, _key(c): got[i]['ms'] if i in got else None,
@@ -93,8 +103,9 @@ def read(b):
 
 
 def _check(choice):
-    picks = choice.get('trials') if isinstance(choice, dict) else None
-    if not isinstance(picks, dict) or not picks or set(choice) - {'trials', 'experimental'} or set(picks) - set(TRIALS):
+    picks = choice.get('trials', {}) if isinstance(choice, dict) else None
+    if not isinstance(picks, dict) or set(choice) - {'trials', 'experimental', 'recount'} or set(picks) - set(TRIALS) \
+            or choice.get('recount', True) is not True or not (picks or 'recount' in choice):
         raise fl.FeatureError('bad_request')
     for i, p in picks.items():
         k = _key(TRIALS[i][0])
@@ -142,6 +153,12 @@ def apply(b, choice):
         n = min(max(0, ed.get('numgoldmedals', 'racechallenges') + golds), len(A.RACE_CHALLENGES))
         ed.put('numgoldmedals', 'racechallenges', A.ST, n, 'Race challenge gold medals')
         A._percent(ed, 'racechallenges', n)
+    if choice.get('recount'):
+        n, old = _golds(ed.get), st.value('numgoldmedals', 'racechallenges') or 0
+        if n != old:
+            ed.put('numgoldmedals', 'racechallenges', A.ST, n, 'Race challenge gold medals')
+            A._percent(ed, 'racechallenges', n)
+            log.append({'what': 'race_recount', 'from': old, 'to': n, 'confidence': 'experimental'})
     if not changed and not ed.moved:
         return b, []
     if changed:

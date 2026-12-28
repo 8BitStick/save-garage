@@ -5986,7 +5986,6 @@
 "Siren sound part": "Sirenegeluid-onderdeel",
 "Its own police livery": "Eigen politielivery",
 "As it is now": "Zoals nu",
-"Puts the livery of another police department on the car: the ones the game’s own police cars of this model wear. Not tested on a PS5.": "Geeft de auto de livery van een ander politiekorps: die de politieauto’s van dit model in de game dragen. Niet getest op een PS5.",
 "The flashing patterns of the car’s lights, from the sets the game gives this model’s police cars. Blue only is the Highway Patrol’s set. Not tested on a PS5.": "De knipperpatronen van de lichten van de auto, uit de sets die de game de politieauto’s van dit model geeft. Alleen blauw is de set van de Highway Patrol. Niet getest op een PS5.",
 "This car’s parts have no siren sound part. Adds the one the game’s police cars of this model carry. Not tested on a PS5.": "De onderdelen van deze auto hebben geen sirenegeluid-onderdeel. Voegt het onderdeel toe dat de politieauto’s van dit model in de game hebben. Niet getest op een PS5.",
 "No siren sound in the game? In the game’s data the siren sound comes with the police spec: every police spec has it, no normal spec does.": "Geen sirenegeluid in de game? In de gegevens van de game hoort het sirenegeluid bij de politiespec: elke politiespec heeft het, geen gewone spec.",
@@ -12215,5 +12214,13 @@
 "My race challenges aren’t gold in the game": "Mijn race-uitdagingen zijn niet goud in het spel",
 "Finish each trial once in the game with any medal, download again, then set it to gold here.": "Rijd elke proef één keer uit in het spel met een medaille naar keuze, download opnieuw en zet hem hier op goud.",
 "New: this is the car as the game gives it. Before, it was one a player had changed. Not loaded on a console yet.": "Nieuw: dit is de auto zoals het spel hem geeft. Eerst was het er een die een speler had aangepast. Nog niet op een console geladen.",
-"The picture can’t show its paint: in the game it is pink with a blue fade.": "De afbeelding kan de lak niet tonen: in het spel is hij roze met een blauw verloop."
+"The picture can’t show its paint: in the game it is pink with a blue fade.": "De afbeelding kan de lak niet tonen: in het spel is hij roze met een blauw verloop.",
+"Puts the livery of another police department on the car: the ones the game’s own police cars of this model wear. It may not show in the game: on one player’s PS5, N.O.O.S.E. on the marked ’19 Buffalo didn’t.": "Geeft de auto de livery van een ander politiekorps: die de politieauto’s van dit model in de game dragen. Misschien is hij in de game niet te zien: op de PS5 van één speler verscheen N.O.O.S.E. niet op de gemarkeerde ’19 Buffalo.",
+"Count my medals again": "Mijn medailles opnieuw tellen",
+"Will be counted again": "Wordt opnieuw geteld",
+"This was set to done without all the gold medals. Counting again shows how many you really have, so you can win the rest. Your medals stay as they are.": "Dit is op klaar gezet zonder alle gouden medailles. Opnieuw tellen laat zien hoeveel je er echt hebt, zodat je de rest kunt winnen. Je medailles blijven zoals ze zijn.",
+"Gold medals in this save: {0} of {1}.": "Gouden medailles in deze save: {0} van {1}.",
+"Race challenge gold medals say Done, but I haven’t won them all": "Gouden medailles van race-uitdagingen staan op klaar, maar ik heb ze niet allemaal gewonnen",
+"Find the line under Activities and use “Count my medals again”.": "Zoek de regel onder Activiteiten en gebruik ‘Mijn medailles opnieuw tellen’.",
+"Race challenge gold medals, counted again (experimental)": "Gouden medailles van race-uitdagingen, opnieuw geteld (experimenteel)"
 }
