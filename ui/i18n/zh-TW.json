@@ -3312,7 +3312,7 @@
 "Couldn’t get the model. Check your internet connection and try again.": "無法取得模型。請檢查網路連線後重試。",
 "The model file didn’t pass Save Garage’s checks, so it isn’t shown.": "模型檔案未通過 Save Garage 的檢查，因此不顯示。",
 "The model file is too large to show.": "模型檔案太大，無法顯示。",
-"This browser can’t show 3D models (WebGL is off or not supported).": "此瀏覽器無法顯示 3D 模型（WebGL 已關閉或不受支援）。",
+"This browser can’t show 3D models (WebGL is off or not supported). If it worked before, close Save Garage completely and start it again. If that doesn’t help, update the driver of your graphics card.": "此瀏覽器無法顯示 3D 模型（WebGL 已關閉或不受支援）。如果之前可以顯示，請完全關閉 Save Garage 再重新啟動。如果還是不行，請更新顯示卡驅動程式。",
 "The 3D viewer couldn’t start in this browser.": "3D 檢視器無法在此瀏覽器中啟動。",
 "3D model": "3D 模型",
 "Arrow keys turn the model, plus and minus zoom, and Esc closes.": "方向鍵旋轉模型，加號和減號縮放，Esc 關閉。",

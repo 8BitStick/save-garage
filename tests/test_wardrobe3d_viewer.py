@@ -572,7 +572,10 @@ class Words(unittest.TestCase):
                  # used as they are in the page already
                  'Full body', 'Face', 'Hands', 'Feet', 'Back', 'Turn left', 'Turn right', 'Zoom in', 'Zoom out', 'Turntable',
                  'Reset view', 'Preview', 'Show in 3D', '3D view controls', 'Loading the 3D model…',
-                 'This browser can’t show 3D models (WebGL is off or not supported).', 'The 3D viewer couldn’t start in this browser.',
+                 'This browser can’t show 3D models (WebGL is off or not supported). '
+                 'If it worked before, close Save Garage completely and start it again. '      # awaitingdemise
+                 'If that doesn’t help, update the driver of your graphics card.',
+                 'The 3D viewer couldn’t start in this browser.',
                  'Couldn’t get the model. Check your internet connection and try again.',
                  'The 3D view ran out of memory. Close other programs or browser tabs, then load it again.']
         for w in words:

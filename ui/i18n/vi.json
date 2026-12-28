@@ -3338,7 +3338,7 @@
 "Couldn’t get the model. Check your internet connection and try again.": "Không thể lấy được mô hình. Hãy kiểm tra kết nối Internet của bạn và thử lại.",
 "The model file didn’t pass Save Garage’s checks, so it isn’t shown.": "Tệp mô hình không vượt qua quá trình kiểm tra của Save Garage nên không được hiển thị.",
 "The model file is too large to show.": "Tệp mô hình quá lớn để hiển thị.",
-"This browser can’t show 3D models (WebGL is off or not supported).": "Trình duyệt này không thể hiển thị mô hình 3D (WebGL bị tắt hoặc không được hỗ trợ).",
+"This browser can’t show 3D models (WebGL is off or not supported). If it worked before, close Save Garage completely and start it again. If that doesn’t help, update the driver of your graphics card.": "Trình duyệt này không thể hiển thị mô hình 3D (WebGL bị tắt hoặc không được hỗ trợ). Nếu trước đây vẫn dùng được, hãy đóng hẳn Save Garage rồi mở lại. Nếu vẫn không được, hãy cập nhật trình điều khiển của card đồ họa.",
 "The 3D viewer couldn’t start in this browser.": "Trình xem 3D không thể khởi động trong trình duyệt này.",
 "3D model": "mô hình 3D",
 "Arrow keys turn the model, plus and minus zoom, and Esc closes.": "Các phím mũi tên xoay mô hình, thu phóng cộng và trừ và Esc đóng lại.",

@@ -3312,7 +3312,7 @@
 "Couldn’t get the model. Check your internet connection and try again.": "Model alınamadı. İnternet bağlantınızı kontrol edin ve yeniden deneyin.",
 "The model file didn’t pass Save Garage’s checks, so it isn’t shown.": "Model dosyası Save Garage’ın denetimlerini geçemedi, bu yüzden gösterilmiyor.",
 "The model file is too large to show.": "Model dosyası gösterilemeyecek kadar büyük.",
-"This browser can’t show 3D models (WebGL is off or not supported).": "Bu tarayıcı 3D modelleri gösteremiyor (WebGL kapalı veya desteklenmiyor).",
+"This browser can’t show 3D models (WebGL is off or not supported). If it worked before, close Save Garage completely and start it again. If that doesn’t help, update the driver of your graphics card.": "Bu tarayıcı 3D modelleri gösteremiyor (WebGL kapalı veya desteklenmiyor). Daha önce çalışıyorsa Save Garage’ı tamamen kapatıp yeniden başlat. Bu işe yaramazsa ekran kartının sürücüsünü güncelle.",
 "The 3D viewer couldn’t start in this browser.": "3D görüntüleyici bu tarayıcıda başlatılamadı.",
 "3D model": "3D model",
 "Arrow keys turn the model, plus and minus zoom, and Esc closes.": "Ok tuşları modeli çevirir, artı ve eksi yakınlaştırır, Esc kapatır.",

@@ -3312,7 +3312,7 @@
 "Couldn’t get the model. Check your internet connection and try again.": "Nie udało się pobrać modelu. Sprawdź połączenie z internetem i spróbuj ponownie.",
 "The model file didn’t pass Save Garage’s checks, so it isn’t shown.": "Plik modelu nie przeszedł kontroli Save Garage, więc nie jest pokazywany.",
 "The model file is too large to show.": "Plik modelu jest za duży, by go pokazać.",
-"This browser can’t show 3D models (WebGL is off or not supported).": "Ta przeglądarka nie może pokazywać modeli 3D (WebGL jest wyłączony lub nieobsługiwany).",
+"This browser can’t show 3D models (WebGL is off or not supported). If it worked before, close Save Garage completely and start it again. If that doesn’t help, update the driver of your graphics card.": "Ta przeglądarka nie może pokazywać modeli 3D (WebGL jest wyłączony lub nieobsługiwany). Jeśli wcześniej działało, zamknij całkowicie Save Garage i uruchom go ponownie. Jeśli to nie pomoże, zaktualizuj sterownik karty graficznej.",
 "The 3D viewer couldn’t start in this browser.": "Przeglądarka 3D nie uruchomiła się w tej przeglądarce.",
 "3D model": "Model 3D",
 "Arrow keys turn the model, plus and minus zoom, and Esc closes.": "Strzałki obracają model, plus i minus przybliżają, a Esc zamyka.",

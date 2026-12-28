@@ -3312,7 +3312,7 @@
 "Couldn’t get the model. Check your internet connection and try again.": "모델을 가져오지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요.",
 "The model file didn’t pass Save Garage’s checks, so it isn’t shown.": "모델 파일이 Save Garage의 검사를 통과하지 못해 표시하지 않습니다.",
 "The model file is too large to show.": "모델 파일이 너무 커서 표시할 수 없습니다.",
-"This browser can’t show 3D models (WebGL is off or not supported).": "이 브라우저는 3D 모델을 표시할 수 없습니다 (WebGL이 꺼져 있거나 지원되지 않음).",
+"This browser can’t show 3D models (WebGL is off or not supported). If it worked before, close Save Garage completely and start it again. If that doesn’t help, update the driver of your graphics card.": "이 브라우저는 3D 모델을 표시할 수 없습니다 (WebGL이 꺼져 있거나 지원되지 않음). 전에는 됐다면 Save Garage를 완전히 닫고 다시 시작하세요. 그래도 안 되면 그래픽 카드 드라이버를 업데이트하세요.",
 "The 3D viewer couldn’t start in this browser.": "이 브라우저에서 3D 뷰어를 시작하지 못했습니다.",
 "3D model": "3D 모델",
 "Arrow keys turn the model, plus and minus zoom, and Esc closes.": "화살표 키로 모델을 돌리고, 플러스와 마이너스로 확대/축소하며, Esc로 닫습니다.",

@@ -3312,7 +3312,7 @@
 "Couldn’t get the model. Check your internet connection and try again.": "تعذّر جلب النموذج. تحقّق من اتصالك بالإنترنت وحاول مرة أخرى.",
 "The model file didn’t pass Save Garage’s checks, so it isn’t shown.": "لم يجتز ملف النموذج فحوصات Save Garage، لذا لا يُعرض.",
 "The model file is too large to show.": "ملف النموذج أكبر من أن يُعرض.",
-"This browser can’t show 3D models (WebGL is off or not supported).": "لا يستطيع هذا المتصفح عرض النماذج ثلاثية الأبعاد (WebGL متوقف أو غير مدعوم).",
+"This browser can’t show 3D models (WebGL is off or not supported). If it worked before, close Save Garage completely and start it again. If that doesn’t help, update the driver of your graphics card.": "لا يستطيع هذا المتصفح عرض النماذج ثلاثية الأبعاد (WebGL متوقف أو غير مدعوم). إذا كان يعمل من قبل، فأغلق Save Garage تمامًا ثم شغّله من جديد. إذا لم يساعد ذلك، فحدّث برنامج تشغيل بطاقة الرسومات.",
 "The 3D viewer couldn’t start in this browser.": "تعذّر تشغيل العارض ثلاثي الأبعاد في هذا المتصفح.",
 "3D model": "نموذج ثلاثي الأبعاد",
 "Arrow keys turn the model, plus and minus zoom, and Esc closes.": "مفاتيح الأسهم تدير النموذج، وزائد وناقص للتكبير والتصغير، وEsc يغلق.",

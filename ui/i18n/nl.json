@@ -3312,7 +3312,7 @@
 "Couldn’t get the model. Check your internet connection and try again.": "Het model kon niet worden opgehaald. Controleer je internetverbinding en probeer het opnieuw.",
 "The model file didn’t pass Save Garage’s checks, so it isn’t shown.": "Het modelbestand kwam niet door de controles van Save Garage en wordt daarom niet getoond.",
 "The model file is too large to show.": "Het modelbestand is te groot om te tonen.",
-"This browser can’t show 3D models (WebGL is off or not supported).": "Deze browser kan geen 3D-modellen tonen (WebGL staat uit of wordt niet ondersteund).",
+"This browser can’t show 3D models (WebGL is off or not supported). If it worked before, close Save Garage completely and start it again. If that doesn’t help, update the driver of your graphics card.": "Deze browser kan geen 3D-modellen tonen (WebGL staat uit of wordt niet ondersteund). Werkte het eerder wel, sluit Save Garage dan helemaal en start het opnieuw. Helpt dat niet, werk dan het stuurprogramma van je videokaart bij.",
 "The 3D viewer couldn’t start in this browser.": "De 3D-viewer kon in deze browser niet starten.",
 "3D model": "3D-model",
 "Arrow keys turn the model, plus and minus zoom, and Esc closes.": "Met de pijltjestoetsen draai je het model, plus en min zoomen, en Esc sluit.",
