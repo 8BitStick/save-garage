@@ -264,7 +264,8 @@ Build on the real map, in a 3D studio with the game's own objects and vehicles. 
 - **Racing:** click checkpoints onto the map, choose up to 20 laps, up to 7 other drivers and how good they are, and press
   **Race it now**. You race in Save Garage itself, with the keyboard, a controller or your thumbs.
 - **Races in the game:** see the course of 12 of the game's own street races, put ramps on it and
-  load in a few steps from the organiser who starts it. Talk to him, pick Browse Races and drive.
+  load in a few steps from the organiser who starts it. Talk to him, pick Browse Races and drive. The ramps stand in the
+  middle of the street and stay there during the race (tested on PC).
 - **Test drive** any build, and **Start** picks where you load in. Keep it on the ground: from a height, the game puts you on the ground
   below.
 - **Share** a build as an `SGMB1-` code.

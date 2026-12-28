@@ -12385,7 +12385,6 @@
 "Lay at least two checkpoints first.": "Prima posa almeno due checkpoint.",
 "The track is in your build: arch, markers and cars.": "Il tracciato è nella tua costruzione: arco, segnali e auto.",
 "You start next to the last car.": "Parti accanto all’ultima auto.",
-"There are ramps at these checkpoints already.": "A questi checkpoint ci sono già delle rampe.",
 "{0} ramp is on the course.": "{0} rampa è sul percorso.",
 "Lap": "Giro",
 "Checkpoint": "Checkpoint",
@@ -12480,7 +12479,6 @@
 "Races in the game": "Gare del gioco",
 "These have real drivers.": "Queste hanno piloti veri.",
 "Put ramps on the course, then start the race in the game as usual.": "Metti rampe sul percorso, poi avvia la gara nel gioco come al solito.",
-"Not tried in the game yet: the race may clear the road first.": "Non ancora provato nel gioco: la gara potrebbe prima liberare la strada.",
 "Ramps": "Rampe",
 "Put ramps on the course": "Metti rampe sul percorso",
 "Load in at its organiser": "Inizia dal suo organizzatore",
@@ -12614,5 +12612,8 @@
 "Shapes": "Forme",
 "Road cars": "Auto stradali",
 "Racing lays a track with checkpoints, or puts ramps on a race the game has.": "Gara traccia un percorso con checkpoint oppure mette rampe su una gara del gioco.",
-"Racing": "Gara"
+"Racing": "Gara",
+"On PC the ramps stay on the road during the race.": "Su PC le rampe restano sulla strada durante la gara.",
+"This isn’t tested on PS5 and Xbox yet.": "Non è ancora stato provato su PS5 e Xbox.",
+"There are ramps at these places already.": "In questi punti ci sono già delle rampe."
 }

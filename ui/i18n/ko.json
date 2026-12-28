@@ -12385,7 +12385,6 @@
 "Lay at least two checkpoints first.": "먼저 체크포인트를 두 개 이상 놓으세요.",
 "The track is in your build: arch, markers and cars.": "트랙이 제작물에 들어갔습니다: 아치, 표지, 차.",
 "You start next to the last car.": "마지막 차 옆에서 시작합니다.",
-"There are ramps at these checkpoints already.": "이 체크포인트에는 이미 램프가 있습니다.",
 "{0} ramp is on the course.": "코스에 램프 {0}개가 있습니다.",
 "Lap": "랩",
 "Checkpoint": "체크포인트",
@@ -12480,7 +12479,6 @@
 "Races in the game": "게임 속 레이스",
 "These have real drivers.": "여기에는 진짜 운전자가 있습니다.",
 "Put ramps on the course, then start the race in the game as usual.": "코스에 램프를 놓고 게임에서 평소처럼 레이스를 시작하세요.",
-"Not tried in the game yet: the race may clear the road first.": "게임에서 아직 확인하지 않았습니다. 레이스가 먼저 도로를 비울 수 있습니다.",
 "Ramps": "램프 수",
 "Put ramps on the course": "코스에 램프 놓기",
 "Load in at its organiser": "주최자 옆에서 시작",
@@ -12614,5 +12612,8 @@
 "Shapes": "도형",
 "Road cars": "일반 차량",
 "Racing lays a track with checkpoints, or puts ramps on a race the game has.": "레이스에서는 체크포인트가 있는 트랙을 깔거나 게임 속 레이스에 램프를 놓습니다.",
-"Racing": "레이스"
+"Racing": "레이스",
+"On PC the ramps stay on the road during the race.": "PC에서는 레이스 중에도 램프가 도로에 그대로 있습니다.",
+"This isn’t tested on PS5 and Xbox yet.": "PS5와 Xbox에서는 아직 테스트하지 않았습니다.",
+"There are ramps at these places already.": "이 자리에는 이미 램프가 있습니다."
 }

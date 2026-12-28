@@ -12385,7 +12385,6 @@
 "Lay at least two checkpoints first.": "請先放至少兩個檢查點。",
 "The track is in your build: arch, markers and cars.": "賽道已加入你的作品：拱門、標記和車輛。",
 "You start next to the last car.": "你從最後一輛車旁邊開始。",
-"There are ramps at these checkpoints already.": "這些檢查點上已經有坡道了。",
 "{0} ramp is on the course.": "賽道上有 {0} 個坡道。",
 "Lap": "圈",
 "Checkpoint": "檢查點",
@@ -12480,7 +12479,6 @@
 "Races in the game": "遊戲裡的比賽",
 "These have real drivers.": "這些比賽有真正的車手。",
 "Put ramps on the course, then start the race in the game as usual.": "在賽道上放坡道，然後像平常一樣在遊戲裡開始比賽。",
-"Not tried in the game yet: the race may clear the road first.": "還沒在遊戲裡試過：比賽可能會先清空道路。",
 "Ramps": "坡道數量",
 "Put ramps on the course": "在賽道上放坡道",
 "Load in at its organiser": "從主辦人旁邊開始",
@@ -12614,5 +12612,8 @@
 "Shapes": "形狀",
 "Road cars": "道路車輛",
 "Racing lays a track with checkpoints, or puts ramps on a race the game has.": "「比賽」可以鋪設帶檢查點的賽道，或在遊戲裡已有的比賽上放坡道。",
-"Racing": "比賽"
+"Racing": "比賽",
+"On PC the ramps stay on the road during the race.": "在 PC 上，比賽期間坡道會留在路上。",
+"This isn’t tested on PS5 and Xbox yet.": "PS5 和 Xbox 上尚未測試。",
+"There are ramps at these places already.": "這些位置上已經有坡道了。"
 }

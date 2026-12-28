@@ -12385,7 +12385,6 @@
 "Lay at least two checkpoints first.": "Leg eerst minstens twee checkpoints.",
 "The track is in your build: arch, markers and cars.": "Het parcours zit in je bouwwerk: boog, markeringen en auto’s.",
 "You start next to the last car.": "Je start naast de laatste auto.",
-"There are ramps at these checkpoints already.": "Bij deze checkpoints staan al hellingen.",
 "{0} ramp is on the course.": "{0} helling staat op het parcours.",
 "Lap": "Ronde",
 "Checkpoint": "Checkpoint",
@@ -12480,7 +12479,6 @@
 "Races in the game": "Races in het spel",
 "These have real drivers.": "Deze hebben echte rijders.",
 "Put ramps on the course, then start the race in the game as usual.": "Zet hellingen op het parcours en start de race in het spel zoals gewoonlijk.",
-"Not tried in the game yet: the race may clear the road first.": "Nog niet in het spel geprobeerd: de race maakt de weg misschien eerst leeg.",
 "Ramps": "Hellingen",
 "Put ramps on the course": "Hellingen op het parcours zetten",
 "Load in at its organiser": "Bij de organisator beginnen",
@@ -12614,5 +12612,8 @@
 "Shapes": "Vormen",
 "Road cars": "Personenauto’s",
 "Racing lays a track with checkpoints, or puts ramps on a race the game has.": "Race legt een parcours met checkpoints aan, of zet hellingen op een race uit het spel.",
-"Racing": "Race"
+"Racing": "Race",
+"On PC the ramps stay on the road during the race.": "Op pc blijven de hellingen tijdens de race op de weg staan.",
+"This isn’t tested on PS5 and Xbox yet.": "Op PS5 en Xbox is dit nog niet getest.",
+"There are ramps at these places already.": "Op deze plekken staan al hellingen."
 }

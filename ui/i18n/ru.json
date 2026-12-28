@@ -12385,7 +12385,6 @@
 "Lay at least two checkpoints first.": "Сначала поставь хотя бы две контрольные точки.",
 "The track is in your build: arch, markers and cars.": "Трасса в твоей постройке: арка, метки и машины.",
 "You start next to the last car.": "Ты начинаешь рядом с последней машиной.",
-"There are ramps at these checkpoints already.": "На этих контрольных точках уже есть рампы.",
 "{0} ramp is on the course.": "На трассе {0} рампа.",
 "Lap": "Круг",
 "Checkpoint": "Контрольная точка",
@@ -12480,7 +12479,6 @@
 "Races in the game": "Гонки в игре",
 "These have real drivers.": "В них настоящие гонщики.",
 "Put ramps on the course, then start the race in the game as usual.": "Поставь рампы на трассу и начни гонку в игре как обычно.",
-"Not tried in the game yet: the race may clear the road first.": "В игре это ещё не проверяли: гонка может сначала очистить дорогу.",
 "Ramps": "Рампы",
 "Put ramps on the course": "Поставить рампы на трассу",
 "Load in at its organiser": "Начать у организатора",
@@ -12614,5 +12612,8 @@
 "Shapes": "Формы",
 "Road cars": "Дорожные машины",
 "Racing lays a track with checkpoints, or puts ramps on a race the game has.": "Гонка прокладывает трассу с контрольными точками или ставит рампы на гонку из игры.",
-"Racing": "Гонка"
+"Racing": "Гонка",
+"On PC the ramps stay on the road during the race.": "На ПК рампы остаются на дороге во время гонки.",
+"This isn’t tested on PS5 and Xbox yet.": "На PS5 и Xbox это ещё не проверено.",
+"There are ramps at these places already.": "В этих местах уже есть рампы."
 }

@@ -159,7 +159,7 @@ class Races(unittest.TestCase):
         bounds, meets = placed.read(mb.make())['bounds'], {}
         for r in d['races']:
             vc = r['series'] == "Hit 'n' Run VC"
-            self.assertEqual(set(r), {'name', 'series', 'gates', 'meet', 'go'})
+            self.assertEqual(set(r), {'name', 'series', 'gates', 'ramps', 'meet', 'go'})
             self.assertIn(r['meet'], ('Salton', 'La Perle', 'Ocean Beach', 'Gloriana Key') if vc else ("Redshaw's", 'Ranchers', 'Big Pine'))
             self.assertEqual(meets.setdefault(r['meet'], r['go']), r['go'])      # one place for each meet
             x, y, z = r['go']                                                    # on the ground beside the organiser
@@ -171,6 +171,25 @@ class Races(unittest.TestCase):
                 for a, v in zip('xyz', g):
                     lo, hi = bounds[a]
                     self.assertTrue(lo <= v <= hi, r['name'])
+
+    def test_ramps_stand_in_the_street(self):
+        """The checkpoints lie on corners and at the roadside, so ramps put there stood beside the middle of the road (the
+        owner's test of Little Cuba Run). Each race has its own places: near the course, on the ground, apart."""
+        d = json.loads((UI / 'map' / 'races.json').read_text(encoding='utf-8'))
+        for r in d['races']:
+            self.assertGreaterEqual(len(r['ramps']), 6, r['name'])
+            for x, y, z, h in r['ramps']:
+                near = min(r['gates'], key=lambda g: math.dist(g[:2], (x, y)))
+                self.assertLess(math.dist(near[:2], (x, y)), 50, r['name'])
+                if [x, y, z, h] not in r['gates']:                         # moved to the middle: only where the street is on the ground
+                    self.assertLess(abs(teleport.ground(x, y)['surface'] - z), 1, r['name'])
+            for i, a in enumerate(r['ramps']):
+                for b in r['ramps'][:i]:
+                    self.assertGreater(math.dist(a[:2], b[:2]), 25, r['name'])
+        cuba = next(r for r in d['races'] if r['name'] == 'Little Cuba Run')
+        self.assertFalse([p for p in cuba['ramps'] if p in cuba['gates']])
+        js = (UI / 'builder.js').read_text(encoding='utf-8')
+        self.assertIn('const G = RACES[S.game].ramps', js)
 
     def test_a_race_is_never_sent(self):
         """The save holds no route, so the track stays out of the edit, and the page says so."""

@@ -12385,7 +12385,6 @@
 "Lay at least two checkpoints first.": "ضع نقطتي تفتيش على الأقل أولًا.",
 "The track is in your build: arch, markers and cars.": "المسار في بنائك: القوس والعلامات والسيارات.",
 "You start next to the last car.": "تبدأ بجانب السيارة الأخيرة.",
-"There are ramps at these checkpoints already.": "توجد منحدرات عند نقاط التفتيش هذه بالفعل.",
 "{0} ramp is on the course.": "عدد المنحدرات على المسار: {0}.",
 "Lap": "لفة",
 "Checkpoint": "نقطة تفتيش",
@@ -12480,7 +12479,6 @@
 "Races in the game": "سباقات اللعبة",
 "These have real drivers.": "في هذه السباقات سائقون حقيقيون.",
 "Put ramps on the course, then start the race in the game as usual.": "ضع منحدرات على المسار، ثم ابدأ السباق في اللعبة كالمعتاد.",
-"Not tried in the game yet: the race may clear the road first.": "لم يُجرَّب في اللعبة بعد: قد يُخلي السباق الطريق أولًا.",
 "Ramps": "المنحدرات",
 "Put ramps on the course": "ضع منحدرات على المسار",
 "Load in at its organiser": "ابدأ عند المنظّم",
@@ -12614,5 +12612,8 @@
 "Shapes": "أشكال",
 "Road cars": "سيارات الطرق",
 "Racing lays a track with checkpoints, or puts ramps on a race the game has.": "يضع السباق مسارًا بنقاط تفتيش، أو يضع منحدرات على سباق موجود في اللعبة.",
-"Racing": "سباق"
+"Racing": "سباق",
+"On PC the ramps stay on the road during the race.": "على الكمبيوتر تبقى المنحدرات على الطريق أثناء السباق.",
+"This isn’t tested on PS5 and Xbox yet.": "لم يُختبر هذا على PS5 وXbox بعد.",
+"There are ramps at these places already.": "توجد منحدرات في هذه الأماكن بالفعل."
 }

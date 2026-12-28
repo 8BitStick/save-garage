@@ -12385,7 +12385,6 @@
 "Lay at least two checkpoints first.": "Hãy đặt ít nhất hai điểm kiểm soát trước.",
 "The track is in your build: arch, markers and cars.": "Đường đua đã có trong công trình: cổng vòm, cọc mốc và xe.",
 "You start next to the last car.": "Bạn bắt đầu cạnh chiếc xe cuối cùng.",
-"There are ramps at these checkpoints already.": "Các điểm kiểm soát này đã có dốc rồi.",
 "{0} ramp is on the course.": "Có {0} dốc trên đường đua.",
 "Lap": "Vòng",
 "Checkpoint": "Điểm kiểm soát",
@@ -12480,7 +12479,6 @@
 "Races in the game": "Cuộc đua trong game",
 "These have real drivers.": "Những cuộc đua này có tay đua thật.",
 "Put ramps on the course, then start the race in the game as usual.": "Đặt dốc lên đường đua, rồi bắt đầu cuộc đua trong game như thường lệ.",
-"Not tried in the game yet: the race may clear the road first.": "Chưa thử trong game: cuộc đua có thể dọn sạch đường trước.",
 "Ramps": "Dốc",
 "Put ramps on the course": "Đặt dốc lên đường đua",
 "Load in at its organiser": "Bắt đầu cạnh người tổ chức",
@@ -12614,5 +12612,8 @@
 "Shapes": "Hình khối",
 "Road cars": "Xe đường phố",
 "Racing lays a track with checkpoints, or puts ramps on a race the game has.": "Đua xe vạch một đường đua có điểm kiểm soát, hoặc đặt dốc lên một cuộc đua có sẵn trong game.",
-"Racing": "Đua xe"
+"Racing": "Đua xe",
+"On PC the ramps stay on the road during the race.": "Trên PC, các dốc vẫn nằm trên đường trong suốt cuộc đua.",
+"This isn’t tested on PS5 and Xbox yet.": "Điều này chưa được thử trên PS5 và Xbox.",
+"There are ramps at these places already.": "Những chỗ này đã có dốc rồi."
 }

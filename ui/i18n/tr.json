@@ -12385,7 +12385,6 @@
 "Lay at least two checkpoints first.": "Önce en az iki kontrol noktası koy.",
 "The track is in your build: arch, markers and cars.": "Pist yapında: kemer, işaretler ve arabalar.",
 "You start next to the last car.": "Son arabanın yanında başlarsın.",
-"There are ramps at these checkpoints already.": "Bu kontrol noktalarında zaten rampa var.",
 "{0} ramp is on the course.": "Parkurda {0} rampa var.",
 "Lap": "Tur",
 "Checkpoint": "Kontrol noktası",
@@ -12480,7 +12479,6 @@
 "Races in the game": "Oyundaki yarışlar",
 "These have real drivers.": "Bunlarda gerçek sürücüler var.",
 "Put ramps on the course, then start the race in the game as usual.": "Parkura rampalar koy, sonra yarışı oyunda her zamanki gibi başlat.",
-"Not tried in the game yet: the race may clear the road first.": "Oyunda henüz denenmedi: yarış önce yolu temizleyebilir.",
 "Ramps": "Rampalar",
 "Put ramps on the course": "Parkura rampa koy",
 "Load in at its organiser": "Düzenleyicinin yanında başla",
@@ -12614,5 +12612,8 @@
 "Shapes": "Şekiller",
 "Road cars": "Yol arabaları",
 "Racing lays a track with checkpoints, or puts ramps on a race the game has.": "Yarış, kontrol noktalı bir pist kurar ya da oyundaki bir yarışa rampa koyar.",
-"Racing": "Yarış"
+"Racing": "Yarış",
+"On PC the ramps stay on the road during the race.": "PC’de rampalar yarış sırasında yolda kalıyor.",
+"This isn’t tested on PS5 and Xbox yet.": "Bu henüz PS5 ve Xbox’ta test edilmedi.",
+"There are ramps at these places already.": "Bu yerlerde zaten rampa var."
 }

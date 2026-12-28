@@ -429,15 +429,17 @@ export function createBuilder(o) {
     change(() => { S.items = [...left, ...fresh.map(withId)]; if (start) S.start = start; S.sel = new Set(); });
     say('The track is in your build: arch, markers and cars. You start next to the last car.');
   }
-  // ramps on checkpoints of a race the game has, spread over the course
+  // ramps on the course of a race the game has, spread over it. Its checkpoints lie on corners and at the roadside, so the
+  // places come with the race: the middle of the street near a checkpoint, facing the way the race goes
+  const mostRamps = () => Math.min(12, RACES[S.game].ramps.length);
   function addRamps() {
-    const G = RACES[S.game].gates, n = Math.min(S.ramps, G.length), g = freePiece(), list = [];
+    const G = RACES[S.game].ramps, n = Math.min(S.ramps, mostRamps()), g = freePiece(), list = [];
     for (let i = 0; i < n; i++) {
-      const [x, y, z, h] = G[Math.min(G.length - 1, Math.floor((i + 0.5) * G.length / n))];
+      const [x, y, z, h] = G[Math.floor((i + 0.5) * G.length / n)];
       if (S.items.some(it => Math.hypot(it.p[0] - x, it.p[1] - y) < 6 && Math.abs(it.p[2] - z) < 4)) continue;
       list.push({k: 'boat_ramp_long', p: [x, y, r2(z - boxOf('boat_ramp_long')[2])], r: [0, 0, wrap(h)], f: true, g});
     }
-    if (!list.length) { say('There are ramps at these checkpoints already.'); return; }
+    if (!list.length) { say('There are ramps at these places already.'); return; }
     if (!room(list)) return;
     change(() => { S.items.push(...list.map(withId)); });
     say(list.length === 1 ? '1 ramp is on the course.' : `${list.length} ramps are on the course.`);
@@ -600,9 +602,9 @@ export function createBuilder(o) {
         <button type="button" class="st-chip" data-mb="cleartrack">${ic('trash')}<span>Remove the track</span></button></div>
       <p class="st-note">In the save go the arch, the markers and the cars. A save can’t hold a route, so in the game the other cars stand on the grid without a driver.</p>` : ''}</section>
       <section><h4 class="st-gh">Ready tracks</h4><div class="mb-maps">${mapCards('race')}</div></section>
-      <section><h4 class="st-gh">Races in the game</h4><p class="st-note">These have real drivers. Put ramps on the course, then start the race in the game as usual. Not tried in the game yet: the race may clear the road first.</p>
+      <section><h4 class="st-gh">Races in the game</h4><p class="st-note">These have real drivers. Put ramps on the course, then start the race in the game as usual. On PC the ramps stay on the road during the race. This isn’t tested on PS5 and Xbox yet.</p>
       ${RACES.map((x, i) => `<div class="mb-piece${S.game === i ? ' is-open' : ''}"><button type="button" class="mb-item mb-race" data-mb="gamerace" data-id="${i}" aria-expanded="${S.game === i}"><span data-no-i18n>${esc(x.name)}</span><small>${`${x.gates.length} checkpoints`}</small></button>
-        ${S.game === i ? `<div class="mb-form"><label><span>Ramps</span><input type="number" min="1" max="12" step="1" value="${S.ramps}" data-mb-ramps></label><button type="button" class="btn small primary" data-mb="gameramps">${ic('plus')}<span>Put ramps on the course</span></button><button type="button" class="st-chip" data-mb="gamestart">${ic('flag')}<span>Load in at its organiser</span></button></div>
+        ${S.game === i ? `<div class="mb-form"><label><span>Ramps</span><input type="number" min="1" max="${mostRamps()}" step="1" value="${Math.min(S.ramps, mostRamps())}" data-mb-ramps></label><button type="button" class="btn small primary" data-mb="gameramps">${ic('plus')}<span>Put ramps on the course</span></button><button type="button" class="st-chip" data-mb="gamestart">${ic('flag')}<span>Load in at its organiser</span></button></div>
           <p class="st-note">You start this race with its organiser, not at the first checkpoint. The button puts you a few steps away. Talk to him, pick Browse Races, then rent a car or take your own.</p><p class="st-note"><span>Where it starts:</span> <b data-no-i18n>${esc(x.meet)}</b></p>${x.series.startsWith('Hit') ? '<p class="st-note">These meets open after Join a Street Race in chapter 3.</p>' : ''}` : ''}</div>`).join('')}</section>`;
   }
   // a ready piece from the side, as a small drawing
@@ -680,7 +682,7 @@ export function createBuilder(o) {
       if (lim && !(lim[0] <= v && v <= lim[1])) { t.setAttribute('aria-invalid', 'true'); return; }
       change(() => { S.race[k] = v; }); drawLib(); el.querySelector(`[data-mb-race="${k}"]`)?.focus({preventScroll: true});
     }
-    else if (t.matches('[data-mb-ramps]')) S.ramps = Math.min(12, Math.max(1, Math.round(Number(t.value)) || 1));
+    else if (t.matches('[data-mb-ramps]')) S.ramps = Math.min(mostRamps(), Math.max(1, Math.round(Number(t.value)) || 1));
     else if (t.matches('[data-mb-goto]')) { if (t.value) go(t.value); t.value = ''; view?.canvas.focus({preventScroll: true}); }
     else if (t.matches('[data-mb-group]')) { S.group = t.value; drawFound(); $('[data-mb-lib]')?.scrollTo?.(0, 0); }
     else if (t.matches('[data-mb-step]')) S.step = Number(t.value);

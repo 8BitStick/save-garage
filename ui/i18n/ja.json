@@ -12385,7 +12385,6 @@
 "Lay at least two checkpoints first.": "先にチェックポイントを2つ以上置いてください。",
 "The track is in your build: arch, markers and cars.": "コースがビルドに入りました（アーチ、目印、車）。",
 "You start next to the last car.": "最後尾の車の横から始まります。",
-"There are ramps at these checkpoints already.": "これらのチェックポイントにはもうランプがあります。",
 "{0} ramp is on the course.": "コースにランプを{0}個置きました。",
 "Lap": "ラップ",
 "Checkpoint": "チェックポイント",
@@ -12480,7 +12479,6 @@
 "Races in the game": "ゲーム内のレース",
 "These have real drivers.": "こちらには本物のドライバーがいます。",
 "Put ramps on the course, then start the race in the game as usual.": "コースにランプを置いて、ゲーム内でいつもどおりレースを始めてください。",
-"Not tried in the game yet: the race may clear the road first.": "ゲーム内では未確認です。レースが始まると道路が片付けられるかもしれません。",
 "Ramps": "ランプの数",
 "Put ramps on the course": "コースにランプを置く",
 "Load in at its organiser": "主催者のそばから始める",
@@ -12614,5 +12612,8 @@
 "Shapes": "シェイプ",
 "Road cars": "乗用車",
 "Racing lays a track with checkpoints, or puts ramps on a race the game has.": "「レース」ではチェックポイントのあるコースを作るか、ゲーム内のレースにランプを置けます。",
-"Racing": "レース"
+"Racing": "レース",
+"On PC the ramps stay on the road during the race.": "PCでは、レース中もランプは道路に残ります。",
+"This isn’t tested on PS5 and Xbox yet.": "PS5とXboxではまだ試していません。",
+"There are ramps at these places already.": "これらの場所にはもうランプがあります。"
 }
