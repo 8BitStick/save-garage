@@ -10,6 +10,7 @@ import zlib
 
 from money import joaat
 import garagelooks
+import garagemods
 import garagevariants
 import standoutdata
 import standoutplayers
@@ -77,6 +78,38 @@ def mission(model, preset):
     """(the mission version's model hash, the parts left out) of a mission look, or None."""
     k = (model, preset)
     return (garagevariants.MODEL3D[k], garagevariants.DROPPED[k]) if k in MISSION else None
+
+
+
+# STANDOUT LIVERIES (1.70.0; garage.py MODS offers them). A word two Standout Vehicles of one model share is left out
+# everywhere: it is no livery of one of them
+def _liveries():
+    """{model: {livery word: name}}: the liveries the Standout Vehicles of a model wear that the Mod shop doesn't list for
+    the plain car, named after the car that wears them (both names for a word on two models). They are the game's own shop parts (garagemods LOOSE, each with
+    its shop item), and those Standout Vehicles have the same body version as the plain car. RECIPES and GAME only."""
+    shared = set(garagemods.words(garagemods.LOOSE['livery']))
+    seen, cars = {}, {}
+    for (model, _preset), r in [*RECIPES.items(), *GAME.items()]:
+        own = garagemods.slots(model).get('livery')
+        for w in r.get('parts') or ():
+            if own and w in shared and w not in own['options']:
+                seen.setdefault(model, {}).setdefault(w, []).append(r['name'])
+                cars.setdefault(w, []).append(r['name'])
+    twice = {w for ws in seen.values() for w, names in ws.items() if len(names) > 1}
+    out = {}
+    for model, ws in seen.items():
+        got = {w: ' / '.join(cars[w]) for w in ws if w not in twice}
+        if got:
+            out[model] = got
+    return out
+
+
+LIVERIES = _liveries()
+
+
+def liveries(model):
+    """{livery word: name} of a model's Standout liveries (LIVERIES), in the recipes' order; {} without one."""
+    return LIVERIES.get(model) or {}
 
 
 def note(model, preset):

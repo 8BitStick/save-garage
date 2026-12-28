@@ -2636,7 +2636,7 @@ def _check_mods(mh, pairs, force=False):
             continue
         if part in TRACKER_WORDS or part in TRACKER_ITEMS or part in OMITTED_PARTS:
             raise fl.FeatureError('mod_tracker')
-        if part not in sl[slot]['options']:
+        if part not in sl[slot]['options'] and not (slot == 'livery' and part in standout.liveries(mh)):
             if not force:
                 if any(part in d['options'] for d in sl.values()) or gmods.LOOSE_SLOT.get(part, slot) != slot:
                     raise fl.FeatureError('mod_wrong_slot')
@@ -3284,9 +3284,12 @@ def _mods_view(st):
 def _mod_catalogue(mh):
     """read()'s mod slots of a model (MODS): [{slot, hash, label, stock, options, nullable, new, model3d}] in the
     editor's order, parts as 8 hex digits. new: a 1.55.0 slot (MODS 1.55.0, not tested on a PS5); model3d: False for a
-    slot with no 3D part of its own (a finish, a size, an engine stage)."""
+    slot with no 3D part of its own (a finish, a size, an engine stage). The livery slot also offers the liveries of the
+    model's Standout Vehicles, last (standout.LIVERIES, 1.70.0), so the numbers of the other options stay."""
+    more = {'livery': standout.liveries(mh)}
     return [{'slot': sl, 'hash': fl.hexid(J(sl)), 'label': gmods.LABELS[sl], 'stock': [fl.hexid(w) for w in d['stock']],
-             'options': [fl.hexid(w) for w in d['options']], 'nullable': d['nullable'], 'new': sl in gmods.NEW,
+             'options': [fl.hexid(w) for w in (*d['options'], *more.get(sl, ()))], 'nullable': d['nullable'],
+             'new': sl in gmods.NEW,
              'model3d': sl not in gmods.NOT_3D}
             for sl, d in gmods.slots(mh).items()]
 
@@ -3313,6 +3316,7 @@ def mod_catalogue(models):
                     if sl == 'plate_front_rear' and w in gpd.WORD:
                         plates[fl.hexid(w)] = plate_design(w)
                         names.setdefault(fl.hexid(w), plates[fl.hexid(w)]['name'])
+            names.update((fl.hexid(w), n) for w, n in standout.liveries(mh).items())
     return {'experimental': True, 'tested': False, 'note': MODS_NOTE, 'newNote': MODS_NEW_NOTE,
             'slots': [{'slot': sl, 'hash': fl.hexid(J(sl)), 'label': lab, 'new': sl in gmods.NEW}
                       for sl, lab in gmods.SLOTS],
