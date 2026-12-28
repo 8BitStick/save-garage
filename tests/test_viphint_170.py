@@ -16,7 +16,7 @@ const js = require('node:fs').readFileSync(process.argv[1], 'utf8');
 const fn = n => { const a = js.indexOf(`\n  function ${n}(`); return js.slice(a, js.indexOf('\n  }\n', a) + 5); };
 const a = js.indexOf('  const vipLinkHint = '), hint = js.slice(a, js.indexOf('</div>`;', a) + 8).replace('const', 'var');
 let prio = false; const gsPrio = () => prio, S = {state: {garlic: {stored: true}}};
-const esc = String, ic = () => '', sign = () => '', GS_CODES = [], gsWant = () => {}, pbHash = () => 'x', pbWhere = () => '', helpLink = () => '', guideLink = () => '', problemOf = () => null;
+const esc = String, ic = () => '', sign = () => '', GS_CODES = [], gsWant = () => {}, pbHash = () => 'x', pbWhere = () => '', helpLink = () => '', guideLink = () => '', problemOf = () => null, poolOffer = () => '';
 const LIMIT_CODES_PB = ['key_rate_limited', 'garlic_rate_limited'], T = String;
 const b = js.indexOf('  const gsReset = '), reset = js.slice(b, js.indexOf('</p>`;', b) + 6).replace('const', 'var');
 eval(hint + reset + fn('problemCard'));

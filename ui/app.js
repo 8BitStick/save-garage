@@ -1758,6 +1758,7 @@
       ${LIMIT_CODES_PB.includes(p.code) || p.limited ? gsReset() : ''}
       ${['key_rate_limited', 'send_keys_late', 'key_gate_cap'].includes(p.code) ? vipLinkHint(true) : ''}
       ${steps.length ? `<div class="pb-fix"><span class="pb-label">How to fix it</span><ol class="pb-steps">${steps.map(li).join('')}</ol></div>` : ''}
+      ${['key_rate_limited', 'key_timeout', 'key_queue_cap', 'send_keys_late', 'key_gate_cap'].includes(p.code) ? poolOffer(p.code) : ''}
       ${acts ? `<div class="pb-acts">${acts}</div>` : ''}
       ${raw ? `<details class="log pb-details"><summary>${ic('chevron-down')}<span>Show details</span></summary><div class="pb-raw"><pre tabindex="0" data-no-i18n>${esc(raw)}</pre>
         <button type="button" class="btn small" data-act="pb-copy">${ic('copy')}Copy details</button></div></details>` : ''}
@@ -31966,6 +31967,9 @@
   const poolSkip = p => p?.available && !p.keys ? `<div class="wait-skip"><strong>Skip the free queue</strong>
     <p>You don’t have to wait on GarlicSaves. The Save Garage pool sends only the pairing handshake to a community volunteer’s PS5, never your save, your account or your sign-in.</p>
     <label class="toggle small"><input type="checkbox" role="switch" data-act="pool-keys" ${p.keys ? 'checked' : ''}><span class="track" aria-hidden="true"></span> Use the Save Garage pool for transfer keys</label></div>` : '';
+  // 1.70.0 (klutchszn, x503u, Discord, 28 Dec: hours of sends without keys): also on the card of a job that got no keys, for
+  // the next try. Not next to the Send step's own box for busy keys (keyBusyCard), which has it already
+  const poolOffer = code => gsPrio() || (['send_keys_late', 'key_gate_cap'].includes(code) && keyBlock(S.state)) ? '' : poolSkip(S.state?.pool);
   function waitSupport(st) {
     const skip = poolSkip(st?.pool);
     return `<div class="wait-extra">${skip}<div class="wait-support"><p>Save Garage is free and made by a very small team. If it helps you, a tip or VIP keeps it going.</p>
