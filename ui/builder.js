@@ -69,6 +69,7 @@ export function createBuilder(o) {
   const thing = new Map([...C.objects.map(x => [x.k, x]), ...C.vehicles.map(x => [x.k, x])]);
   const isCar = k => k.startsWith('v:');
   const nameOf = k => thing.get(k)?.name || k;
+  const tr = t => window.SGI18N?.tr(t) || t;               // the words in a select, which the page's translator leaves alone
   let nextId = 1, V3 = null, view = null, D = null, gone = false;
   const withId = x => ({id: nextId++, k: x.k, p: [...x.p], r: [...x.r], f: x.f !== false, g: x.g || 0});
   const saved = {items: o.read.items.map(withId), start: null};
@@ -79,6 +80,7 @@ export function createBuilder(o) {
   const same = (a, b) => JSON.stringify(a.map(plain)) === JSON.stringify(b.map(plain));
   const cars = () => S.items.filter(x => isCar(x.k)).length;
 
+  const GOTO = [['', 'Go to…'], ['airport', 'Airport grounds'], ['bay', 'Over the bay'], ['now', 'Where the save loads in'], ['build', 'My build']];
   const RAIL = [['sel', 'Selected', 'focus'], ['all', 'Placed', 'checklist'], ['start', 'Start', 'flag'], ['share', 'Share', 'copy']];
   const TIPS = 'save-garage-builder-tips';
   const el = document.createElement('div');
@@ -91,7 +93,7 @@ export function createBuilder(o) {
       <button type="button" class="st-icon" data-mb="close" aria-label="Close the builder" title="Close the builder">${ic('x')}</button>
       <span class="st-brand">Map builder</span>${o.tag || ''}
       <span class="st-title"><b data-no-i18n>${esc(o.title || '')}</b></span>
-      <span class="mb-seg mb-mode" role="group" aria-label="What to make">${[['build', 'Free build'], ['race', 'Race']].map(([k, n]) => `<button type="button" data-mb="mode" data-to="${k}" aria-pressed="${k === 'build'}">${n}</button>`).join('')}</span>
+      <span class="mb-seg mb-mode" role="group" aria-label="What to make">${[['build', 'Free build'], ['race', 'Racing']].map(([k, n]) => `<button type="button" data-mb="mode" data-to="${k}" aria-pressed="${k === 'build'}">${n}</button>`).join('')}</span>
       <span class="st-sp"></span>
       <span class="st-count" data-mb-count></span>
       <span class="mb-seg mb-side" role="group" aria-label="What to show">${[['lib', 'Add'], ['panel', 'Edit']].map(([k, n]) => `<button type="button" data-mb="side" data-to="${k}" aria-pressed="${k === 'lib'}">${n}</button>`).join('')}</span>
@@ -100,14 +102,14 @@ export function createBuilder(o) {
       <button type="button" class="st-done" data-mb="close">${ic('check')}<span>Done</span></button>
     </header>
     <aside class="st-strip mb-lib" aria-label="What to add">
-      <div class="st-rail mb-tabs" role="group" aria-label="What to add">${[['maps', 'Maps'], ['race', 'Track'], ['pieces', 'Pieces'], ['objects', 'Objects'], ['vehicles', 'Vehicles']].map(([k, n]) => `<button type="button" class="st-rail-b" data-mb-tab="${k}" aria-pressed="${k === 'maps'}"${k === 'race' ? ' hidden' : ''}><span class="st-rail-t">${n}</span></button>`).join('')}</div>
+      <div class="st-rail mb-tabs" role="group" aria-label="What to add">${[['maps', 'Maps'], ['race', 'Track'], ['pieces', 'Shapes'], ['objects', 'Objects'], ['vehicles', 'Vehicles']].map(([k, n]) => `<button type="button" class="st-rail-b" data-mb-tab="${k}" aria-pressed="${k === 'maps'}"${k === 'race' ? ' hidden' : ''}><span class="st-rail-t">${n}</span></button>`).join('')}</div>
       <div class="mb-list" data-mb-lib></div>
     </aside>
     <section class="st-view">
       <div class="st-stage" data-mb-view><p class="mb-wait">${ic('spinner')}<span>Loading the map…</span></p></div>
       <div class="mb-over mb-over-t">
         <div class="mb-seg" role="group" aria-label="Map look">${[['sat', 'Satellite'], ['map', 'Map']].map(([k, n]) => `<button type="button" data-mb="look" data-to="${k}" aria-pressed="${k === 'sat'}">${n}</button>`).join('')}</div>
-        <label class="mb-pick"><span class="vh">Go to</span><select data-mb-goto><option value="">Go to…</option><option value="airport">Airport grounds</option><option value="bay">Over the bay</option><option value="now">Where the save loads in</option><option value="build">My build</option></select></label>
+        <label class="mb-pick"><span class="vh">Go to</span><select data-mb-goto></select></label>
         <button type="button" class="mb-flat" data-mb="whole" aria-pressed="false">${ic('pin')}<span>Choose on the map</span></button>
         <button type="button" class="mb-flat mb-go" data-mb="drive">${ic('car')}<span>Test drive</span></button>
       </div>
@@ -125,7 +127,7 @@ export function createBuilder(o) {
     <aside class="st-panel">
       <nav class="st-rail mb-rail" aria-label="Sections">${RAIL.map(([k, n, icon]) => `<button type="button" class="st-rail-b" data-mb-sec="${k}" aria-pressed="${k === 'sel'}"><span class="st-rail-ic">${ic(icon)}</span><span class="st-rail-t">${n}</span></button>`).join('')}</nav>
       <section class="st-tips" data-mb-tips hidden aria-labelledby="mb-tips-h"><h4 class="st-gh"><span id="mb-tips-h">${ic('info')}<span>How the Map builder works</span></span><button type="button" class="st-chip st-gh-act" data-mb="tipsok">${ic('check')}<span>Got it</span></button></h4>
-        <ul>${['Maps are finished stunt maps: one click puts one in your save. Pieces are ramps, decks, loops and walls built for you.', 'Pick something on the left, or drag it onto the ground.', 'Click a piece to select it, and drag it to move it. Hold Shift to select more than one.', 'Free build is for anything you like. Race lays a track with checkpoints, or puts ramps on a race the game has.', 'Test drive lets you drive your build right here, against other cars if you laid a track.', 'Drag the arrow for the height, and the ring to turn.',
+        <ul>${['Maps are finished stunt maps: one click puts one in your save. Shapes are ramps, decks, loops and walls built for you.', 'Pick something on the left, or drag it onto the ground.', 'Click a piece to select it, and drag it to move it. Hold Shift to select more than one.', 'Free build is for anything you like. Racing lays a track with checkpoints, or puts ramps on a race the game has.', 'Test drive lets you drive your build right here, against other cars if you laid a track.', 'Drag the arrow for the height, and the ring to turn.',
     'Drag an empty spot to look around, drag with the right button (or two fingers) to move, and use the wheel or a pinch to zoom. Double-click the ground to go there.', 'Arrow keys move what is selected, Page Up and Page Down change the height, Q and E turn it.',
     'G puts it on the ground, Ctrl and D copies it, Delete removes it, Ctrl and Z undoes.', 'Nothing is written until you select Save edits at the bottom of the page.'].map(x => `<li>${x}</li>`).join('')}</ul></section>
       <div class="st-list mb-secs">
@@ -579,7 +581,7 @@ export function createBuilder(o) {
       const car = S.tab === 'vehicles', groups = car ? C.kinds : C.groups, q = S.q.trim().toLowerCase();
       if (!groups.some(([k]) => k === S.group)) S.group = groups[0][0];
       box.innerHTML = `<label class="st-search mb-find">${ic('search')}<input type="search" placeholder="Search" aria-label="Search" autocomplete="off" value="${esc(S.q)}" data-mb-q></label>
-        <label class="mb-kind"${q ? ' hidden' : ''}><span>Kind</span><select data-mb-group>${groups.map(([k, n]) => `<option value="${k}"${k === S.group ? ' selected' : ''}>${n}</option>`).join('')}</select></label><p class="mb-n" data-mb-n aria-live="polite"></p><div class="mb-cards" data-mb-found></div>`;
+        <label class="mb-kind"${q ? ' hidden' : ''}><span>Kind</span><select data-mb-group>${groups.map(([k, n]) => `<option value="${k}"${k === S.group ? ' selected' : ''}>${tr(n)}</option>`).join('')}</select></label><p class="mb-n" data-mb-n aria-live="polite"></p><div class="mb-cards" data-mb-found></div>`;
       drawFound();
     }
     box.scrollTop = at;
@@ -592,7 +594,7 @@ export function createBuilder(o) {
       <button type="button" class="btn small${n ? '' : ' primary'}" data-mb="lay" aria-pressed="${S.lay}">${ic(S.lay ? 'check' : 'pin')}<span>${S.lay ? 'Done with checkpoints' : n ? 'Add checkpoints' : 'Lay the track'}</span></button>
       ${n ? `<p class="mb-n">${n === 1 ? '1 checkpoint' : `${n} checkpoints`}${n > 1 ? ` · <span data-no-i18n>${nf.format(Math.round(track().length))} m</span>` : ''}</p>
       <div class="mb-form"><label class="mb-check"><input type="checkbox" data-mb-race="closed" ${R.closed ? 'checked' : ''}><span>Lap track (back to the start)</span></label>${loop() ? num('laps', 'Laps', RACE.laps) : ''}${num('rivals', 'Other drivers', RACE.rivals)}
-        <label><span>How good they are</span><select data-mb-race="level">${[['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']].map(([k, t]) => `<option value="${k}" ${R.level === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>${num('width', 'Width in metres', RACE.width)}</div>
+        <label><span>How good they are</span><select data-mb-race="level">${[['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']].map(([k, t]) => `<option value="${k}" ${R.level === k ? 'selected' : ''}>${tr(t)}</option>`).join('')}</select></label>${num('width', 'Width in metres', RACE.width)}</div>
       <div class="mb-row mb-duo is-one"><button type="button" class="btn small primary" data-mb="drive" ${n > 1 ? '' : 'disabled'}>${ic('car')}<span>Race it now</span></button>
         <button type="button" class="st-chip" data-mb="settrack" ${n > 1 ? '' : 'disabled'}>${ic('flag')}<span>Put it in the save</span></button>
         <button type="button" class="st-chip" data-mb="cleartrack">${ic('trash')}<span>Remove the track</span></button></div>
@@ -601,7 +603,7 @@ export function createBuilder(o) {
       <section><h4 class="st-gh">Races in the game</h4><p class="st-note">These have real drivers. Put ramps on the course, then start the race in the game as usual. Not tried in the game yet: the race may clear the road first.</p>
       ${RACES.map((x, i) => `<div class="mb-piece${S.game === i ? ' is-open' : ''}"><button type="button" class="mb-item mb-race" data-mb="gamerace" data-id="${i}" aria-expanded="${S.game === i}"><span data-no-i18n>${esc(x.name)}</span><small>${`${x.gates.length} checkpoints`}</small></button>
         ${S.game === i ? `<div class="mb-form"><label><span>Ramps</span><input type="number" min="1" max="12" step="1" value="${S.ramps}" data-mb-ramps></label><button type="button" class="btn small primary" data-mb="gameramps">${ic('plus')}<span>Put ramps on the course</span></button><button type="button" class="st-chip" data-mb="gamestart">${ic('flag')}<span>Load in at its organiser</span></button></div>
-          <p class="st-note">You start this race with its organiser in <span data-no-i18n>${esc(x.meet)}</span>, not at the first checkpoint. The button puts you a few steps away. Talk to him, pick Browse Races, then rent a car or take your own.${x.series.startsWith('Hit') ? ' These meets open after Join a Street Race in chapter 3.' : ''}</p>` : ''}</div>`).join('')}</section>`;
+          <p class="st-note">You start this race with its organiser, not at the first checkpoint. The button puts you a few steps away. Talk to him, pick Browse Races, then rent a car or take your own.</p><p class="st-note"><span>Where it starts:</span> <b data-no-i18n>${esc(x.meet)}</b></p>${x.series.startsWith('Hit') ? '<p class="st-note">These meets open after Join a Street Race in chapter 3.</p>' : ''}` : ''}</div>`).join('')}</section>`;
   }
   // a ready piece from the side, as a small drawing
   function pieceArt(id) {
@@ -610,7 +612,7 @@ export function createBuilder(o) {
     return `<svg viewBox="0 0 48 36" fill-rule="evenodd"><path d="${P}"/></svg>`;
   }
   function drawFound() {
-    const car = S.tab === 'vehicles', q = S.q.trim().toLowerCase(), tr = t => (window.SGI18N?.tr(t) || t);
+    const car = S.tab === 'vehicles', q = S.q.trim().toLowerCase();
     const L = (car ? C.vehicles : C.objects).filter(x => q ? `${x.name} ${x.make || ''} ${car ? '' : tr(x.name)}`.toLowerCase().includes(q) : (x.kind || x.group) === S.group);
     const size = b => `${nf.format(Math.round((b[3] - b[0]) * 10) / 10)} × ${nf.format(Math.round((b[4] - b[1]) * 10) / 10)} × ${nf.format(Math.round((b[5] - b[2]) * 10) / 10)} m`;
     const f = $('[data-mb-found]'), n = $('[data-mb-n]');
@@ -799,6 +801,7 @@ export function createBuilder(o) {
     if (el.isConnected) return ready;
     back = document.activeElement;
     document.body.append(el); document.body.classList.add('st-open');
+    $('[data-mb-goto]').innerHTML = GOTO.map(([k, n]) => `<option value="${k}">${tr(n)}</option>`).join('');
     drawLib(); draw();
     let seen = false;
     try { seen = localStorage.getItem(TIPS) === '1'; } catch { /* private */ }

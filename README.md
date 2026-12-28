@@ -261,7 +261,7 @@ Build on the real map, in a 3D studio with the game's own objects and vehicles. 
 - **Free build:** ready ramps, loops, decks, quarter pipes and walls, 1,132 single objects and nearly 300 vehicles. Drag,
   raise, turn and copy them. Edges snap together, and Undo takes anything back. A build holds up to 160 things, 40 of them
   vehicles.
-- **Race:** click checkpoints onto the map, choose up to 20 laps, up to 7 other drivers and how good they are, and press
+- **Racing:** click checkpoints onto the map, choose up to 20 laps, up to 7 other drivers and how good they are, and press
   **Race it now**. You race in Save Garage itself, with the keyboard, a controller or your thumbs.
 - **Races in the game:** see the course of 12 of the game's own street races, put ramps on it and
   load in a few steps from the organiser who starts it. Talk to him, pick Browse Races and drive.

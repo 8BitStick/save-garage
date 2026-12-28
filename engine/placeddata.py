@@ -1155,7 +1155,7 @@ OBJECTS = (
     ('canoe_log', 'wreck', 0x613398c401156e63, 'Log raft kit', 'box', '#998064', (-0.01, -3.23, -0.02, 2, 3.24, 1.91), 60),
 )
 
-VEHICLE_KINDS = (('car', 'Cars'), ('truck', 'Trucks'), ('bike', 'Bikes'), ('boat', 'Boats'), ('heli', 'Helicopters'),
+VEHICLE_KINDS = (('car', 'Road cars'), ('truck', 'Trucks'), ('bike', 'Bikes'), ('boat', 'Boats'), ('heli', 'Helicopters'),
                  ('plane', 'Planes'), ('quad', 'Quad bikes'))
 
 VEHICLES = (
