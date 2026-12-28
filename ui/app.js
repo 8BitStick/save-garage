@@ -156,6 +156,8 @@
   // options on the Sign in step) as the way past the GarlicSaves free queue. Only in the delete path, not when the
   // experimental replace option is on. Honest, no promises the queue will clear and no times.
   const SEND_SAFE_KEY = 'save-garage-send-safe';
+  // 1.70.0: the folder of the last download made, for players who use a save in another program
+  const newestButton = () => `<button class="btn small" type="button" data-act="open-folder" data-id="newest">${ic('folder')}Open the newest download</button>`;
   const folderButton = (id, primary) => `<button class="btn small${primary ? ' primary' : ''}" type="button" data-act="open-folder" data-id="${esc(id || '')}">${ic('folder')}Open the folder</button>`;
   function sendSafeNotice() {
     const over = S.overwrite;
@@ -3364,7 +3366,8 @@
   // where the downloads are kept on this computer, and its folder button (state.savesFolder, loopback only)
   const savesWhere = st => onThisComputer() && st?.savesFolder ? `<div class="saves-where"><p class="note"><span>Every download is kept in this folder, from every PS5, also after a restart:</span>
       <code dir="ltr" data-no-i18n>${esc(st.savesFolder)}</code>
-      <span>This is Save Garage’s own folder, not your browser’s Downloads folder, so a downloaded save does not appear in Downloads. Click Open the folder below to see it.</span></p><div class="row">${folderButton('')}</div></div>` : '';
+      <span>This is Save Garage’s own folder, not your browser’s Downloads folder, so a downloaded save does not appear in Downloads. Click Open the folder below to see it.</span>
+      <span>Each download has its own folder there, named by its date and time, so the newest is usually at the bottom.</span></p><div class="row">${st.savesHere ? newestButton() : ''}${folderButton('')}</div></div>` : '';
   // the Connect and Download steps with no save open: the downloads already on this computer are safe and one click away
   // (1.57.0: after a restart, players saw an empty step and thought their saves were gone)
   // 1.70.0 (sematary_graveman3: "nothing to send" with edits made the day before): a restart opens no download, so the one

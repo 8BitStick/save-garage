@@ -12130,5 +12130,7 @@
 "The PS5 has taken them.": "PS5が受け取りました。",
 "Part of this outfit has no 3D model, so the figure wears a plain top or bottom there. Your save isn’t changed.": "この服装の一部には3Dモデルがないため、代わりに無地の上着かボトムスを着せています。セーブは変わりません。",
 "Go to export": "書き出しへ進む",
-"The page counts “Free PPR derivations”. One transfer uses several of them, so a single send can be enough to reach the limit.": "このページでは「Free PPR derivations」を数えています。1回の転送で複数使うため、1回送るだけで上限に達することがあります。"
+"The page counts “Free PPR derivations”. One transfer uses several of them, so a single send can be enough to reach the limit.": "このページでは「Free PPR derivations」を数えています。1回の転送で複数使うため、1回送るだけで上限に達することがあります。",
+"Open the newest download": "最新のダウンロードを開く",
+"Each download has its own folder there, named by its date and time, so the newest is usually at the bottom.": "ダウンロードごとに日付と時刻の名前が付いたフォルダーがあり、最新のものは通常いちばん下にあります。"
 }

@@ -7036,13 +7036,25 @@ def downloads_listing(exclude=None):
             'consoles': console_names()}
 
 
+def newest_folder():
+    """The folder of the last download made, from any PS5: a file manager sorts the dated folders oldest first, so
+    players who opened the folder of every download ended up in an old one (burydabarbie). A copy restored from
+    GarlicSaves carries the date it was restored, so it counts only when there is nothing else, as the lists do. The
+    folder of every download when there is none yet."""
+    kept = offline_backups()
+    own = [key for key in kept if not (kept[key] / 'cloud-restore').exists()] or list(kept)
+    return kept[max(own, key=lambda key: (key.split('/')[1], key))] if own else saves_folder()
+
+
 def kept_folder(item):
     """The folder POST /api/local-open-folder opens: none given, where every download is kept (saves_folder); 'open',
-    the download open now; else a download or recovered copy the lists offer ("<date>" or "<date>/<copy>" of the chosen
+    the download open now; 'newest', the last download made (1.70.0); else a download or recovered copy the lists offer ("<date>" or "<date>/<copy>" of the chosen
     PS5, "<console>/<date>" or "<console>/<date>/<copy>" of any); 'data', the data folder itself (1.57.0: the disk_full
     and data_folder_denied cards). bad_slot for anything else."""
     if item is None or item == '':
         return saves_folder()
+    if item == 'newest':
+        return newest_folder()
     if item == 'data':
         return DATA
     if not isinstance(item, str):
