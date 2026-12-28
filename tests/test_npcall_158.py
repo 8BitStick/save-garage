@@ -334,6 +334,7 @@ const ctx = {
   ERR: {}, D: {}, draftOf: f => ctx.D, mdFreeSlot: () => '9dc7a0b3', ofLeft: () => 3, slotOf: () => ({file: 'f'}), toast: m => { ctx.last = m; },
   wdRender() {}, $: () => null, CSS: {escape: s => s}, localStorage: {getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; }},
   oeChar: () => ({slots: [{slot: '9dc7a0b3'}]}), oeLoad: async () => {}, oeSet: (f, w, sl, t) => { ctx.oe = t; }, OE: {sel: {}},
+  nsWears: () => [], nsWearFit: o => o, myoPut: async (s, who, o) => { ctx.put = o; return 1; },
   JSON, Object, Array, Number, String, console, Promise,
 };
 ctx.wdExp = () => ctx.EXP;
@@ -368,7 +369,7 @@ const ids = h => [...h.matchAll(/data-act="cl-use" data-who="(?:lucia|jason)" da
   // the outfit of a generated look, as the Outfit editor takes it
   const nic = R.presets.lucia.find(p => p.id === 'nicole');
   await A.onCharLooks('cl-outfit', {dataset: {who: 'lucia', id: 'nicole'}});
-  out.npcRefused = ctx.oe === undefined ? ctx.last : null;   // 1.60.0 (npcslot, GitHub #312): her pieces are NPC-only
+  out.npcPut = ctx.oe === undefined ? ctx.put : null;        // 1.70.0: her pieces are NPC-only, so with their drawing data (myoPut)
   nic.npcOnly = [];                                          // as if the player could wear them: added as before
   await A.onCharLooks('cl-outfit', {dataset: {who: 'lucia', id: 'nicole'}});
   out.outfit = ctx.oe;
@@ -435,7 +436,7 @@ class Picker(unittest.TestCase):
         self.assertTrue(r['pickedShown'])
         nicole = L.PRESETS[('lucia', 'nicole')]
         # 1.60.0 (npcslot, GitHub #312): her outfit is all pieces only NPCs can wear, so the free slot isn't offered
-        self.assertEqual(r['npcRefused'], 'This outfit uses pieces only NPCs can wear, so the game leaves a saved outfit slot empty. Use the NPC look instead.')
+        self.assertEqual(r['npcPut'], {**r['outfit'], 'character': 'lucia'})
         self.assertEqual(r['outfit']['kits'], [list(k) for k in nicole['outfit'] if k[1] in L.OUTFIT_STATES])
         self.assertEqual((r['outfit']['label'], r['outfit']['flag'], r['outfit']['allowUnwritten']), ('cbe62f7c', 0, True))
         self.assertEqual(json.loads(r['own']), {'lucia': {'preset': 'own', 'parts': ['face', 'hair', 'body']}})

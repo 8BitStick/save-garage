@@ -20037,6 +20037,13 @@
     for (const a of Object.values(g.add)) if (a.standout) n[a.model + ':' + a.standout] = (n[a.model + ':' + a.standout] || 0) + 1;
     return n;
   };
+  // 1.70.0 (Discord 28 Dec, kyorokii): the '88 Comet Widebody crashed the game when it was called while a normal '88 Comet
+  // was in the save too, and worked once that one was out. Said on its card while the save has a normal one (a car
+  // without the widebody's own kit part)
+  const GA_TWIN = {c189e231: '6840fec1'};
+  const GA_TWIN_NOTE = 'This save also has a normal ’88 Comet. One player’s game crashed when they called the widebody with the normal one still in the save. After they took the normal one out, it worked.';
+  const gaTwin = v => !!v.look && !!GA_TWIN[v.model] && (S.garage?.[S.slot]?.vehicles || []).some(x => x.model === v.model
+    && !(x.mods?.words || []).some(w => String(w).toLowerCase() === GA_TWIN[v.model]));
   // one card: a standout (its photo) or a game configuration look (the game's configuration in 3D: its config number)
   function gaStandoutCard(X, id, v, picked, can) {
     const m = X.byId.get(v.model);
@@ -20051,6 +20058,7 @@
     const note = v.oversized ? `<p class="note warn ga-card-note">${esc(GA_OVERSIZED)}</p>`
       : v.called ? `${gaCallPs5Only('ga-card-note')}<p class="note warn ga-card-note">${esc(GA_CALL_NOTE)}</p>`
       : v.mission && v.dropped ? `<p class="note ga-card-note">${esc(v.dropped === 1 ? GA_MISSION_DROPPED_1 : GA_MISSION_DROPPED.replace('{0}', nf.format(v.dropped)))}</p>`
+      : gaTwin(v) ? `<p class="note warn ga-card-note">${esc(GA_TWIN_NOTE)}</p>`
       : v.look && v.fromSave ? `<p class="note ga-card-note">${esc(GA_FROM_SAVE)}</p>`
       : !v.look && !v.game && !v.called && !v.mission && v.note ? `<p class="note warn ga-card-note">${esc(v.note)}</p>` : '';
     // a mission look's configuration number is the mission version's: its 3D view is that version's model, if there is one
