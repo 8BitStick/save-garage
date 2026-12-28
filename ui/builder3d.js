@@ -7,7 +7,7 @@
 // group `world` turns the one into the other.
 //
 // createView(host, o) with o.D (loadData), o.assets (a promise of {base, cars, mapArt} or null, see builder-models.js), o.look ('sat' or
-// 'map') and o.on {pick(id or null, add), drag(kind, value, phase), moved(), ground(x, y), lost(),
+// 'map') and o.on {pick(id or null, add, the point {x, y}), drag(kind, value, phase), moved(), ground(x, y), lost(),
 // loading(n)}. It returns {set(list, selected), look(x, y, z, distance), where(), top(), zoom(f), pan(dx, dy),
 // setLook(style), at(clientX, clientY), heading(), resize(), dispose()}. drag's kind is 'xy' ([dx, dy] metres), 'z'
 // (metres) or 'turn' (degrees), always from where the drag began; phase is 'start', 'move' or 'end'.
@@ -258,16 +258,16 @@ export async function createView(host, o) {
     t.edge.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
   }
   function make(it) {
-    const root = new THREE.Group(), body = it.start ? personShape() : it.thing.shape ? objectShape(it.thing) : vehicleShape(it.thing.kind, it.thing.box);
+    const root = new THREE.Group(), body = it.start ? personShape() : it.gate ? gateShape(it.gate, it.first) : it.thing.shape ? objectShape(it.thing) : vehicleShape(it.thing.kind, it.thing.box);
     body.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
-    const t = {root, body, key: it.key, id: it.id, own: true, box: it.start ? [-0.4, -0.4, 0, 0.4, 0.4, 1.9] : boxOf(it.thing),
+    const t = {root, body, key: it.key, id: it.id, own: true, box: it.start ? [-0.4, -0.4, 0, 0.4, 0.4, 1.9] : it.gate ? [-it.gate / 2, -0.25, 0, it.gate / 2, 0.25, 4.6] : boxOf(it.thing),
       edge: new THREE.LineSegments(EDGE, new THREE.LineBasicMaterial({color: ACCENT, depthTest: false}))};
     t.edge.renderOrder = 25; t.edge.visible = false;
     sizeEdge(t);
     root.rotation.order = 'ZXY';
     root.add(body, t.edge);
     pieces.add(root);
-    if (!it.start) {
+    if (!it.start && !it.gate) {
       loading++; o.on.loading?.(loading);
       models.get(it.key).then(m => {
         if (!m || gone || things.get(it.id) !== t) return;
@@ -277,6 +277,95 @@ export async function createView(host, o) {
       }).finally(() => { loading--; if (!gone) o.on.loading?.(loading); });
     }
     return t;
+  }
+  // a checkpoint: two posts with a band between them, its number over it (the first one is the start)
+  function gateShape(w, first) {
+    const g = new THREE.Group(), c = first ? START : TURN, m = new THREE.MeshLambertMaterial({color: c, emissive: c, emissiveIntensity: 0.35});
+    for (const x of [-w / 2, w / 2]) { const p = round(0.16, 4.6, m, 12); p.position.set(x, 0, 2.3); g.add(p); }
+    const band = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.7), new THREE.MeshBasicMaterial({color: c, transparent: true, opacity: 0.55, side: THREE.DoubleSide}));
+    band.rotation.x = Math.PI / 2; band.position.z = 4.2; g.add(band);
+    const foot = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.9), new THREE.MeshBasicMaterial({color: c, transparent: true, opacity: 0.4, side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4}));
+    foot.position.z = 0.06; g.add(foot);
+    return g;
+  }
+  // the numbers over the checkpoints, and the line through them
+  const course = new THREE.Group(); world.add(course);
+  function label(text, colour) {
+    const c = document.createElement('canvas'), x = c.getContext('2d');
+    c.width = c.height = 96;
+    x.fillStyle = 'rgba(13,12,32,.86)'; x.beginPath(); x.arc(48, 48, 44, 0, Math.PI * 2); x.fill();
+    x.lineWidth = 6; x.strokeStyle = colour; x.stroke();
+    x.fillStyle = '#fff'; x.font = '700 46px system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 48, 51);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({map: t, depthTest: false, transparent: true, sizeAttenuation: false}));
+    s.scale.setScalar(0.045); s.renderOrder = 27;
+    return s;
+  }
+  // a beam of light over the checkpoint that comes next
+  const beam = round(1.1, 40, new THREE.MeshBasicMaterial({color: TURN, transparent: true, opacity: 0.3, depthWrite: false, side: THREE.DoubleSide}), 20);
+  beam.visible = false; beam.renderOrder = 7; world.add(beam);
+  function setBeam(p) { beam.visible = !!p; if (p) { beam.position.set(p[0], p[1], p[2] + 25); beam.updateMatrixWorld(true); } }
+  function setCourse(points, line, closed) {               // points: [[x, y, z]], line: [[x, y, z]] or null
+    for (const c of [...course.children]) { course.remove(c); c.geometry?.dispose(); c.material.map?.dispose(); c.material.dispose(); }
+    points.forEach((p, i) => { const s = label(String(i + 1), i ? '#46ded6' : '#fbd26b'); s.position.set(p[0], p[1], p[2] + 6.2); course.add(s); });
+    if (line?.length > 1) {
+      const w = 0.55, L = closed ? [...line, line[0]] : line, pos = [], idx = [];
+      L.forEach((p, i) => {
+        const a = L[Math.max(0, i - 1)], b = L[Math.min(L.length - 1, i + 1)], n = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, x = (b[1] - a[1]) / n * w, y = -(b[0] - a[0]) / n * w;
+        pos.push(p[0] - x, p[1] - y, p[2] + 0.12, p[0] + x, p[1] + y, p[2] + 0.12);
+        if (i) idx.push(i * 2 - 2, i * 2 - 1, i * 2, i * 2, i * 2 - 1, i * 2 + 1);
+      });
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+      const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({color: START, transparent: true, opacity: 0.75, side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -6}));
+      m.renderOrder = 6; course.add(m);
+    }
+    request();
+  }
+
+  // ---- the test drive: cars that are moved every frame, and a camera behind one of them
+  const racers = new THREE.Group(), field = new Map(); world.add(racers);
+  let chased = null, cam = null;
+  function repaint(root, colour, mine) {                   // the paint of this copy alone: the shapes and the rest are shared
+    const kept = new Map();
+    root.traverse(m => {
+      if (!m.isMesh || !m.material.userData?.sgPaint) return;
+      let q = kept.get(m.material);
+      if (!q) { q = m.material.clone(); q.color.set(colour); kept.set(m.material, q); mine.push(q); }
+      m.material = q;
+    });
+  }
+  function setRacers(list) {                               // [{id, key, thing, colour}]; [] ends it
+    for (const [id, t] of field) { racers.remove(t.root); if (t.own) disposeShape(t.body); for (const m of t.mine) m.dispose(); field.delete(id); }
+    for (const it of list) {
+      const root = new THREE.Group(), body = vehicleShape(it.thing.kind, it.thing.box), t = {root, body, own: true, mine: [], lift: -boxOf(it.thing)[2]};
+      body.traverse(m => { if (m.isMesh) m.castShadow = true; });
+      root.matrixAutoUpdate = false; root.add(body); racers.add(root); field.set(it.id, t);
+      models.get(it.key).then(m => { if (!m || gone || field.get(it.id) !== t) return; disposeShape(t.body); root.remove(t.body); t.body = m; t.own = false; if (it.colour) repaint(m, it.colour, t.mine); root.add(m); request(); }).catch(() => {});
+    }
+    if (!list.length) { chased = null; cam = null; controls.enabled = true; ground(); }
+    request();
+  }
+  const bx = new THREE.Vector3(), by = new THREE.Vector3(), bz = new THREE.Vector3();
+  function poseRacer(id, p, f, u) {
+    const t = field.get(id);
+    if (!t) return;
+    by.set(...f); bz.set(...u); bx.crossVectors(by, bz);
+    t.root.matrix.makeBasis(bx, by, bz).setPosition(p[0] + u[0] * t.lift, p[1] + u[1] * t.lift, p[2] + u[2] * t.lift);
+    t.root.matrixWorldNeedsUpdate = true;
+  }
+  function chase(p, f, u, dt, wide = 1) {                  // behind the car; in a loop it waits outside and watches
+    controls.enabled = false; fly = null;
+    const n = Math.hypot(f[0], f[1]);
+    if (!chased) chased = n > 0.2 ? [f[0] / n, f[1] / n] : [0, 1];
+    const back = 7.5 * wide, k = 1 - Math.exp(-dt * 5);
+    if (u[2] > 0.45 && n > 0.3) { chased[0] += (f[0] / n - chased[0]) * k; chased[1] += (f[1] / n - chased[1]) * k; const m = Math.hypot(...chased) || 1; chased[0] /= m; chased[1] /= m; }
+    const want = toScene(p[0] - chased[0] * back, p[1] - chased[1] * back, p[2] + 2.9 * wide), at0 = toScene(p[0], p[1], p[2] + 1.2);
+    if (!cam || cam.distanceTo(want) > 60) cam = want.clone();
+    cam.x = want.x; cam.z = want.z; cam.y += (want.y - cam.y) * (1 - Math.exp(-dt * 9));
+    controls.target.copy(at0); camera.position.copy(cam);
+    follow(); camera.lookAt(at0); camera.updateMatrixWorld();
+    ground(); request();
   }
   function personShape() {
     const g = new THREE.Group(), m = new THREE.MeshLambertMaterial({color: START, emissive: 0x3a2c08});
@@ -360,7 +449,7 @@ export async function createView(host, o) {
       ringThin = thin;
       for (const [m, r, n] of [[ring, 0.018, 8], [ringGrip, 0.085, 6]]) { m.geometry.dispose(); m.geometry = new THREE.TorusGeometry(1, r * thin, n, 96); }
     }
-    turn.visible = ![...selected].every(id => id === 'start');
+    turn.visible = ![...selected].every(id => typeof id === 'string');
     gizmo.updateMatrixWorld(true);
   }
 
@@ -392,6 +481,7 @@ export async function createView(host, o) {
   let down = null;
   const pointers = new Set();
   canvas.addEventListener('pointerdown', e => {
+    if (field.size) { canvas.focus({preventScroll: true}); return; }      // driving: nothing is picked up
     fly = null;
     pointers.add(e.pointerId);
     if (pointers.size > 1) { if (down?.moved) o.on.drag(down.kind, down.last, 'end'); down = null; controls.enabled = true; return; }
@@ -399,7 +489,7 @@ export async function createView(host, o) {
     canvas.focus({preventScroll: true});
     aim(e);
     const hd = hitHandle(), t = hd ? null : hitThing();
-    down = {x: e.clientX, y: e.clientY, id: t?.id ?? null, add: e.shiftKey || e.ctrlKey || e.metaKey, kind: null, moved: false};
+    down = {x: e.clientX, y: e.clientY, id: t?.id ?? null, point: t ? {x: t.point.x, y: t.point.y, z: t.point.z} : null, add: e.shiftKey || e.ctrlKey || e.metaKey, kind: null, moved: false};
     if (hd) { down.kind = hd.object.userData.handle; down.from = toGame(hd.point); }
     else if (t && selected.has(down.id)) { down.kind = 'xy'; down.from = t.point.clone(); }
     if (down.kind) {
@@ -412,7 +502,7 @@ export async function createView(host, o) {
     }
   }, true);
   canvas.addEventListener('pointermove', e => {
-    if (!down?.kind) { if (!down && e.pointerType === 'mouse') { aim(e); canvas.style.cursor = hitHandle() ? 'grab' : hitThing(true) ? 'pointer' : ''; } return; }
+    if (!down?.kind) { if (!down && e.pointerType === 'mouse' && !field.size) { aim(e); canvas.style.cursor = hitHandle() ? 'grab' : hitThing(true) ? 'pointer' : ''; } return; }
     if (!down.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 4) return;
     aim(e);
     if (!game.intersectPlane(plane, hitP) || hitP.distanceTo(game.origin) > 5000) return;
@@ -435,11 +525,11 @@ export async function createView(host, o) {
     if (d.moved) { o.on.drag(d.kind, d.last, 'end'); return; }
     if (e.type !== 'pointerup' || Math.hypot(e.clientX - d.x, e.clientY - d.y) >= 5 || (d.kind && d.kind !== 'xy')) return;
     if (d.id === null && distance() > WHOLE) { const p = api.at(e.clientX, e.clientY); if (p) o.on.ground?.(p.x, p.y); return; }
-    o.on.pick(d.id, d.add);
+    o.on.pick(d.id, d.add, d.point || api.at(e.clientX, e.clientY));
   };
   canvas.addEventListener('pointerup', up);
   canvas.addEventListener('pointercancel', up);
-  canvas.addEventListener('dblclick', e => { aim(e); if (hitThing(true)) return; const p = api.at(e.clientX, e.clientY); if (p) o.on.ground?.(p.x, p.y); });
+  canvas.addEventListener('dblclick', e => { if (field.size) return; aim(e); if (hitThing(true)) return; const p = api.at(e.clientX, e.clientY); if (p) o.on.ground?.(p.x, p.y); });
   canvas.addEventListener('wheel', () => { fly = null; }, {passive: true});
 
   // ---- the camera: OrbitControls moves it, the map is told where it looks
@@ -481,9 +571,10 @@ export async function createView(host, o) {
   };
 
   const api = {
-    canvas, set, floor: (x, y) => floorAt(D, x, y),
+    canvas, set, setCourse, setBeam, setRacers, poseRacer, chase, floor: (x, y) => floorAt(D, x, y),
     resize() { map.resize(); follow(); },
     look(x, y, z, d = 45, quick = false) { go(toScene(x, y, z), toScene(x + d * 0.42, y - d * 0.78, z + d * 0.48), quick); },
+    shootAt(t, c) { go(toScene(...t), toScene(...c), true); },      // a camera set by hand, for the maps' pictures
     where() { const t = target(); return {x: t.x, y: t.y, z: t.z}; },
     top(d = Math.max(30, distance())) { const t = controls.target; go(t.clone(), new THREE.Vector3(t.x, t.y + d, t.z + 0.01)); },     // straight down, north up
     whole() { go(toScene(-3200, -900, 0), toScene(-3200, -901, 15500)); },
@@ -497,7 +588,7 @@ export async function createView(host, o) {
     },
     distance, far: () => distance() > WHOLE,
     heading() { const c = toGame(camera.position), t = target(); return Math.atan2(t.y - c.y, t.x - c.x) / rad - 90; },   // the way the camera looks, 0 is north
-    frameNow() { return map.frame(); }, stats: () => ({...map.stats(), loading, things: things.size, plain: [...things.values()].filter(t => t.own && t.id !== 'start').length}),
+    frameNow() { return map.frame(); }, stats: () => ({...map.stats(), loading, things: things.size, plain: [...things.values()].filter(t => t.own && typeof t.id !== 'string').length}),
     models,
     screen(x, y, z) { const v = toScene(x, y, z).project(camera), r = canvas.getBoundingClientRect(); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; },
     handles() { sizeGizmo(); return {z: api.screen(centre.x, centre.y, arrow.position.z + arrow.scale.z * 0.8), turn: api.screen(centre.x + turn.scale.x, centre.y, turn.position.z)}; },

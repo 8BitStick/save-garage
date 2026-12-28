@@ -62,7 +62,7 @@
     ['body', 'Body sliders', 'Weight, muscle, chest, butt and hips for Lucia and Jason, and body codes to share.', 'sliders', 'body', '', ['body']],
     ['guns', 'Guns and ammo', 'Fill ammo, add guns, standout weapons, finishes and parts.', 'gun', 'ammo', '', ['ammo']],
     ['cars', 'Cars and garages', 'Add, remove and customise cars, plates, police cars and garages.', 'car', 'garage', '', ['garage']],
-    ['build', 'Map builder', 'Build ramps, loops and decks in 3D, park cars on them and start the game there.', 'cube', 'builder', '', ['builder']],
+    ['build', 'Map builder', 'Load a stunt map with one click, build your own ramps and loops, or lay a race track and drive it against other cars.', 'cube', 'builder', '', ['builder']],
     ['complete', '100% and trophies', 'The 100% checklist, collectibles, medals, missed events and trophies.', 'checklist', 'completion', '', ['completion', 'trophies']],
     ['people', 'Lucia and Jason', 'Skill levels, health, armour, criminal profile, relationship and the map.', 'world', 'world', '', ['world']],
     ['fix', 'Fix a problem', 'A stuck shop, a broken wardrobe, a hideout that won’t complete, money you can’t spend.', 'wrench', 'fix', '', []]];
@@ -30975,7 +30975,7 @@
   function panelBuilder(s) {
     const B = S.world[s.file]?.builder;
     const head = `<header class="mx-head"><p class="mx-eyebrow">Edit${riskTag('experimental')}</p><h2 class="mx-title">Map builder</h2>
-      <p class="mx-lead">Build ramps, loops and decks, park cars on them, and start the game there if you like.</p></header>`;
+      <p class="mx-lead">Load a ready stunt map, build your own out of ramps, loops and decks, or lay a race track and drive it here against other cars.</p></header>`;
     if (!B || B.problem) return `<div class="mb-page mx-page">${head}<div class="callout">This save has no list of placed objects, so nothing can be built in it. Save once in the game with the newest version and download it again.</div></div>`;
     const d = draftOf(s.file).world.builder, items = d?.items || B.items, n = items.length, v = items.filter(x => x.k.startsWith('v:')).length;
     return `<div class="mb-page mx-page">${head}
@@ -31021,7 +31021,7 @@
         const {createBuilder} = await import('./builder.js');
         const w = draftOf(file).world, names = new Map(read.catalogue.vehicles.map(x => [x.k.slice(2), x.name]));
         S.mb = {file, read, b: createBuilder({read, draft: w.builder || null, position: S.world[file]?.teleport?.position || null, esc, ic, nf: nf2, keepFrame: !!S.keepFrames,
-          title: s.name || s.file, tag: riskTag('experimental'), assets: mbAssets, carPic: h => gaPicImg({model: h, name: names.get(h)}),
+          title: s.name || s.file, key: file, tag: riskTag('experimental'), assets: mbAssets, carPic: h => gaPicImg({model: h, name: names.get(h)}),
           onClose() { S.mainKey = ''; renderMain(); $('[data-act="mb-open"]')?.focus({preventScroll: true}); if (dirty(s)) toast(`${T('Changes not saved yet')}. ${T('Save edits, at the bottom of the page, writes them.')}`, 'info', {act: 'save', label: T('Save')}); },
           onChange(edit) {
             const d = draftOf(file).world;
@@ -33262,7 +33262,7 @@
     ['Lucia', [W_EDIT, W_WORLD], 'strength cardio focus skills levels health stamina special meter max maxed stats full bar bars', {tab: 'world', find: 'Lucia'}],
     ['Jason', [W_EDIT, W_WORLD], 'strength cardio focus skills levels health stamina special meter max maxed stats full bar bars', {tab: 'world', find: 'Jason'}],
     ['Teleport', [W_EDIT], 'teleport position location move spawn', {tab: 'teleport'}],
-    ['Map builder', [W_EDIT], 'map builder creator editor ramp ramps loop deck stunt track race container barrier place spawn objects props cars vehicles helicopter in the world sky base start there', {tab: 'builder'}],
+    ['Map builder', [W_EDIT], 'map builder creator editor ramp ramps loop deck stunt stunts track race racing container barrier place spawn objects props cars vehicles helicopter in the world sky base start there stunt map maps preset ready made race track creator custom race ai drivers opponents checkpoint checkpoints laps lap grid test drive street races make my own', {tab: 'builder'}],
     ['What can go wrong with Teleport', [W_EDIT, 'Teleport'], 'teleport risk bridge overpass rooftop building mission backup', {tab: 'teleport', open: 'tpRisk', find: 'What can go wrong with Teleport'}],
     ['More map controls and how to use the map', [W_EDIT, 'Teleport'], 'teleport map view 2d 3d detailed top-down legend keyboard heights', {tab: 'teleport', open: 'tpMore', find: 'More map controls and how to use the map'}],
     ['All stats', [W_EDIT], 'every stat raw stats search', {tab: 'all'}],
