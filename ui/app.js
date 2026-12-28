@@ -31877,7 +31877,7 @@
       <ul><li><span>Edited:</span> ${name(r.file)} <span>in the download of</span> ${when(r.download)}</li>
         ${missing ? '' : `<li><span>Has the clothes now:</span> ${r.holding.map(name).join(', ')}</li>`}</ul>
       ${missing ? `<p>Usually the send-back didn’t finish, PS Plus auto-sync put an older copy back, or another save (one from someone else, for example) replaced it.</p>
-      <p>To fix it, open that download under Earlier downloads and send its edited save back, or make the edit again on the save you play. Then load that save from Load Game, not Continue.</p>` : ''}
+      <p>To fix it, open that download under Earlier downloads and send its edited save back, or make the edit again on the save you play. Then load that save from Load Game, not Continue.</p>` : '<p>That is normal if you saved the game into another slot after the edit. Save Garage didn’t move any save.</p>'}
       <p class="note">If you put the original back on purpose, you can ignore this.</p>
       <div class="row"><button class="btn small quiet" type="button" data-act="wdc-hide">Hide this</button></div></div></div>`;
   }
