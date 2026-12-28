@@ -12200,5 +12200,15 @@
 "When a car is ready, Wyman asks for $1,500 on BuckMe. Sometimes BuckMe won’t let you pay, and the car is never delivered.": "Bir araba hazır olunca Wyman BuckMe’den 1.500 $ ister. Bazen BuckMe ödemene izin vermez ve araba hiç teslim edilmez.",
 "What it changes: the payment is marked as done, the way the game does it. No money leaves your account, and everything else stays as it is.": "Neyi değiştirir: ödeme, oyunun yaptığı gibi yapılmış sayılır. Hesabından para çıkmaz, diğer her şey olduğu gibi kalır.",
 "Try to pay on BuckMe first, and use this only if that doesn’t work. After loading the save: wait for Wyman’s text that the money arrived. Keep the save from before.": "Önce BuckMe’den ödemeyi dene, bunu yalnızca olmazsa kullan. Kaydı yükledikten sonra: Wyman’in paranın geldiğini söyleyen mesajını bekle. Önceki kaydı sakla.",
-"Experimental: Lx152-G4 found it and got the Transgressor and the Kit Car this way on one PS5. The other three cars haven’t been tried yet.": "Deneysel: Lx152-G4 buldu ve bir PS5’te Transgressor ile Kit Car’ı bu yolla aldı. Diğer üç araba henüz denenmedi."
+"Experimental: Lx152-G4 found it and got the Transgressor and the Kit Car this way on one PS5. The other three cars haven’t been tried yet.": "Deneysel: Lx152-G4 buldu ve bir PS5’te Transgressor ile Kit Car’ı bu yolla aldı. Diğer üç araba henüz denenmedi.",
+"Clothes the game may not show": "Oyunun göstermeyebileceği giysiler",
+"The game needs drawing data for these pieces, and this save has none for them. They may turn into default clothes, however often you load the save.": "Oyun bu parçalar için çizim verisine ihtiyaç duyar ve bu kayıtta bu veri yok. Kaydı kaç kez yüklerseniz yükleyin varsayılan giysilere dönüşebilirler.",
+"Add the drawing data": "Çizim verilerini ekle",
+"Leave the drawing data out": "Çizim verilerini ekleme",
+"Your outfits stay exactly as they are. Not tested on a console yet, so keep a copy of your save.": "Kıyafetleriniz tam olarak olduğu gibi kalır. Henüz konsolda denenmedi, bu yüzden kaydınızın bir kopyasını saklayın.",
+"Nothing found: every piece Save Garage has drawing data for has it in this save. If clothes still don’t show in the game, load another save there first and then this one again, two or three times.": "Bir şey bulunamadı: Save Garage’da çizim verisi olan her parçanın verisi bu kayıtta var. Giysiler oyunda yine de görünmüyorsa orada önce başka bir kaydı, sonra yeniden bu kaydı yükleyin; bunu iki üç kez yapın.",
+"Drawing data added for clothes in saved outfits (Jason)": "Kayıtlı kıyafetlerdeki giysiler için çizim verisi eklendi (Jason)",
+"Drawing data added for clothes in saved outfits (Lucia)": "Kayıtlı kıyafetlerdeki giysiler için çizim verisi eklendi (Lucia)",
+"My modded outfits turn into default clothes in the game": "Modlu kıyafetlerim oyunda varsayılan giysilere dönüşüyor",
+"Your outfit slots shows which clothes miss their drawing data, and adds it.": "Kıyafet yuvalarınız, hangi giysilerin çizim verisinin eksik olduğunu gösterir ve ekler."
 }

@@ -12200,5 +12200,15 @@
 "When a car is ready, Wyman asks for $1,500 on BuckMe. Sometimes BuckMe won’t let you pay, and the car is never delivered.": "Quando un’auto è pronta, Wyman chiede 1.500 $ su BuckMe. A volte BuckMe non ti lascia pagare e l’auto non viene mai consegnata.",
 "What it changes: the payment is marked as done, the way the game does it. No money leaves your account, and everything else stays as it is.": "Cosa cambia: il pagamento risulta fatto, come fa il gioco. Dal tuo conto non escono soldi e tutto il resto resta com’è.",
 "Try to pay on BuckMe first, and use this only if that doesn’t work. After loading the save: wait for Wyman’s text that the money arrived. Keep the save from before.": "Prova prima a pagare su BuckMe e usa questo solo se non funziona. Dopo aver caricato il salvataggio: aspetta il messaggio di Wyman che dice che i soldi sono arrivati. Tieni il salvataggio di prima.",
-"Experimental: Lx152-G4 found it and got the Transgressor and the Kit Car this way on one PS5. The other three cars haven’t been tried yet.": "Sperimentale: Lx152-G4 l’ha scoperto e ha ottenuto così la Transgressor e la Kit Car su una PS5. Le altre tre auto non sono ancora state provate."
+"Experimental: Lx152-G4 found it and got the Transgressor and the Kit Car this way on one PS5. The other three cars haven’t been tried yet.": "Sperimentale: Lx152-G4 l’ha scoperto e ha ottenuto così la Transgressor e la Kit Car su una PS5. Le altre tre auto non sono ancora state provate.",
+"Clothes the game may not show": "Vestiti che il gioco potrebbe non mostrare",
+"The game needs drawing data for these pieces, and this save has none for them. They may turn into default clothes, however often you load the save.": "Il gioco ha bisogno dei dati di disegno di questi pezzi, e in questo salvataggio mancano. Possono diventare vestiti predefiniti, anche se carichi il salvataggio più volte.",
+"Add the drawing data": "Aggiungi i dati di disegno",
+"Leave the drawing data out": "Non aggiungere i dati di disegno",
+"Your outfits stay exactly as they are. Not tested on a console yet, so keep a copy of your save.": "I tuoi outfit restano esattamente come sono. Non ancora provato su console, quindi tieni una copia del salvataggio.",
+"Nothing found: every piece Save Garage has drawing data for has it in this save. If clothes still don’t show in the game, load another save there first and then this one again, two or three times.": "Non è stato trovato nulla: ogni pezzo per cui Save Garage ha i dati di disegno li ha in questo salvataggio. Se nel gioco i vestiti ancora non si vedono, carica lì prima un altro salvataggio e poi di nuovo questo, due o tre volte.",
+"Drawing data added for clothes in saved outfits (Jason)": "Dati di disegno aggiunti per i vestiti degli outfit salvati (Jason)",
+"Drawing data added for clothes in saved outfits (Lucia)": "Dati di disegno aggiunti per i vestiti degli outfit salvati (Lucia)",
+"My modded outfits turn into default clothes in the game": "I miei outfit moddati diventano vestiti predefiniti nel gioco",
+"Your outfit slots shows which clothes miss their drawing data, and adds it.": "I tuoi slot per gli outfit mostra a quali vestiti mancano i dati di disegno e li aggiunge."
 }

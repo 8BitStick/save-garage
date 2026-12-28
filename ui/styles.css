@@ -4453,6 +4453,7 @@ details.note-fold > summary:focus-visible { outline: 2px solid var(--sg-focus); 
 .myo-lab { font-size: var(--sg-text-small); color: var(--sg-text-2); }
 .myo-n { min-width: 1.4em; padding: 0 .35em; border-radius: 999px; background: var(--sg-surface-3, var(--sg-surface-2)); font-size: var(--sg-text-label); text-align: center; }
 .oe-room-list { margin: .3rem 0; padding-inline-start: 1.1rem; }
+.of-draw .row { margin-block: var(--sg-space-2); }
 @media (max-width: 760px) { .myo-row { grid-template-columns: 4rem minmax(0, 1fr); } .myo-acts { grid-column: 1 / -1; justify-content: flex-start; } }
 
 /* ================================================================ 1.53.0: a calmer, task-first Edit step

@@ -12200,5 +12200,15 @@
 "When a car is ready, Wyman asks for $1,500 on BuckMe. Sometimes BuckMe won’t let you pay, and the car is never delivered.": "عندما تصبح السيارة جاهزة، يطلب Wyman 1,500$ على BuckMe. أحيانًا لا يسمح لك BuckMe بالدفع، ولا تُسلَّم السيارة أبدًا.",
 "What it changes: the payment is marked as done, the way the game does it. No money leaves your account, and everything else stays as it is.": "ما الذي يتغير: يُعلَّم الدفع على أنه تم، كما تفعل اللعبة. لا يخرج أي مال من حسابك، وكل شيء آخر يبقى كما هو.",
 "Try to pay on BuckMe first, and use this only if that doesn’t work. After loading the save: wait for Wyman’s text that the money arrived. Keep the save from before.": "حاول الدفع على BuckMe أولًا، ولا تستخدم هذا إلا إذا لم ينجح ذلك. بعد تحميل الحفظ: انتظر رسالة Wyman التي تقول إن المال وصل. احتفظ بالحفظ السابق.",
-"Experimental: Lx152-G4 found it and got the Transgressor and the Kit Car this way on one PS5. The other three cars haven’t been tried yet.": "تجريبي: اكتشفه Lx152-G4 وحصل بهذه الطريقة على Transgressor وKit Car على جهاز PS5 واحد. لم تُجرَّب السيارات الثلاث الأخرى بعد."
+"Experimental: Lx152-G4 found it and got the Transgressor and the Kit Car this way on one PS5. The other three cars haven’t been tried yet.": "تجريبي: اكتشفه Lx152-G4 وحصل بهذه الطريقة على Transgressor وKit Car على جهاز PS5 واحد. لم تُجرَّب السيارات الثلاث الأخرى بعد.",
+"Clothes the game may not show": "ملابس قد لا تعرضها اللعبة",
+"The game needs drawing data for these pieces, and this save has none for them. They may turn into default clothes, however often you load the save.": "تحتاج اللعبة إلى بيانات رسم لهذه القطع، ولا توجد لها بيانات في ملف الحفظ هذا. قد تتحول إلى ملابس افتراضية مهما حمّلت الملف من مرات.",
+"Add the drawing data": "أضف بيانات الرسم",
+"Leave the drawing data out": "لا تضف بيانات الرسم",
+"Your outfits stay exactly as they are. Not tested on a console yet, so keep a copy of your save.": "تبقى أزياؤك كما هي تمامًا. لم يُختبر على جهاز ألعاب بعد، لذا احتفظ بنسخة من ملف الحفظ.",
+"Nothing found: every piece Save Garage has drawing data for has it in this save. If clothes still don’t show in the game, load another save there first and then this one again, two or three times.": "لم يُعثر على شيء: كل قطعة لدى Save Garage بيانات رسم لها موجودة بياناتها في ملف الحفظ هذا. إن ظلت الملابس لا تظهر في اللعبة، فحمّل هناك ملف حفظ آخر أولًا ثم هذا من جديد، مرتين أو ثلاث مرات.",
+"Drawing data added for clothes in saved outfits (Jason)": "أُضيفت بيانات الرسم لملابس الأزياء المحفوظة (Jason)",
+"Drawing data added for clothes in saved outfits (Lucia)": "أُضيفت بيانات الرسم لملابس الأزياء المحفوظة (Lucia)",
+"My modded outfits turn into default clothes in the game": "أزيائي المعدّلة تتحول إلى ملابس افتراضية في اللعبة",
+"Your outfit slots shows which clothes miss their drawing data, and adds it.": "يعرض قسم خانات أزيائك الملابس التي تنقصها بيانات الرسم ويضيفها."
 }

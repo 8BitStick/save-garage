@@ -12200,5 +12200,15 @@
 "When a car is ready, Wyman asks for $1,500 on BuckMe. Sometimes BuckMe won’t let you pay, and the car is never delivered.": "차가 준비되면 Wyman이 BuckMe로 $1,500를 요구합니다. 가끔 BuckMe에서 지불이 되지 않아 차가 끝내 오지 않습니다.",
 "What it changes: the payment is marked as done, the way the game does it. No money leaves your account, and everything else stays as it is.": "바뀌는 것: 게임이 하는 방식대로 지불이 끝난 것으로 표시됩니다. 계좌에서 돈이 나가지 않고 나머지는 모두 그대로입니다.",
 "Try to pay on BuckMe first, and use this only if that doesn’t work. After loading the save: wait for Wyman’s text that the money arrived. Keep the save from before.": "먼저 BuckMe로 지불해 보고, 안 될 때만 사용하세요. 세이브를 불러온 뒤: 돈이 도착했다는 Wyman의 문자를 기다리세요. 이전 세이브는 보관하세요.",
-"Experimental: Lx152-G4 found it and got the Transgressor and the Kit Car this way on one PS5. The other three cars haven’t been tried yet.": "실험적: Lx152-G4가 찾아냈고 PS5 한 대에서 이 방법으로 Transgressor와 Kit Car를 받았습니다. 나머지 세 대는 아직 시험되지 않았습니다."
+"Experimental: Lx152-G4 found it and got the Transgressor and the Kit Car this way on one PS5. The other three cars haven’t been tried yet.": "실험적: Lx152-G4가 찾아냈고 PS5 한 대에서 이 방법으로 Transgressor와 Kit Car를 받았습니다. 나머지 세 대는 아직 시험되지 않았습니다.",
+"Clothes the game may not show": "게임에 안 보일 수 있는 옷",
+"The game needs drawing data for these pieces, and this save has none for them. They may turn into default clothes, however often you load the save.": "이 아이템들에는 그리기 데이터가 필요한데 이 세이브에는 없어요. 세이브를 몇 번 불러와도 기본 옷으로 바뀔 수 있어요.",
+"Add the drawing data": "그리기 데이터 추가",
+"Leave the drawing data out": "그리기 데이터 추가 안 함",
+"Your outfits stay exactly as they are. Not tested on a console yet, so keep a copy of your save.": "의상은 그대로 유지돼요. 콘솔에서는 아직 시험하지 않았으니 세이브 사본을 보관하세요.",
+"Nothing found: every piece Save Garage has drawing data for has it in this save. If clothes still don’t show in the game, load another save there first and then this one again, two or three times.": "찾은 것이 없어요. Save Garage에 그리기 데이터가 있는 아이템은 모두 이 세이브에 데이터가 들어 있어요. 그래도 게임에서 옷이 안 보이면 먼저 다른 세이브를 불러온 다음 이 세이브를 다시 불러오세요. 두세 번 반복하세요.",
+"Drawing data added for clothes in saved outfits (Jason)": "저장한 의상의 옷에 그리기 데이터 추가 (Jason)",
+"Drawing data added for clothes in saved outfits (Lucia)": "저장한 의상의 옷에 그리기 데이터 추가 (Lucia)",
+"My modded outfits turn into default clothes in the game": "모드 의상이 게임에서 기본 옷으로 바뀌어요",
+"Your outfit slots shows which clothes miss their drawing data, and adds it.": "내 의상 슬롯에서 그리기 데이터가 빠진 옷을 확인하고 추가할 수 있어요."
 }

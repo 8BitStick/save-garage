@@ -12200,5 +12200,15 @@
 "When a car is ready, Wyman asks for $1,500 on BuckMe. Sometimes BuckMe won’t let you pay, and the car is never delivered.": "車が仕上がると、WymanはBuckMeで$1,500を求めてきます。BuckMeで支払えず、車がいつまでも届かないことがあります。",
 "What it changes: the payment is marked as done, the way the game does it. No money leaves your account, and everything else stays as it is.": "変更内容: ゲームと同じ形で、支払いが済んだことになります。口座からお金は減らず、ほかはすべてそのままです。",
 "Try to pay on BuckMe first, and use this only if that doesn’t work. After loading the save: wait for Wyman’s text that the money arrived. Keep the save from before.": "まずBuckMeで支払いを試し、できないときだけ使ってください。セーブを読み込んだら、お金が届いたというWymanのメッセージを待ちます。変更前のセーブは残しておいてください。",
-"Experimental: Lx152-G4 found it and got the Transgressor and the Kit Car this way on one PS5. The other three cars haven’t been tried yet.": "実験的: Lx152-G4が見つけ、1台のPS5でこの方法によりTransgressorとKit Carを受け取りました。ほかの3台はまだ試されていません。"
+"Experimental: Lx152-G4 found it and got the Transgressor and the Kit Car this way on one PS5. The other three cars haven’t been tried yet.": "実験的: Lx152-G4が見つけ、1台のPS5でこの方法によりTransgressorとKit Carを受け取りました。ほかの3台はまだ試されていません。",
+"Clothes the game may not show": "ゲームに表示されない可能性がある服",
+"The game needs drawing data for these pieces, and this save has none for them. They may turn into default clothes, however often you load the save.": "これらのアイテムには描画データが必要ですが、このセーブには入っていません。何度ロードしても、初期の服になることがあります。",
+"Add the drawing data": "描画データを追加",
+"Leave the drawing data out": "描画データを追加しない",
+"Your outfits stay exactly as they are. Not tested on a console yet, so keep a copy of your save.": "衣装はそのまま変わりません。本体ではまだ試されていないので、セーブのコピーを残してください。",
+"Nothing found: every piece Save Garage has drawing data for has it in this save. If clothes still don’t show in the game, load another save there first and then this one again, two or three times.": "見つかりませんでした。Save Garageが描画データを持つアイテムは、すべてこのセーブに入っています。それでもゲームで服が表示されない場合は、先に別のセーブをロードしてからこのセーブをもう一度ロードし、2、3回繰り返してください。",
+"Drawing data added for clothes in saved outfits (Jason)": "保存した衣装の服に描画データを追加（Jason）",
+"Drawing data added for clothes in saved outfits (Lucia)": "保存した衣装の服に描画データを追加（Lucia）",
+"My modded outfits turn into default clothes in the game": "改造した衣装がゲームで初期の服になる",
+"Your outfit slots shows which clothes miss their drawing data, and adds it.": "「あなたの衣装スロット」で、描画データが足りない服を確認して追加できます。"
 }

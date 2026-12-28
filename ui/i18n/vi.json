@@ -12200,5 +12200,15 @@
 "When a car is ready, Wyman asks for $1,500 on BuckMe. Sometimes BuckMe won’t let you pay, and the car is never delivered.": "Khi một chiếc xe đã sẵn sàng, Wyman đòi 1.500 $ qua BuckMe. Đôi khi BuckMe không cho bạn trả, và chiếc xe không bao giờ được giao.",
 "What it changes: the payment is marked as done, the way the game does it. No money leaves your account, and everything else stays as it is.": "Những gì thay đổi: khoản thanh toán được đánh dấu là đã xong, đúng như cách trò chơi làm. Không có tiền nào rời tài khoản của bạn, mọi thứ khác giữ nguyên.",
 "Try to pay on BuckMe first, and use this only if that doesn’t work. After loading the save: wait for Wyman’s text that the money arrived. Keep the save from before.": "Hãy thử trả qua BuckMe trước, và chỉ dùng cách này nếu không được. Sau khi tải bản lưu: chờ tin nhắn của Wyman báo tiền đã đến. Giữ lại bản lưu trước đó.",
-"Experimental: Lx152-G4 found it and got the Transgressor and the Kit Car this way on one PS5. The other three cars haven’t been tried yet.": "Thử nghiệm: Lx152-G4 đã tìm ra và nhận được Transgressor cùng Kit Car theo cách này trên một máy PS5. Ba chiếc xe còn lại chưa được thử."
+"Experimental: Lx152-G4 found it and got the Transgressor and the Kit Car this way on one PS5. The other three cars haven’t been tried yet.": "Thử nghiệm: Lx152-G4 đã tìm ra và nhận được Transgressor cùng Kit Car theo cách này trên một máy PS5. Ba chiếc xe còn lại chưa được thử.",
+"Clothes the game may not show": "Quần áo trò chơi có thể không hiện",
+"The game needs drawing data for these pieces, and this save has none for them. They may turn into default clothes, however often you load the save.": "Trò chơi cần dữ liệu hiển thị cho các món này, nhưng bản lưu này không có. Chúng có thể biến thành quần áo mặc định dù bạn tải bản lưu bao nhiêu lần.",
+"Add the drawing data": "Thêm dữ liệu hiển thị",
+"Leave the drawing data out": "Không thêm dữ liệu hiển thị",
+"Your outfits stay exactly as they are. Not tested on a console yet, so keep a copy of your save.": "Trang phục của bạn vẫn giữ nguyên. Chưa thử trên máy chơi game, vì vậy hãy giữ một bản sao bản lưu.",
+"Nothing found: every piece Save Garage has drawing data for has it in this save. If clothes still don’t show in the game, load another save there first and then this one again, two or three times.": "Không tìm thấy gì: mọi món mà Save Garage có dữ liệu hiển thị đều đã có dữ liệu trong bản lưu này. Nếu quần áo vẫn không hiện trong trò chơi, hãy tải một bản lưu khác trước rồi tải lại bản này, hai hoặc ba lần.",
+"Drawing data added for clothes in saved outfits (Jason)": "Đã thêm dữ liệu hiển thị cho quần áo trong trang phục đã lưu (Jason)",
+"Drawing data added for clothes in saved outfits (Lucia)": "Đã thêm dữ liệu hiển thị cho quần áo trong trang phục đã lưu (Lucia)",
+"My modded outfits turn into default clothes in the game": "Trang phục mod của tôi biến thành quần áo mặc định trong trò chơi",
+"Your outfit slots shows which clothes miss their drawing data, and adds it.": "Khe trang phục của bạn cho thấy quần áo nào thiếu dữ liệu hiển thị và thêm vào."
 }

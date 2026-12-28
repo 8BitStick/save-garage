@@ -471,7 +471,8 @@ def _draws(edits, who):
             hit = True
             if k == 'outfitEditor' and isinstance(mine, dict) and isinstance(mine.get('slots'), dict):
                 slots = [str(x) for x in mine['slots']]
-    looks = edits.get('charLooks')
+    looks, ask = edits.get('charLooks'), edits.get('outfitDraw')      # outfitDraw: only this step ('Add the drawing data')
+    hit = hit or (isinstance(ask, dict) and who in (ask.get('characters') or []))
     return slots if hit or (isinstance(looks, dict) and looks.get(who)) else None
 
 

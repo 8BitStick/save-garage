@@ -200,3 +200,19 @@ def room(b, before, edit):
         _, log = apply(b, {w: list(slots)}, before)
         out[w] = {'left': [[k, (H.where_of(k) or {}).get('slot'), small(k)] for x in log for k in x['noRoom']]}
     return out
+
+
+def missing(b):
+    """For an opened save (the page's Outfit editor): {character: {'add': [...], 'left': [...]}} with, as in room(), the
+    pieces of the outfits this save has without their drawing data: those with room for it, which an edit of any outfit or
+    the 'outfitDraw' edit (savedit.py) puts in, and those without. A save another editor wrote is the usual case. A
+    character with nothing missing isn't in it."""
+    out, t = {}, fl.Save(b).text(L.LOOKS)
+    for w in ('lucia', 'jason'):
+        try:
+            plan = _plan(t, w, own=_own(t, w))
+        except (fl.FeatureError, KeyError, ValueError, IndexError, TypeError, StopIteration):
+            continue
+        if plan and (plan[2] or plan[3]):
+            out[w] = {n: [[k, (H.where_of(k) or {}).get('slot'), small(k)] for k in ks] for n, ks in (('add', plan[2]), ('left', plan[3]))}
+    return out

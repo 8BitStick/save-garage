@@ -12200,5 +12200,15 @@
 "When a car is ready, Wyman asks for $1,500 on BuckMe. Sometimes BuckMe won’t let you pay, and the car is never delivered.": "Когда машина готова, Wyman просит 1500 $ через BuckMe. Иногда BuckMe не даёт заплатить, и машину так и не доставляют.",
 "What it changes: the payment is marked as done, the way the game does it. No money leaves your account, and everything else stays as it is.": "Что меняется: оплата отмечается выполненной, как это делает сама игра. Деньги со счёта не уходят, и всё остальное остаётся как есть.",
 "Try to pay on BuckMe first, and use this only if that doesn’t work. After loading the save: wait for Wyman’s text that the money arrived. Keep the save from before.": "Сначала попробуй заплатить через BuckMe, а это используй, только если не получается. После загрузки сохранения: подожди сообщения Wyman о том, что деньги пришли. Сохрани прежнее сохранение.",
-"Experimental: Lx152-G4 found it and got the Transgressor and the Kit Car this way on one PS5. The other three cars haven’t been tried yet.": "Экспериментально: Lx152-G4 нашёл это и получил так Transgressor и Kit Car на одной PS5. Остальные три машины ещё не проверяли."
+"Experimental: Lx152-G4 found it and got the Transgressor and the Kit Car this way on one PS5. The other three cars haven’t been tried yet.": "Экспериментально: Lx152-G4 нашёл это и получил так Transgressor и Kit Car на одной PS5. Остальные три машины ещё не проверяли.",
+"Clothes the game may not show": "Одежда, которую игра может не показать",
+"The game needs drawing data for these pieces, and this save has none for them. They may turn into default clothes, however often you load the save.": "Игре нужны данные отрисовки для этих вещей, а в этом сохранении их нет. Вещи могут превратиться в одежду по умолчанию, сколько бы раз ты ни загружал сохранение.",
+"Add the drawing data": "Добавить данные отрисовки",
+"Leave the drawing data out": "Не добавлять данные отрисовки",
+"Your outfits stay exactly as they are. Not tested on a console yet, so keep a copy of your save.": "Твои наряды останутся точно такими, как есть. На консоли ещё не проверено, поэтому оставь копию сохранения.",
+"Nothing found: every piece Save Garage has drawing data for has it in this save. If clothes still don’t show in the game, load another save there first and then this one again, two or three times.": "Ничего не найдено: у каждой вещи, для которой в Save Garage есть данные отрисовки, они есть в этом сохранении. Если одежда всё равно не видна в игре, загрузи там сначала другое сохранение, а затем снова это, два или три раза.",
+"Drawing data added for clothes in saved outfits (Jason)": "Добавлены данные отрисовки для одежды в сохранённых нарядах (Jason)",
+"Drawing data added for clothes in saved outfits (Lucia)": "Добавлены данные отрисовки для одежды в сохранённых нарядах (Lucia)",
+"My modded outfits turn into default clothes in the game": "Мои модифицированные наряды превращаются в игре в одежду по умолчанию",
+"Your outfit slots shows which clothes miss their drawing data, and adds it.": "Раздел «Твои слоты нарядов» показывает, какой одежде не хватает данных отрисовки, и добавляет их."
 }

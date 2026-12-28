@@ -12200,5 +12200,15 @@
 "When a car is ready, Wyman asks for $1,500 on BuckMe. Sometimes BuckMe won’t let you pay, and the car is never delivered.": "Als een auto klaar is, vraagt Wyman $1.500 via BuckMe. Soms laat BuckMe je niet betalen en wordt de auto nooit geleverd.",
 "What it changes: the payment is marked as done, the way the game does it. No money leaves your account, and everything else stays as it is.": "Wat het verandert: de betaling geldt als gedaan, zoals het spel dat doet. Er gaat geen geld van je rekening en al het andere blijft zoals het is.",
 "Try to pay on BuckMe first, and use this only if that doesn’t work. After loading the save: wait for Wyman’s text that the money arrived. Keep the save from before.": "Probeer eerst via BuckMe te betalen en gebruik dit alleen als dat niet lukt. Na het laden van de save: wacht op Wymans bericht dat het geld er is. Bewaar de save van ervoor.",
-"Experimental: Lx152-G4 found it and got the Transgressor and the Kit Car this way on one PS5. The other three cars haven’t been tried yet.": "Experimenteel: Lx152-G4 ontdekte het en kreeg zo de Transgressor en de Kit Car op één PS5. De andere drie auto’s zijn nog niet geprobeerd."
+"Experimental: Lx152-G4 found it and got the Transgressor and the Kit Car this way on one PS5. The other three cars haven’t been tried yet.": "Experimenteel: Lx152-G4 ontdekte het en kreeg zo de Transgressor en de Kit Car op één PS5. De andere drie auto’s zijn nog niet geprobeerd.",
+"Clothes the game may not show": "Kleding die het spel misschien niet toont",
+"The game needs drawing data for these pieces, and this save has none for them. They may turn into default clothes, however often you load the save.": "Het spel heeft tekengegevens nodig voor deze stukken, en in deze save ontbreken ze. Ze kunnen in standaardkleding veranderen, hoe vaak je de save ook laadt.",
+"Add the drawing data": "Tekengegevens toevoegen",
+"Leave the drawing data out": "Tekengegevens niet toevoegen",
+"Your outfits stay exactly as they are. Not tested on a console yet, so keep a copy of your save.": "Je outfits blijven precies zoals ze zijn. Nog niet getest op een console, dus bewaar een kopie van je save.",
+"Nothing found: every piece Save Garage has drawing data for has it in this save. If clothes still don’t show in the game, load another save there first and then this one again, two or three times.": "Niets gevonden: elk stuk waarvoor Save Garage tekengegevens heeft, heeft ze in deze save. Zie je kleding nog steeds niet in het spel, laad daar dan eerst een andere save en daarna weer deze, twee of drie keer.",
+"Drawing data added for clothes in saved outfits (Jason)": "Tekengegevens toegevoegd voor kleding in opgeslagen outfits (Jason)",
+"Drawing data added for clothes in saved outfits (Lucia)": "Tekengegevens toegevoegd voor kleding in opgeslagen outfits (Lucia)",
+"My modded outfits turn into default clothes in the game": "Mijn gemodde outfits worden standaardkleding in het spel",
+"Your outfit slots shows which clothes miss their drawing data, and adds it.": "Jouw outfitplekken laat zien welke kleding tekengegevens mist en voegt ze toe."
 }

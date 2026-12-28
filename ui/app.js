@@ -5560,6 +5560,7 @@
       reset: Object.fromEntries((a.gunGear.reset || []).map(p => [`${p.owner}|${p.gun}`, p]))};   // saved with items taken out from under a gun
     if (Array.isArray(a.slotsCleanup?.bankRows) && a.slotsCleanup.bankRows.length) d.slotsCleanup = {bankRows: [...a.slotsCleanup.bankRows]};   // saved with the unused bank rows out
     if (Array.isArray(a.trunkOutfits?.clear) && a.trunkOutfits.clear.length) d.trunkOutfits = {clear: [...a.trunkOutfits.clear]};   // saved with a car trunk's outfits out
+    if (Array.isArray(a.outfitDraw?.characters) && a.outfitDraw.characters.length) d.outfitDraw = {characters: [...a.outfitDraw.characters]};   // saved with the drawing data its outfits missed
     if (a.restoreSafehouse?.experimental === true) d.restoreSafehouse = gaHouseEdit(a.restoreSafehouse);      // saved with Jason's house brought back (safehouse.py)
     if (a.removeClothing) d.removeClothes = {all: [...(a.removeClothing.all || [])], pick: Object.fromEntries((a.removeClothing.remove || []).map(p => [`${p.owner}:${p.item}`, p])),
       ...(Array.isArray(a.removeClothing.wornFix) && a.removeClothing.wornFix.length ? {wornFix: [...a.removeClothing.wornFix]} : {}),
@@ -5659,6 +5660,7 @@
                            ...(rcCount(d.removeClothes) ? {removeClothing: rcEdit(d.removeClothes)} : {}),
                            ...(scCount(d.slotsCleanup) ? {slotsCleanup: {bankRows: [...d.slotsCleanup.bankRows]}} : {}),
                            ...(toCount(d.trunkOutfits) ? {trunkOutfits: {experimental: true, clear: [...d.trunkOutfits.clear]}} : {}),
+                           ...(odCount(d.outfitDraw) ? {outfitDraw: {characters: [...d.outfitDraw.characters]}} : {}),
                            ...(ggCount(d.gunGear) ? {gunGear: ggEdit(d.gunGear)} : {}),
                            ...(d.fixVariants ? {fixVariants: true} : {}),
                            ...(d.buckMeEarly ? {buckMeEarly: {experimental: true, tier: d.buckMeEarly}} : {}),
@@ -5750,7 +5752,7 @@
   const gunCount = g => ['lucia', 'jason'].reduce((n, w) => n + gunPicksOf(g, w).length, 0) + armoryCount(g) + legendaryCount(g)
     + (Array.isArray(g?.standout) ? g.standout.length : 0);
   const editCount = (d, file) => Object.keys(d.money).length + Object.keys(d.ammo).length + Object.keys(d.stats).length + worldCount(d.world)
-                         + Object.keys(d.raw || {}).length + compCount(d.completion, file) + gunCount(d.guns) + wdCount(d.items) + rmCount(d.removeItems) + rcCount(d.removeClothes) + scCount(d.slotsCleanup) + toCount(d.trunkOutfits) + ggCount(d.gunGear) + (d.fixVariants ? 1 : 0) + (d.buckMeEarly ? 1 : 0) + gtCount(d.giveTools) + gaCount(d.garage) + (d.restoreSafehouse ? gaHouseCount(d.restoreSafehouse, file) : 0)
+                         + Object.keys(d.raw || {}).length + compCount(d.completion, file) + gunCount(d.guns) + wdCount(d.items) + rmCount(d.removeItems) + rcCount(d.removeClothes) + scCount(d.slotsCleanup) + toCount(d.trunkOutfits) + odCount(d.outfitDraw) + ggCount(d.gunGear) + (d.fixVariants ? 1 : 0) + (d.buckMeEarly ? 1 : 0) + gtCount(d.giveTools) + gaCount(d.garage) + (d.restoreSafehouse ? gaHouseCount(d.restoreSafehouse, file) : 0)
                          + shCount(d.storyHair) + ttCount(d.tattoos) + bbCount(d.barber) + nlCount(d.nails) + eyeCount(d.eyeColour) + (fsEdit(d.fursuit) ? 1 : 0) + clCount(d.charLooks) + ndCount(d.npcDress) + nwCount(d.npcWear) + fiCount(d.fixInventory) + mcCount(d.mmChar) + lpCount(d.lookPiercings)
                          + ccCount(d.consumables) + consCount(d.missingAmmo) + ofCount(d.outfits) + eqCount(d.equip) + oeCount(d.outfitEditor);
   const stable = v => v && typeof v === 'object' && !Array.isArray(v) ? `{${Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + stable(v[k])).join(',')}}` : JSON.stringify(v);
@@ -5771,8 +5773,9 @@
   const rcKey = r => [...(r?.all || [])].sort().join(',') + '/' + rmKey(r) + (r?.wornFix?.length ? '/wf:' + [...r.wornFix].sort().join(',') : '') + (r?.guns?.length ? '/g:' + r.guns.map(p => p.owner + p.item).sort().join(',') : '');    // Remove owned clothing ({all, remove, wornFix}), the same way
   const scKey = c => scCount(c) ? '/sc:' + [...c.bankRows].sort().join(',') : '';   // the unused bank rows out (1.57.1)
   const toKey = c => toCount(c) ? '/to:' + [...c.clear].sort().join(',') : '';   // a car trunk's outfits out (1.70.0)
+  const odKey = c => odCount(c) ? '/od:' + [...c.characters].sort().join(',') : '';   // the drawing data its outfits miss (1.70.0)
   const norm = e => JSON.stringify(['money', 'ammo', 'stats'].map(k => (e?.[k] || []).map(c => [c.inv, c.idx, c.group, c.row, c.newValue, c.tier, c.repair]).sort())) + worldKey(e?.world)
-    + JSON.stringify((e?.raw || []).map(c => [rawKey(c.section, c.path), c.newValue]).sort()) + worldKey(e?.completion) + gunsKey(e?.guns) + '|' + itemsKey(e?.items) + '|' + rmKey(e?.removeItems) + toKey(e?.trunkOutfits) + '|' + rcKey(e?.removeClothing) + scKey(e?.slotsCleanup) + '|' + ggKey(e?.gunGear) + '|' + gaSig(e?.garage) + (e?.restoreSafehouse ? '|house' + [...(e.restoreSafehouse.homes || [])].sort().join() : '')
+    + JSON.stringify((e?.raw || []).map(c => [rawKey(c.section, c.path), c.newValue]).sort()) + worldKey(e?.completion) + gunsKey(e?.guns) + '|' + itemsKey(e?.items) + '|' + rmKey(e?.removeItems) + toKey(e?.trunkOutfits) + odKey(e?.outfitDraw) + '|' + rcKey(e?.removeClothing) + scKey(e?.slotsCleanup) + '|' + ggKey(e?.gunGear) + '|' + gaSig(e?.garage) + (e?.restoreSafehouse ? '|house' + [...(e.restoreSafehouse.homes || [])].sort().join() : '')
     + '|' + stable(shEdit(e?.storyHair)) + '|' + ttKey(e) + '|' + stable(bbEdit(e?.barber)) + '|' + stable(nlEdit(e?.nails)) + '|eye' + stable(eyeEdit(e?.eyeColour)) + (fsEdit(e?.fursuit) ? '|fs' + stable(fsEdit(e.fursuit)) : '') + '|' + stable(clEdit(e?.charLooks)) + (lpCount(e?.lookPiercings) ? '|lp' + stable(lpEdit(e.lookPiercings)) : '') + (ndCount(e?.npcDress) ? '|nd' + (e.npcDress?.force ? 'F' : '') + stable(ndEdit(e.npcDress)) : '') + (nwCount(e?.npcWear) ? '|nw' + stable(nwEdit(e.npcWear)) : '') + (e?.mmChar ? '|mc' + stable(e.mmChar) : '')
     + '|' + stable(ccEdit(e?.consumables)) + '|' + gunsKey(e?.missingAmmo) + '|' + ofKey(e?.outfits) + '|' + stable(eqEdit(e?.equip)) + '|' + stable(oeEdit(e?.outfitEditor)) + '|' + (e?.fixVariants === true ? 'v' : '') + '|' + [...(e?.fixInventory?.characters || [])].sort().join(',') + '|' + [...(e?.giveTools?.give || [])].sort().join(',') + (e?.buckMeEarly ? '|bm' + e.buckMeEarly.tier : '');          // missing ammo's picks have the guns' shape {who: [ids]}; consumables' {who: {id: count | 'max'}} (ccEdit); outfits add {who: {add, clear}}
   const dirty = s => norm(draftList(draftOf(s.file))) !== norm(s.applied);
@@ -5791,7 +5794,7 @@
     const out = {...d};
     for (const k of DRAFT_PARTS) if (!out[k] || typeof out[k] !== 'object' || Array.isArray(out[k])) out[k] = {};
     if (out.fixInventory != null && !Array.isArray(out.fixInventory)) delete out.fixInventory;
-    for (const k of ['garage', 'storyHair', 'tattoos', 'barber', 'nails', 'eyeColour', 'fursuit', 'charLooks', 'lookPiercings', 'npcDress', 'npcWear', 'slotsCleanup', 'trunkOutfits', 'restoreSafehouse', 'removeClothes', 'gunGear', 'mmChar']) if (out[k] != null && (typeof out[k] !== 'object' || Array.isArray(out[k]))) delete out[k];
+    for (const k of ['garage', 'storyHair', 'tattoos', 'barber', 'nails', 'eyeColour', 'fursuit', 'charLooks', 'lookPiercings', 'npcDress', 'npcWear', 'slotsCleanup', 'trunkOutfits', 'outfitDraw', 'restoreSafehouse', 'removeClothes', 'gunGear', 'mmChar']) if (out[k] != null && (typeof out[k] !== 'object' || Array.isArray(out[k]))) delete out[k];
     if (out.garage?.add && typeof out.garage.add === 'object') gaPspecClean(out.garage);   // a 1.56.0 police spec pick also called (1.57.0)
     try { norm(draftList(out)); editCount(out, ''); } catch { return null; }
     return out;
@@ -9476,6 +9479,10 @@
   // the outfits in a car trunk (1.70.0, trunkoutfits.py, staged as a trunkOutfits edit; experimental): {clear: [who]}
   const toCount = c => (Array.isArray(c?.clear) ? c.clear.length : 0);
   const toReview = (c, file) => (c?.clear || []).map(k => ({label: k === 'jason' ? 'Outfits taken out of the car trunk (Jason)' : 'Outfits taken out of the car trunk (Lucia)', value: S.items[file]?.trunkOutfits?.characters?.[k]?.used ?? '', newValue: 0}));
+  // the drawing data the clothes in saved outfits miss (1.70.0, outfitdrawing.py missing(), staged as an outfitDraw edit;
+  // experimental): {characters: [who]}
+  const odCount = c => (Array.isArray(c?.characters) ? c.characters.length : 0);
+  const odReview = (c, file) => (c?.characters || []).map(k => ({label: k === 'jason' ? 'Drawing data added for clothes in saved outfits (Jason)' : 'Drawing data added for clothes in saved outfits (Lucia)', value: '', newValue: S.items[file]?.outfitDraw?.[k]?.add?.length || ''}));
   const scReview = (c, file) => (c?.bankRows || []).map(k => ({label: k === 'jason' ? 'Unused bank rows taken out (Jason)' : 'Unused bank rows taken out (Lucia)', value: '', newValue: S.items[file]?.slots?.[k]?.bankRows || 'all'}));
   // the Review panel's lines for both (1.53.0, issue #129: they were counted and saved but not listed), named as the
   // engine's log names them; a character's "remove all" counts what the engine offers for it
@@ -9625,7 +9632,7 @@
     const wepAvail = wdOffered(s.file, who, 'weapons').length + gunsHere.reduce((a, g) => a + wdGear(s.file, who, g).length, 0);
     const wepStaged = wdPicks(s.file, who).filter(p => { const c = X.byId.get(p.item)?.cat; return c === 'weapons' || c === 'gear'; }).length + ggCountWho(d.gunGear, who);
     const outfitAvail = ofOpen(s.file, who).length;
-    const outfitStaged = ofPicks(s.file, who).length + ofClears(s.file, who).length + (d.trunkOutfits?.clear?.includes(who) ? 1 : 0);
+    const outfitStaged = ofPicks(s.file, who).length + ofClears(s.file, who).length + (d.trunkOutfits?.clear?.includes(who) ? 1 : 0) + (d.outfitDraw?.characters?.includes(who) ? 1 : 0);
     const oc = ofChar(s.file, who), edCount = oc && !oc.problem && oc.inUse != null ? `${nf.format(oc.inUse)}/${nf.format(ofData(s.file)?.slots || 11)}` : '';
     const edStaged = Object.keys(d.outfitEditor?.[who]?.slots || {}).length;
     const tools = wdToolsCount(s, who);
@@ -15707,14 +15714,20 @@
         <button type="button" class="w3e-icon" data-act="myo-name" data-id="${esc(o.id)}" title="${esc(T('Rename'))}" aria-label="${esc(`${T('Rename')}: ${o.name}`)}">${ic('pencil')}</button>
         <button type="button" class="w3e-icon" data-act="myo-del" data-id="${esc(o.id)}" title="${esc(T('Delete'))}" aria-label="${esc(`${T('Delete')}: ${o.name}`)}">${ic('trash')}</button></div></li>`;
   }
+  // pieces by outfit, the ones that miss clothes first: "Outfit 8: Shoes, 1 more piece". left: [[piece, its slot, whether
+  // it is jewellery, glasses or a watch]]; a piece no outfit holds is one the character has on
+  function oeMissRows(s, who, c, left) {
+    const by = c.slots.map((sl, i) => { const has = new Set((oeNow(s.file, who, c, sl.slot)?.kits || []).map(k => k[0])); return {n: i + 1, xs: left.filter(x => has.has(x[0]))}; }).filter(x => x.xs.length)
+      .sort((x, y) => y.xs.some(z => !z[2]) - x.xs.some(z => !z[2]) || x.n - y.n);
+    const on = left.filter(x => !by.some(o => o.xs.includes(x)));
+    return by.map(({n, xs}) => `<li><strong>${esc(T(`Outfit ${n}`))}</strong>: ${ahKinds(xs.map(x => x[1]))}</li>`).join('')
+      + (on.length ? `<li><strong>${esc(T('Wearing now'))}</strong>: ${ahKinds(on.map(x => x[1]))}</li>` : '');
+  }
   // the clothes this save has no room to keep drawing data for, with the outfits they are in (the check's 'room')
   function oeRoomHtml(s, who, c) {
     const left = OE.check[s.file]?.room?.[who]?.left || [];
     if (!left.length) return '';
-    // by outfit, the ones that miss clothes first: "Outfit 8: Shoes, 1 more piece"
-    const by = c.slots.map((sl, i) => { const has = new Set((oeNow(s.file, who, c, sl.slot)?.kits || []).map(k => k[0])); return {n: i + 1, xs: left.filter(x => has.has(x[0]))}; }).filter(x => x.xs.length)
-      .sort((x, y) => y.xs.some(z => !z[2]) - x.xs.some(z => !z[2]) || x.n - y.n);
-    const rows = by.map(({n, xs}) => `<li><strong>${esc(`Outfit ${n}`)}</strong>: ${ahKinds(xs.map(x => x[1]))}</li>`).join('');
+    const rows = oeMissRows(s, who, c, left);
     return `<div class="w3e-note oe-room" role="note">${ic('info')}<div><p>${esc('There is no room left for the drawing data of these pieces, so the game may leave them out or show default clothes:')}</p><ul class="oe-room-list">${rows}</ul>
       <p class="w3e-fine">${esc('The game keeps drawing data for about 20 pieces per character, a look from NPC swap included. Clothes get a place before jewellery, watches and glasses.')}</p></div></div>`;
   }
@@ -16380,7 +16393,7 @@
         <p class="note"><span>${esc(T('Places taken:'))}</span> <b class="fig" data-no-i18n>${nf.format(c.used)}/${nf.format(n)}</b>. <span>${esc(T('The game keeps up to five outfits in the car trunk for each character. A place can stay taken although the game shows no outfit there.'))}</span></p>
         ${used.length ? `<ul class="of-trunk-list">${used.map(p => `<li>${row(p)}</li>`).join('')}</ul>
         <div class="row"><button type="button" class="btn small${on ? ' quiet' : ''}" data-act="to-clear" data-who="${who}" aria-pressed="${on}">${ic(on ? 'restore' : 'trash')}<span>${esc(on ? T('Keep them in the trunk') : T('Empty the trunk'))}</span></button>
-          ${on ? `<span class="note">${esc(T('Will be emptied. Save edits to apply it.'))}</span>` : ''}</div>
+          ${on && !s.applied?.trunkOutfits?.clear?.includes(who) ? `<span class="note">${esc(T('Will be emptied. Save edits to apply it.'))}</span>` : ''}</div>
         <p class="note">${esc(T('This only takes them out of the trunk. Your saved outfits and clothes stay, and you can add outfits again with Add to trunk at a wardrobe in the game. One player did it and the game then said 0/5. Not tested on a PS5 yet, so keep a copy of your save.'))}</p>` : ''}</div>`;
   }
   function onTrunk(b) {
@@ -16391,6 +16404,33 @@
     if (list.size) d.trunkOutfits = {clear: [...list]}; else delete d.trunkOutfits;
     wdRender(true);
     $(`[data-act="to-clear"][data-who="${who}"]`)?.focus({preventScroll: true});
+  }
+  // clothes in this save's outfits without their drawing data (engine outfitdrawing.py missing(), 1.70.0; jewelsentc,
+  // trxkzaba_ and lutiboss on Discord: outfits another editor made don't load, however often the save is loaded): which outfit
+  // misses what, and one button that adds it. Every edit of an outfit adds it too
+  function ofDraw(s, who) {
+    const all = S.items[s.file]?.outfitDraw, X = all?.[who], c = oeChar(s.file, who), head = `<h4>${esc(T('Clothes the game may not show'))} ${riskTag('experimental')}</h4>`;
+    if (all && !OE.data[s.file]) oeLoad(s.file);              // the outfits' pieces: it draws the page again when they are here
+    if (!all || !c) return '';
+    if (!X?.add?.length && !X?.left?.length) return `<div class="of-slots of-draw">${head}
+        <p class="note">${esc(T('Nothing found: every piece Save Garage has drawing data for has it in this save. If clothes still don’t show in the game, load another save there first and then this one again, two or three times.'))}</p></div>`;
+    const on = !!draftOf(s.file).outfitDraw?.characters?.includes(who), list = xs => `<ul class="oe-room-list">${oeMissRows(s, who, c, xs)}</ul>`;
+    return `<div class="of-slots of-draw">${head}
+        ${X.add?.length ? `<p class="note">${esc(T('The game needs drawing data for these pieces, and this save has none for them. They may turn into default clothes, however often you load the save.'))}</p>${list(X.add)}
+        <div class="row"><button type="button" class="btn small${on ? ' quiet' : ''}" data-act="od-add" data-who="${who}" aria-pressed="${on}">${ic(on ? 'restore' : 'plus')}<span>${esc(on ? T('Leave the drawing data out') : T('Add the drawing data'))}</span></button>
+          ${on && !s.applied?.outfitDraw?.characters?.includes(who) ? `<span class="note">${esc(T('Will be added. Save edits to apply it.'))}</span>` : ''}</div>
+        <p class="note">${esc(T('Your outfits stay exactly as they are. Not tested on a console yet, so keep a copy of your save.'))}</p>` : ''}
+        ${X.left?.length ? `<p class="note">${esc(T('There is no room left for the drawing data of these pieces, so the game may leave them out or show default clothes:'))}</p>${list(X.left)}
+        <p class="note">${esc(T('The game keeps drawing data for about 20 pieces per character, a look from NPC swap included. Clothes get a place before jewellery, watches and glasses.'))}</p>` : ''}</div>`;
+  }
+  function onOutfitDraw(b) {
+    const s = slotOf(S.slot), who = b.dataset.who;
+    if (!s || !['lucia', 'jason'].includes(who)) return;
+    const d = draftOf(s.file), list = new Set(d.outfitDraw?.characters || []);
+    if (list.has(who)) list.delete(who); else list.add(who);
+    if (list.size) d.outfitDraw = {characters: [...list]}; else delete d.outfitDraw;
+    wdRender(true);
+    $(`[data-act="od-add"][data-who="${who}"]`)?.focus({preventScroll: true});
   }
   // the part's page: the intro (with the car trunk tip and the Discord's outfit showcase), the room left under the game's
   // limit of 10 (and a warning when a save has 11 filled), the actions, the ready-made outfits' cards, then the occupied
@@ -16495,7 +16535,7 @@
       ${c.leftovers ? `<p class="note of-leftovers">${c.leftovers === 1 ? 'One outfit slot holds a name but no garments: the game emptied it and doesn’t list it.'
         : esc(`${nf.format(c.leftovers)} outfit slots hold a name but no garments: the game emptied them and doesn’t list them.`)} Save Garage counts these as empty and may put an outfit there (not tested on a PS5 yet).</p>` : ''}
       ${viewBar}
-      <div class="wd3-view-body">${view === 'story' ? ofStory(s, c) : view === 'slots' ? (slots || `<div class="of-slots"><h4>Your outfit slots</h4>${empty('No outfit slots are in use yet.', 'hanger')}</div>`) + ofTrunk(s, who) : `${readyView}${ofModded(s, c)}`}</div>`;
+      <div class="wd3-view-body">${view === 'story' ? ofStory(s, c) : view === 'slots' ? (slots || `<div class="of-slots"><h4>Your outfit slots</h4>${empty('No outfit slots are in use yet.', 'hanger')}</div>`) + ofDraw(s, who) + ofTrunk(s, who) : `${readyView}${ofModded(s, c)}`}</div>`;
   }
   // each outfit's title as Saved outfits shows it: the game's name, numbered where two ready-made outfits share it (Lucia's
   // Jumpsuit, Jason's Police), a story outfit's own title (ofStoryTitle), null for an outfit without a name ("Outfit N")
@@ -32061,7 +32101,7 @@
     const n = {money: Object.keys(d.money).length, ammo: Object.keys(d.ammo).length + gunCount(d.guns) + consCount(d.missingAmmo), consumables: ccCount(d.consumables), stats: 0, all: 0};
     const feat = new Set((S.detail[S.slot]?.featured || []).flatMap(f => f.entries.map(e => `${e.group}:${e.row}`)));
     const stunt = S.stuntKeys[S.slot] || new Set();
-    n.completion = compCount(d.completion, S.slot); n.world = worldCount(d.world) - (d.world?.teleport ? 1 : 0) - (d.world?.builder ? 1 : 0); n.teleport = d.world?.teleport ? 1 : 0; n.builder = d.world?.builder ? 1 : 0; n.data = Object.keys(d.raw || {}).length; n.wardrobe = wdCount(d.items) + rmCount(d.removeItems) + rcCount(d.removeClothes) + scCount(d.slotsCleanup) + toCount(d.trunkOutfits) + ggCount(d.gunGear) + ofCount(d.outfits) + eqCount(d.equip) + oeCount(d.outfitEditor) + (d.fixVariants ? 1 : 0) + fiCount(d.fixInventory); n.garage = gaCount(d.garage) + (d.restoreSafehouse ? gaHouseCount(d.restoreSafehouse, S.slot) : 0);
+    n.completion = compCount(d.completion, S.slot); n.world = worldCount(d.world) - (d.world?.teleport ? 1 : 0) - (d.world?.builder ? 1 : 0); n.teleport = d.world?.teleport ? 1 : 0; n.builder = d.world?.builder ? 1 : 0; n.data = Object.keys(d.raw || {}).length; n.wardrobe = wdCount(d.items) + rmCount(d.removeItems) + rcCount(d.removeClothes) + scCount(d.slotsCleanup) + toCount(d.trunkOutfits) + odCount(d.outfitDraw) + ggCount(d.gunGear) + ofCount(d.outfits) + eqCount(d.equip) + oeCount(d.outfitEditor) + (d.fixVariants ? 1 : 0) + fiCount(d.fixInventory); n.garage = gaCount(d.garage) + (d.restoreSafehouse ? gaHouseCount(d.restoreSafehouse, S.slot) : 0);
     n.wardrobe += shCount(d.storyHair) + ttCount(d.tattoos) + bbCount(d.barber) + mcCount(d.mmChar) + clCount(d.charLooks) + ndCount(d.npcDress) + nwCount(d.npcWear) + lpCount(d.lookPiercings);   // a story hairstyle (storyhair.py), a tattoo (tattoos.py), the Barber (barber.py), Character looks (charlooks.py), Character glitches (mmchar.py, expcodes' fork), merged NPC render-cache pieces (npcwear.py)
     n.npcswap = nsCount(d);                    // NPC swap (1.59.0): the same Character looks and model swap picks, counted where they are made too
     n.body = bsCount(d);                       // Body sliders (1.62.0): the sliders staged, Lucia's and Jason's
@@ -32935,7 +32975,7 @@
   // page names it, so a report says where to look. The field is the engine's own words, left in English.
   const BAD_PART = {garage: 'Garage', guns: 'Weapons', items: 'Wardrobe and gear', removeItems: 'Wardrobe and gear', removeClothing: 'Wardrobe and gear', gunGear: 'Weapon parts',
     fixInventory: 'Wardrobe and gear', storyHair: 'Wardrobe and gear', tattoos: 'Wardrobe and gear', barber: 'Barber', charLooks: 'Character looks', lookPiercings: 'Character looks', npcDress: 'Outfit editor', npcWear: 'Wardrobe and gear', mmChar: 'Wardrobe and gear', fixVariants: 'Weapon variants', giveTools: 'Give tools early', buckMeEarly: 'Money', consumables: 'Consumables',
-    missingAmmo: 'Ammo', ammo: 'Ammo', money: 'Money', stats: 'Stats', raw: 'Save data', outfits: 'Saved outfits', trunkOutfits: 'Saved outfits',
+    missingAmmo: 'Ammo', ammo: 'Ammo', money: 'Money', stats: 'Stats', raw: 'Save data', outfits: 'Saved outfits', trunkOutfits: 'Saved outfits', outfitDraw: 'Saved outfits',
     outfitEditor: 'Outfit editor', equip: 'Equip item by hash', 'completion.missedEvents': 'Missed events', 'completion.raceTrials': 'Race trials', 'completion.trackRaces': 'Races won at a track', 'completion.styleScans': 'Magazine and poster scans',
     'completion.storyFixes': 'Story fixes', 'completion.hideoutWatches': 'Hideout watch repair', 'completion.heistPrep': 'Heist prep', 'completion.shopIntros': 'Mod shop intros', 'completion.rangeRewards': 'Shooting range rewards', 'completion.storyBlock': 'Stuck story missions', 'completion.encounters': 'Street encounters', 'completion.restock': 'Fill robbed places again', 'world.radio': 'Radio tracks', 'world.contacts': 'Phone contacts', 'world.news': 'News articles', 'world.season': 'Season and colours', 'completion.cheats': 'Cheats', 'completion.sidemissions': 'Record optional tasks', 'world.teleport': 'Teleport', 'world.builder': 'Map builder', 'world.fog': 'Map',
     'world.levels': 'Strength, cardio and focus', 'world.growth': 'Health, stamina, melee and focus bars'};
@@ -33203,6 +33243,7 @@
     ['A look from NPC swap is sunburnt in the game', 'Pick the look again and tick Keep Jason’s own skin (or Lucia’s). Two players say it fixed Raul. To keep the skin of the look, try Leave out the skin marks instead.', {tab: 'npcswap'}, 'sunburn sunburned burnt burned red skin darker tanned wrong skin tone raul vicki mandy drequan cal kat'],
     // apocv. and koi.leray on Discord (28 Dec 2026), jdpc-dev on GitHub #771: right after the game starts only hair, teeth and clothes show
     ['A character has no head or no face after NPC swap', 'In the game, load another save, then the edited one again, two or three times. It can be needed after each start of the game.', {tab: 'npcswap'}, 'missing head headless invisible teeth only hair and teeth teeth and eyes only face doesnt appear body gone'],
+    ['My modded outfits turn into default clothes in the game', 'Your outfit slots shows which clothes miss their drawing data, and adds it.', {tab: 'wardrobe', wd: 'outfits', ofv: 'slots', find: 'Clothes the game may not show'}, 'xeno outfit fit doesnt load not loading default shorts shirt jumpsuit grey sweats clothes gone missing invisible npc outfit wont show custom outfit reset yellow box 23 items limit'],
     ['A mission wants clothes I own taken off', 'Remove owned clothing takes pieces back out of the wardrobe.', {tab: 'wardrobe', wd: 'tools', find: 'Remove owned clothing'}],
     ['The wardrobe in a story mission is empty or only shows Exit', 'Stuck story missions takes the mission’s own clothes out again, so the game can hand them out.', {tab: 'completion', open: 'compStoryBlock', find: 'Stuck story missions'}],
     ['The wardrobe or a weapon finish looks broken', 'The wardrobe shows a repair here when it finds a problem it can fix.', {tab: 'wardrobe', wd: 'clothing'}],
@@ -35066,7 +35107,7 @@
       .concat(d.fixVariants && S.items[s.file]?.variantStates?.count !== 0 ? [{label: 'Weapon variants made equippable', value: '', newValue: S.items[s.file]?.variantStates?.count || 'all'}] : [])
       .concat(d.buckMeEarly ? [{label: 'BuckMe and RydeMe opened early (experimental)', value: '', newValue: `$${nf.format(s.buckMeEarly?.tiers?.find(t => t.tier === d.buckMeEarly)?.max || 0)}`}] : [])
       .concat((Array.isArray(d.giveTools) ? d.giveTools : []).map(k => ({label: 'Tool given early (experimental)', value: '', newValue: GT_NAMES[k] || k})))
-      .concat(rmReview(d.removeItems), rcReview(d.removeClothes, s.file), scReview(d.slotsCleanup, s.file), toReview(d.trunkOutfits, s.file), ggReview(d.gunGear))
+      .concat(rmReview(d.removeItems), rcReview(d.removeClothes, s.file), scReview(d.slotsCleanup, s.file), toReview(d.trunkOutfits, s.file), odReview(d.outfitDraw, s.file), ggReview(d.gunGear))
       .concat(shReview(d.storyHair, s.file))
       .concat(ttReview(d.tattoos, s.file))
       .concat(bbReview(d.barber, s.file))
@@ -36140,6 +36181,7 @@
     if (a.startsWith('myo-')) { onMyOutfits(a, b); return; }   // My outfits (1.70.0)
     if (a.startsWith('osh-')) { onShare(a, b); return; }
     if (a === 'to-clear') { onTrunk(b); return; }
+    if (a === 'od-add') { onOutfitDraw(b); return; }
     if (a.startsWith('vsh-')) { onVsh(a, b); return; }
     if (a === 'sw-all' || a === 'sw-none') {       // the Standout weapons list (1.57.0, #271): each weapon's first way, or none
       const s = slotOf(S.slot), d = draftOf(s.file);
@@ -36941,7 +36983,7 @@
     S.saveAsk = null;
     const d = draftList(draftOf(s.file));
     const none = !d.money.length && !d.ammo.length && !d.stats.length && !Object.keys(d.world).length && !d.raw.length && !compCount(d.completion, s.file) && !gunCount(d.guns) && !d.items?.add?.length && !d.removeItems?.remove?.length && !d.removeClothing && !d.gunGear && !d.fixVariants && !d.buckMeEarly && !d.giveTools && !d.fixInventory && !d.garage && !d.consumables && !d.missingAmmo && !d.outfits && !d.equip && !d.outfitEditor && !d.storyHair && !ttCount(d.tattoos) && !bbCount(d.barber) && !d.mmChar
-      && !d.charLooks && !d.lookPiercings && !d.npcDress && !d.npcWear && !d.nails && !eyeCount(d.eyeColour) && !d.fursuit && !d.slotsCleanup && !d.trunkOutfits && !d.restoreSafehouse;   // 1.58.0: a Character look, nails or a bank cleanup alone is an edit too (Discord
+      && !d.charLooks && !d.lookPiercings && !d.npcDress && !d.npcWear && !d.nails && !eyeCount(d.eyeColour) && !d.fursuit && !d.slotsCleanup && !d.trunkOutfits && !d.outfitDraw && !d.restoreSafehouse;   // 1.58.0: a Character look, nails or a bank cleanup alone is an edit too (Discord
     // 1580835771663908890, Xbox, 1.57.0: a look picked on an untouched save was refused as no_change, on any console)
     if (none && !s.modified) { saveRefused('no_change'); return false; }          // was a silent return
     if (none) {                                // this save's original only: the other saves keep their edits, saved or not

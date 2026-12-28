@@ -4650,6 +4650,12 @@ def slot_items(slot):
         except Exception as e:                  # a save this can't read leaves the rest of the section working
             out['npcWear'] = None
             out['errors']['npcWear'] = repr(e)[:200]
+        try:                                    # 1.70.0: the clothes in saved outfits without their drawing data
+            import outfitdrawing
+            out['outfitDraw'] = outfitdrawing.missing(b)
+        except Exception as e:                  # a save this can't read leaves the rest of the section working
+            out['outfitDraw'] = None
+            out['errors']['outfitDraw'] = repr(e)[:200]
         try:                                    # Character looks: the looks on offer and what each character's looks hold (charlooks.py)
             import charlooks
             with charlooks.session_scope(charlooks_customs()):  # 1.65.0: recognise a this-session custom look as 'now'
@@ -6502,6 +6508,12 @@ def patch_edits(body):
         if not isinstance(body['npcWear'], dict):   # Hearts pants, the reported chains), WITH its render-cache entry so the
             raise ValueError('npcWear must be an object')   # game draws it. npcwear._norm rejects any key but experimental
         edits['npcWear'] = body['npcWear']      # and the characters, so this is passed through plain (no xbox flag).
+    if body.get('outfitDraw'):                  # the drawing data the clothes of saved outfits miss (outfitdrawing.py, 1.70.0, experimental)
+        ask = body['outfitDraw']
+        if not isinstance(ask, dict) or set(ask) != {'characters'} or not isinstance(ask['characters'], list) \
+                or not ask['characters'] or any(w not in ('lucia', 'jason') for w in ask['characters']):
+            raise ValueError('outfitDraw must name the characters')
+        edits['outfitDraw'] = ask
     if body.get('eyeColour'):                   # 1.66.0 (eyecolour.py, experimental, GitHub #694): swap the worn eye kit
         if not isinstance(body['eyeColour'], dict):   # to a chosen colour with its render-cache entry. eyecolour._norm
             raise ValueError('eyeColour must be an object')   # rejects any key but experimental and the characters, so
