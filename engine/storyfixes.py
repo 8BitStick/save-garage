@@ -2,8 +2,8 @@
 """Experimental "Story fixes": repair a known story softlock in the save's story flow (Save Garage feature module, shown
 in the Completion tab next to Missed events). Story mode only. Besides this fix: Moses' car list (moseslist.py), a lost Moses
 vehicle job (moseslost.py), Wyman's cars back in his scrapyard (wymancars.py) and the ones he never finished
-(wymanmissing.py). And the airport heist stuck after Restart Mission (heistrestart.py) and Kirk's mission closed after
-three attempts (kirkskunk.py), Kyle's third mission closed without playing it
+(wymanmissing.py), and his BuckMe request that can't be paid (wymanpay.py). And the airport heist stuck after Restart
+Mission (heistrestart.py) and Kirk's mission closed after three attempts (kirkskunk.py), Kyle's third mission closed without playing it
 (kylebuddy.py), Andy's call about the Cellerica fee (cellerica.py).
 
 RAUL WON'T CALL LUCIA (Chapter 4, 'raulCall')
@@ -68,6 +68,7 @@ import moseslist
 import moseslost
 import wymancars
 import wymanmissing
+import wymanpay
 import heistrestart
 import kirkskunk
 import kylebuddy
@@ -203,7 +204,7 @@ def read(b):
                       'photoShoot': None if records is None else PHOTO_SHOOT in records,
                       'makingGainz': None if records is None else f['until'] in records})
     fixes += [f for f in (moseslist.read_fix(s), moseslost.read_fix(s), wymancars.read_fix(s), wymanmissing.read_fix(s),
-                          heistrestart.read_fix(s), kirkskunk.read_fix(s), kylebuddy.read_fix(s),
+                          wymanpay.read_fix(s), heistrestart.read_fix(s), kirkskunk.read_fix(s), kylebuddy.read_fix(s),
                           cellerica.read_fix(s)) if f]
     return {'feature': FEATURE, 'fixes': fixes, 'risk': 'experimental', 'chapter': list(ch) if ch else None}
 
@@ -291,7 +292,7 @@ def apply(b, choice):
             continue
         if val is not True:
             raise fl.FeatureError('bad_request')
-        other = {m.KEY: m for m in (moseslist, moseslost, wymancars, wymanmissing, heistrestart, kirkskunk, kylebuddy, cellerica)}.get(key)
+        other = {m.KEY: m for m in (moseslist, moseslost, wymancars, wymanmissing, wymanpay, heistrestart, kirkskunk, kylebuddy, cellerica)}.get(key)
         if other:
             b, done = other.apply(b)
             first += done

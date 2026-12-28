@@ -12191,5 +12191,14 @@
 "Not set: the car wears what its model comes with. Every car in a real save has these colours, so Save Garage only swaps one for another. Still, keep a backup.": "Não definido: o carro usa o que vem com o modelo. Todo carro de um save real tem estas cores, então o Save Garage só troca uma por outra. Mesmo assim, mantenha um backup.",
 "These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "Estas cores só mudam a imagem, o seu save não as recebe. Para salvar uma cor, abra um dos seus carros no Car Editor Studio: a pintura da carroceria está em Pintura.",
 "Part of this body code is missing or was changed. Copy the whole code again, from SGBODY1 to its last digit.": "Parte deste código de corpo está faltando ou foi alterada. Copie o código inteiro de novo, de SGBODY1 até o último dígito.",
-"Some faces bring a skin colour of their own, so in the game the face can still have another shade than the body.": "Alguns rostos trazem uma cor de pele própria, então no jogo o rosto ainda pode ter um tom diferente do corpo."
+"Some faces bring a skin colour of their own, so in the game the face can still have another shade than the body.": "Alguns rostos trazem uma cor de pele própria, então no jogo o rosto ainda pode ter um tom diferente do corpo.",
+"BuckMe won’t take Wyman’s $1,500": "O BuckMe não aceita os $1.500 do Wyman",
+"Not paid:": "Não pagos:",
+"Wyman has asked for money for a car, and this save has no payment for it.": "O Wyman pediu dinheiro por um carro, e neste save não há pagamento por ele.",
+"Not stuck: every car Wyman asked money for is paid.": "Não está travado: todos os carros pelos quais o Wyman pediu dinheiro estão pagos.",
+"Wyman hasn’t asked for money in this save yet.": "O Wyman ainda não pediu dinheiro neste save.",
+"When a car is ready, Wyman asks for $1,500 on BuckMe. Sometimes BuckMe won’t let you pay, and the car is never delivered.": "Quando um carro fica pronto, o Wyman pede $1.500 no BuckMe. Às vezes o BuckMe não deixa você pagar, e o carro nunca é entregue.",
+"What it changes: the payment is marked as done, the way the game does it. No money leaves your account, and everything else stays as it is.": "O que muda: o pagamento é marcado como feito, do jeito que o jogo faz. Nenhum dinheiro sai da sua conta, e todo o resto fica como está.",
+"Try to pay on BuckMe first, and use this only if that doesn’t work. After loading the save: wait for Wyman’s text that the money arrived. Keep the save from before.": "Tente pagar no BuckMe primeiro e use isto só se não funcionar. Depois de carregar o save: espere a mensagem do Wyman dizendo que o dinheiro chegou. Guarde o save de antes.",
+"Experimental: Lx152-G4 found it and got the Transgressor and the Kit Car this way on one PS5. The other three cars haven’t been tried yet.": "Experimental: Lx152-G4 descobriu e conseguiu assim o Transgressor e o Kit Car em um PS5. Os outros três carros ainda não foram testados."
 }

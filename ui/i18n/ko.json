@@ -12191,5 +12191,14 @@
 "Not set: the car wears what its model comes with. Every car in a real save has these colours, so Save Garage only swaps one for another. Still, keep a backup.": "설정 안 됨: 차량은 모델 기본 상태 그대로입니다. 실제 세이브의 모든 차에 이 색들이 있으므로 Save Garage는 하나를 다른 색으로 바꿀 뿐입니다. 그래도 백업을 보관하세요.",
 "These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "이 색상은 그림만 바꾸며 세이브에는 들어가지 않습니다. 색을 저장하려면 내 차를 Car Editor Studio에서 여세요. 차체 도색은 도색에 있습니다.",
 "Part of this body code is missing or was changed. Copy the whole code again, from SGBODY1 to its last digit.": "이 체형 코드의 일부가 빠졌거나 바뀌었어요. SGBODY1부터 마지막 자리까지 코드 전체를 다시 복사해 주세요.",
-"Some faces bring a skin colour of their own, so in the game the face can still have another shade than the body.": "일부 얼굴에는 고유한 피부색이 있어서, 게임에서 얼굴과 몸의 색조가 여전히 다를 수 있어요."
+"Some faces bring a skin colour of their own, so in the game the face can still have another shade than the body.": "일부 얼굴에는 고유한 피부색이 있어서, 게임에서 얼굴과 몸의 색조가 여전히 다를 수 있어요.",
+"BuckMe won’t take Wyman’s $1,500": "BuckMe로 Wyman에게 $1,500를 낼 수 없음",
+"Not paid:": "미지급:",
+"Wyman has asked for money for a car, and this save has no payment for it.": "Wyman이 차 한 대의 돈을 요구했지만, 이 세이브에는 그 지불 기록이 없습니다.",
+"Not stuck: every car Wyman asked money for is paid.": "막히지 않음: Wyman이 돈을 요구한 차는 모두 지불되었습니다.",
+"Wyman hasn’t asked for money in this save yet.": "이 세이브에서 Wyman은 아직 돈을 요구하지 않았습니다.",
+"When a car is ready, Wyman asks for $1,500 on BuckMe. Sometimes BuckMe won’t let you pay, and the car is never delivered.": "차가 준비되면 Wyman이 BuckMe로 $1,500를 요구합니다. 가끔 BuckMe에서 지불이 되지 않아 차가 끝내 오지 않습니다.",
+"What it changes: the payment is marked as done, the way the game does it. No money leaves your account, and everything else stays as it is.": "바뀌는 것: 게임이 하는 방식대로 지불이 끝난 것으로 표시됩니다. 계좌에서 돈이 나가지 않고 나머지는 모두 그대로입니다.",
+"Try to pay on BuckMe first, and use this only if that doesn’t work. After loading the save: wait for Wyman’s text that the money arrived. Keep the save from before.": "먼저 BuckMe로 지불해 보고, 안 될 때만 사용하세요. 세이브를 불러온 뒤: 돈이 도착했다는 Wyman의 문자를 기다리세요. 이전 세이브는 보관하세요.",
+"Experimental: Lx152-G4 found it and got the Transgressor and the Kit Car this way on one PS5. The other three cars haven’t been tried yet.": "실험적: Lx152-G4가 찾아냈고 PS5 한 대에서 이 방법으로 Transgressor와 Kit Car를 받았습니다. 나머지 세 대는 아직 시험되지 않았습니다."
 }

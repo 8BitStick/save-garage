@@ -12191,5 +12191,14 @@
 "Not set: the car wears what its model comes with. Every car in a real save has these colours, so Save Garage only swaps one for another. Still, keep a backup.": "Ayarlanmadı: araba, modelinin geldiği hâliyle kalır. Gerçek bir kayıttaki her arabada bu renkler vardır, Save Garage yalnızca birini diğeriyle değiştirir. Yine de bir yedek sakla.",
 "These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "Bu renkler yalnızca resmi değiştirir, kaydına yazılmaz. Bir rengi kaydetmek için arabalarından birini Car Editor Studio’da aç: gövde boyası Boya altında.",
 "Part of this body code is missing or was changed. Copy the whole code again, from SGBODY1 to its last digit.": "Bu vücut kodunun bir kısmı eksik ya da değiştirilmiş. Kodun tamamını SGBODY1’den son hanesine kadar yeniden kopyala.",
-"Some faces bring a skin colour of their own, so in the game the face can still have another shade than the body.": "Bazı yüzler kendi ten rengiyle gelir, bu yüzden oyunda yüzün tonu yine de vücuttan farklı olabilir."
+"Some faces bring a skin colour of their own, so in the game the face can still have another shade than the body.": "Bazı yüzler kendi ten rengiyle gelir, bu yüzden oyunda yüzün tonu yine de vücuttan farklı olabilir.",
+"BuckMe won’t take Wyman’s $1,500": "BuckMe, Wyman’in 1.500 $’ını almıyor",
+"Not paid:": "Ödenmemiş:",
+"Wyman has asked for money for a car, and this save has no payment for it.": "Wyman bir araba için para istedi ve bu kayıtta onun ödemesi yok.",
+"Not stuck: every car Wyman asked money for is paid.": "Takılı değil: Wyman’in para istediği her arabanın ödemesi yapılmış.",
+"Wyman hasn’t asked for money in this save yet.": "Wyman bu kayıtta henüz para istemedi.",
+"When a car is ready, Wyman asks for $1,500 on BuckMe. Sometimes BuckMe won’t let you pay, and the car is never delivered.": "Bir araba hazır olunca Wyman BuckMe’den 1.500 $ ister. Bazen BuckMe ödemene izin vermez ve araba hiç teslim edilmez.",
+"What it changes: the payment is marked as done, the way the game does it. No money leaves your account, and everything else stays as it is.": "Neyi değiştirir: ödeme, oyunun yaptığı gibi yapılmış sayılır. Hesabından para çıkmaz, diğer her şey olduğu gibi kalır.",
+"Try to pay on BuckMe first, and use this only if that doesn’t work. After loading the save: wait for Wyman’s text that the money arrived. Keep the save from before.": "Önce BuckMe’den ödemeyi dene, bunu yalnızca olmazsa kullan. Kaydı yükledikten sonra: Wyman’in paranın geldiğini söyleyen mesajını bekle. Önceki kaydı sakla.",
+"Experimental: Lx152-G4 found it and got the Transgressor and the Kit Car this way on one PS5. The other three cars haven’t been tried yet.": "Deneysel: Lx152-G4 buldu ve bir PS5’te Transgressor ile Kit Car’ı bu yolla aldı. Diğer üç araba henüz denenmedi."
 }

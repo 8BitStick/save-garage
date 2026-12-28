@@ -12191,5 +12191,14 @@
 "Not set: the car wears what its model comes with. Every car in a real save has these colours, so Save Garage only swaps one for another. Still, keep a backup.": "Chưa đặt: xe giữ nguyên những gì mẫu xe có sẵn. Mọi xe trong bản lưu thật đều có các màu này, nên Save Garage chỉ đổi màu này lấy màu khác. Dù vậy, hãy giữ một bản sao lưu.",
 "These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "Những màu này chỉ đổi hình ảnh, tệp lưu không nhận chúng. Để lưu một màu, hãy mở một xe của bạn trong Car Editor Studio: sơn thân xe nằm trong mục Sơn.",
 "Part of this body code is missing or was changed. Copy the whole code again, from SGBODY1 to its last digit.": "Một phần của mã cơ thể này bị thiếu hoặc đã bị thay đổi. Hãy sao chép lại toàn bộ mã, từ SGBODY1 đến ký tự cuối cùng.",
-"Some faces bring a skin colour of their own, so in the game the face can still have another shade than the body.": "Một số khuôn mặt có màu da riêng, nên trong trò chơi khuôn mặt vẫn có thể khác sắc độ với cơ thể."
+"Some faces bring a skin colour of their own, so in the game the face can still have another shade than the body.": "Một số khuôn mặt có màu da riêng, nên trong trò chơi khuôn mặt vẫn có thể khác sắc độ với cơ thể.",
+"BuckMe won’t take Wyman’s $1,500": "BuckMe không nhận 1.500 $ của Wyman",
+"Not paid:": "Chưa trả:",
+"Wyman has asked for money for a car, and this save has no payment for it.": "Wyman đã đòi tiền cho một chiếc xe, và bản lưu này không có khoản thanh toán nào cho nó.",
+"Not stuck: every car Wyman asked money for is paid.": "Không bị kẹt: mọi chiếc xe Wyman đòi tiền đều đã được trả.",
+"Wyman hasn’t asked for money in this save yet.": "Wyman chưa đòi tiền trong bản lưu này.",
+"When a car is ready, Wyman asks for $1,500 on BuckMe. Sometimes BuckMe won’t let you pay, and the car is never delivered.": "Khi một chiếc xe đã sẵn sàng, Wyman đòi 1.500 $ qua BuckMe. Đôi khi BuckMe không cho bạn trả, và chiếc xe không bao giờ được giao.",
+"What it changes: the payment is marked as done, the way the game does it. No money leaves your account, and everything else stays as it is.": "Những gì thay đổi: khoản thanh toán được đánh dấu là đã xong, đúng như cách trò chơi làm. Không có tiền nào rời tài khoản của bạn, mọi thứ khác giữ nguyên.",
+"Try to pay on BuckMe first, and use this only if that doesn’t work. After loading the save: wait for Wyman’s text that the money arrived. Keep the save from before.": "Hãy thử trả qua BuckMe trước, và chỉ dùng cách này nếu không được. Sau khi tải bản lưu: chờ tin nhắn của Wyman báo tiền đã đến. Giữ lại bản lưu trước đó.",
+"Experimental: Lx152-G4 found it and got the Transgressor and the Kit Car this way on one PS5. The other three cars haven’t been tried yet.": "Thử nghiệm: Lx152-G4 đã tìm ra và nhận được Transgressor cùng Kit Car theo cách này trên một máy PS5. Ba chiếc xe còn lại chưa được thử."
 }

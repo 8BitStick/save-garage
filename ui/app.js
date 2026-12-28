@@ -29266,6 +29266,14 @@
   SF_AFTER.wymanMissing = 'He needs a few days in the game for each car, so sleep a few times first. Use this only if no message comes. Then drive the cars out of his yard. Keep the save from before.';
   SF_CREDIT.wymanMissing = 'Experimental: zondazar got three missing cars this way on one PS5.';
   SF_EXP.push('wymanMissing');
+  const SF_WYMAN_PAY = {stuck: 'Wyman has asked for money for a car, and this save has no payment for it.',                       // wymanpay.py
+                        clear: 'Not stuck: every car Wyman asked money for is paid.',
+                        not_reached: 'Wyman hasn’t asked for money in this save yet.'};
+  SF_HELP.wymanPay = 'When a car is ready, Wyman asks for $1,500 on BuckMe. Sometimes BuckMe won’t let you pay, and the car is never delivered.';
+  SF_WHAT.wymanPay = 'What it changes: the payment is marked as done, the way the game does it. No money leaves your account, and everything else stays as it is.';
+  SF_AFTER.wymanPay = 'Try to pay on BuckMe first, and use this only if that doesn’t work. After loading the save: wait for Wyman’s text that the money arrived. Keep the save from before.';
+  SF_CREDIT.wymanPay = 'Experimental: Lx152-G4 found it and got the Transgressor and the Kit Car this way on one PS5. The other three cars haven’t been tried yet.';
+  SF_EXP.push('wymanPay');
   const SF_HEIST = {stuck: 'This save is stuck here: characters the mission needs count as dead, although the mission isn’t done.',   // heistrestart.py
                     clear: 'Not stuck: this save doesn’t show the sign of this bug.',
                     done: 'Not stuck: VCIA Takedown is done in this save.'};
@@ -29309,8 +29317,8 @@
     const card = f => {
       const picked = !!d[f.key], can = !!f.canFix, wyman = f.key === 'wymanCars';
       const cars = (l, names) => names?.length ? `<span class="note"><span>${l}</span> <span>${esc(names.join(', '))}</span></span>` : '';
-      let body = wyman && can ? cars('Sold or registered:', f.gone) + cars('Still in the yard:', f.inYard) : f.key === 'wymanMissing' && can ? `<span class="note">${esc(SF_WYMAN_MISSING.stuck)}</span>` + cars('Missing:', f.missing) : f.state === 'no_sign' && !can ? cp3Problem(esc('This save doesn’t show the known sign of this bug, so the fix isn’t offered.'), esc('The call may still come: play as Lucia for a few minutes.'))
-        : `<span class="${can ? 'note' : 'why'}">${esc(({mosesList: SF_MOSES, mosesLostCar: SF_LOST, wymanCars: SF_WYMAN, wymanMissing: SF_WYMAN_MISSING, heistRestart: SF_HEIST, kirkSkunk: SF_KIRK, kyleBuddy: SF_KYLE, cellericaFee: SF_CELLERICA}[f.key] || {})[f.state] || SF_STATE[f.state] || SF_STATE.unknown)}</span>`;
+      let body = wyman && can ? cars('Sold or registered:', f.gone) + cars('Still in the yard:', f.inYard) : f.key === 'wymanMissing' && can ? `<span class="note">${esc(SF_WYMAN_MISSING.stuck)}</span>` + cars('Missing:', f.missing) : f.key === 'wymanPay' && can ? `<span class="note">${esc(SF_WYMAN_PAY.stuck)}</span>` + cars('Not paid:', f.missing) : f.state === 'no_sign' && !can ? cp3Problem(esc('This save doesn’t show the known sign of this bug, so the fix isn’t offered.'), esc('The call may still come: play as Lucia for a few minutes.'))
+        : `<span class="${can ? 'note' : 'why'}">${esc(({mosesList: SF_MOSES, mosesLostCar: SF_LOST, wymanCars: SF_WYMAN, wymanMissing: SF_WYMAN_MISSING, wymanPay: SF_WYMAN_PAY, heistRestart: SF_HEIST, kirkSkunk: SF_KIRK, kyleBuddy: SF_KYLE, cellericaFee: SF_CELLERICA}[f.key] || {})[f.state] || SF_STATE[f.state] || SF_STATE.unknown)}</span>`;
       if (can && SF_EXP.includes(f.key) && !compExpOn(s.file) && !picked) body += cp3Problem(esc('This is an experiment, and experiments are off.'), esc('Turn on Experimental at the top of this tab.')) + compExpBtn();
       else if (can) body += (f.photoShoot === false ? `<span class="note">Photo/Shoot isn’t done in this save yet. Guides say Raul calls after it and after Abe’s fee is paid, so finish those first if you can.</span>` : '')
         + `<label class="toggle"><input type="checkbox" role="switch" data-act="sf-pick" data-fix="${esc(f.key)}" ${picked ? 'checked' : ''}><span class="track" aria-hidden="true"></span> ${wyman ? 'Put them back' : 'Fix this'}</label>`
@@ -33149,6 +33157,7 @@
     ['Missed events', [W_EDIT, W_COMP], '1010 grotti collab re-offer side event missed missables vanessa growler del rio boulevard garage keypad laptop code', {tab: 'completion', find: 'Missed events'}],
     ['Record optional tasks as done', [W_EDIT, W_COMP], 'optional tasks side missions', {tab: 'completion', find: 'Record optional tasks as done'}],
     ['Story fixes', [W_EDIT, W_COMP], 'story stuck raul moses car list yosemite impound marker mission fix', {tab: 'completion', find: 'Story fixes'}],
+    ['BuckMe won’t take Wyman’s $1,500', [W_EDIT, W_COMP], 'wyman wayman pay payment paid 1500 1,500 labor labour stuck buckme transgressor riata mamba gt kit car deviant classic car collection', {tab: 'completion', find: 'Story fixes'}],
     ['Wyman’s cars back in the scrapyard', [W_EDIT, W_COMP], 'wyman wayman scrapyard scrap yard kit car transgressor riata mamba gt deviant restore sold registered quest cars', {tab: 'completion', find: 'Story fixes'}],
     ['Gang hideout watches', [W_EDIT, W_COMP], 'hideout watches gang not counted', {tab: 'completion', find: 'Gang hideout watches'}],
     ['Mod shop intros', [W_EDIT, W_COMP], 'mod shop intro tutorial first visit customs seen', {tab: 'completion', find: 'Mod shop intros'}],

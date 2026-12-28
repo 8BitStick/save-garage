@@ -12194,5 +12194,14 @@
 "Not set: the car wears what its model comes with. Every car in a real save has these colours, so Save Garage only swaps one for another. Still, keep a backup.": "未设置：车辆保持模型自带的样子。真实存档中的每辆车都有这些颜色，所以 Save Garage 只是把一种换成另一种。不过还是请保留备份。",
 "These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "这些颜色只改变图片，不会写入存档。要保存颜色，请在 Car Editor Studio 中打开你的一辆车：车身涂装在“车漆”里。",
 "Part of this body code is missing or was changed. Copy the whole code again, from SGBODY1 to its last digit.": "这个身体代码缺了一部分或被改动过。请重新复制完整代码，从 SGBODY1 到最后一位。",
-"Some faces bring a skin colour of their own, so in the game the face can still have another shade than the body.": "有些脸自带肤色，所以在游戏中脸和身体的色调仍可能不同。"
+"Some faces bring a skin colour of their own, so in the game the face can still have another shade than the body.": "有些脸自带肤色，所以在游戏中脸和身体的色调仍可能不同。",
+"BuckMe won’t take Wyman’s $1,500": "BuckMe 付不了 Wyman 的 $1,500",
+"Not paid:": "未付款：",
+"Wyman has asked for money for a car, and this save has no payment for it.": "Wyman 已经为一辆车要了钱，而此存档中没有这笔付款。",
+"Not stuck: every car Wyman asked money for is paid.": "没有卡住：Wyman 要过钱的每辆车都已付款。",
+"Wyman hasn’t asked for money in this save yet.": "此存档中 Wyman 还没有要过钱。",
+"When a car is ready, Wyman asks for $1,500 on BuckMe. Sometimes BuckMe won’t let you pay, and the car is never delivered.": "车修好后，Wyman 会在 BuckMe 上要 $1,500。有时 BuckMe 不让你付款，车就一直不会交付。",
+"What it changes: the payment is marked as done, the way the game does it. No money leaves your account, and everything else stays as it is.": "会更改什么：付款会按游戏自己的方式标记为已完成。不会从你的账户扣钱，其他一切保持不变。",
+"Try to pay on BuckMe first, and use this only if that doesn’t work. After loading the save: wait for Wyman’s text that the money arrived. Keep the save from before.": "先试着在 BuckMe 上付款，不行再用这个。加载存档后：等 Wyman 发消息说钱到了。请保留之前的存档。",
+"Experimental: Lx152-G4 found it and got the Transgressor and the Kit Car this way on one PS5. The other three cars haven’t been tried yet.": "实验性：Lx152-G4 发现了这个方法，并在一台 PS5 上用它拿到了 Transgressor 和 Kit Car。另外三辆车还没有人试过。"
 }
