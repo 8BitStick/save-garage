@@ -53,11 +53,11 @@ export function create(ctx) {
   let off = [];
   function uncover(on) {
     const v = ctx.viewer;
-    for (const id of off.splice(0)) v?.setHidden?.(id, false);
+    for (const id of off.splice(0)) v?.veil?.(id, false);
     if (!on) return;
     for (const p of ctx.store?.outfit?.(who())?.pieces || []) {
       const x = ctx.data?.item?.(p.id, who());
-      if (!p.hidden && x && ['hats', 'hair'].includes(x.cat)) { v?.setHidden?.(p.id, true); off.push(p.id); }
+      if (!p.hidden && x && ['hats', 'hair'].includes(x.cat)) { v?.veil?.(p.id, true); off.push(p.id); }
     }
   }
 

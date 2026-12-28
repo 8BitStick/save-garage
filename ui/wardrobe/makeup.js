@@ -11,7 +11,7 @@ const urlOf = (kit, small = false) => new URL(`../art/makeup/${small ? 't/' : ''
 const icon = n => `<svg class="icon" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 
 // list: makeup-list.js, which lighting.js reads with this file
-export function create(ctx, {MAKEUPS, SALON}) {
+export function create(ctx, {MAKEUPS, SALON, FRECKLES = []}) {
   const {host, bus} = ctx, numberOf = kit => MAKEUPS.indexOf(kit) + 1;
   let kit = '', shows = true, busy = 0;
   // the make-up picked on the page or in the save, one of ours ('' none)
@@ -32,11 +32,11 @@ export function create(ctx, {MAKEUPS, SALON}) {
   let off = [];
   function uncover(on) {
     const v = ctx.viewer;
-    for (const id of off.splice(0)) v?.setHidden?.(id, false);
+    for (const id of off.splice(0)) v?.veil?.(id, false);
     if (!on) return;
     for (const p of ctx.store?.outfit?.('lucia')?.pieces || []) {
       const x = ctx.data?.item?.(p.id, 'lucia');
-      if (!p.hidden && x && (x.cat === 'glasses' || ['mask', 'helmet', 'wrap'].includes(x.sub))) { v?.setHidden?.(p.id, true); off.push(p.id); }
+      if (!p.hidden && x && (x.cat === 'glasses' || ['mask', 'helmet', 'wrap'].includes(x.sub))) { v?.veil?.(p.id, true); off.push(p.id); }
     }
   }
   // the save's own make-up on her face as the editor opens
@@ -45,7 +45,7 @@ export function create(ctx, {MAKEUPS, SALON}) {
   function card(id) {
     const n = numberOf(id), what = id ? `Make-up ${n}` : 'No make-up';
     return `<button type="button" class="wdx-mk-c" data-wdx-mk="${id}" aria-pressed="${id === kit}" tabindex="${id === kit ? 0 : -1}">
-      <img src="${id ? urlOf(id, true) : urlOf('none', true)}" alt="" width="144" height="144" loading="lazy" decoding="async"><span class="wdx-mk-n">${what}</span>${SALON.includes(id) ? '<span class="wdx-mk-s">Salon</span>' : ''}</button>`;
+      <img src="${id ? urlOf(id, true) : urlOf('none', true)}" alt="" width="144" height="144" loading="lazy" decoding="async"><span class="wdx-mk-n">${what}</span>${SALON.includes(id) ? '<span class="wdx-mk-s">Salon</span>' : ''}${FRECKLES.includes(id) ? '<span class="wdx-mk-s">Freckles</span>' : ''}</button>`;
   }
   function footHtml() {
     const n = now(), on = n.staged || n.saved;

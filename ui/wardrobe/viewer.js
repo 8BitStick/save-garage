@@ -83,6 +83,7 @@ export function create(ctx = {}) {
   const slots = new Map();                       // slot key -> {id, key (cache), tier, uniforms, hidden, item, part, src}
   let base = null, baseHair = [];                // {key, tier, uniforms, meshes}; [{slot, key, tier, uniforms}]
   let want = [];                                 // the pieces dress() was last asked for: [{id, hidden}]
+  const veiled = new Set();                      // ids veil() keeps hidden
   let dressJob = 0, dressCtl = null;
   // (1.61.0) a character's model being made (setCharacter's own count): a dress() meanwhile only keeps the list, so it
   // neither aborts the new model nor dresses the old one (switching to Jason kept Lucia's body when the builder dressed
@@ -784,7 +785,7 @@ export function create(ctx = {}) {
   // is drawn (so nothing flashes bare), HD after. Answers when the web tier is on screen
   async function dress(pieces = []) {
     const seen = new Set();
-    want = (Array.isArray(pieces) ? pieces : []).filter(p => p && HEX8.test(p.id || '') && !seen.has(p.id) && seen.add(p.id)).map(p => ({id: p.id, hidden: !!p.hidden}));
+    want = (Array.isArray(pieces) ? pieces : []).filter(p => p && HEX8.test(p.id || '') && !seen.has(p.id) && seen.add(p.id)).map(p => ({id: p.id, hidden: !!p.hidden || veiled.has(p.id)}));
     if (!base || !view?.renderer || charBusy) return;           // a model being made dresses itself when drawn
     lookCtl?.abort(); hideLook();
     const job = ++dressJob;
@@ -1568,6 +1569,12 @@ export function create(ctx = {}) {
     view?.render();
     return !!next;
   }
+  // 1.70.0: out of the picture while the Make-up or Hairstyles panel is open, also when the outfit is dressed again meanwhile
+  // (opened while the clothes still loaded, a bandana came back over the face)
+  function veil(id, on) {
+    if (on) veiled.add(id); else veiled.delete(id);
+    setHidden(id, on);
+  }
   function setHidden(id, hidden) {
     const s = slots.get(id);
     if (s) { s.hidden = !!hidden; if (!lk) view?.setHidden(id, s.hidden, false); afterChange(); }
@@ -1938,5 +1945,5 @@ export function create(ctx = {}) {
     el?.querySelector?.('[data-wdx-view]')?.remove?.();
     el = null; dom = {}; stage = null;
   }
-  return {mount, setCharacter, dress, preview, endPreview, camera, highlight, setHidden, setQuality, setStage, renderTo, stats, three, showLook, on, wear, prefetch, pause, holdPose, idle: setIdle, repaint, redraw, makeup, tryHair, makeRoom, dispose};
+  return {mount, setCharacter, dress, preview, endPreview, camera, highlight, setHidden, veil, setQuality, setStage, renderTo, stats, three, showLook, on, wear, prefetch, pause, holdPose, idle: setIdle, repaint, redraw, makeup, tryHair, makeRoom, dispose};
 }

@@ -99,6 +99,7 @@
 .wdx .wdx-mk-c[aria-pressed="true"] { color: var(--sg-text-1); box-shadow: 0 0 0 2px var(--wdx-tube, var(--sg-accent-solid)); }
 .wdx .wdx-mk-c[aria-pressed="true"] .wdx-mk-n::before { content: "\2713"; margin-inline-end: .3rem; }
 .wdx .wdx-mk-s { position: absolute; inset-block-start: 5px; inset-inline-start: 5px; padding: 2px 6px; border-radius: var(--sg-radius-pill); background: rgb(8 6 24 / .78); color: #fff; font-size: .68rem; }
+.wdx .wdx-mk-s + .wdx-mk-s { inset-block-start: 28px; }
 /* 1.70.0: Hairstyles (hairs.js), in Make-up's shape: the person's face, the style's words, its colours as dots */
 .wdx .wdx-hs-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sg-space-2); }
 .wdx .wdx-hs-q { grid-column: 1 / -1; }

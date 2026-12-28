@@ -40,7 +40,7 @@ STRINGS = [
 
 def js_list():
     s = (WD / 'makeup-list.js').read_text('utf-8')
-    a, b = re.findall(r'freeze\(\[(.*?)\]\)', s, re.S)
+    a, b = re.findall(r'freeze\(\[(.*?)\]\)', s, re.S)[:2]
     return re.findall(r"'([0-9a-f]{8})'", a), re.findall(r"'([0-9a-f]{8})'", b)
 
 
@@ -174,6 +174,49 @@ class OnThePage(unittest.TestCase):
         src = ''.join((WD / f).read_text('utf-8') for f in ('lighting.js', 'makeup.js')) + APP
         for x in STRINGS:
             self.assertIn(x.split('{0}')[0], src, x)
+
+
+class Freckles(unittest.TestCase):
+    """sir_galahad172 and others on Discord: "we need the hash for the freckles". Three of the make-ups have them."""
+    def test_marked_in_the_panel(self):
+        s = (WD / 'makeup-list.js').read_text('utf-8')
+        ids = re.findall(r"'([0-9a-f]{8})'", s[s.index('export const FRECKLES'):])
+        self.assertEqual(len(ids), 3)
+        self.assertTrue(set(ids) <= set(js_list()[0]))
+        self.assertIn('<span class="wdx-mk-s">Freckles</span>', (WD / 'makeup.js').read_text('utf-8'))
+        self.assertIn('.wdx .wdx-mk-s + .wdx-mk-s {', (WD / 'lighting.css').read_text('utf-8'))
+
+    def test_find_leads_there(self):
+        self.assertIn("['Make-up and freckles in 3D', [W_EDIT, W_WD, 'Outfit editor'], 'freckles", APP)
+        for lang, d in LANGS.items():
+            for k in ('Freckles', 'Make-up and freckles in 3D', 'Open the new Wardrobe, then press Make-up.'):
+                self.assertTrue(d.get(k), (lang, k))
+
+
+@unittest.skipUnless(NODE, 'node is not installed')
+class NothingOverTheFace(unittest.TestCase):
+    """28 Dec 2026: with the panel opened while the clothes still loaded, a bandana came back over the face, under the line
+    "Masks and glasses are hidden while you look". What the panel hides stays hidden when the outfit is dressed again."""
+    def test_a_later_dress_keeps_it_hidden(self):
+        v = (WD / 'viewer.js').read_text('utf-8')
+        dress = v[v.index('  async function dress(pieces = []) {'):]
+        want = dress[dress.index('    want = '):dress.index('    if (!base')]
+        veil = v[v.index('  function veil(id, on) {'):v.index('  function setHidden(id, hidden) {')]
+        out = node("""
+const HEX8 = /^[0-9a-f]{8}$/, veiled = new Set(); let want = [];
+const setHidden = (id, h) => { const p = want.find(x => x.id === id); if (p) p.hidden = !!h; };
+%s
+const dress = pieces => { const seen = new Set(); %s return want.map(p => p.hidden); };
+const outfit = [{id: 'cb02bf1c'}, {id: '4fd5cabd', hidden: true}, {id: '2b2a5e7a'}], out = [];
+veil('cb02bf1c', true); out.push(dress(outfit)); veil('cb02bf1c', false); out.push(want.map(p => p.hidden), dress(outfit));
+console.log(JSON.stringify(out));""" % (veil, want))
+        self.assertEqual(out, [[True, True, False], [False, True, False], [False, True, False]])
+
+    def test_both_panels_use_it(self):
+        for f in ('makeup.js', 'hairs.js'):
+            s = (WD / f).read_text('utf-8')
+            self.assertIn('v?.veil?.(p.id, true)', s, f)
+            self.assertIn('v?.veil?.(id, false)', s, f)
 
 
 if __name__ == '__main__':

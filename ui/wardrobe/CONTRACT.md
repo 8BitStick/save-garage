@@ -256,7 +256,7 @@ preset). Instance: `mount(el)`, `setCharacter(who, {shape})`, `dress(pieces)` (e
 HD swapped in place when quality is 'hd'; resolves when the web tier is drawn), `preview(id)` / `endPreview()` (web
 tier only, started at once: Browse has already waited `PREVIEW_DELAY` or `LONG_PRESS` before it emits item:preview, so
 the viewer adds no delay of its own; aborted on end), `camera(name, {instant})` (or 'reset'), `highlight(id|null)`,
-`setHidden(id, bool)`, `setQuality(q)`, `setStage(stage)` (lane B's `{apply({THREE, scene, camera, renderer}),
+`setHidden(id, bool)`, `veil(id, bool)` (1.70.0: hidden while a face panel is open, a later `dress()` keeps it so), `setQuality(q)`, `setStage(stage)` (lane B's `{apply({THREE, scene, camera, renderer}),
 dispose()}`, applied whenever the scene is built), `renderTo(w, h, {transparent, scale})` -> Promise<Blob|null> PNG
 off-screen, `stats()` -> `{fps, frameMs, drawCalls, triangles, gpuBytes, hd: {done, total}, tier}`, `three()` ->
 `{THREE, scene, camera, renderer, viewer}` | null, `on(name, fn)` -> off (a bus listener; a bare name means
@@ -581,7 +581,7 @@ breaks a caller.
     "data": {"lane": "C", "exports": ["NAME", "LANE", "CATEGORIES", "FACETS", "SORTS", "create"],
              "instance": ["load", "ready", "query", "item", "group", "categories", "thumb", "storyLooks", "saveOutfits", "names", "info", "dispose"]},
     "viewer": {"lane": "A", "exports": ["NAME", "LANE", "CAMERAS", "AUTO_FRAME", "BUSY_DELAY", "PREFETCH_MAX", "dressPlan", "stillGone", "create"],
-               "instance": ["mount", "setCharacter", "dress", "preview", "endPreview", "camera", "highlight", "setHidden", "setQuality", "setStage", "renderTo", "stats", "three", "showLook", "on", "wear", "prefetch", "pause", "holdPose", "idle", "dispose"]},
+               "instance": ["mount", "setCharacter", "dress", "preview", "endPreview", "camera", "highlight", "setHidden", "veil", "setQuality", "setStage", "renderTo", "stats", "three", "showLook", "on", "wear", "prefetch", "pause", "holdPose", "idle", "dispose"]},
     "lighting": {"lane": "B", "exports": ["NAME", "LANE", "MOODS", "BACKDROPS", "MAX_LIGHTS", "ASPECTS", "PHOTO_MAX", "create"],
                  "instance": ["mount", "apply", "backdrop", "addLight", "updateLight", "removeLight", "openPhoto", "closePhoto", "capture", "dispose"]},
     "builder": {"lane": "E", "exports": ["NAME", "LANE", "ACTIONS", "STATUS", "create"],

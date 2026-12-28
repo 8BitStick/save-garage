@@ -14,3 +14,5 @@ export const MAKEUPS = Object.freeze([
 ]);
 // the two the salon sells as they are
 export const SALON = Object.freeze(['8d8ecee5', '9f50f269']);
+// the ones that put freckles on her cheeks (sir_galahad172 and others on Discord look for them)
+export const FRECKLES = Object.freeze(['c0626033', 'd2078489', '9f50f269']);

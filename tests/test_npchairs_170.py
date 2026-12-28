@@ -112,7 +112,7 @@ const calls = [];
 let now = {id: '', only: false, blocked: false}, exp = true, who = 'lucia', drawn = true;
 const make = () => M.create({esc: s => String(s ?? '').replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), t: s => (s === 'Ponytail' ? 'Coleta' : s), store: {get: () => ({who}), outfit: () => ({pieces: [{id: 'hat'}, {id: 'top'}, {id: 'wig'}]})},
   data: {item: id => ({cat: {hat: 'hats', top: 'tops', wig: 'hair'}[id]})}, announce: s => calls.push(['say', s]),
-  viewer: {camera: c => calls.push(['camera', c]), tryHair: async (w, id) => { calls.push(['try', w, id]); return drawn; }, setHidden: (id, on) => calls.push(['hide', id, on])},
+  viewer: {camera: c => calls.push(['camera', c]), tryHair: async (w, id) => { calls.push(['try', w, id]); return drawn; }, veil: (id, on) => calls.push(['hide', id, on])},
   host: {npcHairs: async w => (w === 'lucia' ? list : null), hairNow: () => now, useHair: (w, id) => { calls.push(['use', w, id]); now = {id: id || '', only: true}; }, experimental: () => exp, goTo: p => calls.push(['go', p])}});
 const root = () => ({querySelector: () => null, querySelectorAll: () => []});
 const press = (h, d) => h.click({dataset: d}, root());
