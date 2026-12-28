@@ -4274,7 +4274,9 @@
     if (step === 'send' && !vodkaSave()) platState('local').dest = 'ps5';
     S.keep.localFile = true; S.tab = 'overview'; S.manualView = 'edit'; S.mainKey = '';
     renderRoute(); renderMain(); renderPending(); platRedraw();
-    const el = (step === 'send' && $('.local-file [data-act="local-return"]')) || $('.local-file [data-act="local-close"]');
+    // 1.70.0 (mikithehun, a PC save: "where do I save edits and export"): from the bar, to the platforms and their export
+    const el = step === 'export' ? (!S.state.encrypted && $('.local-file .plat-dest input:checked')) || $('.local-file .lf-head')
+      : (step === 'send' && $('.local-file [data-act="local-return"]')) || $('.local-file [data-act="local-close"]');
     el?.scrollIntoView({block: 'center', behavior: motionOK() ? 'smooth' : 'auto'});
     el?.focus({preventScroll: true});
   }
@@ -34803,7 +34805,8 @@
       ? `<div class="sum"><span id="pending-title">Edits saved on this computer</span>${slotLine(s)}<small>${platState('local').result?.target === 'vodka' ? 'The save is in VODKA’s saves.' : 'VODKA doesn’t have them yet. Close VODKA, then put the save in VODKA’s saves.'}</small></div>
          ${platState('local').result?.target === 'vodka' ? '' : `<div class="row"><button class="btn primary" data-act="vodka-goto">${ic('pc')}Put it in VODKA’s saves</button></div>`}`
       : st.localEdit && !isDirty
-      ? `<div class="sum"><span id="pending-title">Edits saved on this computer</span>${slotLine(s)}<small>${xboxUI() ? 'Edit another save, or send them back to Xbox.' : 'Export the file, or prepare to send it to the PS5.'}</small></div>`
+      ? `<div class="sum"><span id="pending-title">Edits saved on this computer</span>${slotLine(s)}<small>${xboxUI() ? 'Edit another save, or send them back to Xbox.' : 'Export the file, or prepare to send it to the PS5.'}</small></div>
+         <div class="row"><button class="btn primary" data-act="local-goto-export">${ic('download')}Go to export</button></div>`
       : s.modified && s.sentEdits && !isDirty      // 1.70.0 (arran592_26103): the PS5 has them, so nothing waits (engine edits_sent)
       ? `<div class="sum"><span id="pending-title">Edits sent to the PS5</span>${slotLine(s)}<small><span>The PS5 has taken them.</span> <span>Load it from Load Game, or with Continue for the Autosave.</span></small></div>
          <div class="row">${canUndoSaved(s) ? '<button class="btn quiet" data-act="undo-saved">' + ic('restore') + 'Undo these edits</button>' : ''}<button class="btn" data-act="go" data-view="send">${ic('send', 1)}Go to send back</button></div>`
@@ -35418,6 +35421,7 @@
     if (a === 'open-local-pick') { findGo({open: 'localPick'}); return; }
     if (a === 'vodka-pick') { findGo({open: 'vodka'}); return; }
     if (a === 'vodka-goto') { vodkaGoto(); return; }
+    if (a === 'local-goto-export') { localGoto('export'); return; }
     if (a === 'vodka-open') { vodkaOpen(b); return; }
     if (a === 'vodka-write') { vodkaWrite(b.dataset.where); return; }
     if (a === 'vodka-refresh') { vodkaErr = null; vodkaLoad(true); return; }
