@@ -11998,13 +11998,17 @@
     jason: 'The first button brings back his face, hair and body from before the first swap: use that one. The second is the look the game gives him at the start, for when the first doesn’t look right. Clothes you put on him yourself stay with both.'};
   const CL_BACK_GAME = {lucia: 'This brings back the face, hair and body the game gives her at the start: this browser has no copy of her look from before the swap. Clothes you put on her yourself stay.',
     jason: 'This brings back the face, hair and body the game gives him at the start: this browser has no copy of his look from before the swap. Clothes you put on him yourself stay.'};
+  // the save has the own look though a swap was made here (the game took it off, or another save): the missing button is
+  // explained (Discord, 28 Dec: "I don't see put Lucia's own look back anywhere")
+  const CL_BACK_ON = {lucia: 'This save already has Lucia’s own look, so there is nothing to put back. If you swapped her before, this is another save or the game has taken the look off again.',
+    jason: 'This save already has Jason’s own look, so there is nothing to put back. If you swapped him before, this is another save or the game has taken the look off again.'};
   // 1.70.0 (Discord, jibberjones): these work with Experimental options off too: they undo a look, so no switch holds them
   function clBackHtml(s, who, c, pick, pre) {
     const kept = clKept(s.file, who), restoring = !!pick?.restore, ownPick = pick?.preset === 'own';
     const own = c.now === 'own' && !ahOn(s.file, who, c.own);   // 1.62.0 (anyhash-162): custom hashes on: not the own look
     const kb = kept && !restoring && !ownPick && !own ? clKb(s, who) : null;
     if (kb && kb.match === false) return clLookbackHtml(who, kb, pre);
-    return own && !pick ? '' : `<div class="row cl-back">${restoring || ownPick
+    return own && !pick ? (kept ? `<p class="note cl-back-note">${esc(CL_BACK_ON[who])}</p>` : '') : `<div class="row cl-back">${restoring || ownPick
       ? `<span class="of-srow-state is-on">${esc(who === 'jason' ? 'Jason’s own look goes back when you save.' : 'Lucia’s own look goes back when you save.')}</span><button type="button" class="btn small quiet" data-act="${pre}-unpick" data-who="${who}">${esc('Remove pick')}</button>`
       : kept ? `<button type="button" class="btn small" data-act="${pre}-restore" data-who="${who}">${ic('restore')}<span>${esc(who === 'jason' ? 'Put Jason’s own look back' : 'Put Lucia’s own look back')}</span></button>
         <button type="button" class="btn small quiet" data-act="${pre}-own" data-who="${who}"><span>${esc(who === 'jason' ? 'Put back the look the game gives Jason' : 'Put back the look the game gives Lucia')}</span></button>`
