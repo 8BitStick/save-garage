@@ -152,6 +152,12 @@ const OWN_LIVERY = {
   'cf37bcc3': '0 6 8 10', 'cfb3870c': '3', 'd80f4a44': '2', 'dff0594c': '3', 'e1b7c320': '6 17 18', 'ed7eada4': '0 3',
   'f219af13': '3', 'f3a5f200': '2 6 7 8 9 11 12 22 26', 'f4e1aa15': '1', 'fefd644f': '0 2 6 31'
 };
+// 1.70.0 (GitHub #887, mattia39casti, PS5): the '71 Parkland's everyday configurations name no bonnet and no bumpers, and the
+// car's body has none, so it stood here with an open engine bay. In the game such a car is whole: its standard ones go on
+const FILL = {'615872f5': ['e6dab381', '696afbcf', '011b5fdd']};
+// their small pictures are of the car without them, so the card shows this configuration's instead
+const FILL_PIC = {'615872f5': {n: '6', for: '1 2 3 4 5 8'}};
+export const pictureConfig = (h, n) => (FILL_PIC[h]?.for.split(' ').includes(String(n)) ? FILL_PIC[h].n : String(n));
 const ownLivery = (h, n) => (OWN_LIVERY[h] || '').split(' ').includes(n);
 export function readGarage(j, base) {
   const out = {};
@@ -207,6 +213,9 @@ export function readGarage(j, base) {
         hidden: (Array.isArray(c.body_hidden) ? c.body_hidden : []).filter(k => typeof k === 'string').map(k => k.slice(0, 120)).slice(0, 400),
         paint: lin ? linToHex(...lin) : gameColour(c.colour_rgb), parts, implied, slots, hd: srcOf(c.hd, base),
         emergency: c.emergency === true, exact: c.exact !== false};
+      const put = (FILL[h] || []).filter(p => mods[p]?.pieces.length && !slots[mods[p].slot]);
+      for (const p of put) { slots[mods[p].slot] = p; implied.push(p); configs[n].pieces.push(...mods[p].pieces); }
+      if (put.length) configs[n].hd = null;               // the whole-car file is without them: body and pieces instead
     }
     const palettes = (Array.isArray(x.palettes) ? x.palettes : []).slice(0, 8)
       .map(p => (Array.isArray(p) ? p : []).filter(c => RGB.test(c)).map(c => gameColour(c.toLowerCase())).slice(0, 160));

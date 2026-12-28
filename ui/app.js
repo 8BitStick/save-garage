@@ -17623,7 +17623,7 @@
       const pk = (v.policeVariant && C.police[v.policeVariant]) || (v.policeLook && C.police[v.model]);
       if (pk) return pk;
       const gv = S.models3d.manifest.garage?.[v.model], words = v.mods?.words;
-      if (gv && words?.length && G3D_MOD_SYNC) { const n = G3D_MOD_SYNC.closestConfig(gv, words); if (n != null && C.configs[v.model]?.has(String(n))) return `${v.model}/${n}`; }
+      if (gv && words?.length && G3D_MOD_SYNC) { const n = G3D_MOD_SYNC.closestConfig(gv, words); if (n != null && C.configs[v.model]?.has(String(n))) return `${v.model}/${G3D_MOD_SYNC.pictureConfig?.(v.model, n) ?? n}`; }
     }
     return C.models[m?.model || v?.model] || '';
   }
