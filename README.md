@@ -833,7 +833,8 @@ The same steps with pictures, and a fix for every error message, are in the
      move the Save Garage folder out of Desktop, Downloads and Documents (to your home folder or Applications).
    - **Linux:** unpack `SaveGarage-…-linux-x64.tar.gz` and run `./SaveGarage --open`. See [Linux notes](#linux-notes).
    - **Windows desktop app:** run `SaveGarage-…-windows-x64-setup.exe`. It installs Save Garage for your Windows
-     account only, without administrator rights. If SmartScreen appears, click More info, then Run anyway. When Windows
+     account only, without administrator rights. If Edge says the file isn't commonly downloaded, click the three dots
+     beside it, Keep, Show more and Keep anyway. If SmartScreen appears, click More info, then Run anyway. When Windows
      Firewall asks, allow it on private networks: the PS5 needs to reach your PC.
    - **Mac desktop app:** open `SaveGarage-…-macos.dmg` and drag Save Garage into your Applications folder. It is
      notarised by Apple, so the first time macOS only asks whether to open it, and it brings its own Python. Allow
