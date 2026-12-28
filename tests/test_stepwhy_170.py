@@ -56,6 +56,16 @@ class Page(unittest.TestCase):
         self.assertLess(go.index('return; }'), go.index('S.manualView'))
         self.assertLess(go.index('aria-disabled'), go.index('S.manualView'))
 
+    def test_the_busy_card_says_how_to_stop_a_waiting_transfer(self):
+        # Discord, 28 December 2026 (nickmarczy): "Keeps saying another task running", a send-back that still waited for the PS5
+        card = APP[APP.index("    busy: {tone: 'warn', title: 'Save Garage is still busy'"):][:400]
+        said = 'A transfer that is still waiting for your PS5 can be stopped: press Cancel under its progress.'
+        self.assertIn(said, card)
+        self.assertIn('data-act="cancel">Cancel</button>', APP)
+        for f in (ROOT / 'ui' / 'i18n').glob('*.json'):
+            words = json.loads(f.read_text('utf-8'))
+            self.assertIn(words['Cancel'].lower(), words[said].lower(), f.name)      # the button by the name it has there
+
     def test_every_language_has_the_sentences(self):
         said = re.findall(r"T\('((?:[^'\\]|\\.)*)'\)", fn('stepWhy')) + ['Pair your PS5 first', 'Choose your PS5 first']
         for f in (ROOT / 'ui' / 'i18n').glob('*.json'):

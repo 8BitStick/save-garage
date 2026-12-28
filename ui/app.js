@@ -980,7 +980,8 @@
       steps: ['Close Save Garage.', 'Unzip the whole Save Garage download into a new folder.', 'Start Save Garage from that folder.']},
     request_failed: {title: 'Save Garage stopped answering', why: 'This page lost touch with Save Garage on this computer.',
       steps: ['Check that Save Garage is still running.', 'If you closed it, start it again.', 'Then reload this page.']},
-    busy: {tone: 'warn', title: 'Save Garage is still busy', why: 'Another task is still running.', steps: ['Wait for it to finish.', 'Try again.']},
+    busy: {tone: 'warn', title: 'Save Garage is still busy', why: 'Another task is still running.', steps: ['Wait for it to finish.',
+      'A transfer that is still waiting for your PS5 can be stopped: press Cancel under its progress.', 'Try again.']},
     // GarlicSaves and the sign-in
     garlic_unreachable: {title: 'Can’t reach GarlicSaves', why: 'Save Garage needs the internet to reach GarlicSaves, the service that unlocks your saves. It got no answer: this computer may be offline, or GarlicSaves may be down. Your saves are safe on this computer.',
       steps: ['Check that this computer is online: open any website.', 'Turn off a VPN or proxy if you use one.', 'If other websites work, GarlicSaves is probably down: wait a few minutes.', GS_BLOCKED, 'Try again.'], fix: {retry: true}},
