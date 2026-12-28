@@ -89,14 +89,18 @@ export function catalogFrom(manifest, who, names) {
 let NAMES = null, namesPending = null;
 export function npcNames() { return NAMES; }
 export function loadNames() {
-  if (NAMES) return Promise.resolve(NAMES);
+  if (NAMES && Object.keys(NAMES).length) return Promise.resolve(NAMES);
   if (namesPending) return namesPending;
   if (typeof fetch === 'undefined' || typeof import.meta === 'undefined') { NAMES = {}; return Promise.resolve(NAMES); }
-  let url;
-  try { const base = new URL(import.meta.url); url = new URL('./npc-names.json' + base.search, base).href; }
-  catch { NAMES = {}; return Promise.resolve(NAMES); }
-  namesPending = fetch(url, {credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'force-cache'})
-    .then(r => (r && r.ok ? r.json() : {}))
+  let url, fallback;
+  try {
+    const base = new URL(import.meta.url);
+    url = new URL('./npc-names.json' + base.search, base).href;
+    fallback = new URL('./npc-names.json', base).href;
+  } catch { NAMES = {}; return Promise.resolve(NAMES); }
+  const read = href => fetch(href, {credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store'})
+    .then(r => (r && r.ok ? r.json() : null));
+  namesPending = read(url).then(j => (j && typeof j === 'object' && Object.keys(j).length ? j : (fallback !== url ? read(fallback) : j)))
     .then(j => { NAMES = j && typeof j === 'object' ? j : {}; namesPending = null; return NAMES; })
     .catch(() => { NAMES = {}; namesPending = null; return NAMES; });
   return namesPending;

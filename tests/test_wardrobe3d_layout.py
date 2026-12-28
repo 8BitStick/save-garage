@@ -52,7 +52,9 @@ out.npcInDialog = !!q('[data-wdx-npc]')?.closest('[data-wdx-chars-dlg]');
 q('[data-wdx-chars-dlg]').close();
 // the dock: Share and Write to save at the strip's end; one primary action
 out.acts = q('.wdx-acts').children.map(b => b.dataset.wdxShare !== undefined ? 'share' : b.dataset.wdxWrite !== undefined ? 'write' : '?');
-out.sumEmpty = q('[data-wdx-sum]').dataset.wdxEmpty;
+out.sumHidden = !!q('[data-wdx-sum]')?.hidden;
+out.slots = !!q('[data-wdx-outfit-slot]');
+out.newOutfit = !!q('[data-wdx-outfit-new]');
 // the More menu opens, Esc closes it again with focus back on its button
 fire(root, 'click', q('[data-wdx-more]'));
 out.opened = [more.hidden, q('[data-wdx-more]').getAttribute('aria-expanded')];
@@ -78,8 +80,10 @@ out.quick = [more.hidden, sh.dataset.wdxQuick, root.querySelectorAll('button[dat
         self.assertEqual(out['skipBrowse'], 'browse', 'Skip to Browse opens its tab')
         self.assertFalse(out['card'])
         self.assertTrue(out['npcInDialog'], 'the model picker is in the Characters sheet')
-        self.assertEqual(out['acts'], ['share', 'write'])
-        self.assertEqual(out['sumEmpty'], 'true')
+        self.assertEqual(out['acts'], ['write'])
+        self.assertTrue(out['sumHidden'], 'the status and Safe box is gone')
+        self.assertTrue(out['slots'], 'outfit slots are in the editor')
+        self.assertTrue(out['newOutfit'], 'a new outfit can be started here')
         self.assertEqual(out['opened'], [False, 'true'])
         self.assertEqual(out['closed'], [True, 'false', True])
         self.assertEqual(out['keys'], [True, True])
@@ -89,8 +93,8 @@ out.quick = [more.hidden, sh.dataset.wdxQuick, root.querySelectorAll('button[dat
 class Css(unittest.TestCase):
     def test_grid_gives_the_stage_the_room(self):
         shell = CSS[CSS.index('.wdx-shell {'):CSS.index('}', CSS.index('.wdx-shell {'))]
-        self.assertIn('grid-template-areas: "bar bar" "stage side" "wear wear" "foot foot";', shell)
-        self.assertIn('grid-template-columns: minmax(min(360px, 100%), 1fr) var(--wdx-browse-w);', shell)
+        self.assertIn('grid-template-areas: "bar bar bar" "wear stage side" "foot foot foot";', shell)
+        self.assertIn('grid-template-columns: var(--wdx-wear-w) minmax(var(--wdx-stage-w), 0.7fr) minmax(var(--wdx-browse-w), 1.4fr);', shell)
         self.assertNotIn('--wdx-rail-w', CSS, 'no Looks rail column')
         # one tab at a time beside the stage; the phone keeps its sheet (the side panel's parts join its grid)
         self.assertIn('.wdx-shell:not([data-wdx-layout="phone"])[data-wdx-panel="looks"] .wdx-p-browse', CSS)

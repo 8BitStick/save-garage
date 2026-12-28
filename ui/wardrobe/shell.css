@@ -18,7 +18,9 @@
   --wdx-gap: var(--sg-space-3);
   /* the side panel's width from the editor's own width (container units), resizable (the splitter sets --wdx-browse-w);
      at least 440 px so Browse keeps its category list beside the pieces, and the stage never under 360 px */
-  --wdx-browse-w: clamp(440px, 37cqi, 680px);
+  --wdx-browse-w: clamp(440px, 48cqi, 920px);
+  --wdx-wear-w: clamp(220px, 18cqi, 320px);
+  --wdx-stage-w: clamp(240px, 26cqi, 380px);
   /* 1.61.0 (wdxui): one depth ladder for the whole editor. The page's card is the floor; the 3D booth and the dock are
      cut into it (darker, lit from above); pieces, chips and menus are raised off it */
   --wdx-booth: #0b0a21;
@@ -32,9 +34,9 @@
   --wdx-main-h: clamp(380px, calc(100dvh - 22.75rem), 1080px);
   --wdx-dir: 1;
   position: relative; display: grid; gap: var(--wdx-gap);
-  grid-template-columns: minmax(min(360px, 100%), 1fr) var(--wdx-browse-w);
-  grid-template-areas: "bar bar" "stage side" "wear wear" "foot foot";
-  grid-template-rows: auto var(--wdx-main-h) auto auto;
+  grid-template-columns: var(--wdx-wear-w) minmax(var(--wdx-stage-w), 0.7fr) minmax(var(--wdx-browse-w), 1.4fr);
+  grid-template-areas: "bar bar bar" "wear stage side" "foot foot foot";
+  grid-template-rows: auto minmax(0, 1fr) auto;
   color: var(--sg-text-1); font: var(--sg-text-weight) var(--sg-text-body)/var(--sg-leading-ui) var(--sg-font-text);
 }
 .wdx-shell[data-wdx-who-now="jason"] { --wdx-tube: var(--sg-tube-jason); --wdx-tube-glow: var(--sg-glow-lagoon); }
@@ -289,12 +291,16 @@
    status, Share and Write to save. One sunken band, sticky at the bottom of the window, so the outfit and its one
    primary action are always in reach */
 .wdx-wearbox {
-  grid-area: wear; display: flex; align-items: center; gap: var(--sg-space-3); min-inline-size: 0; padding: .45rem .6rem .5rem .8rem;
-  border-radius: 0; border-start-start-radius: var(--sg-radius-lg); border-end-start-radius: var(--sg-radius-lg); background: var(--sg-surface-sunken); border: 0; box-shadow: var(--wdx-cut);
+  grid-area: wear; display: flex; flex-direction: column; align-items: stretch; gap: var(--sg-space-3); min-inline-size: 0; min-block-size: 0;
+  padding: .45rem .6rem .5rem .8rem;
+  border-radius: var(--sg-radius-lg); background: var(--sg-surface-sunken); border: 0; box-shadow: var(--wdx-cut);
   position: static; inset-block-end: auto; z-index: 3;
-  max-block-size: none; overflow: visible; scroll-padding-block: .5rem;
+  max-block-size: none; overflow: auto; overscroll-behavior: contain; scroll-padding-block: .5rem;
 }
 .wdx-wearing { flex: 1; min-inline-size: 0; min-block-size: 52px; }   /* the builder's strip: its head (title, count, Clear all) and chips */
+.wdx-slots { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; min-inline-size: 0; }
+.wdx-slots .wdx-slot select { max-inline-size: min(22rem, 42vw); }
+.wdx-sum, .wdx-acts [data-wdx-share] { display: none !important; }
 /* what the keyboard lands on never hides under the sticky dock */
 .wdx-shell :is(.wdx-panel, .wdx-stage) :focus { scroll-margin-block-end: calc(var(--wdx-foot-h, 4.1rem) + 3rem); }
 
@@ -394,12 +400,13 @@
 .wdx-shell[data-wdx-photo="true"] :is(.wdx-side, .wdx-wearbox, .wdx-foot, .wdx-grip) { display: none; }
 
 /* ---- compact (1024 to 1279): the same, a little tighter */
-.wdx-shell[data-wdx-layout="compact"] { --wdx-browse-w: clamp(440px, 42cqi, 560px); }
+.wdx-shell[data-wdx-layout="compact"] { --wdx-browse-w: clamp(380px, 46cqi, 720px); --wdx-wear-w: clamp(200px, 20cqi, 280px); --wdx-stage-w: clamp(220px, 24cqi, 320px); }
 
 /* ---- tablet: the stage alone, the side panel a drawer over its end side; the dock under it */
 .wdx-shell[data-wdx-layout="tablet"] {
   grid-template-columns: minmax(0, 1fr); grid-template-areas: "bar" "stage" "wear" "foot";
   --wdx-main-h: clamp(380px, calc(100dvh - 30rem), 1080px);
+  grid-template-rows: auto var(--wdx-main-h) auto auto;
 }
 /* the dock in two rows there: the strip, then the status and the actions (each a whole band) */
 .wdx-shell[data-wdx-layout="tablet"] .wdx-wearbox { border-radius: var(--sg-radius-lg); }
@@ -494,7 +501,7 @@
 .wdx-shell[data-wdx-full="true"] .wdx-foot { position: static; box-shadow: none; }
 
 /* ---- Quick mode (1.60.0): no 3D view; the side panel takes the stage's place */
-.wdx-shell[data-wdx-quick="true"] { grid-template-areas: "bar bar" "side side" "wear foot"; }
+.wdx-shell[data-wdx-quick="true"] { grid-template-columns: var(--wdx-wear-w) minmax(0, 1fr); grid-template-areas: "bar bar" "wear side" "foot foot"; }
 .wdx-shell[data-wdx-layout="tablet"][data-wdx-quick="true"] { grid-template-areas: "bar" "side" "wear" "foot"; }
 .wdx-shell[data-wdx-quick="true"] :is(.wdx-stage, .wdx-split, .wdx-drawer-b, .wdx-skip-b[data-wdx-skip="stage"], .wdx-load) { display: none; }
 .wdx-shell[data-wdx-layout="tablet"][data-wdx-quick="true"] .wdx-side {
@@ -533,3 +540,13 @@
 .wdx-npc-wear .wdx-fine { margin: 0; }
 .wdx-npc-wear .btn { justify-self: start; }
 .wdx-shell[data-wdx-layout="phone"] .wdx-npc-tag, .wdx-shell[data-wdx-layout="tablet"] .wdx-npc-tag { display: none; }
+
+/* desktop takeover: the preview editor fills the window under the main header */
+.wdx-shell[data-wdx-takeover="true"] {
+  block-size: 100%; min-block-size: 0;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.wdx-shell[data-wdx-takeover="true"] .wdx-stage { min-block-size: 0; }
+.wdx-shell[data-wdx-takeover="true"] .wdx-chip { inline-size: 100%; max-inline-size: none; }
+.wdx-shell[data-wdx-takeover="true"] .wdx-chips { flex-direction: column; flex-wrap: nowrap; overflow: auto; }
+.wdx-shell[data-wdx-takeover="true"] .wdx-foot { display: none; }

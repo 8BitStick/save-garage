@@ -7368,6 +7368,11 @@
         return c.slots.map((sl, i) => { const x = oeSlotLabel(c, sl, f, who);
           return {slot: sl.slot, number: i + 1, listed: sl.listed !== false, name: x.name && x.name !== 'Outfit' ? x.name : '', empty: !x.t, pieces: x.t ? x.t.kits.length : 0,
             free: oeFree(f, who, c, sl), edited: x.edited, staged: oeStaged(f, who, sl.slot)?.by || null}; }); },
+      // the clothes in one outfit slot, as the Outfit editor shows them (draft first, else the save)
+      outfitOf: (who, slot) => { const f = file(), c = f && OE.data[f] && !OE.data[f].loading ? oeChar(f, who) : null;
+        if (!c || c.problem || !slot) return null;
+        const t = oeNow(f, who, c, slot);
+        return t ? {slot, label: t.label, flag: t.flag || 0, allowUnwritten: !!t.allowUnwritten, kits: (t.kits || []).map(k => [k[0], k[1]])} : {slot, label: null, flag: 0, allowUnwritten: false, kits: []}; },
       // 1.60.0 (editpremade, oeOpen): the saved outfit Change it in the Outfit editor asked for, handed over once:
       // {who, slot, label, flag, allowUnwritten, kits: [[id, state]]} as the Outfit editor shows that slot (the draft's
       // target, else the save's record), or null. The editor makes it the draft, in that slot, so Write to save puts the
@@ -7427,6 +7432,8 @@
     if (!ph) { nw3Close(); return; }
     if (!NW3.root) { NW3.root = document.createElement('div'); NW3.root.className = 'wdx-root'; }
     if (NW3.root.parentNode !== ph) ph.append(NW3.root);
+    const mast = document.querySelector('.mast');
+    if (mast) document.documentElement.style.setProperty('--sg-mast-h', `${Math.ceil(mast.getBoundingClientRect().height)}px`);
     if (NW3.inst) { NW3.inst.update?.(); return; }
     // a drawing while the editor is still mounting (the save's outfits arrived meanwhile, say): it hears it once mounted
     if (NW3.run) { NW3.again = true; return; }
@@ -9337,10 +9344,10 @@
       : wdClothingStage(s, gunsHere);
     return head + wdExpPanel() + `<h3 class="wd3-step-h wd3-what-h">What do you want to do?</h3>` + wdSubTabs(s, gunsHere, sub)
       + (sub === 'fursuit' ? '' : sub === 'editor' ? '' : wd3Who(s, who))
-      + `<div class="wd3-sum-warn" id="wd3-sum-warn" aria-live="polite">${wdSummary(s, true)}</div>`
+      + (sub === 'editor' && nw3On() ? '' : `<div class="wd3-sum-warn" id="wd3-sum-warn" aria-live="polite">${wdSummary(s, true)}</div>`)
       + `<div class="wd-stage" id="wd-stage" role="tabpanel" aria-labelledby="wd-tab-${sub}">${stage}</div>`
-      + `<section class="wd3-foot" aria-labelledby="wd3-foot-h"><h3 class="wd3-step-h" id="wd3-foot-h">Space in this save</h3>
-        <div class="wd-sum wd3-sum" id="wd-sum" aria-live="polite">${wdSummary(s)}</div></section>`;
+      + (sub === 'editor' && nw3On() ? '' : `<section class="wd3-foot" aria-labelledby="wd3-foot-h"><h3 class="wd3-step-h" id="wd3-foot-h">Space in this save</h3>
+        <div class="wd-sum wd3-sum" id="wd-sum" aria-live="polite">${wdSummary(s)}</div></section>`);
   }
 
   // "Fix the inventory" (engine invrepair.py, staged as fixInventory, experimental): a character whose inventory breaks a

@@ -132,6 +132,8 @@ class Wiring(unittest.TestCase):
         self.assertIn('catalogFrom', OTHER_JS)
         self.assertIn('manifest.items[who]', OTHER_JS.replace('?.', '.').replace('.[', '['))
         self.assertIn('host.loadModels3d', OTHER_JS)
+        self.assertIn("cache: 'no-store'", OTHER_JS)
+        self.assertIn('npc-names.json', OTHER_JS)
 
     def test_tries_on_through_the_builder_flow(self):
         self.assertIn("emit('item:try'", OTHER_JS)
