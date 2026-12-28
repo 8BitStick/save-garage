@@ -12119,5 +12119,11 @@
 "Spiky": "Stachelig",
 "Top knot": "Top Knot",
 "A save from an Xbox, VIctory or Whiplash doesn’t go here. Use “Open a save file” further down.": "Ein Spielstand von Xbox, VIctory oder Whiplash gehört nicht hierher. Nimm weiter unten „Eine Spielstanddatei öffnen“.",
-"That is normal if you saved the game into another slot after the edit. Save Garage didn’t move any save.": "Das ist normal, wenn du nach der Änderung im Spiel auf einem anderen Platz gespeichert hast. Save Garage hat keinen Spielstand verschoben."
+"That is normal if you saved the game into another slot after the edit. Save Garage didn’t move any save.": "Das ist normal, wenn du nach der Änderung im Spiel auf einem anderen Platz gespeichert hast. Save Garage hat keinen Spielstand verschoben.",
+"That is how the save was before your edits": "So war der Spielstand vor deinen Änderungen",
+"What you picked is what this save had when it was opened, so there is nothing new to write. The edits you saved earlier are still in it.": "Was du gewählt hast, war beim Öffnen schon in diesem Spielstand, also gibt es nichts Neues zu schreiben. Die Änderungen, die du vorher gespeichert hast, sind noch drin.",
+"To get the save the way you picked it, undo the saved edits.": "Damit der Spielstand so wird, wie du gewählt hast, mach die gespeicherten Änderungen rückgängig.",
+"This save already has that": "Das ist schon in diesem Spielstand",
+"What you picked is in this save already, so there is nothing new to write.": "Was du gewählt hast, ist schon in diesem Spielstand, also gibt es nichts Neues zu schreiben.",
+"Choose Discard to clear the pick, or change something else and save.": "Wähle „Verwerfen“, um die Auswahl zu löschen, oder ändere etwas anderes und speichere."
 }

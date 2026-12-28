@@ -34537,6 +34537,16 @@
         whyHtml: `<span>${esc(autoBigText(err.size, err.limit, false, err.before))}</span>`, fixHtml: autoUndoButton(true),
         steps: err.before > (err.limit || 2080000) ? [AUTO_ROOM] : [AUTO_ROOM, 'Or pick fewer items or cars.']});
     }
+    // 1.70.0 (d.ohaeris on Discord: "1 change not saved yet" beside "Nothing changed. Edit a value first."): the engine
+    // tried the picks and they are the save as it was downloaded. Edits saved to it earlier are still in the copy here,
+    // so then the way to what was picked is to undo those. A save with no picks at all (saveRefused) keeps its own words.
+    if (code === 'no_change' && !many && err !== S.localError && (!s.modified || canUndoSaved(s))) {
+      return problemCard({...err, log}, {compact: true, ctx: pbCtx('patch', err), ...(s.modified
+        ? {title: 'That is how the save was before your edits', whyHtml: `<span>${esc('What you picked is what this save had when it was opened, so there is nothing new to write. The edits you saved earlier are still in it.')}</span>`,
+          steps: ['To get the save the way you picked it, undo the saved edits.'], fixHtml: `<button type="button" class="btn small" data-act="undo-saved">${ic('restore')}Undo these edits</button>`}
+        : {title: 'This save already has that', whyHtml: `<span>${esc('What you picked is in this save already, so there is nothing new to write.')}</span>`,
+          steps: ['Choose Discard to clear the pick, or change something else and save.']})});
+    }
     const oe = oeErrHtml({...err, slot: err?.slot || s.file});
     return problemCard({...err, log}, {compact: true, ctx: pbCtx('patch', err), whyHtml: oe, fixHtml: oe ? oeFixButton({...err, slot: err?.slot || s.file}) : ''})
       + closeOk({kind: 'patch', error: err}, true);       // 1.61.0: an encrypt that failed on GarlicSaves or the backup service

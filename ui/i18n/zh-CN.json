@@ -12122,5 +12122,11 @@
 "Spiky": "刺头",
 "Top knot": "头顶髻",
 "A save from an Xbox, VIctory or Whiplash doesn’t go here. Use “Open a save file” further down.": "Xbox、VIctory 或 Whiplash 的存档不放在这里。请使用下方的“打开存档文件”。",
-"That is normal if you saved the game into another slot after the edit. Save Garage didn’t move any save.": "如果编辑后你在游戏里存到了另一个栏位，这是正常的。Save Garage 没有移动任何存档。"
+"That is normal if you saved the game into another slot after the edit. Save Garage didn’t move any save.": "如果编辑后你在游戏里存到了另一个栏位，这是正常的。Save Garage 没有移动任何存档。",
+"That is how the save was before your edits": "这就是你编辑之前的存档状态",
+"What you picked is what this save had when it was opened, so there is nothing new to write. The edits you saved earlier are still in it.": "你选择的内容和打开这个存档时一样，所以没有新内容要写入。你之前保存的编辑还在里面。",
+"To get the save the way you picked it, undo the saved edits.": "想让存档变成你选择的样子，请撤销已保存的编辑。",
+"This save already has that": "这个存档里已经有了",
+"What you picked is in this save already, so there is nothing new to write.": "你选择的内容已经在这个存档里，所以没有新内容要写入。",
+"Choose Discard to clear the pick, or change something else and save.": "选择“放弃”清除这项选择，或修改其他内容后再保存。"
 }

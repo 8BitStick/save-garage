@@ -12119,5 +12119,11 @@
 "Spiky": "شائك",
 "Top knot": "كعكة علوية",
 "A save from an Xbox, VIctory or Whiplash doesn’t go here. Use “Open a save file” further down.": "لا يوضع هنا ملف حفظ من Xbox أو VIctory أو Whiplash. استخدم «فتح ملف حفظ» في الأسفل.",
-"That is normal if you saved the game into another slot after the edit. Save Garage didn’t move any save.": "هذا طبيعي إذا حفظت اللعبة في خانة أخرى بعد التعديل. لم ينقل Save Garage أي ملف حفظ."
+"That is normal if you saved the game into another slot after the edit. Save Garage didn’t move any save.": "هذا طبيعي إذا حفظت اللعبة في خانة أخرى بعد التعديل. لم ينقل Save Garage أي ملف حفظ.",
+"That is how the save was before your edits": "هكذا كان ملف الحفظ قبل تعديلاتك",
+"What you picked is what this save had when it was opened, so there is nothing new to write. The edits you saved earlier are still in it.": "ما اخترته هو ما كان في ملف الحفظ عند فتحه، لذلك لا يوجد شيء جديد لكتابته. التعديلات التي حفظتها سابقًا ما زالت فيه.",
+"To get the save the way you picked it, undo the saved edits.": "للحصول على ملف الحفظ كما اخترته، تراجع عن التعديلات المحفوظة.",
+"This save already has that": "هذا موجود بالفعل في ملف الحفظ",
+"What you picked is in this save already, so there is nothing new to write.": "ما اخترته موجود بالفعل في ملف الحفظ هذا، لذلك لا يوجد شيء جديد لكتابته.",
+"Choose Discard to clear the pick, or change something else and save.": "اختر «تجاهل» لمسح الاختيار، أو غيّر شيئًا آخر ثم احفظ."
 }

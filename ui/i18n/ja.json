@@ -12119,5 +12119,11 @@
 "Spiky": "ツンツンヘア",
 "Top knot": "トップノット",
 "A save from an Xbox, VIctory or Whiplash doesn’t go here. Use “Open a save file” further down.": "Xbox、VIctory、Whiplashのセーブはここではありません。下の「セーブデータファイルを開く」を使ってください。",
-"That is normal if you saved the game into another slot after the edit. Save Garage didn’t move any save.": "編集のあと、ゲームで別のスロットにセーブした場合は正常です。Save Garageはセーブを移動していません。"
+"That is normal if you saved the game into another slot after the edit. Save Garage didn’t move any save.": "編集のあと、ゲームで別のスロットにセーブした場合は正常です。Save Garageはセーブを移動していません。",
+"That is how the save was before your edits": "編集前のセーブと同じ内容です",
+"What you picked is what this save had when it was opened, so there is nothing new to write. The edits you saved earlier are still in it.": "選んだ内容は、このセーブを開いたときと同じなので、新しく書き込むものはありません。先に保存した編集はまだ残っています。",
+"To get the save the way you picked it, undo the saved edits.": "選んだとおりのセーブにするには、保存した編集を元に戻してください。",
+"This save already has that": "このセーブにはすでに入っています",
+"What you picked is in this save already, so there is nothing new to write.": "選んだ内容はすでにこのセーブに入っているので、新しく書き込むものはありません。",
+"Choose Discard to clear the pick, or change something else and save.": "「破棄」を選んで選択を消すか、ほかの何かを変更して保存してください。"
 }

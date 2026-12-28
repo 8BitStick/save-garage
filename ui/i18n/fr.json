@@ -12119,5 +12119,11 @@
 "Spiky": "En pics",
 "Top knot": "Chignon haut",
 "A save from an Xbox, VIctory or Whiplash doesn’t go here. Use “Open a save file” further down.": "Une sauvegarde Xbox, VIctory ou Whiplash ne va pas ici. Utilise « Ouvrir un fichier de sauvegarde » plus bas.",
-"That is normal if you saved the game into another slot after the edit. Save Garage didn’t move any save.": "C’est normal si, après la modification, tu as sauvegardé le jeu dans un autre emplacement. Save Garage n’a déplacé aucune sauvegarde."
+"That is normal if you saved the game into another slot after the edit. Save Garage didn’t move any save.": "C’est normal si, après la modification, tu as sauvegardé le jeu dans un autre emplacement. Save Garage n’a déplacé aucune sauvegarde.",
+"That is how the save was before your edits": "La sauvegarde était déjà comme ça avant tes modifications",
+"What you picked is what this save had when it was opened, so there is nothing new to write. The edits you saved earlier are still in it.": "Ce que tu as choisi est ce que cette sauvegarde contenait à l’ouverture, il n’y a donc rien de nouveau à écrire. Les modifications enregistrées plus tôt y sont toujours.",
+"To get the save the way you picked it, undo the saved edits.": "Pour avoir la sauvegarde telle que tu l’as choisie, annule les modifications enregistrées.",
+"This save already has that": "C’est déjà dans cette sauvegarde",
+"What you picked is in this save already, so there is nothing new to write.": "Ce que tu as choisi est déjà dans cette sauvegarde, il n’y a donc rien de nouveau à écrire.",
+"Choose Discard to clear the pick, or change something else and save.": "Choisis Abandonner pour effacer ce choix, ou modifie autre chose et enregistre."
 }

@@ -12119,5 +12119,11 @@
 "Spiky": "Торчком",
 "Top knot": "Высокий пучок",
 "A save from an Xbox, VIctory or Whiplash doesn’t go here. Use “Open a save file” further down.": "Сохранение Xbox, VIctory или Whiplash открывают не здесь. Используй «Открыть файл сохранения» ниже.",
-"That is normal if you saved the game into another slot after the edit. Save Garage didn’t move any save.": "Это нормально, если после правки ты сохранил игру в другую ячейку. Save Garage не перемещал сохранения."
+"That is normal if you saved the game into another slot after the edit. Save Garage didn’t move any save.": "Это нормально, если после правки ты сохранил игру в другую ячейку. Save Garage не перемещал сохранения.",
+"That is how the save was before your edits": "Таким сохранение было до твоих правок",
+"What you picked is what this save had when it was opened, so there is nothing new to write. The edits you saved earlier are still in it.": "То, что ты выбрал, уже было в этом сохранении при открытии, поэтому записывать нечего. Правки, сохранённые раньше, всё ещё в нём.",
+"To get the save the way you picked it, undo the saved edits.": "Чтобы сохранение стало таким, как ты выбрал, отмени сохранённые правки.",
+"This save already has that": "Это уже есть в сохранении",
+"What you picked is in this save already, so there is nothing new to write.": "То, что ты выбрал, уже есть в этом сохранении, поэтому записывать нечего.",
+"Choose Discard to clear the pick, or change something else and save.": "Нажми «Сбросить», чтобы убрать выбор, или измени что-то другое и сохрани."
 }

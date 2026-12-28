@@ -12119,5 +12119,11 @@
 "Spiky": "뾰족 머리",
 "Top knot": "상투 머리",
 "A save from an Xbox, VIctory or Whiplash doesn’t go here. Use “Open a save file” further down.": "Xbox, VIctory, Whiplash 세이브는 여기에 넣지 않습니다. 아래의 ‘세이브 파일 열기’를 사용하세요.",
-"That is normal if you saved the game into another slot after the edit. Save Garage didn’t move any save.": "편집한 뒤 게임에서 다른 슬롯에 저장했다면 정상입니다. Save Garage는 세이브를 옮기지 않았습니다."
+"That is normal if you saved the game into another slot after the edit. Save Garage didn’t move any save.": "편집한 뒤 게임에서 다른 슬롯에 저장했다면 정상입니다. Save Garage는 세이브를 옮기지 않았습니다.",
+"That is how the save was before your edits": "편집하기 전 세이브와 같은 상태입니다",
+"What you picked is what this save had when it was opened, so there is nothing new to write. The edits you saved earlier are still in it.": "선택한 내용은 이 세이브를 열었을 때와 같아서 새로 쓸 것이 없습니다. 전에 저장한 편집은 아직 남아 있습니다.",
+"To get the save the way you picked it, undo the saved edits.": "선택한 상태의 세이브로 만들려면 저장한 편집을 되돌리세요.",
+"This save already has that": "이 세이브에 이미 있습니다",
+"What you picked is in this save already, so there is nothing new to write.": "선택한 내용이 이미 이 세이브에 있어서 새로 쓸 것이 없습니다.",
+"Choose Discard to clear the pick, or change something else and save.": "‘버리기’를 눌러 선택을 지우거나, 다른 것을 바꾼 뒤 저장하세요."
 }
