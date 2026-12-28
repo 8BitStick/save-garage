@@ -107,6 +107,10 @@ function shellHtml(who) {
       <div class="wdx-who" role="group" aria-label="Lucia or Jason">${b('lucia')}${b('jason')}</div>
       <button type="button" class="wdx-chars-b" data-wdx-chars aria-haspopup="dialog">${icon('user')}<span class="wdx-chars-bt">Play as another character</span>${exp}</button>
       <span class="wdx-npc-tag" data-wdx-npc-tag hidden>${icon('user')}<span data-wdx-npc-tag-t></span></span>
+      <div class="wdx-slots" data-wdx-slots>
+        <label class="wdx-slot"><span>Outfit slot</span><select data-wdx-outfit-slot aria-label="Outfit slot"><option value="">Open a save to see outfits</option></select></label>
+        <button type="button" class="btn small" data-wdx-outfit-new>New outfit</button>
+      </div>
       <div class="wdx-bar-end">
         <button type="button" class="wdx-quick-on" data-wdx-quick aria-pressed="false" title="No 3D view: faster, like the classic editor">${icon('gauge')}<span>Quick mode</span></button>
         <div class="wdx-hist">
@@ -137,18 +141,16 @@ function shellHtml(who) {
     </div>
     <section class="wdx-wearbox" id="wdx-p-wearing" data-wdx-panel-of="wearing" aria-label="Wearing"><div class="wdx-wearing" data-wdx-region="wearing"></div></section>
     <footer class="wdx-foot" data-wdx-region="footer">
-      <div class="wdx-sum" data-wdx-sum aria-live="off"><p class="wdx-status" data-wdx-status>Try things on. Nothing changes in your save until you write it.</p><ul class="wdx-counts" data-wdx-counts></ul></div>
+      <div class="wdx-sum" data-wdx-sum hidden aria-live="off"><p class="wdx-status" data-wdx-status>Try things on. Nothing changes in your save until you write it.</p><ul class="wdx-counts" data-wdx-counts></ul></div>
       <p class="wdx-load" data-wdx-load hidden><span class="wdx-load-t" data-wdx-load-t></span><span class="wdx-load-bar" aria-hidden="true"><span data-wdx-load-fill></span></span></p>
       <p class="wdx-fnote" data-wdx-fnote hidden></p>
       <div class="wdx-acts">
-        <button type="button" class="btn quiet" data-wdx-share>${icon('share')}<span>Share</span></button>
         <button type="button" class="btn primary" data-wdx-write aria-haspopup="dialog">${icon('save')}<span data-wdx-write-t>Write to save</span></button>
       </div>
       <nav class="wdx-tabs" aria-label="Wardrobe panels">
         <button type="button" class="wdx-tab" data-wdx-tab="looks" aria-pressed="false">${icon('sparkles')}<span>Looks</span></button>
         <button type="button" class="wdx-tab" data-wdx-tab="browse" aria-pressed="true">${icon('grid')}<span>Browse</span></button>
         <button type="button" class="wdx-tab" data-wdx-tab="wearing" aria-pressed="false">${icon('hanger')}<span>Wearing</span><span class="wdx-tab-n" data-wdx-tab-n data-no-i18n aria-hidden="true"></span></button>
-        <button type="button" class="wdx-tab" data-wdx-share>${icon('share')}<span>Share</span></button>
         <button type="button" class="wdx-tab wdx-tab-write" data-wdx-write aria-haspopup="dialog">${icon('save')}<span>Write</span></button>
       </nav>
       <div class="wdx-snack" data-wdx-snack role="status" hidden></div>
@@ -395,6 +397,7 @@ function applyUi(ctx) {
   sh.dataset.wdxCompare = ui.compare || '';
   sh.dataset.wdxDrawer = String(L === 'tablet' && me.ui.drawer);
   sh.dataset.wdxFull = String(L === 'phone' && me.ui.full);
+  sh.dataset.wdxTakeover = String(L !== 'phone');
   const stage = ctx.region('stage');
   if (stage) stage.setAttribute('aria-busy', String((ui.busy || 0) > 0));
   // the side panel's tabs: Browse unless Looks is picked (the phone's Wearing panel is the strip elsewhere)
@@ -892,6 +895,50 @@ async function openEdit(ctx) {
     pieces: e.kits.map(k => ({id: k[0], state: k[1]}))}});
 }
 
+function listedSlots(ctx, who) {
+  try { return (ctx.host.outfitSlots?.(who) || []).filter(s => s.listed !== false); } catch { return []; }
+}
+
+function drawOutfitSlots(ctx) {
+  const sel = q(ctx, '[data-wdx-outfit-slot]');
+  if (!sel) return;
+  const who = ctx.store.get().who, slots = listedSlots(ctx, who), cur = ctx.store.outfit(who).slot || '';
+  if (!slots.length) {
+    sel.innerHTML = `<option value="">${ctx.esc(ctx.host.file?.() ? 'No outfit slots yet' : 'Open a save to see outfits')}</option>`;
+    return;
+  }
+  sel.innerHTML = slots.map(s => `<option value="${ctx.esc(s.slot)}"${s.slot === cur ? ' selected' : ''}>${ctx.esc(ctx.t('Outfit {0}', s.number))}${s.name ? ctx.esc(` · ${s.name}`) : ''}${s.empty ? ctx.esc(` · ${ctx.t('Empty')}`) : ''}</option>`).join('');
+  if (cur && slots.some(s => s.slot === cur)) sel.value = cur;
+}
+
+async function fillOutfitSlots(ctx) {
+  try { await ctx.host.outfitEditor?.(); } catch { /* the list says so */ }
+  drawOutfitSlots(ctx);
+}
+
+async function pickOutfitSlot(ctx, slot) {
+  if (!/^[0-9a-f]{8}$/.test(slot || '')) return;
+  const who = ctx.store.get().who;
+  try { await ctx.host.outfitEditor?.(); } catch { /* load what we have */ }
+  let rec = null;
+  try { rec = ctx.host.outfitOf?.(who, slot) || null; } catch { rec = null; }
+  const kits = rec?.kits || [];
+  ctx.builder?.apply?.({type: 'load', who, outfit: {slot, label: rec?.label, flag: rec?.flag || 0, allowUnwritten: !!rec?.allowUnwritten,
+    pieces: kits.map(k => ({id: k[0], state: k[1]}))}});
+  try { await ctx.viewer?.dress?.(ctx.store.outfit(who).pieces); } catch { /* the view says so */ }
+  drawOutfitSlots(ctx);
+}
+
+async function newOutfit(ctx) {
+  try { await ctx.host.outfitEditor?.(); } catch { /* empty list then */ }
+  const who = ctx.store.get().who, slots = listedSlots(ctx, who);
+  const free = slots.find(s => s.free && s.empty) || slots.find(s => s.free) || slots.find(s => s.empty);
+  ctx.builder?.apply?.({type: 'load', who, outfit: {slot: free?.slot || null, label: null, flag: 0, allowUnwritten: false, pieces: []}});
+  try { await ctx.viewer?.dress?.([]); } catch { /* the view says so */ }
+  drawOutfitSlots(ctx);
+  ctx.announce(free ? `New outfit in slot ${free.number}.` : 'New outfit. Pick clothes in Browse.');
+}
+
 // the sheet's grip on a phone: drag it up or down (it follows the finger, then settles on the nearest height), or press
 // it (and arrow keys on it) to step through the heights
 function gripHandlers(ctx, grip) {
@@ -961,7 +1008,8 @@ export async function mount(root, host = {}) {
   drawQuality(ctx);
   const B = ctx.bus;
   me.offs.push(
-    B.on('outfit:change', d => { me.ui.touched = true; syncBar(ctx); drawFooter(ctx); if (d?.who && d.who === ctx.store.get().who) { /* the builder announces what changed */ } }),
+    B.on('outfit:change', d => { me.ui.touched = true; syncBar(ctx); drawFooter(ctx); drawOutfitSlots(ctx); if (d?.who && d.who === ctx.store.get().who) { /* the builder announces what changed */ } }),
+    B.on('char:change', () => { fillOutfitSlots(ctx).catch(() => {}); }),
     B.on('check:result', d => { if (d?.who) { me.ui.check[d.who] = d; drawFooter(ctx); } }),
     B.on('store:change', d => { if (d?.keys?.includes('ui')) applyUi(ctx); if (d?.keys?.includes('quality')) drawQuality(ctx); }),
     B.on('announce', d => ctx.announce(d?.text)),
@@ -993,6 +1041,7 @@ export async function mount(root, host = {}) {
     if (t.closest?.('[data-wdx-snack-undo]')) { ctx.builder.undo(); q(ctx, '[data-wdx-snack]').hidden = true; return; }
     if (t.closest?.('[data-wdx-snack-close]')) { q(ctx, '[data-wdx-snack]').hidden = true; return; }
     if (t.closest?.('[data-wdx-share]')) { B.emit('share:open', {}); return; }          // the Share module opens its sheet
+    if (t.closest?.('[data-wdx-outfit-new]')) { newOutfit(ctx); return; }
     if (t.closest?.('[data-wdx-write]')) { openWrite(ctx); return; }
     if (t.closest?.('[data-wdx-write-go]')) { writeGo(ctx); return; }
     if (t.closest?.('[data-wdx-write-allow]')) { writeAllow(ctx); return; }
@@ -1029,6 +1078,7 @@ export async function mount(root, host = {}) {
   const onChange = e => {
     if (e.target.matches?.('[data-wdx-quality]')) setQuality(ctx, e.target.value);
     if (e.target.matches?.('[data-wdx-model]')) ctx.host.pickModel?.(ctx.store.get().who, e.target.value || null);   // 1.60.0 (npcdress)
+    if (e.target.matches?.('[data-wdx-outfit-slot]')) pickOutfitSlot(ctx, e.target.value);
   };
   // the editor's keys (CONTRACT.md "index.js"; SHORTCUTS): never while typing, never over a module's own handling
   const onKey = e => {
@@ -1117,6 +1167,7 @@ export async function mount(root, host = {}) {
   drawFooter(ctx);
   debugHook(ctx, me);
   await openEdit(ctx);
+  await fillOutfitSlots(ctx);
   return {ctx, update, unmount};
 }
 
@@ -1150,6 +1201,7 @@ export function update() {
   drawQuality(ctx);
   drawFooter(ctx);
   charsCard(ctx);
+  fillOutfitSlots(ctx).catch(() => {});
   // a redraw of the page moves the editor's root (app.js nw3Mount): a dialog that was open is shown as a modal again
   for (const d of ctx.root.querySelectorAll('dialog[open]')) {
     try { if (typeof d.matches === 'function' && !d.matches(':modal')) { d.close(); d.showModal(); } } catch { /* an old browser: left as it is */ }
