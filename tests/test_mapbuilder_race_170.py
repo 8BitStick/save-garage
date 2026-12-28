@@ -15,6 +15,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import nodescript
 import synth  # noqa: F401  the engine's folder on the path
 import placed
+import teleport
 import test_mapbuilder_170 as mb
 
 UI = pathlib.Path(__file__).resolve().parent.parent / 'ui'
@@ -155,12 +156,14 @@ class Races(unittest.TestCase):
         d = json.loads((UI / 'map' / 'races.json').read_text(encoding='utf-8'))
         self.assertEqual(d['format'], 'sg-races/1')
         self.assertEqual(len(d['races']), 12)
-        bounds = placed.read(mb.make())['bounds']
+        bounds, meets = placed.read(mb.make())['bounds'], {}
         for r in d['races']:
             vc = r['series'] == "Hit 'n' Run VC"
-            self.assertEqual(set(r), {'name', 'series', 'at', 'gates'} | ({'meet'} if vc else set()))
-            if vc:                                           # the game starts these at one of its four car meets
-                self.assertIn(r['meet'], ('Salton', 'La Perle', 'Ocean Beach', 'Gloriana Key'))
+            self.assertEqual(set(r), {'name', 'series', 'gates', 'meet', 'go'})
+            self.assertIn(r['meet'], ('Salton', 'La Perle', 'Ocean Beach', 'Gloriana Key') if vc else ("Redshaw's", 'Ranchers', 'Big Pine'))
+            self.assertEqual(meets.setdefault(r['meet'], r['go']), r['go'])      # one place for each meet
+            x, y, z = r['go']                                                    # on the ground beside the organiser
+            self.assertLess(abs(teleport.ground(x, y)['surface'] - z), .6, r['name'])
             self.assertRegex(r['name'], r"^[A-Z][A-Za-z ]+$")
             self.assertGreaterEqual(len(r['gates']), 8)
             for g in r['gates']:

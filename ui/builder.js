@@ -360,7 +360,7 @@ export function createBuilder(o) {
     drive() { startDrive(); },
     again() { startDrive(); }, stop() { stopDrive(); }, reset() { S.driving?.race.back(); view?.canvas.focus({preventScroll: true}); },
     gamerace(b) { const i = Number(b.dataset.id); S.game = S.game === i ? null : i; S.lay = false; drawLib(); draw(); if (S.game !== null) lookAll(RACES[S.game].gates); },
-    gamestart() { const [x, y, z] = RACES[S.game].at; change(() => { S.start = [x, y, r2(Math.max(z, floor(x, y)))]; }); say('The save now loads you in at the start of this course. Save edits writes it.'); },
+    gamestart() { const [x, y, z] = RACES[S.game].go; change(() => { S.start = [x, y, r2(Math.max(z, floor(x, y)))]; }); say('The save now loads you in next to this race’s organiser. Save edits writes it.'); },
     gameramps() { addRamps(); },
     addpiece() { addPiece(S.piece); },
     add(b) { addThing(b.dataset.k); },
@@ -600,8 +600,8 @@ export function createBuilder(o) {
       <section><h4 class="st-gh">Ready tracks</h4><div class="mb-maps">${mapCards('race')}</div></section>
       <section><h4 class="st-gh">Races in the game</h4><p class="st-note">These have real drivers. Put ramps on the course, then start the race in the game as usual. Not tried in the game yet: the race may clear the road first.</p>
       ${RACES.map((x, i) => `<div class="mb-piece${S.game === i ? ' is-open' : ''}"><button type="button" class="mb-item mb-race" data-mb="gamerace" data-id="${i}" aria-expanded="${S.game === i}"><span data-no-i18n>${esc(x.name)}</span><small>${`${x.gates.length} checkpoints`}</small></button>
-        ${S.game === i ? `<div class="mb-form"><label><span>Ramps</span><input type="number" min="1" max="12" step="1" value="${S.ramps}" data-mb-ramps></label><button type="button" class="btn small primary" data-mb="gameramps">${ic('plus')}<span>Put ramps on the course</span></button><button type="button" class="st-chip" data-mb="gamestart">${ic('flag')}<span>Load in on this course</span></button></div>
-          <p class="st-note">${x.meet ? `You start this race at a car meet, as Jason: set a waypoint to Join a Street Race in <span data-no-i18n>${esc(x.meet)}</span> and talk to the organiser there.` : 'You start this race at its organiser, not at the first checkpoint. The game’s map shows where.'}</p>` : ''}</div>`).join('')}</section>`;
+        ${S.game === i ? `<div class="mb-form"><label><span>Ramps</span><input type="number" min="1" max="12" step="1" value="${S.ramps}" data-mb-ramps></label><button type="button" class="btn small primary" data-mb="gameramps">${ic('plus')}<span>Put ramps on the course</span></button><button type="button" class="st-chip" data-mb="gamestart">${ic('flag')}<span>Load in at its organiser</span></button></div>
+          <p class="st-note">You start this race with its organiser in <span data-no-i18n>${esc(x.meet)}</span>, not at the first checkpoint. The button puts you a few steps away. Talk to him, pick Browse Races, then rent a car or take your own.${x.series.startsWith('Hit') ? ' These meets open after Join a Street Race in chapter 3.' : ''}</p>` : ''}</div>`).join('')}</section>`;
   }
   // a ready piece from the side, as a small drawing
   function pieceArt(id) {
