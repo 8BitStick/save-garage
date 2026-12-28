@@ -84,7 +84,8 @@ HONESTY (what players still saw after it)
   switched back, once, and a reload fixed it; many other switches between the homes went well; Lucia showers standing
   next to the bathtub, Jason in it; everything is still there after closing the game. konigtomi (his own
   tool, the same changes): Lucia no longer does things on her own around the homes, and the Workout Wear and Swimwear
-  outfits can't be changed in the wardrobe; he suspects the tag 98175b29 or the step b1392fe7. Finishing the
+  outfits can't be changed in the wardrobe; he suspects the tag 98175b29 or the step b1392fe7. 22sdv9phnm-bit
+  (GitHub #624, PS5, 28 Dec 2026): inside the homes the character not played only follows, and love scenes don't start. Finishing the
   chapter 5 step may keep story content a later game update adds from starting: nobody knows. The way back is the
   download from before the edit. Players' reports from PS5 and Xbox, not verified on a console here.
 
