@@ -473,6 +473,15 @@ def backup_on():
 BACKUP_SETTING = 'backupService'                            # its entry in config.json: false switches the backup off
 
 
+def velocity_on():
+    """Whether the player lets Velocity step in (config.json "velocityService", on unless set to false; 1.70.0: until
+    then only the SAVEGARAGE_VELOCITY environment variable could switch it off)."""
+    return CFG.get(VELOCITY_SETTING, True) is not False
+
+
+VELOCITY_SETTING = 'velocityService'                        # its entry in config.json: false keeps every save off Velocity
+
+
 def _garlic_side():
     """W's GarlicSaves side: W, or with the user's own worker in front of it (FailoverGarlic.first), what it falls
     back to. Its .fallback is the save-crypto fallback actually behind GarlicSaves (the own console, the maintainer
@@ -620,10 +629,10 @@ def velocity_allowed():
     Priority account (True) is kept off Velocity, and a Priority account does not wait in the free queue anyway, so it
     rarely reaches this fallback; if GarlicSaves is truly down, letting it reach Velocity still gets the save done. A
     gate error is treated as no. There is no consent toggle: unlike the pool, consent is not required for this
-    maintainer-run failover. 1.67.0 (queueclosed-167): widened from "known non-Priority only" to "not known Priority"
+    failover, but the player can switch it off (1.70.0, velocity_on). 1.67.0 (queueclosed-167): widened from "known non-Priority only" to "not known Priority"
     because free users whose Priority was unknown were not moving onto the failover when the free queue was closed."""
     try:
-        return account_priority() is not True
+        return velocity_on() and account_priority() is not True
     except Exception:
         return False
 
@@ -930,6 +939,12 @@ def backup_state():
     """state.backupService for the page (docs/API.md): whether this build has Save Garage's backup service (an official
     build without a worker of the user's own, or with one asked first) and whether the user lets it step in."""
     return {'available': BACKUP is not None, 'on': backup_on()}
+
+
+def velocity_state():
+    """state.velocityService for the page (docs/API.md): whether Velocity can step in for GarlicSaves at all (not
+    switched off by SAVEGARAGE_VELOCITY) and whether the player lets it."""
+    return {'available': VELOCITY_CRYPT is not None, 'on': velocity_on()}
 
 
 def pool_state():
@@ -9804,6 +9819,7 @@ def public_state(polling=False):
         s['garlicHealth'] = garlic_health()
         s['encryptedCrypto'] = enc_crypto_ready()      # an encrypted PS5 save can be opened and exported (sign-in or worker)
         s['backupService'] = backup_state()
+        s['velocityService'] = velocity_state()
         s['ownPs5'] = own_state()
         s['pool'] = pool_state()
         s['keyService'] = key_service_page()
@@ -12002,6 +12018,15 @@ class H(BaseHTTPRequestHandler):
                 else:
                     save_config(**{BACKUP_SETTING: False})
                 return self._send(200, backup_state())
+            if path == '/api/velocity/settings':       # {"on": false} keeps Velocity from stepping in for GarlicSaves
+                on = body.get('on')
+                if not isinstance(on, bool):
+                    raise ValueError('on must be true or false')
+                if on:
+                    save_config(remove=(VELOCITY_SETTING,))
+                else:
+                    save_config(**{VELOCITY_SETTING: False})
+                return self._send(200, velocity_state())
             if path == '/api/worker/settings':         # the user's own jailbroken PS5 (GarlicTransfer helper), 1.56.0
                 return self._send(200, set_worker(body))
             if path == '/api/worker/test':             # Test connection: its two ports, nothing asked of either

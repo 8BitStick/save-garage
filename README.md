@@ -106,6 +106,8 @@ The full list is in the [release notes](https://github.com/NotHGM/save-garage/re
   own, and several NPC outfits fit into one save (experimental).
 - **Car Editor Studio:** body paint, rim colours, underglow, window tint and 84 Standout liveries for every car it can
   edit, without importing anything (experimental).
+- **Is Save Garage safe?** A Safety page in the app says in plain words where your save goes, who sees it and what is
+  kept, and Velocity has a switch of its own.
 - **Homes:** the rest of Jason's restored house, with a way to take it out again (experimental).
 - **Completion:** race medals, race wins and magazine scans one at a time, and more
   [story fixes](#completion-and-story-fixes) (all experimental).
@@ -883,12 +885,17 @@ place only: the [Releases](https://github.com/NotHGM/save-garage/releases) page 
 there is no script to run by hand. A zip, a "build" or an installer posted anywhere else, or anything that tells you to
 run a command, is not from NotHGM and may be malware. See [how to check a download](https://savegarage.dev/safety#verify).
 
+**The short version.** Save Garage keeps none of your saves, no passwords, no PlayStation or Xbox accounts and no list
+of who uses it. Your PS5 sends its GTA VI save to your own computer. A PS5 save is locked, so it then goes to a save
+service for a moment to be unlocked, and again to be locked after your edits: [GarlicSaves](https://garlicsaves.com), or
+a stand-in when it is busy or down (Velocity, then Save Garage's own backup service, each with a switch). We know of no
+confirmed ban for editing a story save, but nobody can promise zero risk. The whole story, with who sees what and for
+how long, is on the **Safety** page: in the app (**Is it safe?** at the bottom of the page) and at
+[savegarage.dev/safety](https://savegarage.dev/safety).
+
 **Your PlayStation Network password is never asked for.** For a PS5 save you approve a one-time GarlicSaves device
-authorisation on GarlicSaves' own site; Save Garage never sees or stores your PSN sign-in. To send a PS5 save back, the
-save and the PlayStation account ID it is signed for go to the crypto service only for the moment it re-signs the save,
-held in memory, not stored and not logged (a backup at savegarage.dev may stand in only while GarlicSaves is down, and
-you can switch it off). Nothing else about you or your saves is uploaded. The full detail is in
-[What leaves your computer](#what-leaves-your-computer).
+authorisation on GarlicSaves' own site; Save Garage never sees or stores your PSN sign-in. What does get sent, and to
+whom, is in [What leaves your computer](#what-leaves-your-computer).
 
 **Your saves are kept, and a send-back can't leave you with nothing.** Every download is backed up on your computer
 before anything changes, untouched, and **Put the originals back** sends them to the PS5 again. From 1.57.0, Send back
@@ -908,9 +915,17 @@ passwords you used. Report fakes on the [Discord](https://discord.gg/savegarage)
 
 Your save is encrypted with a key that never leaves the PS5, so Save Garage sends the encrypted save to the
 [GarlicSaves](https://garlicsaves.com) service to decrypt it, and the edited save to re-encrypt it for your account.
-That upload includes your PSN account ID, which is stored in the save. GarlicSaves runs the work on PS5 consoles of
-its own. Its consoles also work out the keys for each Data Transfer session. Every request to GarlicSaves carries the
+That upload includes your PSN account ID, which is stored in the save. GarlicSaves is a separate company with its own
+[privacy policy](https://garlicsaves.com/privacy); by that policy, jobs of free accounts may run on consoles of
+community volunteers. Its consoles also work out the keys for each Data Transfer session. Every request to GarlicSaves carries the
 key of your GarlicSaves sign-in (below), so GarlicSaves knows which account it works for.
+
+**Velocity.** When GarlicSaves is busy or can't be reached, a decrypt or encrypt can go to
+[Velocity](https://vty.dev) (`api.vty.dev`) first, a separate service that Save Garage doesn't run. It gets the save over
+HTTPS, and your PSN account ID when the save is encrypted, with no sign-in and no username. It isn't used for accounts
+known to have GarlicSaves Priority. Its [privacy notice](https://vty.dev/privacy) says it keeps no cloud copy of saves.
+From 1.70.0 you can switch it off on the Sign in step, under Advanced options ("Use Velocity if GarlicSaves is busy or
+down"); in 1.65.0 to 1.69.1 only the environment variable `SAVEGARAGE_VELOCITY=off` does that.
 
 **When GarlicSaves is down or slow.** Unless you have switched it off, the official Save Garage downloads can hand a
 decrypt, encrypt or re-sign to Save Garage's own backup service at savegarage.dev. From 1.51.0 that can happen sooner
@@ -937,7 +952,7 @@ jailbroken PS5s when GarlicSaves is busy or down. There are two separate choices
 computer) or full save work, and the save option stays off until you turn it on. When a community console does a step,
 the job log and Show details name it.
 
-Nothing else is uploaded. The editor runs only on your computer, and by default only your computer can open it.
+No other service gets your saves. The editor runs only on your computer, and by default only your computer can open it.
 Originals and backups stay in `%LOCALAPPDATA%\SaveGarage` on Windows, `~/Library/Application Support/SaveGarage`
 on a Mac, `~/.local/share/SaveGarage` with the Linux build, and the `data` folder when you run from source.
 

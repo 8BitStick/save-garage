@@ -433,7 +433,7 @@ class MapFiles(unittest.TestCase):
         # 1.57.0: map3d.json, the 3D map's levels and interiors (tools/gen_map3d.py, test_map3d_157.py), and
         # minimap.bin.gz, the game's own pause-map shapes the Map and Night looks draw (tools/gen_minimap.py,
         # test_map5_157.py; about 1.9 MB, so the folder's budget grew from 5 to 6.5 MB)
-        self.assertEqual(files, ['gamemap.bin.gz', 'ground.bin.gz', 'land.webp', 'leonida.json', 'map3d.json', 'minimap.bin.gz', 'places-vehicles.json', 'places.json', 'world.bin.gz'])
+        self.assertEqual(files, ['gamemap.bin.gz', 'ground.bin.gz', 'land.webp', 'leonida.json', 'map3d.json', 'minimap.bin.gz', 'places-vehicles.json', 'places.json', 'races.json', 'world.bin.gz'])
         self.assertLess(sum((d / f).stat().st_size for f in files), 6.5 * 1024 * 1024)
         meta = json.loads((d / 'leonida.json').read_text('utf-8'))
         for f, n in meta['files'].items():

@@ -98,6 +98,7 @@ The whole app state, polled about once a second by the UI.
                         "error": null, "http": null, "detail": null}},
   "garlicHealth": {"state": "busy", "kind": "keys", "seconds": 35, "minutes": 2} | {"state": "limited", "minutes": 58} | null,
   "backupService": {"available": true, "on": true},
+  "velocityService": {"available": true, "on": true},
   "ownPs5": {"on": true, "host": "192.168.1.50", "keyPort": 9022, "jobPort": 9023, "use": "first", "crypto": true,
              "alone": true, "last": {"ok": true, "jobs": true, "keys": true, "jobsWhy": null, "keysWhy": null, "ago": 12} | null},
   "pool": {"available": true, "keys": false, "crypt": false},
@@ -108,6 +109,12 @@ The whole app state, polled about once a second by the UI.
   "reachOut": {"available": false, "on": false, "after": 0}
 }
 ```
+
+`velocityService` (1.70.0) is Velocity (engine/velocity.py, `api.vty.dev`), a separate service that stands behind
+GarlicSaves for the save crypto, before the pool and the backup service, and never for an account known to have
+GarlicSaves Priority. `available` is `false` when the environment variable `SAVEGARAGE_VELOCITY` switches it off; `on`
+is the user's setting (`config.json` `"velocityService"`, on unless `false`; `/api/velocity/settings`). While `on` is
+`false` no save goes to it.
 
 `backupService` is Save Garage's backup service for the save crypto (engine/relayworker.py, `RelayCrypto`). When
 GarlicSaves cannot finish a decrypt, encrypt or re-sign job because of a rate limit, a 5xx, no answer, or a job timeout,
@@ -1210,6 +1217,7 @@ World tab sets the levels in it).
 | `/api/freshrevision/settings` | `{"on": true \| false}` | "Renew the PS5's save details" (GitHub #319, Experimental, 1.69.0). On, kept as `"freshRevision": true` in `config.json`, a save edited, recovered or re-packed from then on gets a new save date, save count and revision in its param.sfo; off (the default) by leaving it out. Returns `freshRevision` |
 | `/api/line/skip` | `{}` | Leave the Save Garage line now ("Don't wait"): a send-back or download goes ahead at once, a save job goes to the fallback the player allows (`saveline.LineSkipped`). Offered only when `job.line.canSkip` |
 | `/api/queue/settings` | `{"minutes": 0 \| 1-1440 \| null}` | Waiting in GarlicSaves' queue (GitHub #253, see "Waiting in GarlicSaves' queue"): the most minutes to wait, `0` for off (the waits before 1.57.0), `null` for no limit (the default from 1.61.0, when `"queueWait"` isn't in `config.json`; 30 minutes before); every choice is kept in `config.json`, the default too; returns `queueWait` |
+| `/api/velocity/settings` | `{"on": true \| false}` | Lets Velocity step in when GarlicSaves can't decrypt or encrypt a save (`true`, the default; see `velocityService` above), or keeps every save off it (`false`, saved as `"velocityService": false` in `config.json`); returns `velocityService` |
 | `/api/backup/settings` | `{"on": true \| false}` | Lets Save Garage's backup service step in when GarlicSaves can't do a decrypt, encrypt or re-sign, or is slow to (`true`, the default; see `backupService` above), or keeps it out (`false`, saved as `"backupService": false` in `config.json`); returns `backupService` |
 | `/api/pool/settings` | `{"keys"?: bool, "crypt"?: bool}` | The two volunteer-pool consents, both off by default and separate from the backup switch (see `pool` above): `keys` routes transfer keys through a community console (no save sent), `crypt` routes the save crypto through one (the save and its PSN account ID). Saved under `"pool"` in `config.json` (only the `true` ones are kept); returns `pool` |
 | `/api/pair/forget` | none | Removes the saved pairing for the selected console and firmware and returns the updated state |

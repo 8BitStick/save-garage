@@ -2146,7 +2146,7 @@
 
   // views outside the steps, opened from the masthead, the footer or a Help link; the steps stay as they are under them
   // (1.62.0, discordtab-162: Join Discord, from its pill in the masthead and Find a feature)
-  const SIDE = ['credits', 'help', 'usage', 'discord'];
+  const SIDE = ['credits', 'help', 'usage', 'discord', 'safety'];
   // the screen to show: Credits or Help when one was opened, else the step the flow is at
   // the Xbox cloud transfer (pull request #120, ui/xbox-download.js): only on Windows, once chosen there;
   // everywhere else this is false and the steps below are the PS5's, as before
@@ -2563,6 +2563,8 @@
     const st = S.state;
     if (!st) return;
     setAttr($('#help-pill'), 'aria-current', viewFor(st) === 'help' ? 'page' : 'false');
+    const safe = $('#safe-link');
+    if (safe) safe.hidden = !!st.webEdit;             // the hosted editor isn't on the player's computer, so the page's words don't fit it
     setAttr($('#discord-pill'), 'aria-current', viewFor(st) === 'discord' ? 'page' : 'false');
     const view = flowView(st);
     const steps = stepsOf(st);
@@ -2851,7 +2853,7 @@
   function declutter() {
     if (declutterQueued) return;
     declutterQueued = true;
-    requestAnimationFrame(() => { declutterQueued = false; pbRevealAll(main); if (['help', 'credits', 'usage', 'discord'].includes(S.shownView)) return; clampLong(); foldWarnings(); });
+    requestAnimationFrame(() => { declutterQueued = false; pbRevealAll(main); if (['help', 'credits', 'usage', 'discord', 'safety'].includes(S.shownView)) return; clampLong(); foldWarnings(); });
   }
   // parts drawn later (a tab's data, a job box) and a details opened by hand get the same treatment
   new MutationObserver(declutter).observe(main, {childList: true, subtree: true});
@@ -2923,7 +2925,7 @@
     }
     const job = st.job || {};
     const s = slotOf(S.slot);
-    const key = view === 'help' || view === 'discord' ? view : [view, view === 'credits' ? flowView(st) : '', st.console?.host, st.paired, st.pairingStatus, st.rememberPairing, st.hasSession, S.sig, st.readyToUpload,   // Help and Join Discord never change (Help's open answers stay open)
+    const key = view === 'help' || view === 'discord' || view === 'safety' ? view : [view, view === 'credits' ? flowView(st) : '', st.console?.host, st.paired, st.pairingStatus, st.rememberPairing, st.hasSession, S.sig, st.readyToUpload,   // Help and Join Discord never change (Help's open answers stay open)
       view === 'edit' ? [S.slot, S.tab, job.kind === 'recover' && job.status === 'done', st.reuseSummary?.localGroup && st.reuseSummary.sourceDate, S.detail[S.slot] ? 1 : 0, S.stats[S.slot] ? 1 : 0, S.items[S.slot] ? 1 : 0, S.catalog ? 1 : 0, S.garage[S.slot] ? 1 : 0, s?.modified, JSON.stringify(s?.applied || null), s?.decrypt || '', s?.decryptError?.code || '', s?.decryptStale ? 1 : 0,
         (st.slots || []).map(x => x.decrypt || '').join('')].join(',') : '',
       view === 'connect' ? [S.searching, JSON.stringify(S.consoles)].join(',') : '',
@@ -2948,7 +2950,7 @@
       ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
     S.mainKey = key; S.shownView = view;
     const scroll = window.scrollY, inner = keepScrolls(), editor = view === 'edit' ? keepEditor(newView) : null;
-    main.innerHTML = (xboxUI() && view === 'edit' ? window.SGXboxFlow.editorNav() : '') + ({connect: viewConnect, signin: viewSignin, pair: viewPair, download: viewDownload, edit: viewEdit, send: viewSend, credits: viewCredits, help: viewHelp, usage: viewUsage, discord: viewDiscord})[view]();
+    main.innerHTML = (xboxUI() && view === 'edit' ? window.SGXboxFlow.editorNav() : '') + ({connect: viewConnect, signin: viewSignin, pair: viewPair, download: viewDownload, edit: viewEdit, send: viewSend, credits: viewCredits, help: viewHelp, usage: viewUsage, discord: viewDiscord, safety: viewSafety})[view]();
     if (view === 'edit') fitSections();
     if (xboxUI() && view === 'edit') main.insertAdjacentHTML('beforeend', window.SGXboxFlow.editorSend());
     const kept = editor ? editor() : false;      // the wardrobe editor: the same elements, patched (keepEditor), before anything mounts in it
@@ -2978,7 +2980,7 @@
     if (main.querySelector('[data-ge3d-host]')) geMount(); else if (GE.viewer || S.ga.ge.want) geClose();   // the 3D garage editor
     // the long texts shortened (More help) and the warnings folded now, not a frame later: the page has its final height
     // before its scroll goes back, so nothing moves after (the 1.52.0 jump of 100 to 200 pixels on every pick)
-    if (!['help', 'credits', 'usage', 'discord'].includes(view)) { clampLong(); foldWarnings(); }
+    if (!['help', 'credits', 'usage', 'discord', 'safety'].includes(view)) { clampLong(); foldWarnings(); }
     if (view === 'edit') {                       // the save chosen stays in view in its row, which scrolls sideways on phones
       afterEdit(); savesRowShow(); window.scrollTo(0, scroll);
       if (kept) editor.anchor();
@@ -3045,7 +3047,7 @@
   const signinKey = st => {
     const g = st.garlic || {}, s = g.signin || {};
     return [g.signedIn, g.username, g.stored, g.devKey, g.refused, g.priority, g.prioritySource, g.priorityAt, g.checking, g.inUse, g.here, S.signoutAfter, !!s.retryIn, s.status, s.code, s.link, s.error, s.http, S.signinFor, st.console?.host, st.paired, st.hasSession,
-      st.backupService?.available, st.backupService?.on, ownKey(st),
+      st.backupService?.available, st.backupService?.on, st.velocityService?.available, st.velocityService?.on, ownKey(st),
       st.pool?.available, st.pool?.keys, st.pool?.crypt, st.queueWait?.on, st.queueWait?.minutes, st.saveLine?.on, st.saveLine?.available].join(',');
   };
 
@@ -4475,6 +4477,15 @@
         </fieldset>` : ''}</div>`;
   }
 
+  // Velocity (state.velocityService, 1.70.0): the other service that can unlock and lock a save when GarlicSaves can't.
+  // On by default, as it has been since 1.65.0; saved in config.json as velocityService (false only).
+  function velocityToggle(st) {
+    const v = st.velocityService;
+    if (!v?.available) return '';
+    return `<div class="opt"><label class="toggle small"><input type="checkbox" role="switch" data-act="velocity-service" aria-describedby="velocity-service-help" ${v.on ? 'checked' : ''}><span class="track" aria-hidden="true"></span> Use Velocity if GarlicSaves is busy or down</label>
+        <p class="note" id="velocity-service-help">Velocity is a separate save service that isn’t run by Save Garage. When GarlicSaves can’t unlock or lock a save, it goes to Velocity over HTTPS, with its PlayStation account ID when it is locked again. Turn this off and nothing goes there.</p></div>`;
+  }
+
   // The Save Garage line (state.saveLine): off by default. When GarlicSaves is overloaded or coming back from an outage,
   // Save Garage players take turns instead of all asking at once. Only a ticket goes to savegarage.dev. It waits within
   // the queue-wait limit above, so it needs that on. Saved in config.json as saveLine (POST /api/line/settings).
@@ -4635,7 +4646,7 @@
         <div class="row st3-go">${g.refused ? `<button class="btn primary" data-act="signin">${ic('sign-in', 1)}Sign in again</button>` : `<button class="btn primary" data-act="signin-done">Continue${ic('arrow-right', 1)}</button>`}
           ${g.stored ? `<button class="btn" data-act="signout" ${g.here === false || S.signoutAfter ? 'disabled' : ''}>Sign out of GarlicSaves</button>` : ''}</div>
         ${g.stored ? signoutNotes(g) : ''}
-        ${advanced('signinAdvanced', false, queueWaitSetting(st) + lineToggle(st) + backupToggle(st) + poolToggle(st))}
+        ${advanced('signinAdvanced', false, queueWaitSetting(st) + lineToggle(st) + velocityToggle(st) + backupToggle(st) + poolToggle(st))}
         ${ownFold(st)}
         ${jobBox('signin')}
       </div>`;
@@ -32679,6 +32690,83 @@
   }
   // ---- end Join Discord
 
+  // ---- Safety (1.70.0, the owner: "people are claiming save garage is not safe and will ban people"): savegarage.dev/safety
+  // in the app, in short words first. A SIDE view, like Help: from the footer, the steps' headings, Help and Find a
+  // feature. Every claim here is checked against the code; keep it in step with the website's src/content/safety.md.
+  // Never "no bans" and never "no data at all": purchases, the web server's log and Discord are said as they are.
+  const SAFE_SHORT = [
+    ['check-circle', 'We don’t have your data.', 'Save Garage keeps no saves, no passwords, no PlayStation or Xbox accounts and no list of who uses it. What we don’t have can’t leak.'],
+    ['key', 'Nobody asks for your PlayStation password.', 'If anything calling itself Save Garage does, it’s a fake.'],
+    ['console', '“Transfer your user data” means your GTA VI save.', 'Your PS5 sends it to this computer, over your home network. It doesn’t go to us.'],
+    ['lock', 'Your save then goes to a save service for a moment.', 'PS5 saves are locked, and only a PS5 can unlock them. A service called GarlicSaves does that, or a stand-in when it’s busy.'],
+    ['eye', 'A save isn’t a login.', 'It holds your game progress and your account’s ID number. Nobody can sign in with that.'],
+    ['trophy', 'We know of no confirmed ban for editing a story save, but nobody can promise zero risk.', 'Sony’s rules don’t allow changing games. Stay away from trophies and achievements, and never use it for online play.'],
+    ['download', 'Only download it from savegarage.dev or our GitHub.', 'It’s free. Anything else isn’t ours.']];
+  const safeList = list => `<ul class="safe-list">${list.map(([lead, text]) => `<li><strong>${lead}</strong>${text ? ` <span>${text}</span>` : ''}</li>`).join('')}</ul>`;
+  const safeOut = (href, text) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`;
+  const SAFE_MORE = [
+    ['steals', 'Does Save Garage steal data?', () =>
+      para('No. Save Garage is a save editor that runs on this computer. It has no accounts, no ads and no tracking, and it doesn’t look through your files. It reads the save your PS5 gives it and keeps it in one folder here.',
+        'All of its code is public, so anyone can read what it does.')
+      + `<p>${safeOut('https://github.com/NotHGM/save-garage', 'Read the code on GitHub')}</p>`],
+    ['transfer', 'Why does the PS5 say “User data”?', () =>
+      para('That is how Sony’s own menu words it. Data Transfer is the PS5’s feature for moving to a new PS5, and the one way to copy a PS5 save to a computer without a jailbreak. Save Garage plays the part of the new PS5, on this computer. It asks for your GTA VI saves and leaves your other games alone.',
+        'Every Data Transfer also brings a list: the names, sign-in IDs and account numbers of the users on that PS5, and which saves it has. Save Garage uses it to find your GTA VI save. It holds no passwords, it stays on this computer, and it isn’t uploaded.')],
+    ['way', 'Where does my save go, step by step?', () => howList([
+      ['From the PS5 to this computer.', 'The copy travels over your home network and is kept here, untouched, as your backup.'],
+      ['To a save service, to be unlocked.', 'A PS5 locks each save with a key that never leaves the console. GarlicSaves has PS5 consoles that can open it. The locked save goes there, and the unlocked one comes back.'],
+      ['You edit it here.', 'Your save isn’t sent anywhere while you edit.'],
+      ['To the save service again, to be locked for your account.', 'This time your PlayStation account ID goes with it, so that your PS5 accepts the save.'],
+      ['From this computer back to the PS5.', 'That is your home network again.']])
+      + para('An Xbox save doesn’t need a save service: it is opened and saved on this computer. The Xbox cloud download and send back talk to Microsoft with the sign-in of the Xbox app you already have.')],
+    ['who', 'Who sees my save, and how long do they keep it?', () => safeList([
+      ['This computer:', 'your original saves, backups and edits, until you delete them.'],
+      ['GarlicSaves:', 'the save, its PlayStation account ID and your GarlicSaves account. It is a separate company with its own privacy policy, which says that uploads are up for deletion after an hour without activity, and that jobs of free accounts may run on volunteers’ consoles.'],
+      ['Velocity, only when GarlicSaves is busy or down:', 'the save and its PlayStation account ID, with no account or name. It is a separate service too, and says it keeps no cloud copy of saves.'],
+      ['Save Garage’s backup service, only when GarlicSaves is busy or down:', 'the save, and its PlayStation account ID to lock it. It holds them in memory during the job and stores nothing.'],
+      ['The Save Garage pool, only if you turn it on:', 'a volunteer’s console, which you don’t control, does the job.']])
+      + para('We don’t run GarlicSaves or Velocity, so we can’t check what they do with a save. Read their own words here.')
+      + `<p class="row">${safeOut('https://garlicsaves.com/privacy', 'GarlicSaves’ privacy policy')} ${safeOut('https://vty.dev/privacy', 'Velocity’s privacy notice')}</p>`],
+    ['have', 'What does Save Garage have on record?', () =>
+      para('Nothing about your save or your PlayStation or Xbox account. We do have the following, and this is all of it.')
+      + safeList([
+        ['Purchases of VIP and Custom Roles:', 'your Discord user ID and username, the payment’s reference, the amount and the time. Tax law makes us keep that for six years.'],
+        ['Tips:', 'the name and email address you give Stripe, which takes the payments. We never see your card.'],
+        ['The web server’s log:', 'the IP address, the time and what was asked for, such as a 3D model or a job for the backup service, for 14 days. The save and the account ID are never in it.'],
+        ['Visit counts for the website,', 'without names or full IP addresses.'],
+        ['What you write on our Discord,', 'which Discord stores.']])],
+    ['inside', 'What is inside a save?', () =>
+      para('Your progress: money, cars, clothes, missions and the map. The files around it hold the slot’s name, the date and your PlayStation account ID, a long number that ties the save to your account.',
+        'It doesn’t hold your password, email address, real name, payment details, messages or friends list. The account ID can’t be used to sign in, buy something or change your account.',
+        'If you give a save folder to other people, that number goes with it. A share code for a car or an outfit doesn’t include it.')],
+    ['bans', 'Can I get banned?', () =>
+      para('We know of no confirmed ban for editing a GTA VI story save, and nobody can promise there will never be one. PlayStation Network’s terms forbid modifying games and let Sony suspend accounts that do. Microsoft has similar rules for Xbox.',
+        'A few people on our Discord have said that they or a friend were banned. Some said right after that they were joking, some blamed achievements or something they had posted, and none of the reports we looked at came with proof.',
+        'Trophies and achievements carry the most risk, above all many at once. Loading someone else’s finished save can unlock dozens in one go.',
+        'Save Garage edits story saves only. It has nothing for GTA Online. If losing the account would be a disaster for you, don’t edit saves on it.')],
+    ['off', 'How do I turn these services off?', () =>
+      para('Once you’re signed in to GarlicSaves, open Advanced options on the Sign in step. There is a switch for Velocity, one for Save Garage’s backup service and two for the Save Garage pool, which is off unless you turned it on.',
+        'GarlicSaves is needed for PS5 saves, unless you have a jailbroken PS5 that does the work itself.',
+        'Show details lists every step of a job and which service did it.',
+        'To delete everything Save Garage has kept, delete its data folder. Your backups go with it, so make sure your save is back on the PS5 first.')
+      + `<div class="row"><button class="btn small" type="button" data-act="go" data-view="signin">${ic('sign-in', 1)}Open the Sign in step</button></div>`]];
+  function viewSafety() {
+    return `${sideBack(S.state)}
+      <section class="title-card safe-head" aria-labelledby="safe-h"><span class="chip">${ic('lock')}Safety</span><h1 id="safe-h">Is Save Garage safe?</h1>
+        <p>What the app can see, where your save goes and what is kept. The short version comes first.</p></section>
+      <div class="stack safe-body">
+        <section class="safe-tldr" aria-labelledby="safe-short"><h2 id="safe-short" class="h3">TL;DR</h2>
+          <ul role="list">${SAFE_SHORT.map(([icon, lead, text]) => `<li>${ic(icon)}<p><strong>${lead}</strong> <span>${text}</span></p></li>`).join('')}</ul></section>
+        <section aria-labelledby="safe-more"><h2 id="safe-more" class="h3">In detail</h2>
+          <div class="qa-list">${SAFE_MORE.map(([id, q, a]) => `
+            <details class="qa" id="safe-${id}" data-keep="safe-${id}" ${S.keep['safe-' + id] ? 'open' : ''}><summary><span class="qa-q">${q}</span>${ic('chevron-down')}</summary>
+              <div class="qa-a">${a()}</div></details>`).join('')}</div></section>
+        <p class="note">${safeOut('https://savegarage.dev/safety', 'The same page on the website, with how to check your download')}</p>
+        <div class="row"><button class="btn" data-act="go" data-view="back">Continue${ic('arrow-right', 1)}</button></div>
+      </div>`;
+  }
+  // ---- end Safety
+
   // ---- Help (issue #31): answers for every step, built into the page, so they work offline and in every language (from
   // China, GitHub and savegarage.dev can't always be reached). The answers come from the README's Troubleshooting table,
   // the website guide's troubleshooting and FAQ, and docs/transfer-network.md. Each is a <details> with an id that the
@@ -32909,6 +32997,9 @@
     // so the warning names the risk in two parts without any line reading like an instruction. The footer already
     // links the source and official releases; this says it in plain words where people look when a warning worries them.
     ['safety', 'Downloads and safety', 'lock', 0, [
+      ['is-safe', 'Is Save Garage safe, and what happens to my save?',
+        para('Save Garage keeps none of your saves, passwords or accounts. The Safety page says what goes where, who sees it and what the ban risk is.')
+        + `<div class="row"><button class="btn small" type="button" data-act="go" data-view="safety">${ic('lock')}Open the Safety page</button></div>`],
       ['safe-download', 'Is Save Garage safe to download?',
         para('Only download Save Garage from savegarage.dev or its official GitHub releases. Those are the only official downloads. If you got Save Garage from anywhere else, delete it and get it again from one of these.',
           'The Windows build is not code signed, so Windows Defender or SmartScreen may warn you the first time you open it. This is expected for a small open source tool, and it does not mean the file is harmful. Save Garage is open source, so you can read all of the code on GitHub.',
@@ -33056,7 +33147,10 @@
   const guideLink = (topic, text = 'Read more on savegarage.dev') => { const u = guideUrl(topic);
     return u ? `<a class="link help-link guide-link" href="${u}" target="_blank" rel="noopener noreferrer">${ic('external', 1)}${text}</a>` : ''; };
   // a calm "See this step on savegarage.dev" affordance under a step's heading (not a warning, so no caution sign)
-  const stepGuide = topic => guideUrl(topic) ? `<p class="st3-guide">${guideLink(topic, 'See this step on savegarage.dev')}</p>` : '';
+  // 1.70.0: and, beside it, what happens to the save (the Safety page), where people hand something over
+  const safeLink = topic => ['signin', 'pair', 'download', 'send'].includes(topic) && !S.state?.webEdit
+    ? ` <button class="link help-link safe-link" type="button" data-act="go" data-view="safety">${ic('lock')}Is this safe?</button>` : '';
+  const stepGuide = topic => guideUrl(topic) ? `<p class="st3-guide">${guideLink(topic, 'See this step on savegarage.dev')}${safeLink(topic)}</p>` : '';
   // the Help an error has: [group, answer], by its code (a permission error on Linux has its own)
   const HELP_ERR = {
     console_not_found: ['connect', 'not-found'], pair_failed: ['connect', 'not-listed'], port_in_use: ['connect', 'ports'],
@@ -33083,6 +33177,7 @@
   // find: the heading or label to bring into view there, open: a fold (its data-keep) to open first.
   const W_EDIT = 'Edit', W_WD = 'Wardrobe and gear', W_GA = 'Garage', W_COMP = 'Completion', W_WORLD = 'World';
   // Join Discord's search words (1.62.0, discordtab-162), for both of its entries below; translated, so found in each language
+  const SAFE_WORDS = 'will i get banned can i get banned get banned for using this does it steal my data is it a virus is it safe safety secure security virus malware hack hacker steal steals stolen data leak leaked privacy private password login account psn ban banned bans suspended risk trust scam legit user data transfer garlicsaves velocity who sees my save what do you keep';
   const DC_WORDS = 'discord community server chat help chat live help support forum ask a question talk to people join invite link feature requests idea ideas suggest status down outage not working share outfits cars saves updates news';
   const FIND = [
     // the steps and what they hold
@@ -33120,6 +33215,7 @@
     ['Credits', [], 'contributors thanks image credits', {view: 'credits'}],
     // 1.62.0 (discordtab-162): the Discord page, by what people come to it for (its words are translated, DC_WORDS)
     ['Join Discord', [], DC_WORDS, {view: 'discord'}],
+    ['Is Save Garage safe?', [], SAFE_WORDS, {view: 'safety'}],
     ['Ask for help on Discord', [], DC_WORDS, {view: 'discord'}],
     ['Language', [], 'language translate deutsch français español português italiano polski русский العربية 日本語 한국어 中文', {lang: true}],
     ['Check for updates', [], 'update version new release automatically', {foot: '[data-act="update-check"], #update'}],
@@ -35485,6 +35581,12 @@
     if (a === 'save-line') {                    // the Save Garage line, saved in data/config.json as saveLine (true only)
       const on = b.checked;
       api('/api/line/settings', {on}).then(v => { if (S.state) S.state.saveLine = v; })
+        .catch(e => { b.checked = !on; problemToast(e, {title: PB_SETTING}); }).finally(() => { S.mainKey = ''; renderMain(); });
+      return;
+    }
+    if (a === 'velocity-service') {             // saved in data/config.json as velocityService (false only)
+      const on = b.checked;
+      api('/api/velocity/settings', {on}).then(v => { if (S.state) S.state.velocityService = v; })
         .catch(e => { b.checked = !on; problemToast(e, {title: PB_SETTING}); }).finally(() => { S.mainKey = ''; renderMain(); });
       return;
     }

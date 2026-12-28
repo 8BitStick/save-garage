@@ -6536,6 +6536,21 @@ details.sp-fold > summary .cp3-picked { margin-inline-start: auto; }
 }
 /* ==== end Missions ==== */
 
+/* ---- Safety (1.70.0): the short version as one list in a panel, the long one as Help’s answers */
+.safe-tldr { padding: var(--sg-space-6); border-radius: var(--sg-radius-lg); background: var(--sg-surface-1); border: 1px solid var(--sg-line-2); box-shadow: var(--sg-elev-1); }
+.safe-tldr > h2 { margin: 0 0 var(--sg-space-5); }
+.safe-tldr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sg-space-5); max-width: calc(var(--sg-measure) + 3rem); }
+.safe-tldr li { display: flex; align-items: flex-start; gap: var(--sg-space-4); min-width: 0; }
+.safe-tldr li > .icon { flex: none; width: 1.35rem; height: 1.35rem; margin-top: .15rem; color: var(--sg-text-accent); }
+.safe-tldr p { margin: 0; min-width: 0; color: var(--sg-text-2); line-height: 1.55; }
+.safe-tldr strong { display: block; color: var(--sg-text-1); }
+.safe-body section > h2 + .qa-list { margin-top: var(--sg-space-4); }
+.safe-list { margin: 0; padding-inline-start: 1.15rem; display: grid; gap: var(--sg-space-3); }
+.safe-list strong { color: var(--sg-text-1); }
+.st3-guide .safe-link { margin-inline-start: var(--sg-space-4); }
+@media (max-width: 40rem) { .safe-tldr { padding: var(--sg-space-5) var(--sg-space-4); } }
+@media (forced-colors: active) { .safe-tldr li > .icon { color: CanvasText; } }
+
 /* ==== Join Discord (1.62.0, discordtab-162): its pill in the masthead, beside Help, and its page (app.js viewDiscord).
    The mark is Discord's blurple, lightened for the dark top bar and darkened for the light theme; the page is quiet,
    with its one primary the invite. ==== */
