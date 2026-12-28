@@ -2,6 +2,7 @@
 """1.70.0: at GarlicSaves' limit on an account without Priority, the page says how the month that comes with VIP reaches
 the account (Discord, 25 Dec: VIP buyers whose Discord wasn't linked). Also on the cards of a job that failed for it."""
 import pathlib
+import json
 import shutil
 import sys
 import unittest
@@ -28,6 +29,7 @@ prio = false; S.state.garlic.stored = false; assert.ok(!card('send_keys_late').i
 // where to see when the limit resets: on the limit's own cards, and on a send without keys only when the limit was why
 const link = 'https://garlicsaves.com/account';
 prio = true;
+assert.ok(card('key_rate_limited').includes('One transfer uses several of them'));      // "15 of 15" after one send
 assert.ok(card('key_rate_limited').includes(link) && card('garlic_rate_limited').includes(link));
 assert.ok(!card('send_keys_late').includes(link) && !card('console_not_found').includes(link));
 assert.ok(problemCard({pb: 1, code: 'send_keys_late', title: 't', why: 'w', steps: ['s'], tone: 'warn', limited: true}).includes(link));
@@ -41,6 +43,9 @@ class VipHint(unittest.TestCase):
         r = nodescript.run(['node', '-e', SCRIPT, str(ROOT / 'ui' / 'app.js')], capture_output=True, text=True, timeout=60)
         self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
         self.assertIn('ok', r.stdout)
+        says = 'The page counts “Free PPR derivations”. One transfer uses several of them, so a single send can be enough to reach the limit.'
+        for f in (ROOT / 'ui' / 'i18n').glob('*.json'):
+            self.assertIn(json.dumps(says, ensure_ascii=False) + ':', f.read_text('utf-8'), f.stem)
 
 
 if __name__ == '__main__':

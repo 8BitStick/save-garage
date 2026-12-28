@@ -1480,7 +1480,8 @@
   const GS_LIMITED = 'GarlicSaves limits how much one sign-in can ask for, and yours reached that limit. So you aren’t waiting in a queue, and other people’s place in it doesn’t matter. The limit lifts by itself, but on a very busy day it can come back for hours. Save Garage carries on as soon as it can.';
   // 1.70.0: GarlicSaves' account page shows when the limit resets (GarlicSaves, Discord, 27 Dec 2026); Save Garage isn't
   // told that time itself
-  const gsReset = () => `<p class="detail gs-reset"><a href="https://garlicsaves.com/account" target="_blank" rel="noopener noreferrer">${esc(T('See when your limit resets'))}</a> ${esc(T('Sign in there with the account you use here.'))}</p>`;
+  // 1.70.0 (x503u and others on Discord: "15 of 15 used" after one send): what that page counts is keys, not sends
+  const gsReset = () => `<p class="detail gs-reset"><a href="https://garlicsaves.com/account" target="_blank" rel="noopener noreferrer">${esc(T('See when your limit resets'))}</a> ${esc(T('Sign in there with the account you use here.'))} ${esc(T('The page counts “Free PPR derivations”. One transfer uses several of them, so a single send can be enough to reach the limit.'))}</p>`;
   function gsLine(cls = 'detail gs-live', limited = false) {
     gsWant(false);
     if (limited) return `<p class="detail gs-why">${esc(T(GS_LIMITED))}</p>${gsReset()}`;

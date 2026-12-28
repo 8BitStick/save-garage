@@ -12129,5 +12129,6 @@
 "Edits sent to the PS5": "編集をPS5に送りました",
 "The PS5 has taken them.": "PS5が受け取りました。",
 "Part of this outfit has no 3D model, so the figure wears a plain top or bottom there. Your save isn’t changed.": "この服装の一部には3Dモデルがないため、代わりに無地の上着かボトムスを着せています。セーブは変わりません。",
-"Go to export": "書き出しへ進む"
+"Go to export": "書き出しへ進む",
+"The page counts “Free PPR derivations”. One transfer uses several of them, so a single send can be enough to reach the limit.": "このページでは「Free PPR derivations」を数えています。1回の転送で複数使うため、1回送るだけで上限に達することがあります。"
 }
