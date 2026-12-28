@@ -12175,5 +12175,10 @@
 "In the game, load another save, then the edited one again, two or three times. It can be needed after each start of the game.": "게임에서 다른 세이브를 불러온 다음 편집한 세이브를 다시 불러오세요. 두세 번 반복하세요. 게임을 시작할 때마다 필요할 수 있어요.",
 "Duplicate a car": "차 복제하기",
 "Press Share on the car, then Duplicate, and pick a free spot.": "차의 공유를 누른 다음 복제를 누르고 빈자리를 고르세요.",
-"Pick the look again and tick Keep Jason’s own skin (or Lucia’s). Two players say it fixed Raul. To keep the skin of the look, try Leave out the skin marks instead.": "외형을 다시 선택하고 ‘Jason 자신의 피부 유지’(또는 Lucia)를 선택하세요. 플레이어 두 명이 이 방법으로 Raul이 고쳐졌다고 했습니다. 외형의 피부를 유지하려면 대신 ‘피부 자국 제외’를 써 보세요."
+"Pick the look again and tick Keep Jason’s own skin (or Lucia’s). Two players say it fixed Raul. To keep the skin of the look, try Leave out the skin marks instead.": "외형을 다시 선택하고 ‘Jason 자신의 피부 유지’(또는 Lucia)를 선택하세요. 플레이어 두 명이 이 방법으로 Raul이 고쳐졌다고 했습니다. 외형의 피부를 유지하려면 대신 ‘피부 자국 제외’를 써 보세요.",
+"These change the 3D preview only; they are not saved. To save a tint, open a car of your garages in the Car Editor Studio: Lights has the game’s own window tints, the windscreen’s too.": "이 설정은 3D 미리보기만 바꾸며 저장되지 않습니다. 틴트를 저장하려면 차고의 차를 Car Editor Studio에서 여세요. 조명에 게임의 윈도 틴트가 있으며 앞유리도 고를 수 있습니다.",
+"Written as the game keeps them: one word in the car’s record. Cars in real saves carry window tints, lamp tints and underglow. Indicator tints and headlight bulbs were not seen in one yet, so keep a backup.": "게임이 저장하는 방식 그대로, 차량 기록에 한 단어로 씁니다. 실제 세이브의 차에는 윈도 틴트, 램프 틴트, 언더글로가 들어 있습니다. 방향지시등 틴트와 헤드라이트 전구는 아직 확인된 적이 없으니 백업을 남겨 두세요.",
+"This 3D view shows one tint on all the glass, the front windows’. It doesn’t show the underglow or the indicator tints.": "이 3D 화면은 모든 유리에 앞 창문 틴트 하나만 보여 줍니다. 언더글로와 방향지시등 틴트는 보이지 않습니다.",
+"Underglow and window tint": "언더글로와 윈도 틴트",
+"In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.": "Car Editor Studio의 조명에서 면마다 색을, 창문마다 틴트를 고릅니다."
 }

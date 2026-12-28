@@ -12175,5 +12175,10 @@
 "In the game, load another save, then the edited one again, two or three times. It can be needed after each start of the game.": "在遊戲中先載入另一個存檔，再載入編輯過的存檔，重複兩三次。每次啟動遊戲後可能都需要這樣做。",
 "Duplicate a car": "複製一輛車",
 "Press Share on the car, then Duplicate, and pick a free spot.": "在車輛上點「分享」，再點「建立副本」，然後選一個空車位。",
-"Pick the look again and tick Keep Jason’s own skin (or Lucia’s). Two players say it fixed Raul. To keep the skin of the look, try Leave out the skin marks instead.": "重新選擇這個外觀，勾選「保留 Jason 本身的皮膚」（或 Lucia 的）。兩位玩家說這樣修好了 Raul。想保留外觀的皮膚，可以改試「去掉皮膚痕跡」。"
+"Pick the look again and tick Keep Jason’s own skin (or Lucia’s). Two players say it fixed Raul. To keep the skin of the look, try Leave out the skin marks instead.": "重新選擇這個外觀，勾選「保留 Jason 本身的皮膚」（或 Lucia 的）。兩位玩家說這樣修好了 Raul。想保留外觀的皮膚，可以改試「去掉皮膚痕跡」。",
+"These change the 3D preview only; they are not saved. To save a tint, open a car of your garages in the Car Editor Studio: Lights has the game’s own window tints, the windscreen’s too.": "這裡只改變 3D 預覽，不會儲存。要儲存車窗膜，請在 Car Editor Studio 中開啟你車庫裡的一輛車：「燈光」裡有遊戲內建的車窗膜，前擋風玻璃也有。",
+"Written as the game keeps them: one word in the car’s record. Cars in real saves carry window tints, lamp tints and underglow. Indicator tints and headlight bulbs were not seen in one yet, so keep a backup.": "依照遊戲的儲存方式寫入：車輛記錄中的一個詞。真實存檔裡的車帶有車窗膜、燈色和底盤燈。方向燈顏色和大燈燈泡尚未在任何存檔中見過，請保留備份。",
+"This 3D view shows one tint on all the glass, the front windows’. It doesn’t show the underglow or the indicator tints.": "此 3D 檢視在所有玻璃上只顯示一種膜，即前車窗的膜。它不顯示底盤燈和方向燈顏色。",
+"Underglow and window tint": "底盤燈和車窗膜",
+"In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.": "在 Car Editor Studio 的「燈光」中：每一側一種顏色，每扇車窗一種膜。"
 }

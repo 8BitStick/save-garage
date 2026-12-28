@@ -3139,13 +3139,18 @@ export class Showroom extends Viewer {
           // glass: see-through and glossy, tinted a little where the file gives it no picture
           Object.assign(c, {transparent: true, opacity: Math.min(c.opacity, 0.35), roughness: 0.02, metalness: 0, envMapIntensity: 1.2, depthWrite: false});
           if (!c.map) c.color.set(0x20262c);
-          c.userData.sgGlass = {opacity: c.opacity, colour: c.color.clone()};
+          // the tint (setWindowTint) goes over the glass's own picture: most glass has one that is nearly clear, so the
+          // material's opacity and colour alone changed nothing to see
+          const tint = {k: {value: 0}, to: {value: new THREE.Color(0x050608)}};
+          c.userData.sgGlass = tint;
           // see-through glass lost its reflections with its opacity (the windscreen looked like a hole): what it reflects
           // stays as bright as it would on solid glass, as on the cars in the game (from expcodes' fork)
           const before = c.onBeforeCompile, key0 = c.customProgramCacheKey?.bind(c);
           c.onBeforeCompile = (sh, r) => {
             before?.call(c, sh, r);
-            sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>',
+            sh.uniforms.sgTint = tint.k; sh.uniforms.sgTintTo = tint.to;
+            sh.fragmentShader = 'uniform float sgTint;\nuniform vec3 sgTintTo;\n' + sh.fragmentShader.replace('#include <map_fragment>',
+              '#include <map_fragment>\ndiffuseColor = mix(diffuseColor, vec4(sgTintTo, 0.97), sgTint);').replace('#include <opaque_fragment>',
               'diffuseColor.a = clamp(max(diffuseColor.a, dot(reflectedLight.directSpecular + reflectedLight.indirectSpecular, vec3(0.3333)) * 1.8), 0.0, 1.0);\n#include <opaque_fragment>');
           };
           c.customProgramCacheKey = () => (key0 ? key0() : '') + '|sg-glass';
@@ -3414,16 +3419,26 @@ export class Showroom extends Viewer {
     while (o && o.parent !== car) o = o.parent;
     return o || null;
   }
+  // the windows' glass: a step of the preview (0-4), or a tint of the game's as 'rrggbb' (1.70.0): what it lets through,
+  // so a grey one darkens by what it holds back and a coloured one gives the glass its colour
   setWindowTint(level = 0, draw = true) {
     if (!this.vehicle) return;
-    const k = [0, 0.3, 0.55, 0.75, 0.9][Math.max(0, Math.min(4, level | 0))];
+    let k = [0, 0.3, 0.55, 0.75, 0.9][Math.max(0, Math.min(4, level | 0))];
+    const to = new THREE.Color(0x050608);
+    if (typeof level === 'string' && /^[0-9a-f]{6}$/i.test(level)) {
+      const c = [0, 2, 4].map(i => parseInt(level.slice(i, i + 2), 16) / 255), top = Math.max(...c);
+      if (top - Math.min(...c) > 0.05) { k = 0.45; to.set('#' + level).multiplyScalar(0.35); } else k = Math.min(0.95, 1 - top);
+    }
+    // the lamps' glass is glass too, but no window: it sits low (under 60% of the car's height and under a metre)
+    const all = new THREE.Box3().setFromObject(this.vehicle.root), low = Math.min(all.min.y + 0.6 * (all.max.y - all.min.y), all.min.y + 1), box = new THREE.Box3();
     this.vehicle.root.traverse(o => {
-      if (!o.isMesh) return;
+      if (!o.isMesh || ![].concat(o.material).some(m => m.userData.sgGlass)) return;
+      box.setFromObject(o);
+      if ((box.min.y + box.max.y) / 2 < low) return;
       for (const m of [].concat(o.material)) {
         const g = m.userData.sgGlass;
         if (!g || m.userData.mmTinted) continue;         // EXPCODES' FORK: a tint of the save (mmTints) stays
-        m.opacity = g.opacity + (0.97 - g.opacity) * k;
-        m.color.copy(g.colour).lerp(new THREE.Color(0x050608), k);
+        g.k.value = k; g.to.value.copy(to);
       }
     });
     if (draw) this.render();

@@ -12175,5 +12175,10 @@
 "In the game, load another save, then the edited one again, two or three times. It can be needed after each start of the game.": "في اللعبة، حمّل ملف حفظ آخر ثم الملف المعدّل من جديد، مرتين أو ثلاث مرات. قد تحتاج إلى ذلك بعد كل تشغيل للعبة.",
 "Duplicate a car": "تكرار سيارة",
 "Press Share on the car, then Duplicate, and pick a free spot.": "اضغط على مشاركة عند السيارة، ثم تكرار، واختر مكانًا فارغًا.",
-"Pick the look again and tick Keep Jason’s own skin (or Lucia’s). Two players say it fixed Raul. To keep the skin of the look, try Leave out the skin marks instead.": "اختر المظهر من جديد وفعّل «إبقاء بشرة Jason نفسها» (أو بشرة Lucia). يقول لاعبان إن هذا أصلح Raul. وللاحتفاظ ببشرة المظهر، جرّب «استبعاد علامات البشرة» بدلًا من ذلك."
+"Pick the look again and tick Keep Jason’s own skin (or Lucia’s). Two players say it fixed Raul. To keep the skin of the look, try Leave out the skin marks instead.": "اختر المظهر من جديد وفعّل «إبقاء بشرة Jason نفسها» (أو بشرة Lucia). يقول لاعبان إن هذا أصلح Raul. وللاحتفاظ ببشرة المظهر، جرّب «استبعاد علامات البشرة» بدلًا من ذلك.",
+"These change the 3D preview only; they are not saved. To save a tint, open a car of your garages in the Car Editor Studio: Lights has the game’s own window tints, the windscreen’s too.": "هذه تغيّر المعاينة ثلاثية الأبعاد فقط ولا تُحفظ. لحفظ تظليل، افتح سيارة من مرائبك في Car Editor Studio: تجد تحت الأضواء تظليلات النوافذ الخاصة باللعبة، ومنها تظليل الزجاج الأمامي.",
+"Written as the game keeps them: one word in the car’s record. Cars in real saves carry window tints, lamp tints and underglow. Indicator tints and headlight bulbs were not seen in one yet, so keep a backup.": "تُكتب كما تحفظها اللعبة: كلمة واحدة في سجل السيارة. سيارات في ملفات حفظ حقيقية تحمل تظليل النوافذ وتظليل المصابيح والإضاءة السفلية. لم يُرَ تظليل الإشارات ولا مصابيح الأضواء الأمامية في أي ملف بعد، لذا احتفظ بنسخة احتياطية.",
+"This 3D view shows one tint on all the glass, the front windows’. It doesn’t show the underglow or the indicator tints.": "يعرض هذا العرض ثلاثي الأبعاد تظليلًا واحدًا على كل الزجاج، وهو تظليل النوافذ الأمامية. ولا يعرض الإضاءة السفلية ولا تظليل الإشارات.",
+"Underglow and window tint": "الإضاءة السفلية وتظليل النوافذ",
+"In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.": "في Car Editor Studio تحت الأضواء: لون لكل جانب، وتظليل لكل نافذة."
 }

@@ -21424,10 +21424,8 @@
   const GE_ICON = {livery: 'sparkles', rims: 'gauge', tyres: 'gauge', exhaust: 'wrench', bonnet: 'car', roof: 'car', roof_attachments: 'car'};
   const GE_TINTS = ['Stock', 'Light smoke', 'Dark smoke', 'Limo', 'Pure black'];
   // 1.68.0 (jamiehexum, twice: "windshield to pure black is shown only and doesn't show in game"): these swatches set
-  // the 3D preview, not the save. Written window tint comes from the game's own tint options (the Window tint group
-  // that shows once Save Garage has this car's tint data). Pure black is a preview look only: the game does not store
-  // a fully black windscreen, so it can be looked at here but is never written. The note below each window-tint
-  // preview (GE_TINT_NOTE) says so, so the bare "Shown only" label stops reading as a bug.
+  // the 3D preview, not the save, and the note below them says so. The written window tint is in the studio's Lights
+  // (ST_LIGHT; since 1.70.0 for every player, a windscreen of 100% black too)
   // 1.68.0 (Discord: a user hunted for a police car's light colour and siren in the Lights tab and found them only
   // under More tools, Workbench): the lights panels carry a signpost (POLICE_SIGNPOST) for a police car, saying the
   // flashing pattern and siren sound are on the 3D preview in the Workbench, and the roof light bar, department livery
@@ -21669,7 +21667,7 @@
             paint: () => `${sw.length ? `<section class="ge-sec"><h4 class="ge-sec-h" id="ge-paint-h">${ic('palette')}Paint <span class="ge-only">${esc(T('Shown only, not written'))}</span></h4><div role="radiogroup" aria-labelledby="ge-paint-h" class="gp-swatches">${sw.map((c, i) => `<button type="button" class="gp-sw ge-sw" role="radio" aria-checked="${c === paint}" tabindex="${c === paint || (!sw.includes(paint) && i === 0) ? 0 : -1}" data-act="ge-paint" data-rgb="${c}" style="--sw:${c}" aria-label="${esc(`${T('Paint colour')} ${c}`)}" title="${c}" ${dis}></button>`).join('')}</div>${gePaintNote(s.file, car, false)}</section>` : ''}
               ${geFinishUi(s.file, car, false)}
               <section class="ge-sec"><h4 class="ge-sec-h" id="ge-tint-h">${ic('eye')}Window tint <span class="ge-only">${esc(T('Shown only, not written'))}</span></h4>
-                <div class="ge-chips" role="radiogroup" aria-labelledby="ge-tint-h">${GE_TINTS.map((t, i) => `<button type="button" class="ge-chip" role="radio" aria-checked="${(E.tint[car.id] || 0) === i}" data-act="ge-tint" data-tint="${i}" ${dis}>${esc(T(t))}</button>`).join('')}</div><p class="note ge-tint-note">${esc(T('These change the 3D preview only; they are not saved. Save Garage saves window tint as the game’s own tint options, which show under Window tint once it has this car’s tint data. Pure black is a preview look: the game does not store a fully black windscreen, so it shows here but is not written.'))}</p></section>
+                <div class="ge-chips" role="radiogroup" aria-labelledby="ge-tint-h">${GE_TINTS.map((t, i) => `<button type="button" class="ge-chip" role="radio" aria-checked="${(E.tint[car.id] || 0) === i}" data-act="ge-tint" data-tint="${i}" ${dis}>${esc(T(t))}</button>`).join('')}</div><p class="note ge-tint-note">${esc(T('These change the 3D preview only; they are not saved. To save a tint, open a car of your garages in the Car Editor Studio: Lights has the game’s own window tints, the windscreen’s too.'))}</p></section>
               ${plate}`,
             more: () => `${pmPanel(s, car, src, 'more')}${details}<p class="ge-fine">${esc(T(GE_EXP))} Save edits, at the bottom of the page, writes them.</p>`,
           })[MMT.tab] || (() => ''))()}</div>
@@ -21766,7 +21764,8 @@
     for (const sl of every) { const g = stSlotGroup(sl); (byCat[stCatOf(g)] ||= []).push([g, sl]); }
     // EXPCODES' FORK: a list none of whose options the 3D view can draw says so on its row
     const unseen = sl => sl.model3d === false || (!!cd && !!(cd.o?.[sl.slot] || []).length && (cd.n3d || cd.o[sl.slot].every(p => no3d.has(p))));
-    const nCat = k => k === 'merge' ? stMgMine(s, car).length : (byCat[k] || []).filter(([, sl]) => info.changed(sl)).length;
+    const nLt = Object.values(pmStore(s.file, car, false)).filter(m => m?.lt && !m.saved && !m.gone).length;   // underglow and tint picks
+    const nCat = k => k === 'merge' ? stMgMine(s, car).length : (k === 'lights' ? nLt : 0) + (byCat[k] || []).filter(([, sl]) => info.changed(sl)).length;
     const chOk = pmWrites(s.file, car);                // EXPCODES' FORK 1.57.0: a list without a Mod shop slot is saved as words (EXPERIMENTAL)
     const rail = (typeof stViewTab === 'function' ? stViewTab() : '') + ST_CATS.map(([k, label, icon]) => `<button type="button" class="st-rail-b${ST.cat === k ? ' is-on' : ''}" data-act="st-cat" data-cat="${k}" aria-pressed="${ST.cat === k}">
         <span class="st-rail-ic">${ic(icon)}</span><span class="st-rail-t">${esc(T(label))}</span>${nCat(k) ? `<span class="st-dot">${nCat(k)}</span>` : ''}</button>`).join('');
@@ -21785,8 +21784,11 @@
       return named.map(sl => row(sl, groupNew)).join('') + `<button type="button" class="st-fold" data-act="st-fold" aria-expanded="${open}">${ic('chevron-right')}<span>${esc(T('Lists with no name'))}</span><span class="st-only">${nf.format(un.length)} · ${esc(T(chOk ? 'Experimental' : 'Shown only'))}</span></button>${open ? un.map(sl => row(sl)).join('') : ''}`;
     };
     const open = ST.slot && every.find(x => x.slot === ST.slot);
+    // 1.70.0 (haze6671): underglow and tints in the studio without imported car files too
+    const LM = ST.cat === 'lights' && typeof stLightM === 'function' ? stLightM(s, car) : null;
     let panel;
     if (ST.all) panel = stAllCars(X);
+    else if (LM && ST.light) panel = stLightList(s, car, LM);
     else if (ST.cat === 'view' && typeof stViewPanel === 'function') panel = stViewPanel();   // EXPCODES' FORK: 3D VIEWER SETTINGS
     else if (ST.cat === 'merge') panel = stMerge(s, car, X);   // EXPCODES' FORK 1.57.0: MERGE (STUDIO PARITY)
     else if (ST.cat === 'car' && ST.hmv && HD.d?.kinds?.[ST.hmv]) panel = stHmvList(s, car, X);   // 1.57.0: HANDLING FROM OTHER CARS
@@ -21883,7 +21885,7 @@
           <p class="st-note">${PM_BADGE} ${esc(T(ST_MINE))}</p>`,
         paint: (sw.length ? `<h4 class="st-gh">${esc(T('Paint'))} <span class="st-only">${esc(T('Shown only, not written'))}</span></h4><div class="st-sw">${sw.map(c => `<button type="button" class="st-swb${c === paint ? ' is-on' : ''}" data-act="ge-paint" data-rgb="${c}" style="--sw:${c}" aria-label="${esc(`${T('Paint colour')} ${c}`)}" title="${c}"></button>`).join('')}</div>${gePaintNote(s.file, car, true)}` : '') + geFinishUi(s.file, car, true),
         presets: stPreUi(s, car, live, X) + stPresetUi(s, car),
-        lights: `${car.kind === 'add' && canWrite ? `<div class="st-siren">${gaSirenCtl(s.file, null, car.key, car.a)}</div>` : ''}${(car?.v?.sirenEdit || car?.a?.police) ? `<p class="st-note st-police-signpost">${esc(T('Looking for the police lights or siren? The flashing light pattern and the siren sound are on this car’s 3D preview, under More tools, then Workbench. The roof light bar, the department livery and the flashing colour, such as the Highway Patrol’s blue, are under Lights and siren in Customize. They are not in this window tint list.'))}</p>` : ''}<h4 class="st-gh">${esc(T('Window tint'))} <span class="st-only">${esc(T('Shown only, not written'))}</span></h4><div class="st-chips">${GE_TINTS.map((t, i) => `<button type="button" class="st-chip${(E.tint[car.id] || 0) === i ? ' is-on' : ''}" data-act="ge-tint" data-tint="${i}">${esc(T(t))}</button>`).join('')}</div><p class="note ge-tint-note">${esc(T('These change the 3D preview only; they are not saved. Save Garage saves window tint as the game’s own tint options, which show under Window tint once it has this car’s tint data. Pure black is a preview look: the game does not store a fully black windscreen, so it shows here but is not written.'))}</p>`,
+        lights: `${car.kind === 'add' && canWrite ? `<div class="st-siren">${gaSirenCtl(s.file, null, car.key, car.a)}</div>` : ''}${(car?.v?.sirenEdit || car?.a?.police) ? `<p class="st-note st-police-signpost">${esc(T('Looking for the police lights or siren? The flashing light pattern and the siren sound are on this car’s 3D preview, under More tools, then Workbench. The roof light bar, the department livery and the flashing colour, such as the Highway Patrol’s blue, are under Lights and siren in Customize. They are not in this window tint list.'))}</p>` : ''}${LM ? stLightUi(s, car, LM, row) + `<p class="st-note">${esc(T('This 3D view shows one tint on all the glass, the front windows’. It doesn’t show the underglow or the indicator tints.'))}</p>` : `<h4 class="st-gh">${esc(T('Window tint'))} <span class="st-only">${esc(T('Shown only, not written'))}</span></h4><div class="st-chips">${GE_TINTS.map((t, i) => `<button type="button" class="st-chip${(E.tint[car.id] || 0) === i ? ' is-on' : ''}" data-act="ge-tint" data-tint="${i}">${esc(T(t))}</button>`).join('')}</div><p class="note ge-tint-note">${esc(T('These change the 3D preview only; they are not saved. To save a tint, open a car of your garages in the Car Editor Studio: Lights has the game’s own window tints, the windscreen’s too.'))}</p>`}`,
         plate: stPlateUi(s, car),
         trunk: k === 'trunk' ? stTrunkUi(s, car) : '',
         more: `${stStatsUi(s, car)}<h4 class="st-gh">${PM_BADGE} ${esc(T('More tools'))}</h4><button type="button" class="st-row" data-act="st-exit" data-to="merge"><span class="st-row-n">${esc(T('Workbench: parts from other cars'))}</span><span class="st-row-v"></span>${ic('chevron-right')}</button>${stDetails(s, car)}`,
@@ -22477,7 +22479,7 @@
     return true;
   }
   // what is on this car from other cars: the store's merges, then the ones already in the save
-  const stMgMine = (s, car) => Object.entries(pmStore(s.file, car)).filter(([, m]) => m?.from && (m.put || []).length && !m.gone && !m.test && !m.perf && !m.clean);
+  const stMgMine = (s, car) => Object.entries(pmStore(s.file, car)).filter(([, m]) => m?.from && !m.lt && (m.put || []).length && !m.gone && !m.test && !m.perf && !m.clean);
   function stMerge(s, car, X) {
     const writes = pmWrites(s.file, car), from = ST.mgFrom, G = pmGarage(), cd = stCarData(car.model), sd = stData();
     const head = `<h4 class="st-gh">${PM_BADGE} ${esc(T('Merge cars'))} ${riskTag('experimental')}</h4>
@@ -22894,7 +22896,7 @@
     const a = b.dataset.act, s = slotOf(S.slot);
     if (!s) return;
     // EXPCODES' FORK: the high-quality studio's clicks (stActHq), and its buttons on this one
-    if (a !== 'st-enter' && a !== 'st-exit' && (ST.hqWay || ['st-addcar', 'st-why', 'st-carbon-at', 'st-chclose', 'st-chopen', 'st-dec', 'st-fav', 'st-gall', 'st-gcar', 'st-gclose', 'st-gno3d', 'st-gown', 'st-hand', 'st-help', 'st-hsec', 'st-hq-close', 'st-hq-go', 'st-hq-import', 'st-hq-later', 'st-hq-open', 'st-hq-path', 'st-light', 'st-liv-all', 'st-light-pick', 'st-noop', 'st-rz-all', 'st-rz-roll', 'st-swmode'].includes(a)) && typeof stActHq === 'function') { stActHq(b); return; }
+    if (a !== 'st-enter' && a !== 'st-exit' && (ST.hqWay || ['st-addcar', 'st-why', 'st-carbon-at', 'st-chclose', 'st-chopen', 'st-dec', 'st-fav', 'st-gall', 'st-gcar', 'st-gclose', 'st-gno3d', 'st-gown', 'st-hand', 'st-help', 'st-hsec', 'st-hq-close', 'st-hq-go', 'st-hq-import', 'st-hq-later', 'st-hq-open', 'st-hq-path', 'st-liv-all', 'st-noop', 'st-rz-all', 'st-rz-roll', 'st-swmode'].includes(a)) && typeof stActHq === 'function') { stActHq(b); return; }
     const keepY = () => { const l = main.querySelector('.st .st-list'); ST.y = l ? l.scrollTop : 0; };
     if (a === 'st-enter') { stOpen(S.ga.sub, b.dataset.car); gaRender(); return; }
     if (a === 'st-exit') {
@@ -22910,16 +22912,29 @@
     }
     if (a === 'st-tips') { ST.tips = !stTipsOn(); geRefresh(); return; }
     if (a === 'st-tips-ok') { ST.tips = false; try { localStorage.setItem(ST_TIPS_KEY, '1'); } catch { /* full or private */ } geRefresh(); main.querySelector('.st .st-help')?.focus({preventScroll: true}); return; }
-    if (a === 'st-cat') { ST.all = false; ST.hmv = ''; ST.cat = b.dataset.cat; ST.slot = ''; ST.q = ''; ST.y = 0; geRefresh(); return; }
+    if (a === 'st-cat') { ST.all = false; ST.hmv = ''; ST.light = ''; ST.cat = b.dataset.cat; ST.slot = ''; ST.q = ''; ST.y = 0; geRefresh(); return; }
     if (a === 'st-all') { ST.all = !ST.all; ST.y = 0; geRefresh(); if (ST.all) main.querySelector('.st-panel .st-opt.is-on')?.scrollIntoView({block: 'center'}); return; }
     if (a === 'st-pickcar') { S.ga.ge.sel = 'm:' + b.dataset.m; ST.all = false; ST.slot = ''; ST.q = ''; ST.y = 0; geRefresh(); return; }
-    if (a === 'st-car') { ST.all = false; ST.hmv = ''; ST.mgFrom = ''; ST.mgCat = ''; S.ga.ge.sel = b.dataset.car; ST.slot = ''; ST.q = ''; geRefresh(); return; }
+    if (a === 'st-car') { ST.all = false; ST.hmv = ''; ST.light = ''; ST.mgFrom = ''; ST.mgCat = ''; S.ga.ge.sel = b.dataset.car; ST.slot = ''; ST.q = ''; geRefresh(); return; }
     if (a === 'st-open') { keepY(); ST.back = ST.y; ST.slot = b.dataset.slot; ST.q = ''; ST.y = 0; geRefresh(); main.querySelector('.st-opt.is-on')?.scrollIntoView({block: 'center'}); return; }
     if (a === 'st-armor') {             // BULLETPROOF (stArmorUi): the Garage's Make Bulletproof on or off, one Undo step
       const car = geCar();
       if (!car) return;
       keepY();
       stChange(s, car, () => stArmorPick(s, car), T('Make Bulletproof'));
+      geRefresh();
+      return;
+    }
+    // 1.70.0 (haze6671): the light and tint lists without imported car files
+    if (a === 'st-light') { keepY(); if (b.dataset.k) ST.back = ST.y; ST.light = b.dataset.k || ''; ST.q = ''; ST.y = b.dataset.k ? 0 : ST.back || 0; geRefresh(); return; }
+    if (a === 'st-light-pick') {
+      const car = geCar();
+      if (!car || !pmWrites(s.file, car)) return;
+      if (!mmX()) { stSay(T(MM_X_OFF), true); geRefresh(); return; }
+      keepY();
+      const k = b.dataset.k, row = ST_LIGHT.flatMap(g => g[2]).find(r => r[0] === k);
+      stChange(s, car, () => stLightPick(s, car, k, b.dataset.w === '' ? null : Number(b.dataset.w) >>> 0),
+        `${row ? T(row[1]) : ''}: ${b.querySelector('.st-opt-n')?.textContent || b.getAttribute('aria-label') || ''}`);
       geRefresh();
       return;
     }
@@ -24008,7 +24023,7 @@
     else if (ST.cat === 'merge') panel = stMergeHq(s, car, hq, X);   // EXPCODES' FORK: MERGE IN 3D
     else if (ST.cat === 'car' && ST.hand && CH && MMHQ.handling?.[ST.hand]) panel = stHandList(s, car, CH, X);   // EXPCODES' FORK: HANDLING
     else if (ST.cat === 'wheels' && ST.dec && CH && !stDecOwn(CH)) panel = stDecList(s, car, CH, X);   // EXPCODES' FORK: TYRE DECALS ON EVERY CAR
-    else if ((ST.cat === 'lights' || ST.cat === 'paint') && ST.light && CH && MMHQ.game?.tint) panel = stLightList(s, car, CH);   // EXPCODES' FORK: NEON, LAMP AND WINDOW TINTS
+    else if ((ST.cat === 'lights' || ST.cat === 'paint') && ST.light && CH) panel = stLightList(s, car, CH);   // EXPCODES' FORK: NEON, LAMP AND WINDOW TINTS
     else if (chOpen) {
       const x = chOpen, q = ST.q.trim().toLowerCase();
       const sorted0 = stNumSortHq(x.opts, x.name), down = sorted0 !== x.opts, sorted = down ? sorted0 : stNameSort(sorted0, x.name, x.sw), all = sorted.map(w => ({w, label: x.name(w), sw: x.sw(w)}));
@@ -24085,7 +24100,7 @@
         // PR #391 (zemabinks): a lamp tint the model's own lists leave out gets the Mod shop's row here; a slot the game
         // manages itself (locked) can't be opened from it, as the Mod shop's own list can't change it
         lights: ((car?.v?.sirenEdit || car?.a?.police) ? `<p class="st-note st-police-signpost">${esc(T('Looking for the police lights or siren? The flashing light pattern and the siren sound are on this car’s 3D preview, under More tools, then Workbench. The roof light bar, the department livery and the flashing colour, such as the Highway Patrol’s blue, are under Lights and siren in Customize. They are not in this window tint list.'))}</p>` : '') + (CH ? stLightUi(s, car, CH, sl => car.v?.mods?.slots?.[sl.slot]?.locked ? row(sl).replace('data-act="st-open"', `data-act="st-open" disabled title="${esc(T(ERR.save_mod_slot_locked))}"`) : row(sl)) : '') +
-          (CH && MMHQ.game?.tint ? '' : `<h4 class="st-gh">${esc(T('Window tint'))} <span class="st-only">${esc(T('Shown only'))}</span></h4><div class="st-chips">${GE_TINTS.map((t, i) => `<button type="button" class="st-chip${(E.tint[car.id] || 0) === i ? ' is-on' : ''}" data-act="ge-tint" data-tint="${i}">${esc(T(t))}</button>`).join('')}</div><p class="note ge-tint-note">${esc(T('These change the 3D preview only; they are not saved. Save Garage saves window tint as the game’s own tint options, which show under Window tint once it has this car’s tint data. Pure black is a preview look: the game does not store a fully black windscreen, so it shows here but is not written.'))}</p>`),
+          (CH ? '' : `<h4 class="st-gh">${esc(T('Window tint'))} <span class="st-only">${esc(T('Shown only'))}</span></h4><div class="st-chips">${GE_TINTS.map((t, i) => `<button type="button" class="st-chip${(E.tint[car.id] || 0) === i ? ' is-on' : ''}" data-act="ge-tint" data-tint="${i}">${esc(T(t))}</button>`).join('')}</div><p class="note ge-tint-note">${esc(T('These change the 3D preview only; they are not saved. To save a tint, open a car of your garages in the Car Editor Studio: Lights has the game’s own window tints, the windscreen’s too.'))}</p>`),
         plate: car.kind === 'car' && car.v.plateEdit && car.v.key ? `<h4 class="st-gh">${esc(T('Plate text'))}</h4><div class="st-plate">${gaPlateCtl(s.file, car.v, 'st-car')}</div>` : '',
         more: `<h4 class="st-gh">${PM_BADGE} ${esc(T('More tools'))}</h4><button type="button" class="st-row" data-act="st-exit" data-to="merge"><span class="st-row-n">${esc(T('Workbench: parts from other cars'))}</span><span class="st-row-v"></span>${ic('chevron-right')}</button>`,
       }[k] || '') + (k === 'car' && CH ? stHandUiHq(s, car, CH, X) : '') + (k === 'car' ? stArmorUi(s, car) : '');
@@ -24723,7 +24738,8 @@
   // one, the front side windows the second, the rear side windows and the rear window the third) and, for each of the
   // four windows, which of the three it takes. A pick is written as a word, like a part of another car (g.mm), in
   // the place of the word of that kind the record has; the 3D view draws it (viewer3d mmTints, mmNeon).
-  // Picked from the record: only the headlight tint was ever seen in a save, so the rest is experimental
+  // Picked from the record. In 360 cars of players' saves: window tints on most, headlight, rear light and underglow words
+  // on many; no indicator tint and no window with a tint of another's place
   const ST_LIGHT = [
     ['Underglow (neon)', 'The game’s underglow: lamps on the car’s own neon mount points, with front, sides and back each in a colour of its own. A car without those mount points has no neon.',
       [['nf', 'Neon, front'], ['ns', 'Neon, sides'], ['nb', 'Neon, back']]],
@@ -24732,25 +24748,56 @@
     ['Lamp tint', 'A tint film over the lamps, in the game’s own tint values.',
       [['lf', 'Headlights'], ['lr', 'Rear lights'], ['if', 'Front indicators'], ['ir', 'Rear indicators']]],
     ['Window tint', 'The game has tint sets (one option for all the glass) and three tints to set one by one: the windscreen takes the first, the front side windows the second, the rear side windows and the rear window the third, unless a window is told to take another.',
-      [['gk', 'Tint set'], ['gC', 'Windscreen tint'], ['gB', 'Front window tint'], ['gA', 'Rear window tint'],
+      [['gk', 'Tint set'], ['gA', 'Windscreen tint'], ['gB', 'Front window tint'], ['gC', 'Rear window tint'],
         ['zws', 'Windscreen takes'], ['zfs', 'Front side windows take'], ['zrs', 'Rear side windows take'], ['zrw', 'Rear window takes']]]];
   const ST_NEON = {nf: 'front', ns: 'side', nb: 'back'}, ST_NEON_K = {front: 'nf', side: 'ns', back: 'nb'};
   const ST_NEON_ORDER = ['White', 'Blue', 'Hot Pink', 'Green', 'Cyan', 'Gold', 'Mint', 'Orange', 'Purple', 'Red', 'Yellow'];
-  const ST_ZT = {C: 'Windscreen tint', B: 'Front window tint', A: 'Rear window tint'}, ST_ZDEF = {ws: 'C', fs: 'B', rs: 'A', rw: 'A'};
+  // 1.70.0: A is the windscreen's and C the rear's. They were the other way round until now: the game's sets name their
+  // three tints windscreen, front, rear in the order A, B, C, the cars' own files say the same, and so do real cars
+  const ST_ZT = {A: 'Windscreen tint', B: 'Front window tint', C: 'Rear window tint'}, ST_ZDEF = {ws: 'A', fs: 'B', rs: 'C', rw: 'C'};
+  // 1.70.0 (haze6671: "i dont have the option?"): the same words for a player without imported car files, whose page has no
+  // mm-hq/game.json: they are the game's own and the same on every car, so the lists are open to everybody. Kept small:
+  // the words of a kind in the order of its names; the windows' own choice of tint (zone) never came up in a save
+  const ST_BASIC = (() => {
+    const tint = {}, neon = {}, kit = {}, num = h => String(parseInt(h, 16) >>> 0);
+    const SHADE = {5: 'f7f7f7', 10: 'f0f0f0', 20: 'd6d6d6', 30: 'bdbdbd', 40: '9e9e9e', 50: '808080', 60: '616161', 70: '424242', 80: '262626', 90: '0f0f0f', 100: '000000'};
+    const HUE = {Blue: '8fc4ff', Cyan: 'bdffff', Green: 'a6ff9c', Orange: 'ffcc78', Pink: 'ff78cf', Purple: 'e378ff', Red: 'ff9478', Yellow: 'ffff78', 'No tint': 'ffffff'};
+    const put = (k, names, words) => words.split(' ').forEach((h, i) => { const n = names[i]; tint[num(h)] = [k, k[0] === 'i' && n === 'Yellow' ? 'ffff00' : HUE[n] || SHADE[n], HUE[n] ? n : `${n}% black`]; });
+    const GLASS = [...Object.keys(SHADE), 'Blue', 'Cyan', 'Green', 'Orange', 'Pink', 'Purple', 'Red', 'Yellow'];
+    const LAMP = ['No tint', 10, 30, 50, 70, 90, 'Blue', 'Cyan', 'Green', 'Orange', 'Pink', 'Purple', 'Red', 'Yellow'];
+    put('gA', GLASS, '19f49b7b 408276de 3b576de8 8dff0fe2 d73a23a3 6922442d 3ceb6c98 914b124a 8797ffc0 3c4ed2f3 f52b555d c671956b 671504dc f6eb4bb8 5231821c 2eeab26b 0fd62163 ea07fd1f 69ec78c8');
+    put('gB', GLASS, 'fc5dd4bb 0532e745 876f6d18 299cb29c 497df35a 5f312008 f8765338 01bc9c32 3ecf9767 7e701807 01bf7ed7 391bb17a c6f33f04 9f191d88 12e8c6db 903b6652 16a6a568 e9be03d0 df491407');
+    put('gC', GLASS, '6a8052c9 1d21b72d 01477e15 ce31970a ad0af0d9 a139da57 a364dfcd c7962957 40801c99 256fe791 622a782f 291414d3 c93de0ef 21ae4eb2 f68f2033 3f743d96 1d7a8a42 8511acb6 69bbbc71');
+    put('if', LAMP, '606434c7 8e58abd0 7231f5b3 4da807bc 7023e483 8e3122cd 6b67bfce 9be0fd10 587d2bd8 fd418471 619d791b 6ca41845 a541695b 8e3a7586');
+    put('ir', LAMP.filter(n => n !== 'Blue'), '6ddd22dd 6f0c1df1 5bac716a 68260ba5 abef5466 d191a1ee 59803541 4d64a41c ad04da35 990dafd3 0efa82fc c3b5e57d 9eb4c60d');
+    const NEON = 'ffffff 1846ff ff2d95 22ff44 00e5ff ffc21a 7dffc0 ff7a00 a020ff ff1a1a ffee00'.split(' ');
+    for (const [z, words] of [['front', '2a18a730 43ab09b5 785f13e4 d5457b3f c2ae7761 ab153b59 febad218 c93e3450 3526364f 4b582ef5 eab7c4e7'],
+      ['side', '469fdd01 7ea2cfd7 e811a2df 7de955b9 0e175337 7da1fd65 c95f128b 0e648f6f 924557af 7f011fa7 677c080c'],
+      ['back', '36ab438a e33799d5 6ca7e944 175266e7 d680a1a0 a1b65bc9 592e305f 81764a1e 2ec0e71f 3ff528df adf26b77']])
+      words.split(' ').forEach((h, i) => { neon[num(h)] = [z, ST_NEON_ORDER[i], NEON[i]]; });
+    // the sets: windscreen, front and rear strength, or one colour for all the glass
+    for (const x of ('9c56c109: b17667d3:5,20,50 20b53b47:5,20,70 7db06b78:5,40,70 3ae2afec:5,50,70 65f5e3d7:5,20,20 616a4f6a:5,30,30 2cf4cafc:5,40,40 1b1b682d:5,50,50 eecb8eec:5,60, '
+      + 'ca30c7b9:5,70,70 d8194106:20,70,90 77551085:Cyan 9bd02262:Blue 72fb3f1d:Green 47183f59:Orange 6180a605:Pink 9df037c6:Purple 0b3d1d5a:Red 05778032:Yellow').split(' ')) {
+      const [w, v] = x.split(':'), [a, b, c] = v.split(',');
+      kit[num(w)] = HUE[v] ? [HUE[v], HUE[v], HUE[v], v] : !v ? ['', '', '', 'No tint'] : [SHADE[a], SHADE[b], SHADE[c] || '', `Windscreen ${a}%, front ${b}%, rear ${c ? c + '%' : 'none'}`];
+    }
+    return {tint, neon, kit};
+  })();
+  const stGame = () => (MMHQ.game?.tint ? MMHQ.game : ST_BASIC);
   const ST_LIGHT_CAT = {lf: 'Headlight tint', lr: 'Rear light tint', if: 'Front indicator tint', ir: 'Rear indicator tint'};
   // 1.60.0: the lamp tints the Mod shop has a slot for (garagemods light_tint_front, light_tint_rear)
   const ST_LIGHT_SLOT = {lf: 'light_tint_front', lr: 'light_tint_rear'};
   const stLightKind = w => {
-    const G = MMHQ.game, k = String(w >>> 0), t = G?.tint?.[k], n = G?.neon?.[k], z = G?.zone?.[k];
+    const G = stGame(), k = String(w >>> 0), t = G?.tint?.[k], n = G?.neon?.[k], z = G?.zone?.[k];
     return t ? t[0] : n ? ST_NEON_K[n[0]] || null : G?.kit?.[k] ? 'gk' : z ? 'z' + z[0] : G?.bulb?.[k] ? 'hb' : stPaintKind(w) || stDoorKind(w);
   };
   // a kind's options, [word, name, 'rrggbb']: no tint first, the blacks by strength, then the colours by name; neon in
   // the game's own order
   let stLightMemo = {src: null, by: {}};
   const stLightOpts = k => {
-    if (stLightMemo.src !== MMHQ.game) stLightMemo = {src: MMHQ.game, by: {}};
+    if (stLightMemo.src !== stGame()) stLightMemo = {src: stGame(), by: {}};
     if (stLightMemo.by[k]) return stLightMemo.by[k];
-    const G = MMHQ.game || {}, out = [];
+    const G = stGame(), out = [];
     if (k[0] === 'p' && k.length === 3) return (stLightMemo.by[k] = stPaintOpts(k));   // a paint list, in the game's order
     if (stDoorIs(k)) return (stLightMemo.by[k] = stDoorOpts(k));                       // a door list, the same
     if (k === 'hb') {                          // [word, name, colour, number]: the whites from warm to cool, then the colours in the neon order
@@ -24764,7 +24811,7 @@
       out.sort((a, b) => { const x = key(a[1]), y = key(b[1]); for (let i = 0; i < 4; i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) - (y[i] ?? 0); return a[1].localeCompare(b[1]); });
     } else if (k[0] === 'z') {
       for (const [w, x] of Object.entries(G.zone || {})) if (x[0] === k.slice(1)) out.push([Number(w) >>> 0, ST_ZT[x[1]] + (ST_ZDEF[x[0]] === x[1] ? ' (as usual)' : ''), null, x[1]]);
-      out.sort((a, b) => 'CBA'.indexOf(a[3]) - 'CBA'.indexOf(b[3]));
+      out.sort((a, b) => a[3].localeCompare(b[3]));
     } else {
       for (const [w, x] of Object.entries(G.tint || {})) if (x[0] === k) out.push([Number(w) >>> 0, x[2], x[1]]);
       const rank = n => (n === 'No tint' ? -1 : / black$/.test(n) ? parseInt(n, 10) : 200);
@@ -24807,7 +24854,7 @@
     pmDropEmpty(s.file, car); gaTidy(s.file);
   }
   function stLightUi(s, car, M, shopRow) {
-    const G = MMHQ.game, own = new Set(M.cats.map(x => x.lk).filter(Boolean));
+    const G = stGame(), own = new Set(M.cats.map(x => x.lk).filter(Boolean));
     const shop = new Map((geSlots(s.file, car.model) || []).map(sl => [sl.slot, sl]));
     const row = ([k, label]) => {
       if (own.has(k) || (k === 'hb' && !stBulbFits(M))) return '';
@@ -24816,11 +24863,11 @@
         const sl = shop.get(ST_LIGHT_SLOT[k]);
         return M.cats.some(x => x.slot?.slot === sl.slot) ? '' : shopRow({...sl, label});
       }
-      if (!G?.tint) return '';
+      if (!stLightFor(M, k).length) return '';               // no words of this kind known (ST_BASIC)
       const now = stLightNow(s, car, M, k), o = now && now.w != null ? stLightOpts(k).find(x => x[0] === now.w) : null;
       let val = o ? `${o[2] ? `<span class="st-swd" style="--sw:#${mmHex(o[2])}"></span>` : ''}${esc(T(o[1]))}` : esc(T(stLightNone(k)));
       if (!o && 'ABC'.includes(k[1]) && k[0] === 'g') {            // not set by itself: what the tint set gives it
-        const kw = M.words.find(x => G.kit?.[String(x >>> 0)]), hx = kw != null ? G.kit[String(kw >>> 0)]['CBA'.indexOf(k[1])] : '';
+        const kw = M.words.find(x => G.kit?.[String(x >>> 0)]), hx = kw != null ? G.kit[String(kw >>> 0)]['ABC'.indexOf(k[1])] : '';
         const ko = hx ? stLightOpts(k).find(x => x[2] === hx) : null;
         if (ko) val = `<span class="st-swd" style="--sw:#${mmHex(ko[2])}"></span>${esc(`${T(ko[1])} (${T('from the set')})`)}`;
       }
@@ -24829,10 +24876,10 @@
     };
     // 1.68.0 (Discord: players look for a headlight-colour control and set Lamp tint by mistake): say which control is
     // the headlight colour and which only tints the glass, before the groups.
-    const colourIntro = G?.tint ? `<p class="st-note st-light-intro">${esc(T('To change the headlight colour, use Headlight bulbs: it sets the colour of the bulbs themselves, and the 3D view lights them in that colour. Lamp tint only lays a tinted film over the lamp glass, so it darkens or tints the lamp but does not change the bulb colour.'))}</p>` : '';
+    const colourIntro = G.bulb ? `<p class="st-note st-light-intro">${esc(T('To change the headlight colour, use Headlight bulbs: it sets the colour of the bulbs themselves, and the 3D view lights them in that colour. Lamp tint only lays a tinted film over the lamp glass, so it darkens or tints the lamp but does not change the bulb colour.'))}</p>` : '';
     return colourIntro + ST_LIGHT.map(([head, note, rows]) => { const body = rows.map(row).join('');
       return body ? `<h4 class="st-gh">${PM_BADGE} ${esc(T(head))} <span class="st-only">${esc(T('Experimental'))}</span></h4><p class="st-note">${esc(T(note))}</p>${body}` : ''; }).join('')
-      + (G?.tint ? `<p class="st-note">${esc(T('Written as the game keeps them: one word in the car’s record. Only the headlight and tail light tints have been seen in a save so far, so keep a backup.'))}</p>` : '');
+      + `<p class="st-note">${esc(T('Written as the game keeps them: one word in the car’s record. Cars in real saves carry window tints, lamp tints and underglow. Indicator tints and headlight bulbs were not seen in one yet, so keep a backup.'))}</p>`;
   }
   function stLightList(s, car, M) {
     const k = ST.light, grp = [...ST_LIGHT, ST_PAINT_GRP, ST_DOOR_GRP].find(g => g[2].some(r => r[0] === k)), row = grp[2].find(r => r[0] === k);
@@ -24855,15 +24902,28 @@
           : list.map(btn).join('')}</div>`;
       })()}`;
   }
+  // 1.70.0: the same lists in the studio without imported car files (stEditor): the record's words with the picks on them.
+  // The lamp tints the Mod shop has a slot for are listed there already
+  function stLightM(s, car) {
+    if (!pmWrites(s.file, car)) return null;
+    const lt = Object.entries(pmStore(s.file, car, false) || {}).filter(([k, m]) => k.startsWith('mg:lt:') && m && !m.saved && !m.gone && !m.hidden).map(([, m]) => m);
+    const off = new Set(lt.flatMap(m => m.drop || [])), shop = new Set((geSlots(s.file, car.model) || []).map(sl => sl.slot));
+    return {d: null, words: [...(stBuildOf(car) || []).filter(h => !off.has(h)), ...lt.flatMap(m => m.put || [])].map(h => parseInt(h, 16) >>> 0),
+      cats: Object.values(ST_LIGHT_SLOT).filter(x => shop.has(x)).map(slot => ({slot: {slot}}))};
+  }
+  // the colour its 3D view gives the glass, 'rrggbb' or '': these models have one kind of glass, so the front windows'
+  // tint, or the rear's or the windscreen's where the front has none
+  function stGlass(s, car) {
+    const t = mmHqTints(stLightM(s, car)?.words || []);
+    return t?.fs || t?.rs || t?.ws || '';
+  }
   // what the 3D view draws of them (look.tints): {lf, lr, if, ir: 'rrggbb' the lamp tints let through; ws, fs, rs, rw:
   // the same for the windscreen, front side, rear side and rear window; neon: {front, side, back: 'rrggbb'}}. A tint
   // set gives the three tints, a tint of its own goes over the set's, and a window takes the tint its word names,
-  // else the game's usual one (windscreen C, front side B, the rear two A)
+  // else the game's usual one (windscreen A, front side B, the rear two C)
   function mmHqTints(words) {
-    const G = MMHQ.game;
-    if (!G?.tint) return null;
-    const t = {}, grp = {}, zone = {...ST_ZDEF}, neon = {};
-    for (const w of words) { const kt = G.kit?.[String(w >>> 0)]; if (kt) 'CBA'.split('').forEach((g, i) => { if (kt[i]) grp[g] = kt[i]; }); }
+    const G = stGame(), t = {}, grp = {}, zone = {...ST_ZDEF}, neon = {};
+    for (const w of words) { const kt = G.kit?.[String(w >>> 0)]; if (kt) 'ABC'.split('').forEach((g, i) => { if (kt[i]) grp[g] = kt[i]; }); }
     for (const w of words) {
       const k = String(w >>> 0), x = G.tint[k], z = G.zone?.[k], n = G.neon?.[k], hb = G.bulb?.[k];
       if (hb) t.bulb = hb[2];
@@ -27181,8 +27241,17 @@
     // failed this session gets the normal ones
     const q = m3dQuality(), tier = (stOn ? stHdOn() : q === 'hd') && !GE.hdMiss.has(car.model) ? 'hd' : 'web';
     const key = `${car.id}|${src.cfg}:${JSON.stringify(view)}:${mm ? 'mm:' + JSON.stringify(pmList(s.file, car)) + (ST.on ? ':' + JSON.stringify(foreign) : '') : JSON.stringify(foreign)}|${q}|${tier}`;
+    if (key === GE.key && !GE.busy) geGlass(s, car);
     if (key === GE.key || key === GE.fail || GE.busy) return;   // a failed load waits for Load or another car: no retry loop
     geLoad(car, src, view, key, q, foreign, tier);
+  }
+  // the glass of the car shown: the preview's pick (E.tint) or, without one and in the studio, the tint its record has
+  function geGlass(s, car, fresh) {
+    const own = s && !GE.hqNow && typeof stGlass === 'function' ? stGlass(s, car) : '', pick = S.ga.ge.tint[car.id] || 0;
+    const want = own && (ST.on || !pick) ? own : ST.on && pmWrites(s?.file, car) && !GE.hqNow ? 0 : pick;
+    if (!fresh && GE.glass === want) return;
+    GE.glass = want;
+    GE.viewer?.setWindowTint?.(want);
   }
   async function geLoad(car, src, view, key, q, foreign = {}, tier = q === 'hd' ? 'hd' : 'web') {
     GE.ctl?.abort();
@@ -27216,7 +27285,7 @@
       if (ctl.signal.aborted) return;
       const paint = S.ga.ge.paint[car.id];
       if (paint) GE.viewer.setPaint(paint);
-      GE.viewer.setWindowTint?.(S.ga.ge.tint[car.id] || 0);
+      geGlass(slotOf(S.slot), car, true);
       GE.viewer.mmSolo?.(!!GE.solo);
       if (same && GE.viewer.spin) GE.viewer.setSpin(false);
       GE.key = key; GE.fail = ''; GE.msg = '';
@@ -27300,7 +27369,7 @@
     if (a === 'ge-open') { stOpen(S.ga.sub, b.dataset.car); gaRender(); $('[data-ge3d-host]')?.focus({preventScroll: true}); return; }
     if (a === 'ge-car') { E.sel = b.dataset.car; E.want = E.want || gpAuto(); gaRender(); $('[data-ge3d-host]')?.focus({preventScroll: true}); return; }
     if (a === 'ge-plate') { geSelect({dataset: {geSlot: b.dataset.slot}, value: b.dataset.p || ''}); return; }   // a plate picture (1.57.0 PLATES)
-    if (a === 'ge-tint') { E.tint[E.sel] = +b.dataset.tint || 0; v?.setWindowTint?.(+b.dataset.tint || 0); geRefresh(); return; }
+    if (a === 'ge-tint') { E.tint[E.sel] = +b.dataset.tint || 0; GE.glass = E.tint[E.sel]; v?.setWindowTint?.(+b.dataset.tint || 0); geRefresh(); return; }
     if (a === 'ge-reset') {
       const car = geCar(), g = s && gaDraft(s.file);
       if (S.ga.sub === 'merge') {                          // EXPCODES' FORK: Merge Cars' undo: own-part picks and merges
@@ -32989,6 +33058,7 @@
     ['Drive: front, all or rear', [W_EDIT, W_GA, 'Your garages'], 'awd fwd rwd 4wd drivetrain drive bias front rear all wheel handling experimental', {tab: 'garage', ga: 'mine', find: 'Change this car'}],
     ['Change a car: plate, upgrades, remove or replace', [W_EDIT, W_GA, 'Your garages'], 'customize customise plate licence license turbo nitrous transmission upgrade remove replace delete car', {tab: 'garage', ga: 'mine', find: 'Change this car'}],
     ['Add a car to a free spot', [W_EDIT, W_GA, 'Your garages'], 'empty spot free spot park add car here', {tab: 'garage', ga: 'mine', find: 'Add a car here'}],
+    ['Underglow and window tint', [W_EDIT, W_GA], 'neon under glow lights limo dark windows blacked out glass pure black windscreen windshield tints indicator tint', {tab: 'garage', ga: 'studio'}, 'In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.'],
     ['Car Editor Studio', [W_EDIT, W_GA], 'mod shop mods underglow neon wheels rims spoiler bumper tint paint plate tuning bigger wheel size tires tyres camber stance wheel spacing wider rear axle wheels stick out wide stance track width spacers decal decals livery liveries unique livery standout livery charred toros livery wrap fitment stanced suspension lift kit lowered drift drag donk windscreen', {tab: 'garage', ga: 'studio'}],
     ['Paint finish', [W_EDIT, W_GA, 'Car Editor Studio'], 'paint finish type holographic hologram rainbow chameleon colour color shift flip flop pearlescent iridescent glitter giorgio zorrusso', {tab: 'garage', ga: 'studio', stcat: 'paint', find: 'Paint finish'}],
     ['Add a car', [W_EDIT, W_GA], 'add car vehicle new spawn bike pulsebike rocket bike', {tab: 'garage', ga: 'add'}],
