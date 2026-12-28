@@ -92,6 +92,23 @@ class Looks(unittest.TestCase):
                 for k in want:
                     self.assertTrue(k in L.ALL_CACHE or k in L.NHC.SHOP or k in L.C.OWN[who], k)
 
+    def test_the_collected_vicki_and_roxy_looks(self):
+        """The looks players collected (npclibrary.py) of Vicki and Roxy bring the streaks as well: Roxy's braid came
+        without any colour. Look 10 wears her plain black bob, and Vicki's look 8 a hairstyle the outfit worn never
+        holds, so its colour stands in the look records alone."""
+        import npclibrary
+        ids = {pid: model for pid, _, _, model, _ in npclibrary.LOOKS if model in ('cs_vicki', 'cs_nastydimez_roxyrashad')}
+        self.assertEqual(len(ids), 11)
+        for pid, model in ids.items():
+            with self.subTest(look=pid):
+                recs, worn, cache = state(look(MS.save(), preset=pid))
+                want = 'ab69479f' if pid == 'cm_k55' else VICKI if model == 'cs_vicki' else ROXY
+                self.assertTrue(recs)
+                self.assertTrue(all(r == [want] for r in recs), recs)
+                self.assertEqual(worn, [] if pid == 'cm_k65' else [want])
+                if worn:
+                    self.assertIn(want, cache[:L.CACHE_N])
+
     def test_put_back_is_exact(self):
         b = MS.save()
         own = json.loads(json.dumps(L.read(b)['characters']['lucia']['own']))

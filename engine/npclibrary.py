@@ -454,11 +454,13 @@ LOOKS = (
      '32e6191c 4a5d14d7 9a20772d adb206b7 de78ce50 da4d2c04 7b11b8c3 41193c50 25931df4 8975fffc 72c83830 '
      '4a597a36 ab917c53 051385b5 917f47d3 53f9a174 1283a1ae e619434a e2cf81e3 a5c67adc 88d358fe 1dbc4ba4 '
      'a6e3a5e0 d43c001a f3f9c0ed a822a955 c87f27cd 662b740c c1317fdf aaec7c33 4bc22d1f'),
+    # 1.70.0 (the owner: Vicki and Roxy have their streaks by default): Roxy's braid had no hair colour in the shared lines,
+    # so it is followed by her own one here (44cdc064, black with blonde; charlooks OWN_COLOUR). Look 10 is her plain black bob
     ('cm_k59', 'Roxy Rashad (look 1)', '', 'cs_nastydimez_roxyrashad',
      'adb206b7 bca6960d 5e77603c 9a20772d 10db4714 81ba8d7b b233fc57 25931df4 72c83830 d16402d4 19c25032 '
      'c0177e17 dd6b31c0 5c398b98 fdc48c88 c441e20c 1ca109c3 96dc8cff 03ff7512 d495c9cc 3e6c15d6 d39ea025 '
      'abdc539c f21716c8 3da66ca2 f8467e9f 830441f3 37bd1cac 778859ce ef2513c3 b323aee6 76dc7729 0ff1d707 '
-     '401aa6e3 b224b41c b2d1cedf c3a8131a 098515d3 10591fb9 5131828a a3e9ecd9 3c1dbd9b f4551b5b dfffa234 '
+     '401aa6e3 b224b41c b2d1cedf 44cdc064 c3a8131a 098515d3 10591fb9 5131828a a3e9ecd9 3c1dbd9b f4551b5b dfffa234 '
      'e3fd072f'),
     ('cm_k55', 'Roxy Rashad (look 10)', '', 'cs_nastydimez_roxyrashad',
      'adb206b7 bca6960d 5e77603c 9a20772d f1622e88 10db4714 b233fc57 72c83830 14544470 ab69479f 25931df4 '
@@ -470,24 +472,24 @@ LOOKS = (
      'adb206b7 bca6960d 5e77603c 9a20772d f1622e88 8e800746 10db4714 72c83830 534012c7 d16402d4 19c25032 '
      'c0177e17 dd6b31c0 5c398b98 fdc48c88 c441e20c 1ca109c3 96dc8cff 03ff7512 d495c9cc 3e6c15d6 d39ea025 '
      'abdc539c f21716c8 3da66ca2 f8467e9f 830441f3 37bd1cac 778859ce ef2513c3 b323aee6 76dc7729 0ff1d707 '
-     'b224b41c b2d1cedf c59ef8f3 a3613488 a1f5ca2e cdd9c12d e65f14d3 8319f09b 25e54ed7 e3fd072f'),
+     'b224b41c b2d1cedf 44cdc064 c59ef8f3 a3613488 a1f5ca2e cdd9c12d e65f14d3 8319f09b 25e54ed7 e3fd072f'),
     ('cm_k57', 'Roxy Rashad (look 3)', '', 'cs_nastydimez_roxyrashad',
      'adb206b7 bca6960d 5e77603c 9a20772d f1622e88 10db4714 b233fc57 72c83830 25931df4 d16402d4 19c25032 '
      'c0177e17 dd6b31c0 5c398b98 fdc48c88 c441e20c 1ca109c3 96dc8cff 03ff7512 d495c9cc 3e6c15d6 d39ea025 '
      'abdc539c f21716c8 3da66ca2 f8467e9f 830441f3 37bd1cac 778859ce ef2513c3 b323aee6 76dc7729 0ff1d707 '
-     '401aa6e3 f9c49714 b2d1cedf 532a4594 10591fb9 b932cb71 e78d82f5 1f1bbeb0 d3907fd4 e3fd072f 9caa9ade '
+     '401aa6e3 f9c49714 b2d1cedf 44cdc064 532a4594 10591fb9 b932cb71 e78d82f5 1f1bbeb0 d3907fd4 e3fd072f 9caa9ade '
      'c1f6739e'),
     ('cm_k56', 'Roxy Rashad (look 7)', '', 'cs_nastydimez_roxyrashad',
      'b233fc57 adb206b7 bca6960d 5e77603c 9a20772d 10db4714 dc8c5595 25931df4 72c83830 d16402d4 19c25032 '
      'c0177e17 dd6b31c0 5c398b98 fdc48c88 c441e20c 1ca109c3 96dc8cff 03ff7512 d495c9cc 3e6c15d6 d39ea025 '
      'abdc539c f21716c8 3da66ca2 f8467e9f 830441f3 37bd1cac 778859ce ef2513c3 b323aee6 76dc7729 0ff1d707 '
-     '401aa6e3 b224b41c b2d1cedf 10591fb9 5cc34408 6931a198 d032be9b 00f9e728 c1f6739e 6c022a3f f8d03b18 '
+     '401aa6e3 b224b41c b2d1cedf 44cdc064 10591fb9 5cc34408 6931a198 d032be9b 00f9e728 c1f6739e 6c022a3f f8d03b18 '
      'e3fd072f'),
     ('cm_roxy_look_8', 'Roxy Rashad (look 8)', '', 'cs_nastydimez_roxyrashad',
      'b233fc57 adb206b7 bca6960d 5e77603c 9a20772d f1622e88 10db4714 72c83830 d16402d4 19c25032 c0177e17 '
      'dd6b31c0 5c398b98 fdc48c88 c441e20c 1ca109c3 96dc8cff 03ff7512 d495c9cc 3e6c15d6 d39ea025 abdc539c '
      'f21716c8 3da66ca2 f8467e9f 830441f3 37bd1cac 778859ce ef2513c3 b323aee6 76dc7729 0ff1d707 401aa6e3 '
-     'b224b41c b2d1cedf 10591fb9 3c1dbd9b f4551b5b e3fd072f 85407d78 23a82353 f4440918 29a92821'),
+     'b224b41c b2d1cedf 44cdc064 10591fb9 3c1dbd9b f4551b5b e3fd072f 85407d78 23a82353 f4440918 29a92821'),
     ('cm_dancer_ninenine_3_see_can_be_a_baddie', 'Serena', '', 's_f_y_aa_dancernine1nine_00',
      '2c95832e 5989466c 9a20772d adb206b7 322b1e38 8e800746 69967828 9e2dd625 534012c7 72c83830 8f63638e '
      'a6577e3d 085575a3 32175688 bc186131 76dc7729 e180d739 0ff1d707 22df1f5d 535c3858 3845e72b 3e6c15d6 '
