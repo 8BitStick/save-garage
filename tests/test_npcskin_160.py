@@ -101,12 +101,12 @@ class Data(unittest.TestCase):
 
     def test_complexion(self):
         """Kat and Cassie write Mandy's complexion 14e0819e, as the confirmed Mandy (and Sexyy Red) look does, with no
-        cache entry in either; Bailey writes 55a08b23 (one of Jason's own kits)."""
+        cache entry in either; so does Bailey since 1.70.0 (GitHub #550; her own is 55a08b23, one of Jason's kits)."""
         cx = lambda pid: [k for k, _ in L.PRESETS[('lucia', pid)]['face'] if L.ROLES.get(k) == 'complexion']   # noqa: E731
         self.assertEqual(cx('mandy'), ['14e0819e'])
         self.assertEqual(cx('kat'), ['14e0819e'])
         self.assertEqual(cx('cellerica_cassie'), ['14e0819e'])
-        self.assertEqual(cx('bailey'), ['55a08b23'])
+        self.assertEqual(cx('bailey'), ['14e0819e'])
         self.assertEqual(C.OWN['jason'].get('55a08b23'), 'complexion')
         self.assertNotIn('14e0819e', CW.LOOKS['mandy']['cache'])
         for pid in REPORTED:

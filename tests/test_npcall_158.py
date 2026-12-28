@@ -127,7 +127,8 @@ class Data(unittest.TestCase):
             if not q.get('confirmed'):
                 for g in ('face', 'hair', 'body', 'outfit'):
                     gone = L.ONE_COLOUR.get((p['who'], p['id'])) if g == 'hair' else None      # 1.70.0 (npchair)
-                    self.assertEqual(q[g], [x for x in p[g] if x[0] != gone], (p['id'], g))
+                    out, swap = L.SKIN_FIX.get((p['who'], p['id']), ((), {})) if g == 'face' else ((), {})   # (baileyskin)
+                    self.assertEqual(q[g], [[swap.get(k, k), v] for k, v in p[g] if k != gone and k not in out], (p['id'], g))
         self.assertEqual(len(C.PRESETS), 33)
 
     def test_whole_looks(self):

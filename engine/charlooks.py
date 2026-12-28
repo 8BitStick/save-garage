@@ -1330,6 +1330,15 @@ ROXY_BOB_ID = 'nastydimez_roxyrashad_hair2'
 # Andrés had two hair colours; this one belongs to the long hair of his cowboy outfits, not to his own short hair. Two in
 # one record make the Barber refuse it, and which one the game takes nobody knows.
 ONE_COLOUR = {('jason', 'andres_deleon'): 'c658913f'}
+# 1.70.0 (baileyskin; GitHub #550, kwanLeeFrmVi, on a PS5): Bailey's four face overlays made her sunburnt, and her
+# complexion wasn't the tone of the arms and legs she shares with Mandy. Without the overlays and with Mandy's complexion
+# face and body had one tone. {look: (kits left out, {complexion: the one written instead})}
+SKIN_FIX = {('lucia', 'bailey'): (('85de0416', 'c8446963', 'e04dc647', '6419d411'), {'55a08b23': '14e0819e'})}
+
+
+def _skin_fix(p):
+    out, swap = SKIN_FIX.get((p['who'], p['id']), ((), {}))
+    return {**p, 'face': [[swap.get(k, k), s] for k, s in p['face'] if k not in out]} if out else p
 
 
 def _own_colour(p):
@@ -1363,6 +1372,7 @@ def _presets():
         elif p['src'] != 'story':                          # the story disguises are her own pieces: look records only
             if (p['who'], p['id']) in ONE_COLOUR:          # 1.70.0 (npchair)
                 p = {**p, 'hair': [x for x in p['hair'] if x[0] != ONE_COLOUR[p['who'], p['id']]]}
+            p = _skin_fix(p)
             p = {**p, 'worn': worn_of(p), 'faceOnly': face_only(p)}
         out[(p['who'], p['id'])] = p
     gen = {(p['who'], p['id']): p for p in _npc()}
@@ -1420,11 +1430,14 @@ for _p in PRESETS.values():
     for _g in GROUPS:
         for _k, _s in _p[_g]:
             _PRESET_KITS.setdefault(_k, _g)
+SKIN_OUT = {k for ks, _ in SKIN_FIX.values() for k in ks}    # an earlier version wrote them: still taken out again
+for _k in SKIN_OUT:
+    _PRESET_KITS.setdefault(_k, 'face')
 # every kit a look puts into the worn record that isn't the character's own: what a restore without the kept copy
 # takes back out of it, and what tells the page the worn record isn't her own any more
 WORN_KITS = CW_LOOK | {k for p in PRESETS.values() if not p.get('cw') for k, _ in p.get('worn') or []} | {
     k for p in PRESETS.values() if p.get('community') for g in GROUPS for k, _ in p[g] if k not in C.OWN[p['who']]} | (
-    PIECE_KITS) | {k for ks in LEGACY.values() for k in ks} | (   # 1.60.0: Kodak's chain; the 1.59.1 Niko Bellic's kits
+    PIECE_KITS) | SKIN_OUT | {k for ks in LEGACY.values() for k in ks} | (   # 1.60.0: Kodak's chain; the 1.59.1 Niko Bellic's kits
     NHC.HEAD - {k for w in WHO for k in OWN_LOOK[w]['hair']})
 # 1.70.0 (npchair): any hair colour, the Barber's too, but the two of the story (a few saves hold her whole face in the
 # outfit worn, b9691420 with it): no other is there in 327 untouched saves
