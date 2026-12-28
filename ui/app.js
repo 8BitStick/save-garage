@@ -741,6 +741,7 @@
     bad_request: 'That choice is no longer available. Start the download again.',
     // Save edits hit something the page didn't expect (an exception, or a request the engine couldn't take): said, with the details (1.53.0, sv3)
     save_unexpected: 'Something went wrong saving. Copy details and send them to us.',
+    save_page_old: 'This page is no longer connected to the Save Garage that is running, so nothing was written.',
     no_console: 'No PS5 selected. Connect first.',
     no_session: 'No save downloaded yet.',
     nothing_to_upload: 'There are no saved edits to send.',
@@ -1100,6 +1101,10 @@
     no_change: {tone: 'warn', title: 'Nothing to save yet', why: ERR.no_change, steps: ['Change a value first, then save.']},
     save_unexpected: {title: 'Something went wrong saving', why: 'Save Garage ran into something it didn’t expect before it could start saving. Your edits are still here.',
       steps: [PB_SEND, 'Try Save edits to this save again.']},
+    // the engine refused the request itself (HTTP 403 forbidden; Discord 28 Dec, bigdaddyking_): a tab from an earlier start
+    // of the desktop app, a browser that dropped its cookie, or another device while a file of this computer is open
+    save_page_old: {tone: 'warn', title: 'This page has lost its connection', why: ERR.save_page_old,
+      steps: ['Close this page and open Save Garage again from its app.', 'Open the same save there. Your edits are usually still there. If one is missing, make it again.', 'On a phone or another computer: a save file opened on the main computer can only be edited there.']},
     tool_failed: {title: 'Save Garage couldn’t finish with the save', why: 'Something went wrong while working on the save.', steps: PB_UNKNOWN_STEPS},
     save_autosave_too_big: {tone: 'warn', title: 'Too much for the Autosave', why: ERR.save_autosave_too_big, steps: ['Make these edits on a manual save instead.', 'Or pick fewer items or cars.']},
     save_bad_request: {tone: 'warn', title: 'This edit doesn’t fit this save any more', why: null, steps: ['Reload the page.', 'Make the edit again.']},
@@ -36443,7 +36448,8 @@
     return api(path, body).then(() => api('/api/state').then(onState).catch(() => { /* the next poll shows the job */ }), e => {
       const code = e?.code;                    // no code: fetch itself failed (Save Garage closed, or no answer in time)
       S.localError = !code ? {code: 'request_failed', detail: String(e?.message || e || ''), at: Date.now()}
-        : /^(bad_request|internal|not_found|forbidden)$/.test(code) ? {code: 'save_unexpected', detail: [code, e.detail].filter(Boolean).join(': '), at: Date.now()}
+        : code === 'forbidden' ? {code: 'save_page_old', detail: code, at: Date.now()}
+        : /^(bad_request|internal|not_found)$/.test(code) ? {code: 'save_unexpected', detail: [code, e.detail].filter(Boolean).join(': '), at: Date.now()}
         : {code, detail: e.detail || '', ...(e.part ? {part: e.part} : {}), at: Date.now()};
     }).finally(() => { S.saving = null; renderJob(); renderPending(); });
   }

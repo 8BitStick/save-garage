@@ -12020,5 +12020,10 @@
 "Codes of other characters’ outfit pieces are named too, with who wears them and whose body they suit. The game shows such a piece only with drawing data, which Save Garage adds when you save, as long as there is room for it. The Outfit editor adds one by its code when you turn on its experimental “Allow pieces the game hasn’t given”.": "다른 캐릭터의 의상 아이템 코드에도 이름이 붙고, 누가 입는지와 어느 체형에 맞는지도 표시됩니다. 이런 아이템은 그리기 데이터가 있어야만 게임에 보이며, 자리가 있는 한 Save Garage가 저장할 때 추가합니다. 의상 편집기의 실험적 옵션 “게임이 주지 않은 아이템 허용”을 켜면 코드로 추가할 수 있습니다.",
 "This save already has Lucia’s own look, so there is nothing to put back. If you swapped her before, this is another save or the game has taken the look off again.": "이 세이브의 Lucia는 이미 본인의 외형이라 되돌릴 것이 없어요. 전에 교체했다면 다른 세이브이거나 게임이 그 외형을 다시 없앤 거예요.",
 "This save already has Jason’s own look, so there is nothing to put back. If you swapped him before, this is another save or the game has taken the look off again.": "이 세이브의 Jason은 이미 본인의 외형이라 되돌릴 것이 없어요. 전에 교체했다면 다른 세이브이거나 게임이 그 외형을 다시 없앤 거예요.",
-"This save also has a normal ’88 Comet. One player’s game crashed when they called the widebody with the normal one still in the save. After they took the normal one out, it worked.": "이 세이브에는 일반 ’88 Comet도 있어요. 한 플레이어는 일반 차가 세이브에 남아 있는 상태에서 와이드바디를 호출했더니 게임이 튕겼어요. 일반 차를 빼고 나니 잘 됐어요."
+"This save also has a normal ’88 Comet. One player’s game crashed when they called the widebody with the normal one still in the save. After they took the normal one out, it worked.": "이 세이브에는 일반 ’88 Comet도 있어요. 한 플레이어는 일반 차가 세이브에 남아 있는 상태에서 와이드바디를 호출했더니 게임이 튕겼어요. 일반 차를 빼고 나니 잘 됐어요.",
+"This page has lost its connection": "이 페이지의 연결이 끊겼어요",
+"This page is no longer connected to the Save Garage that is running, so nothing was written.": "이 페이지는 실행 중인 Save Garage와 더 이상 연결되어 있지 않아서 아무것도 기록되지 않았어요.",
+"Close this page and open Save Garage again from its app.": "이 페이지를 닫고 앱에서 Save Garage를 다시 여세요.",
+"Open the same save there. Your edits are usually still there. If one is missing, make it again.": "거기서 같은 세이브를 여세요. 편집한 내용은 보통 그대로 있어요. 빠진 것이 있으면 다시 편집하세요.",
+"On a phone or another computer: a save file opened on the main computer can only be edited there.": "휴대폰이나 다른 컴퓨터에서는: 메인 컴퓨터에서 연 세이브는 그 컴퓨터에서만 편집할 수 있어요."
 }
