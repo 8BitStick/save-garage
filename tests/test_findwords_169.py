@@ -55,6 +55,8 @@ class PlayersWords(unittest.TestCase):
         row = next(l for l in fixes.splitlines() if 'The wardrobe in a story mission is empty' in l)
         self.assertIn("{tab: 'completion', open: 'compStoryBlock', find: 'Stuck story missions'}", row)
         self.assertIn("cp3Fold('compStoryBlock'", JS)
+        # saige.systems on Discord: "I can't even save" (inside the mission), so the tool says which save to fix
+        self.assertIn('open the last save you made before the mission here and fix that one.', between('  function storyBlockFix(s) {', '  const sbNotListed = '))
 
     def test_the_barber_says_where_npc_hairstyles_are(self):
         i = JS.index('Want a hairstyle an NPC wears?')
