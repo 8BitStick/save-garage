@@ -12180,5 +12180,14 @@
 "Written as the game keeps them: one word in the car’s record. Cars in real saves carry window tints, lamp tints and underglow. Indicator tints and headlight bulbs were not seen in one yet, so keep a backup.": "Escritos como o jogo os guarda: uma palavra no registro do carro. Carros em saves reais têm película nos vidros, tonalidade nas luzes e luzes embaixo do carro. A tonalidade das setas e as lâmpadas dos faróis ainda não foram vistas em nenhum, então guarde um backup.",
 "This 3D view shows one tint on all the glass, the front windows’. It doesn’t show the underglow or the indicator tints.": "Esta visão 3D mostra uma só película em todos os vidros, a dos vidros dianteiros. Ela não mostra as luzes embaixo do carro nem a tonalidade das setas.",
 "Underglow and window tint": "Luzes embaixo do carro e película dos vidros",
-"In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.": "No Car Editor Studio, em Luzes: uma cor para cada lado, uma película para cada vidro."
+"In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.": "No Car Editor Studio, em Luzes: uma cor para cada lado, uma película para cada vidro.",
+"Rim colours": "Cores das rodas",
+"A rim has up to three colours. Which part wears which one depends on the rim, so try Rim 1 first.": "Uma roda tem até três cores. Qual parte usa qual depende da roda, então teste primeiro a Roda 1.",
+"Rim 1": "Roda 1",
+"Rim 2": "Roda 2",
+"Rim 3": "Roda 3",
+"This 3D view doesn’t show the rim colours.": "Esta visão 3D não mostra as cores das rodas.",
+"This 3D view shows the primary colour.": "Esta visão 3D mostra a cor primária.",
+"Not set: the car wears what its model comes with. Every car in a real save has these colours, so Save Garage only swaps one for another. Still, keep a backup.": "Não definido: o carro usa o que vem com o modelo. Todo carro de um save real tem estas cores, então o Save Garage só troca uma por outra. Mesmo assim, mantenha um backup.",
+"These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "Estas cores só mudam a imagem, o seu save não as recebe. Para salvar uma cor, abra um dos seus carros no Car Editor Studio: a pintura da carroceria está em Pintura."
 }

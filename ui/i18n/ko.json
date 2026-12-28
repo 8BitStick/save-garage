@@ -12180,5 +12180,14 @@
 "Written as the game keeps them: one word in the car’s record. Cars in real saves carry window tints, lamp tints and underglow. Indicator tints and headlight bulbs were not seen in one yet, so keep a backup.": "게임이 저장하는 방식 그대로, 차량 기록에 한 단어로 씁니다. 실제 세이브의 차에는 윈도 틴트, 램프 틴트, 언더글로가 들어 있습니다. 방향지시등 틴트와 헤드라이트 전구는 아직 확인된 적이 없으니 백업을 남겨 두세요.",
 "This 3D view shows one tint on all the glass, the front windows’. It doesn’t show the underglow or the indicator tints.": "이 3D 화면은 모든 유리에 앞 창문 틴트 하나만 보여 줍니다. 언더글로와 방향지시등 틴트는 보이지 않습니다.",
 "Underglow and window tint": "언더글로와 윈도 틴트",
-"In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.": "Car Editor Studio의 조명에서 면마다 색을, 창문마다 틴트를 고릅니다."
+"In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.": "Car Editor Studio의 조명에서 면마다 색을, 창문마다 틴트를 고릅니다.",
+"Rim colours": "림 색",
+"A rim has up to three colours. Which part wears which one depends on the rim, so try Rim 1 first.": "림에는 색이 최대 세 개 있습니다. 어느 부분에 어떤 색이 들어가는지는 림마다 다르니 림 1부터 시도해 보세요.",
+"Rim 1": "림 1",
+"Rim 2": "림 2",
+"Rim 3": "림 3",
+"This 3D view doesn’t show the rim colours.": "이 3D 화면은 림 색을 보여 주지 않습니다.",
+"This 3D view shows the primary colour.": "이 3D 화면은 첫 번째 색을 보여 줍니다.",
+"Not set: the car wears what its model comes with. Every car in a real save has these colours, so Save Garage only swaps one for another. Still, keep a backup.": "설정 안 됨: 차량은 모델 기본 상태 그대로입니다. 실제 세이브의 모든 차에 이 색들이 있으므로 Save Garage는 하나를 다른 색으로 바꿀 뿐입니다. 그래도 백업을 보관하세요.",
+"These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "이 색상은 그림만 바꾸며 세이브에는 들어가지 않습니다. 색을 저장하려면 내 차를 Car Editor Studio에서 여세요. 차체 도색은 도색에 있습니다."
 }

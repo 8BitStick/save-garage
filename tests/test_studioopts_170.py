@@ -67,7 +67,7 @@ class Names(unittest.TestCase):
                 self.assertTrue(words.get(key), f'{lang}: {key}')
 
     def test_the_lists_use_them(self):
-        for name, n in (('stPaintUi', 2), ('stDoorUi', 1), ('stLightList', 4)):
+        for name, n in (('stPaintUi', 1), ('stDoorUi', 1), ('stLightList', 4)):
             self.assertEqual(fn(name).count('stOptT('), n, name)
             self.assertNotIn('esc(T(o[1]))', fn(name))
 

@@ -12180,5 +12180,14 @@
 "Written as the game keeps them: one word in the car’s record. Cars in real saves carry window tints, lamp tints and underglow. Indicator tints and headlight bulbs were not seen in one yet, so keep a backup.": "Scritti come li tiene il gioco: una parola nella scheda dell’auto. Nei salvataggi reali ci sono auto con vetri oscurati, tinta delle luci e luci sottoscocca. La tinta degli indicatori e le lampadine dei fari non si sono ancora viste in nessuno, quindi tieni una copia di backup.",
 "This 3D view shows one tint on all the glass, the front windows’. It doesn’t show the underglow or the indicator tints.": "Questa vista 3D mostra una sola tinta su tutti i vetri, quella dei finestrini anteriori. Non mostra le luci sottoscocca né la tinta degli indicatori.",
 "Underglow and window tint": "Luci sottoscocca e vetri oscurati",
-"In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.": "Nel Car Editor Studio, sotto Luci: un colore per ogni lato, una tinta per ogni vetro."
+"In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.": "Nel Car Editor Studio, sotto Luci: un colore per ogni lato, una tinta per ogni vetro.",
+"Rim colours": "Colori dei cerchi",
+"A rim has up to three colours. Which part wears which one depends on the rim, so try Rim 1 first.": "Un cerchio ha fino a tre colori. Quale parte prende quale dipende dal cerchio, quindi prova prima Cerchio 1.",
+"Rim 1": "Cerchio 1",
+"Rim 2": "Cerchio 2",
+"Rim 3": "Cerchio 3",
+"This 3D view doesn’t show the rim colours.": "Questa vista 3D non mostra i colori dei cerchi.",
+"This 3D view shows the primary colour.": "Questa vista 3D mostra il colore primario.",
+"Not set: the car wears what its model comes with. Every car in a real save has these colours, so Save Garage only swaps one for another. Still, keep a backup.": "Non impostato: l’auto ha quello con cui esce il suo modello. Ogni auto di un salvataggio reale ha questi colori, quindi Save Garage ne scambia solo uno con un altro. Tieni comunque un backup.",
+"These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "Questi colori cambiano solo l’immagine, il tuo salvataggio non li riceve. Per salvare un colore, apri una delle tue auto nel Car Editor Studio: la vernice della carrozzeria è sotto Vernice."
 }

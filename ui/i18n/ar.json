@@ -12180,5 +12180,14 @@
 "Written as the game keeps them: one word in the car’s record. Cars in real saves carry window tints, lamp tints and underglow. Indicator tints and headlight bulbs were not seen in one yet, so keep a backup.": "تُكتب كما تحفظها اللعبة: كلمة واحدة في سجل السيارة. سيارات في ملفات حفظ حقيقية تحمل تظليل النوافذ وتظليل المصابيح والإضاءة السفلية. لم يُرَ تظليل الإشارات ولا مصابيح الأضواء الأمامية في أي ملف بعد، لذا احتفظ بنسخة احتياطية.",
 "This 3D view shows one tint on all the glass, the front windows’. It doesn’t show the underglow or the indicator tints.": "يعرض هذا العرض ثلاثي الأبعاد تظليلًا واحدًا على كل الزجاج، وهو تظليل النوافذ الأمامية. ولا يعرض الإضاءة السفلية ولا تظليل الإشارات.",
 "Underglow and window tint": "الإضاءة السفلية وتظليل النوافذ",
-"In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.": "في Car Editor Studio تحت الأضواء: لون لكل جانب، وتظليل لكل نافذة."
+"In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.": "في Car Editor Studio تحت الأضواء: لون لكل جانب، وتظليل لكل نافذة.",
+"Rim colours": "ألوان الجنوط",
+"A rim has up to three colours. Which part wears which one depends on the rim, so try Rim 1 first.": "للجنط حتى ثلاثة ألوان. أي جزء يأخذ أي لون يعتمد على الجنط نفسه، لذا جرّب الجنط 1 أولًا.",
+"Rim 1": "الجنط 1",
+"Rim 2": "الجنط 2",
+"Rim 3": "الجنط 3",
+"This 3D view doesn’t show the rim colours.": "لا يعرض هذا العرض ثلاثي الأبعاد ألوان الجنوط.",
+"This 3D view shows the primary colour.": "يعرض هذا العرض ثلاثي الأبعاد اللون الأساسي.",
+"Not set: the car wears what its model comes with. Every car in a real save has these colours, so Save Garage only swaps one for another. Still, keep a backup.": "غير محدد: تحمل السيارة ما يأتي به نموذجها. كل سيارة في ملف حفظ حقيقي لها هذه الألوان، لذا يبدّل Save Garage لونًا بآخر فقط. ومع ذلك، احتفظ بنسخة احتياطية.",
+"These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "هذه الألوان تغيّر الصورة فقط ولا تُكتب في ملف الحفظ. لحفظ لون، افتح إحدى سياراتك في Car Editor Studio: تجد طلاء الهيكل تحت الطلاء."
 }

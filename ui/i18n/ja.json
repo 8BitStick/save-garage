@@ -12180,5 +12180,14 @@
 "Written as the game keeps them: one word in the car’s record. Cars in real saves carry window tints, lamp tints and underglow. Indicator tints and headlight bulbs were not seen in one yet, so keep a backup.": "ゲームが保存するとおり、車の記録に1語として書き込みます。実際のセーブの車には、ウインドウスモーク、ランプの色、アンダーグローが入っています。ウインカーの色とヘッドライトバルブはまだ確認されていないので、バックアップを残してください。",
 "This 3D view shows one tint on all the glass, the front windows’. It doesn’t show the underglow or the indicator tints.": "この3D表示では、すべてのガラスにフロントウィンドウのスモークを表示します。アンダーグローとウインカーの色は表示されません。",
 "Underglow and window tint": "アンダーグローとウインドウスモーク",
-"In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.": "Car Editor Studioの「ライト」で、面ごとに色、ウインドウごとにスモークを選べます。"
+"In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.": "Car Editor Studioの「ライト」で、面ごとに色、ウインドウごとにスモークを選べます。",
+"Rim colours": "ホイールの色",
+"A rim has up to three colours. Which part wears which one depends on the rim, so try Rim 1 first.": "ホイールには最大3色あります。どの部分がどの色になるかはホイール次第なので、まずホイール1を試してください。",
+"Rim 1": "ホイール1",
+"Rim 2": "ホイール2",
+"Rim 3": "ホイール3",
+"This 3D view doesn’t show the rim colours.": "この3D表示では、ホイールの色は表示されません。",
+"This 3D view shows the primary colour.": "この3D表示では、1番目の色が表示されます。",
+"Not set: the car wears what its model comes with. Every car in a real save has these colours, so Save Garage only swaps one for another. Still, keep a backup.": "未設定：車はモデル本来の状態になります。実際のセーブの車にはどれもこの色が入っているので、Save Garageは1つを別の色に入れ替えるだけです。それでもバックアップを残しておいてください。",
+"These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "この色は表示だけを変え、セーブには入りません。色を保存するには、自分の車をCar Editor Studioで開いてください。ボディ塗装は「塗装」にあります。"
 }

@@ -12180,5 +12180,14 @@
 "Written as the game keeps them: one word in the car’s record. Cars in real saves carry window tints, lamp tints and underglow. Indicator tints and headlight bulbs were not seen in one yet, so keep a backup.": "Được ghi như cách trò chơi lưu: một từ trong bản ghi của xe. Xe trong các bản lưu thật có màu cửa sổ, màu đèn và đèn gầm xe. Màu đèn báo rẽ và bóng đèn pha chưa từng thấy trong bản nào, nên hãy giữ một bản sao lưu.",
 "This 3D view shows one tint on all the glass, the front windows’. It doesn’t show the underglow or the indicator tints.": "Chế độ xem 3D này hiển thị một màu cho mọi kính, là màu của cửa sổ phía trước. Nó không hiển thị đèn gầm xe hay màu đèn báo rẽ.",
 "Underglow and window tint": "Đèn gầm xe và màu cửa sổ",
-"In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.": "Trong Car Editor Studio, mục Đèn: một màu cho mỗi phía, một màu kính cho mỗi cửa sổ."
+"In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.": "Trong Car Editor Studio, mục Đèn: một màu cho mỗi phía, một màu kính cho mỗi cửa sổ.",
+"Rim colours": "Màu vành xe",
+"A rim has up to three colours. Which part wears which one depends on the rim, so try Rim 1 first.": "Một vành xe có tối đa ba màu. Phần nào mang màu nào tùy vào vành, nên hãy thử Vành 1 trước.",
+"Rim 1": "Vành 1",
+"Rim 2": "Vành 2",
+"Rim 3": "Vành 3",
+"This 3D view doesn’t show the rim colours.": "Chế độ xem 3D này không hiển thị màu vành xe.",
+"This 3D view shows the primary colour.": "Chế độ xem 3D này hiển thị màu chính.",
+"Not set: the car wears what its model comes with. Every car in a real save has these colours, so Save Garage only swaps one for another. Still, keep a backup.": "Chưa đặt: xe giữ nguyên những gì mẫu xe có sẵn. Mọi xe trong bản lưu thật đều có các màu này, nên Save Garage chỉ đổi màu này lấy màu khác. Dù vậy, hãy giữ một bản sao lưu.",
+"These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "Những màu này chỉ đổi hình ảnh, tệp lưu không nhận chúng. Để lưu một màu, hãy mở một xe của bạn trong Car Editor Studio: sơn thân xe nằm trong mục Sơn."
 }

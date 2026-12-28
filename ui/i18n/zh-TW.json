@@ -12180,5 +12180,14 @@
 "Written as the game keeps them: one word in the car’s record. Cars in real saves carry window tints, lamp tints and underglow. Indicator tints and headlight bulbs were not seen in one yet, so keep a backup.": "依照遊戲的儲存方式寫入：車輛記錄中的一個詞。真實存檔裡的車帶有車窗膜、燈色和底盤燈。方向燈顏色和大燈燈泡尚未在任何存檔中見過，請保留備份。",
 "This 3D view shows one tint on all the glass, the front windows’. It doesn’t show the underglow or the indicator tints.": "此 3D 檢視在所有玻璃上只顯示一種膜，即前車窗的膜。它不顯示底盤燈和方向燈顏色。",
 "Underglow and window tint": "底盤燈和車窗膜",
-"In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.": "在 Car Editor Studio 的「燈光」中：每一側一種顏色，每扇車窗一種膜。"
+"In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.": "在 Car Editor Studio 的「燈光」中：每一側一種顏色，每扇車窗一種膜。",
+"Rim colours": "輪圈顏色",
+"A rim has up to three colours. Which part wears which one depends on the rim, so try Rim 1 first.": "一個輪圈最多有三種顏色。哪個部分用哪種顏色取決於輪圈，所以先試輪圈 1。",
+"Rim 1": "輪圈 1",
+"Rim 2": "輪圈 2",
+"Rim 3": "輪圈 3",
+"This 3D view doesn’t show the rim colours.": "此 3D 檢視不顯示輪圈顏色。",
+"This 3D view shows the primary colour.": "此 3D 檢視顯示第一顏色。",
+"Not set: the car wears what its model comes with. Every car in a real save has these colours, so Save Garage only swaps one for another. Still, keep a backup.": "未設定：車輛維持車型原本的樣子。真實存檔中的每輛車都有這些顏色，所以 Save Garage 只是把一種換成另一種。不過還是請保留備份。",
+"These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "這些顏色只改變圖片，不會寫入存檔。要儲存顏色，請在 Car Editor Studio 中開啟你的一輛車：車身烤漆在「車漆」裡。"
 }

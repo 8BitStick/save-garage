@@ -12180,5 +12180,14 @@
 "Written as the game keeps them: one word in the car’s record. Cars in real saves carry window tints, lamp tints and underglow. Indicator tints and headlight bulbs were not seen in one yet, so keep a backup.": "Geschreven zoals het spel ze bewaart: één woord in de gegevens van de auto. Auto’s in echte saves hebben raamtint, lampkleur en onderverlichting. Een tint op de knipperlichten en koplamplampen zijn nog in geen enkele gezien, dus bewaar een back-up.",
 "This 3D view shows one tint on all the glass, the front windows’. It doesn’t show the underglow or the indicator tints.": "Deze 3D-weergave toont één tint op al het glas, die van de ruiten voor. De onderverlichting en de tint van de knipperlichten toont ze niet.",
 "Underglow and window tint": "Onderverlichting en raamtint",
-"In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.": "In de Car Editor Studio, onder Lichten: een kleur voor elke kant, een tint voor elke ruit."
+"In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.": "In de Car Editor Studio, onder Lichten: een kleur voor elke kant, een tint voor elke ruit.",
+"Rim colours": "Velgkleuren",
+"A rim has up to three colours. Which part wears which one depends on the rim, so try Rim 1 first.": "Een velg heeft tot drie kleuren. Welk deel welke kleur krijgt, hangt van de velg af, dus probeer eerst Velg 1.",
+"Rim 1": "Velg 1",
+"Rim 2": "Velg 2",
+"Rim 3": "Velg 3",
+"This 3D view doesn’t show the rim colours.": "Deze 3D-weergave toont de velgkleuren niet.",
+"This 3D view shows the primary colour.": "Deze 3D-weergave toont de primaire kleur.",
+"Not set: the car wears what its model comes with. Every car in a real save has these colours, so Save Garage only swaps one for another. Still, keep a backup.": "Niet ingesteld: de auto draagt wat zijn model meebrengt. Elke auto in een echte save heeft deze kleuren, dus Save Garage ruilt er alleen één voor een andere. Maak toch een back-up.",
+"These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "Deze kleuren veranderen alleen de afbeelding, je save krijgt ze niet. Wil je een kleur opslaan, open dan een van je auto’s in de Car Editor Studio: de carrosserielak staat onder Lak."
 }

@@ -12180,5 +12180,14 @@
 "Written as the game keeps them: one word in the car’s record. Cars in real saves carry window tints, lamp tints and underglow. Indicator tints and headlight bulbs were not seen in one yet, so keep a backup.": "Se escriben tal como las guarda el juego: una palabra en el registro del coche. Hay coches en partidas reales con tintado de lunas, tinte de luces y luces bajo el coche. El tinte de los intermitentes y las bombillas de los faros aún no se han visto en ninguna, así que guarda una copia de seguridad.",
 "This 3D view shows one tint on all the glass, the front windows’. It doesn’t show the underglow or the indicator tints.": "Esta vista 3D muestra un solo tintado en todas las lunas, el de las ventanillas delanteras. No muestra las luces bajo el coche ni el tinte de los intermitentes.",
 "Underglow and window tint": "Luces bajo el coche y tintado de lunas",
-"In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.": "En el Car Editor Studio, en Luces: un color para cada lado, un tintado para cada luna."
+"In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.": "En el Car Editor Studio, en Luces: un color para cada lado, un tintado para cada luna.",
+"Rim colours": "Colores de las llantas",
+"A rim has up to three colours. Which part wears which one depends on the rim, so try Rim 1 first.": "Una llanta tiene hasta tres colores. Qué parte lleva cada uno depende de la llanta, así que prueba primero Llanta 1.",
+"Rim 1": "Llanta 1",
+"Rim 2": "Llanta 2",
+"Rim 3": "Llanta 3",
+"This 3D view doesn’t show the rim colours.": "Esta vista 3D no muestra los colores de las llantas.",
+"This 3D view shows the primary colour.": "Esta vista 3D muestra el color primario.",
+"Not set: the car wears what its model comes with. Every car in a real save has these colours, so Save Garage only swaps one for another. Still, keep a backup.": "Sin definir: el coche lleva lo que trae su modelo. Todos los coches de una partida real tienen estos colores, así que Save Garage solo cambia uno por otro. Aun así, guarda una copia de seguridad.",
+"These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "Estos colores solo cambian la imagen; tu partida no los recibe. Para guardar un color, abre uno de tus coches en el Car Editor Studio: la pintura de carrocería está en Pintura."
 }

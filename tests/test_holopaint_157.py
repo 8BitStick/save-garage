@@ -347,7 +347,7 @@ class Page(unittest.TestCase):
         r = nodescript.run(['node', '-e', WORDS, str(ROOT / 'ui' / 'app.js')], capture_output=True, text=True, timeout=60)
         self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
         self.assertIn('ok', r.stdout)
-        self.assertIn('paint: geFinishUi(s.file, car, true) + (CH && MMHQ.game?.paint', self.js)
+        self.assertIn('paint: geFinishUi(s.file, car, true) + (CH && stPt()', self.js)
         snap = self.js[self.js.index('function stSnapHq('):self.js.index('function stActHq(')]
         self.assertEqual(snap.count('finish'), 5)                             # Undo knows the pick
 

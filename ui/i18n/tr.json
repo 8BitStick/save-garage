@@ -12180,5 +12180,14 @@
 "Written as the game keeps them: one word in the car’s record. Cars in real saves carry window tints, lamp tints and underglow. Indicator tints and headlight bulbs were not seen in one yet, so keep a backup.": "Oyunun sakladığı gibi yazılır: arabanın kaydında tek bir sözcük. Gerçek kayıtlardaki arabalarda cam filmi, lamba rengi ve araç altı ışığı bulunuyor. Sinyal rengi ve far ampulleri henüz hiçbirinde görülmedi, bu yüzden bir yedek sakla.",
 "This 3D view shows one tint on all the glass, the front windows’. It doesn’t show the underglow or the indicator tints.": "Bu 3D görünüm bütün camlarda tek bir film gösterir, ön yan camlarınkini. Araç altı ışığını ve sinyal rengini göstermez.",
 "Underglow and window tint": "Araç altı ışığı ve cam filmi",
-"In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.": "Car Editor Studio’da, Işıklar altında: her kenar için bir renk, her cam için bir film."
+"In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.": "Car Editor Studio’da, Işıklar altında: her kenar için bir renk, her cam için bir film.",
+"Rim colours": "Jant renkleri",
+"A rim has up to three colours. Which part wears which one depends on the rim, so try Rim 1 first.": "Bir jantta en fazla üç renk vardır. Hangi parçanın hangisini aldığı janta bağlıdır, bu yüzden önce Jant 1’i dene.",
+"Rim 1": "Jant 1",
+"Rim 2": "Jant 2",
+"Rim 3": "Jant 3",
+"This 3D view doesn’t show the rim colours.": "Bu 3D görünüm jant renklerini göstermez.",
+"This 3D view shows the primary colour.": "Bu 3D görünüm birincil rengi gösterir.",
+"Not set: the car wears what its model comes with. Every car in a real save has these colours, so Save Garage only swaps one for another. Still, keep a backup.": "Ayarlanmadı: araba, modelinin geldiği hâliyle kalır. Gerçek bir kayıttaki her arabada bu renkler vardır, Save Garage yalnızca birini diğeriyle değiştirir. Yine de bir yedek sakla.",
+"These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "Bu renkler yalnızca resmi değiştirir, kaydına yazılmaz. Bir rengi kaydetmek için arabalarından birini Car Editor Studio’da aç: gövde boyası Boya altında."
 }
