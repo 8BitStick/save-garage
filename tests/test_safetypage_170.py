@@ -51,7 +51,7 @@ class Page(unittest.TestCase):
     def test_honest(self):
         page = ' '.join(self.texts)
         self.assertIn('nobody can promise zero risk', page)
-        for name in ('GarlicSaves:', 'Velocity, only when', 'backup service, only when', 'pool, only if you turn it on', 'Xbox cloud'):
+        for name in ('GarlicSaves:', 'only if you press Back up to GarlicSaves', 'Velocity, only when', 'backup service, only when', 'pool, only if you turn it on', 'Xbox cloud'):
             self.assertIn(name, page)                       # each service that can get a save
         for held in ('VIP and Custom Roles', 'Tips:', 'web server’s log', 'Discord'):
             self.assertIn(held, page)                       # and what is on record

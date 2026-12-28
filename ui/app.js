@@ -32774,6 +32774,7 @@
     ['who', 'Who sees my save, and how long do they keep it?', () => safeList([
       ['This computer:', 'your original saves, backups and edits, until you delete them.'],
       ['GarlicSaves:', 'the save, its PlayStation account ID and your GarlicSaves account. It is a separate company with its own privacy policy, which says that uploads are up for deletion after an hour without activity, and that jobs of free accounts may run on volunteers’ consoles.'],
+      ['GarlicSaves, only if you press Back up to GarlicSaves:', 'the original, locked saves of that download. This copy stays in your GarlicSaves account as a backup.'],
       ['Velocity, only when GarlicSaves is busy or down:', 'the save and its PlayStation account ID, with no account or name. It is a separate service too, and says it keeps no cloud copy of saves.'],
       ['Save Garage’s backup service, only when GarlicSaves is busy or down:', 'the save, and its PlayStation account ID to lock it. It holds them in memory during the job and stores nothing.'],
       ['The Save Garage pool, only if you turn it on:', 'a volunteer’s console, which you don’t control, does the job.']])
