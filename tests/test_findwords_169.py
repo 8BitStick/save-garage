@@ -45,8 +45,8 @@ class PlayersWords(unittest.TestCase):
 
     def test_the_barber_says_where_npc_hairstyles_are(self):
         i = JS.index('Want a hairstyle an NPC wears?')
-        self.assertIn('data-act="ns-open"', JS[i:i + 220])
-        self.assertIn("{tab: 'npcswap', find: 'Only the hair'}", JS)
+        self.assertIn('data-act="nh-open"', JS[i:i + 220])
+        self.assertIn("{tab: 'wardrobe', wd: 'barber', nh: true, find: 'NPC hairstyles'}", JS)
 
     def test_the_tattoos_list_says_where_npc_tattoos_go(self):
         i = JS.index('Want a tattoo an NPC wears?')

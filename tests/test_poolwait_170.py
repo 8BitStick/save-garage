@@ -1,0 +1,47 @@
+# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+"""The pool's switch where a pairing or a download waits for its transfer keys (1.70.0; k47. on Discord, 28 Dec 2026: "enable
+this three options. It worked for me on the first try"). It was only on the Sign in step, under Advanced options, and on the
+Send step (ui/app.js poolSkip, queueBox)."""
+import json
+import shutil
+import subprocess
+import unittest
+from pathlib import Path
+
+JS = (Path(__file__).resolve().parent.parent / 'ui' / 'app.js').read_text('utf-8')
+NODE = shutil.which('node')
+
+
+def cut(a, b):
+    i = JS.index(a)
+    return JS[i:JS.index(b, i) + len(b)]
+
+
+@unittest.skipUnless(NODE, 'Node.js is not installed')
+class Wait(unittest.TestCase):
+    def box(self, kind, pool, prio=False, status='limited'):
+        js = ("const esc = s => String(s), ago = s => s + ' s', gsLine = () => '', vipLinkHint = () => '', awakeNote = () => '', PS5_KEY_MINUTES = 8;"
+              "const gsPrio = () => %s, S = {state: {pool: %s}};\n" % (json.dumps(prio), json.dumps(pool))
+              + cut('  const poolSkip = p =>', "</div>` : '';\n") + cut('  const queueWho = {', '};\n') + cut('  const queueBox = job => {', '\n  };\n')
+              + 'console.log(queueBox(%s));' % json.dumps({'kind': kind, 'stage': 'key_wait', 'queue': {'status': status, 'waited': 90, 'limit': None}}))
+        r = subprocess.run([NODE, '-e', js], capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr[-800:])
+        return r.stdout
+
+    def test_a_pairing_and_a_download_offer_it(self):
+        off = {'available': True, 'keys': False, 'crypt': False}
+        for kind in ('pair', 'download'):
+            for status in ('limited', 'queued'):
+                self.assertEqual(self.box(kind, off, status=status).count('data-act="pool-keys"'), 1, (kind, status))
+
+    def test_not_where_it_would_not_help(self):
+        off = {'available': True, 'keys': False, 'crypt': False}
+        self.assertNotIn('pool-keys', self.box('upload', off), 'a send-back: its PS5 is waiting already')
+        self.assertNotIn('pool-keys', self.box('download', {**off, 'keys': True}), 'on already')
+        self.assertNotIn('pool-keys', self.box('download', {**off, 'available': False}), 'a build without the pool')
+        self.assertNotIn('pool-keys', self.box('download', None))
+        self.assertNotIn('pool-keys', self.box('download', off, prio=True), 'Priority: no free queue to skip')
+
+
+if __name__ == '__main__':
+    unittest.main()

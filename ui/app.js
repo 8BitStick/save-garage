@@ -31962,11 +31962,11 @@
   // PS5, never the save, the account or the sign-in); it is offered here as well as under Advanced on the Sign in step.
   // The support line never claims that a tip speeds the queue or the decryption. VIP comes with a month of GarlicSaves
   // Priority since 1.69.1 (GarlicSaves gives it, for a limited number of buyers), so the note says "while the offer lasts".
+  const poolSkip = p => p?.available && !p.keys ? `<div class="wait-skip"><strong>Skip the free queue</strong>
+    <p>You don’t have to wait on GarlicSaves. The Save Garage pool sends only the pairing handshake to a community volunteer’s PS5, never your save, your account or your sign-in.</p>
+    <label class="toggle small"><input type="checkbox" role="switch" data-act="pool-keys" ${p.keys ? 'checked' : ''}><span class="track" aria-hidden="true"></span> Use the Save Garage pool for transfer keys</label></div>` : '';
   function waitSupport(st) {
-    const p = st?.pool;
-    const skip = p?.available && !p.keys ? `<div class="wait-skip"><strong>Skip the free queue</strong>
-      <p>You don’t have to wait on GarlicSaves. The Save Garage pool sends only the pairing handshake to a community volunteer’s PS5, never your save, your account or your sign-in.</p>
-      <label class="toggle small"><input type="checkbox" role="switch" data-act="pool-keys" ${p.keys ? 'checked' : ''}><span class="track" aria-hidden="true"></span> Use the Save Garage pool for transfer keys</label></div>` : '';
+    const skip = poolSkip(st?.pool);
     return `<div class="wait-extra">${skip}<div class="wait-support"><p>Save Garage is free and made by a very small team. If it helps you, a tip or VIP keeps it going.</p>
       <div class="row"><button class="btn small quiet" type="button" data-act="support" aria-haspopup="dialog">${ic('heart')}Support the project</button>
         <a class="btn small quiet" href="${VIP_URL}" ${LINK_OUT} data-act="vip">${ic('gem')}Get VIP</a></div>
@@ -34287,6 +34287,8 @@
   // GitHub #253: a pairing, download or send-back waiting in GarlicSaves' queue for its transfer keys (state.job.queue):
   // how long so far, its place or ETA when GarlicSaves gives them, that the wait is GarlicSaves' and not the player's,
   // and when Save Garage stops waiting (the queue-wait setting). Cancel is the job's own, under it.
+  // 1.70.0 (k47. on Discord, 28 Dec: with the pool's switch on, his stuck transfer went through): a pairing or a download that
+  // waits offers that switch right here (poolSkip). A send-back doesn't: its PS5 waits already, and the pool is no promise.
   const queueWho = {limited: 'You’ve reached GarlicSaves’ limit for now, so Save Garage waits a moment before asking again.',
     held: 'Save Garage is pausing its requests for a moment, so it doesn’t add to the queue.',
     running: 'A GarlicSaves console has your request now.',
@@ -34304,6 +34306,7 @@
       ${who ? `<div>${esc(who)}</div>` : ''}${again ? `<div>${esc(again)}</div>` : ''}${gsLine(undefined, q.status === 'limited')}
       <div>${q.status === 'limited' ? 'GarlicSaves sets this limit. Your PS5 and your network are fine, and your saves are safe on this computer.'
         : 'GarlicSaves is very busy right now. That is on its side: your PS5 and your network are fine, and your saves are safe on this computer.'}</div>${vipLinkHint(q.status === 'limited')}
+      ${job.kind === 'upload' || gsPrio() ? '' : poolSkip(S.state?.pool)}
       ${job.kind === 'upload' ? `<div class="detail">Your PS5 waits only about ${PS5_KEY_MINUTES} minutes on its Data Transfer screen. If GarlicSaves can’t send the keys by then, the PS5 stops, and Save Garage then tells you what to do next.</div>${awakeNote()}</div>`
         : `<div>You can leave this open and do something else. Save Garage keeps your place and carries on by itself.</div>
       <div class="detail">${q.limit == null ? 'Save Garage keeps waiting until you cancel.' : `Save Garage stops waiting after ${q.limit} minutes.`} You can change this on the Sign in step, under Advanced options.</div>${awakeNote()}</div>`}`;
