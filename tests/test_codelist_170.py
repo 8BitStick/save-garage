@@ -56,6 +56,12 @@ class Page(unittest.TestCase):
         a = UI.index("document.addEventListener('paste', e => {\n    if (e.target?.dataset?.oe !== 'hash') return;")
         self.assertIn('oeListRead(v).length < 2', UI[a:a + 400])
 
+    def test_wear_it_now_is_in_find(self):
+        """boyley (28 Dec 2026): Wear it now is the most important button and hidden away. Find opens it, and says when it is there."""
+        line = next(x for x in UI.splitlines() if x.startswith("    ['Wear it now with this look', "))
+        self.assertIn("find: 'Wear it now with this look'}", line)
+        self.assertIn('Pick the look in NPC swap first, or save it.', line)
+
 
 if __name__ == '__main__':
     unittest.main()
