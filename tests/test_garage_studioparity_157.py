@@ -89,6 +89,12 @@ eval(take("  // ---- EXPCODES' FORK: CAR EDITOR STUDIO", '  function geEditor(s,
   assert.equal(stFreshN(s, car), 1);
   stAct({dataset: {act: 'st-fresh'}});
   assert.deepEqual(draft.mm, {});
+  // 1.70.0: an add-on the record doesn't have is 'off' (not the 3D configuration's own spoiler); a bumper isn't an add-on
+  const bare = {...car, v: {...car.v, mods: {...car.v.mods, slots: {spoiler: {part: null}, bumper_f: {part: null}, splitter: {part: 'aaaa1111'}}}}};
+  const bv = geView('f', bare, []);
+  assert.equal(bv[joaat('spoiler')], 'off');
+  assert.equal(bv[joaat('splitter')], 'aaaa1111');
+  assert.equal(bv[joaat('bumper_f')], undefined);
   console.log('ok');
 `);
 """

@@ -259,7 +259,7 @@ export function bracketsFor(v, owners, words) {
 }
 
 // the part in each slot for configuration n with the player's mods on top: {slot: part}; mods {slot: part | null},
-// null (or a part not of that slot) leaving the configuration's own
+// null (or a part not of that slot) leaving the configuration's own; 'off' (assemble) for nothing in the slot
 export function fitted(v, n, mods = {}) {
   const c = v?.configs?.[String(n)];
   if (!c) return {};
@@ -282,7 +282,8 @@ export function assemble(v, n, tier = 'web', {mods = {}, clear = [], words = []}
   const now = fitted(v, n, mods), drop = new Set(), add = [], parts = new Set([...c.parts, ...(c.implied || [])]), missing = [];
   let hidden = [...c.hidden];
   const refs = new Set();                                 // wheels taken off: kept hidden, their bones place the new ones
-  for (const sl of clear) {
+  // mods {slot: 'off'} (1.70.0): the car has nothing in that slot, so the configuration's own part comes off
+  for (const sl of new Set([...clear, ...Object.keys(mods || {}).filter(k => mods[k] === 'off')])) {
     const was = c.slots[sl];
     delete now[sl];
     if (!HEX.test(sl) || !was) continue;
@@ -305,7 +306,7 @@ export function assemble(v, n, tier = 'web', {mods = {}, clear = [], words = []}
   // the brackets the fitted parts pick: none on most cars, as no part of theirs gives a bracket's key
   const brackets = bracketsFor(v, parts, [...parts, ...hexList(words, 200)]);
   add.push(...brackets.filter(k => !c.pieces.includes(k) && !add.includes(k)));
-  const changed = drop.size > 0 || add.length > 0 || clear.length > 0;
+  const changed = drop.size > 0 || add.length > 0 || clear.length > 0 || Object.values(mods || {}).includes('off');
   const files = [];
   const hdTier = tier === 'hd';
   // high detail: the configuration's own whole-car file while nothing is changed, else the HD body (1.60.0, where the

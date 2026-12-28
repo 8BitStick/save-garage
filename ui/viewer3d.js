@@ -3189,16 +3189,18 @@ export class Showroom extends Viewer {
       this.key.target.position.copy(c);
       this.key.target.updateMatrixWorld();
     }
+    // the floor is unlit (a spotlit disc under a key light looks like a stage, not a studio). On every quality and in a
+    // mid grey since 1.70.0: black tyres on a near-black view looked as if the car had none (hiddenagenda724, Discord)
+    const r = Math.max(size.x, size.z) * 1.5;
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(r, 64), new THREE.MeshBasicMaterial({color: 0x4a4d59, transparent: true,
+      opacity: 0.9, alphaMap: this.fadeTex, depthWrite: false, toneMapped: false}));
+    floor.rotation.x = -Math.PI / 2; floor.position.set(c.x, y, c.z);
+    floor.userData.sgDisc = true; floor.visible = !this.bd?.on;
+    this.floor.add(floor);
     if (this.quality === 'hd') {
-      const r = Math.max(size.x, size.z) * 1.5;
-      // no mirror image: the car's pieces are skinned, and a clone(true) of a skinned mesh keeps the original's bones, so
-      // a flipped copy came out as wheels, suspension and panels scattered under the car (the owner's 5 Dec screenshots)
-      // the floor is unlit (a spotlit disc under a key light looks like a stage, not a studio), the shadow a layer of its own
-      const floor = new THREE.Mesh(new THREE.CircleGeometry(r, 64), new THREE.MeshBasicMaterial({color: 0x101116, transparent: true,
-        opacity: 0.9, alphaMap: this.fadeTex, depthWrite: false}));
-      floor.rotation.x = -Math.PI / 2; floor.position.set(c.x, y, c.z);
-      floor.userData.sgDisc = true; floor.visible = !this.bd?.on;
-      this.floor.add(floor);
+      // the shadow a layer of its own; no mirror image: the car's pieces are skinned, and a clone(true) of a skinned mesh
+      // keeps the original's bones, so a flipped copy came out as wheels, suspension and panels scattered under the car
+      // (the owner's 5 Dec screenshots)
       const shade = new THREE.Mesh(new THREE.CircleGeometry(r, 64), new THREE.ShadowMaterial({opacity: 0.45, depthWrite: false}));
       shade.rotation.x = -Math.PI / 2; shade.position.set(c.x, y + 0.002, c.z); shade.receiveShadow = true; shade.renderOrder = 1;
       this.floor.add(shade);

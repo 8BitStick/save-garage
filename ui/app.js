@@ -21369,10 +21369,13 @@
   const gmLabels = () => { const s = slotOf(S.slot), out = {}; for (const x of (s && S.garage[s.file]?.mods?.slots) || []) out[x.slot] = x.label; return out; };
   // the mods to show, as the 3D assets key them ({slot hash: part}): the car's record, then the picks; null = stock
   function geView(file, car, slots) {
+    // 1.70.0 (hiddenagenda724 on Discord: "why did it add a spoiler?"): an add-on the record doesn't have, or a pick took
+    // off, is 'off': the 3D configuration's own spoiler, bull bar ... isn't drawn (garage3d.js assemble)
+    const addon = k => /^(aerials|bullbars|bumper_f_canards|induction|livery|roof_attachments|roof_scoops|sidesteps|skidplate|snorkel|spoiler|splitter|towing|towing_front)$/.test(k);
     const out = {}, cur = car.kind === 'car' ? car.v.mods?.slots || {} : {};
-    for (const [k, x] of Object.entries(cur)) if (x?.part) out[joaat(k)] = x.part;
+    for (const [k, x] of Object.entries(cur)) if (x?.part) out[joaat(k)] = x.part; else if (x && addon(k)) out[joaat(k)] = 'off';
     if (car.kind !== 'car') for (const sl of slots || []) { const w = stBuildPart(car, sl); if (w) out[joaat(sl.slot)] = w; }
-    for (const [k, p] of Object.entries(gePicks(file, car))) { const h = /^[0-9a-f]{8}$/.test(k) ? k : joaat(k); if (p) out[h] = p; else delete out[h]; }
+    for (const [k, p] of Object.entries(gePicks(file, car))) { const h = /^[0-9a-f]{8}$/.test(k) ? k : joaat(k); if (p) out[h] = p; else if (addon(k)) out[h] = 'off'; else delete out[h]; }
     // EXPCODES' FORK 1.57.0: a list's pick saved as words (Car Editor Studio, 'ch:<slot>') shows on the car too
     if (car.kind === 'car' && car.v?.key) for (const m of Object.values(gaDraft(file).mm?.[car.v.key] || {})) if (m?.ch) { const h = /^[0-9a-f]{8}$/.test(m.ch) ? m.ch : joaat(m.ch); if (m.put?.[0]) out[h] = m.put[0]; else delete out[h]; }
     return out;

@@ -74,6 +74,19 @@ console.log(JSON.stringify({f: urls(a), hidden: a.hidden, changed: a.changed, st
         self.assertEqual(out['wrong'], out['stock'])               # a part of another slot changes nothing
         self.assertEqual(out['none'], ['aaaa0002'])                # picked, but no 3D model: said, not drawn
 
+    def test_an_empty_slot_draws_nothing(self):
+        # 1.70.0 (Discord: "why did it add a spoiler?"): 'off' takes the configuration's own part of that slot off
+        out = self.node("""const on = p => urls(G.assemble(V, 3, 'web', {mods: p}));
+console.log(JSON.stringify({own: on({}), nul: on({e7a4b1f5: null}), off: on({e7a4b1f5: 'off'}), liv: on({'805d8f10': 'off'}),
+  whole: urls(G.assemble(V, 0, 'hd', {mods: {e7a4b1f5: 'off'}})), none: on({'11112222': 'off'})}));""")
+        bumper, livery = ['garage/%s/p_bf0.glb' % H, 'part'], ['garage/%s/decal_bbbb0001.glb' % H, 'decal']
+        self.assertIn(bumper, out['own'])
+        self.assertEqual(out['nul'], out['own'])
+        self.assertEqual(out['off'], [x for x in out['own'] if x != bumper])
+        self.assertEqual(out['liv'], [x for x in out['own'] if x != livery])
+        self.assertNotIn(['hd/garage/%s/0.glb' % H, 'body'], out['whole'])   # not the whole-car file, which has the part
+        self.assertEqual(out['none'], out['own'])
+
     def test_livery_decals(self):
         out = self.node("""console.log(JSON.stringify({police: urls(G.assemble(V, 3, 'web')), on0: urls(G.assemble(V, 0, 'web', {mods: {'805d8f10': 'bbbb0001'}})),
   off3: urls(G.assemble(V, 3, 'web', {mods: {'805d8f10': 'bbbb0000'}})), hd: urls(G.assemble(V, 3, 'hd'))}));""")
