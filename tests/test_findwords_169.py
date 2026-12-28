@@ -10,7 +10,9 @@ import nodescript
 
 ROOT = Path(__file__).resolve().parents[1]
 JS = (ROOT / 'ui' / 'app.js').read_text('utf-8')
-WANT = {'advanced editor': 'Outfit editor', 'where do i put the outfit code': 'Outfit editor', 'insert code': 'Outfit editor',
+WANT = {
+    'race gold bugged': 'My race challenges aren’t gold in the game',   # eylev, Discord, 28 Dec 2026
+    'cant set gold again': 'My race challenges aren’t gold in the game','advanced editor': 'Outfit editor', 'where do i put the outfit code': 'Outfit editor', 'insert code': 'Outfit editor',
         'how do i move a car to another garage': 'Your garages', 'how to import npc': 'Add a character (Kerosene)',
         'add a character': 'Add a character (Kerosene)', 'eye color': 'Eye colour', 'safe maximum': 'Bank account',
         'insufficient funds': 'Bank account', 'hair codes': 'Custom hash', 'bigger wheels': 'Car Editor Studio',
