@@ -14,6 +14,12 @@ the other saved outfits in their order, as long as there is room. When the empty
 no outfit of the character holds any more makes room, when it is byte for byte one Save Garage writes. Nothing else is
 overwritten and no other byte of the save changes.
 
+CLOTHES BEFORE JEWELLERY (the owner, 28 Dec 2026: "save npc fits in game so you don't have to make 12 saves per outfit"). An
+outfit of a character of the story is about nine garments, of which four or five need an entry, and one or two of those are
+glasses, a watch, rings or a chain (small()). An outfit without its rings still looks like the outfit, one without its trousers
+doesn't. So the small pieces of outfits that aren't worn come after every garment, and the entry Save Garage wrote for one
+makes room for a garment when nothing else is left. What is worn right now keeps everything.
+
 THE GAME'S OWN OUTFITS. A record under another name than the plain "Outfit" is one the game made (Dirt Bike, a heist's
 gear). Their pieces have no entry in any of the 206 saves on hand (0 of 71 for the most common) and the game draws them, so
 they get none here and leave the room to the player's, unless the edit changes that very outfit. A piece in there that had
@@ -40,6 +46,18 @@ def garment(k):
     """Whether the game needs an entry for this piece and Save Garage has one: a piece of clothing the shops don't sell."""
     return k in L.CUSTOM_CACHE and int(k, 16) not in items.ITEMS \
         and (k in npcpiecedata.PIECES or (H.where_of(k) or {}).get('part') == 'piece')
+
+
+# glasses, watch, bracelet, necklace, earrings (charlookshash.SLOTS), and the families of models without such a slot
+SMALL_SLOTS = {'671df70d', '01add2ee', '0c065c44', 'a94cdcc3', '5f8d7725'}
+SMALL_MODELS = ('rings', 'ear', 'specs', 'shades', 'watch', 'bracelet', 'necklace', 'headphones', 'piercing', 'anklets', 'bodychains',
+                'bodypiercings', 'teethaccs', 'pins', 'tagname', 'badge')
+
+
+@functools.lru_cache(maxsize=None)
+def small(k):
+    """Whether this piece is jewellery, glasses or a watch (CLOTHES BEFORE JEWELLERY)."""
+    return (H.where_of(k) or {}).get('slot') in SMALL_SLOTS or npcpiecedata.PIECES.get(k, ('',))[0].startswith(SMALL_MODELS)
 
 
 _MODEL = re.compile(rb'"\$0xe7cb9e1b":\{"\$0x41acf8eb":\{"\$data":"0x([0-9a-f]{16})"')
@@ -97,7 +115,8 @@ def _outfits(t, who, first=(), had=()):
         else:
             seen.add(model(k))
             mine.append(k)
-    return list(dict.fromkeys(mine + again)), held
+    order = list(dict.fromkeys(mine + again))
+    return [k for k in order if k in worn or not small(k)] + [k for k in order if k not in worn and small(k)], held
 
 
 def _plan(t, who, first=(), had=(), own=None):
@@ -110,6 +129,7 @@ def _plan(t, who, first=(), had=(), own=None):
     span, entries = st['cache']
     ids = [L._kitid(e) for e in entries]
     mine, held = _outfits(t, who, first, had)
+    worn = {k for k, _ in (st['kits'][1] or [])} if st['kits'] else set()
     need = [k for k in mine if garment(k) and k not in ids[:L.CACHE_N]]
     recolour = [i for i, k in enumerate(ids) if k in own and entries[i] == L.CUSTOM_CACHE[k]]
     if not need and not recolour:
@@ -119,6 +139,13 @@ def _plan(t, who, first=(), had=(), own=None):
         end -= 1                                             # the first zone's empty places after the last entry there
     room = [i for i in range(L.CACHE_A, L.CACHE_A + L.CACHE_B) if entries[i] == L.EMPTY_ENTRY] + list(range(end, L.CACHE_A))
     room += [i for i in range(end) if garment(ids[i]) and ids[i] not in held and entries[i] == L.CUSTOM_CACHE[ids[i]]]
+    big = sum(k in worn or not small(k) for k in need)        # these come first in need; a small piece's entry makes room
+    if big > len(room):                                       # for them (the last outfit's first), and is reported as left out
+        give = [i for i in [*range(end), *range(L.CACHE_A, L.CACHE_A + L.CACHE_B)] if garment(ids[i]) and small(ids[i]) and i not in room and ids[i] not in worn
+                and entries[i] == L.CUSTOM_CACHE[ids[i]]]
+        give = sorted(give, key=lambda i: -mine.index(ids[i]) if ids[i] in mine else -len(mine))[:big - len(room)]
+        room += give
+        need += [ids[i] for i in give]
     got = list(entries)
     for i in recolour:
         got[i] = own[ids[i]]
@@ -159,3 +186,17 @@ def apply(b, who=L.WHO, before=None, picked=None):
         log.append({'what': 'outfits', 'step': 'drawn', 'character': w, 'from': '', 'to': len(placed), 'pieces': placed,
                     'label': 'Drawing data for clothes in saved outfits (%s)' % NAME[w], 'noRoom': left, 'experimental': True})
     return b, log
+
+
+def room(b, before, edit):
+    """For the Outfit editor before anything is saved: {character: {'left': [[piece, its slot (charlookshash.SLOTS)
+    or None, whether it is small()]]}}: the pieces without room for their drawing data, of the characters the edit changes, in
+    the save as the edit leaves it."""
+    out = {}
+    for w in ('lucia', 'jason'):
+        slots = (edit.get(w) or {}).get('slots') if isinstance(edit.get(w), dict) else None
+        if not slots:
+            continue
+        _, log = apply(b, {w: list(slots)}, before)
+        out[w] = {'left': [[k, (H.where_of(k) or {}).get('slot'), small(k)] for x in log for k in x['noRoom']]}
+    return out

@@ -368,6 +368,12 @@ def _drawn_state(g, s):
         return False
 
 
+def _npc_drawn(g, s):
+    """An NPC's garment (outfitdrawing.garment: Save Garage writes its drawing data) in a state that data lists."""
+    import outfitdrawing
+    return outfitdrawing.garment('%08x' % g) and _drawn_state(g, s)
+
+
 class _Evidence:
     """What this save (and the bundled outfits) show for one character: each garment's states, the labels in use, the
     records that exist, the wardrobe rows."""
@@ -498,6 +504,9 @@ class _Evidence:
             out.append('unwritten_garment')
         if s in story:                                  # a state the game's own look wears it in (STORY OUTFITS)
             pass
+        elif allow and s not in (seen or ()) and _npc_drawn(g, s):   # 1.70.0: an NPC's clothes in a slot that allows them,
+            if 'unwritten_garment' not in out:          # worn the way their own drawing data lists
+                out.append('unwritten_garment')
         elif seen:
             if s not in seen and s not in self.kind_states(g):  # 1.53.0: a hoodie in BASE in this save may be put hood down
                 out.append('unknown_state')

@@ -3562,6 +3562,13 @@ Nothing is written; the page stages the change through the route's own edit and 
   same, and the import's `shared` log step has `skipped: [{word, slot, why}]`. With `"target": {"spot": "<spot id>"}` or `{"replace": "<car>"}` (and
   optionally `"plate"` and `"name"`) and one car, `trial` is the whole Garage edit tried on the save, `{log}` or
   `{refused, detail}`; nothing is kept. The page then sends the car as a `shared` Garage edit (below).
+- `GET /api/my-outfits` (1.70.0, engine/myoutfits.py) returns `{"outfits": [...], "max": 300}`: the player's own library, kept
+  in `<data>/my-outfits.json` and in no save. An outfit is one of an outfit file with `"id"` and `"at"` added, newest first.
+  `POST /api/my-outfits` with `{"op": "add", "outfits": [...]}` (answers `"ids"` and `"again"`, how many were kept already),
+  `{"op": "rename", "id", "name"}` or `{"op": "delete", "id"}` answers the library as it is now, or `{"refused": code}`. Refused
+  in the hosted web editor, where the page keeps the list in the browser (`save-garage-my-outfits`).
+- `POST /api/outfit-editor/check` also answers `"room"` (1.70.0): `{character: {"left": [[piece, slot or null, small]]}}`, the
+  pieces of the saved outfits the game's list has no room to keep drawing data for (engine/outfitdrawing.py).
 - `POST /api/outfit-editor/import {"code": "SG2-L-..."}` (or an older `"SG1-L-..."`) or `{"file": "<the text of a .sgoutfit.json>"}` reads a share code or an outfit file (engine/outfitshare.py; the format is in [outfit-share.md](outfit-share.md)) and returns `{"outfits": [{character, label, flag, kits, name?, pieces?}]}` or `{refused, detail}` (`share_empty`, `share_too_long`, `share_not_code`, `share_version`, `share_checksum`, `share_bad_code`, `share_bad_file`, `share_too_big`). Nothing is checked against a save there: the page puts the outfit into a slot of the Outfit editor's draft, and `check` and the save job check it as any outfit. The older `{"data": <export>}` returns `{character, slot, target}` or `{refused}`. `POST /api/outfit-editor/check {"file", "edit"}` returns `{problems, preview, pieces}` or `{refused, detail, pieces}` (`detail`: the garment, for a garment's refusal; `pieces`: each garment's own codes, `{who: {slot: {garment: [codes]}}}`, for the page's status of each piece). Neither writes anything.
 - The change is the `outfitEditor` edit of the save job: `{"outfitEditor": {"lucia": {"slots": {"563e915a": {"kits": [["51a1206f", "44e21c90"]], "label": "cbe62f7c", "flag": 0}}, "acknowledgeUnverified": false}}}` (a slot set to `null` is emptied).
   `flag` is 0-999 in shape, and must be 0 on a record without garments. `acknowledgeUnverified` lets through only `unknown_state` (a known

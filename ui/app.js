@@ -8255,7 +8255,7 @@
   const npcAdd = n => { if (n?.id && /^[0-9a-f]{8}$/.test(n.id)) NPCP.set(n.id, n); };
   const npcFrom = data => { for (const c of data?.characters || []) for (const x of [c.current, ...(c.slots || [])]) for (const k of x?.kits || []) if (k.npc) npcAdd(k.npc); };
   // 1.60.0 (npcword, GitHub #312): the gilet showed mixed with Jason's own clothes; outfits of only NPC pieces came out empty
-  const NPC_NOTE = 'NPC piece: a player got one to show in the game by mixing it into an outfit with the character’s own clothes. An outfit made only of NPC pieces comes out empty.';
+  const NPC_NOTE = 'NPC piece: the game shows it only with drawing data, which Save Garage adds when you save, as long as there is room for it.';
   // 1.70.0 (edgar_44_ and 120_anxiety on Discord: Vicki's shorts put in here show the default trousers, in NPC swap they show)
   const OE_DRAWN = 'The game needs drawing data for this piece. Save Garage adds it when you save, as long as the game has room for it. Not tested on a console yet.';
   const NPC_EXP = 'Experimental: only a few NPC pieces are confirmed on a PS5.';
@@ -11731,7 +11731,7 @@
     const use = picked ? `<span class="of-srow-state is-on">${esc('Picked')}</span><button type="button" class="btn small quiet" data-act="cl-unpick" data-who="${who}">${esc('Remove pick')}</button>`
       : `<button type="button" class="btn small" data-act="cl-use" data-who="${who}" data-id="${esc(p.id)}" ${on ? '' : 'disabled'}>${ic('user')}<span>${esc('Use this look')}</span></button>`;
     const npc = !!p.outfit && clNpcN(p) > 0;      // 1.60.0 (npcslot, GitHub #312): pieces only NPCs can wear, so not offered
-    const outfit = p.outfit ? `<button type="button" class="btn small quiet" data-act="cl-outfit" data-who="${who}" data-id="${esc(p.id)}" ${on && room && !npc ? '' : 'disabled'} title="${esc(T(npc ? CL_NPC_SLOT : room ? 'Goes into a free outfit slot through the Outfit editor.' : 'No free outfit slots: empty or replace one in Your outfit slots.'))}">${ic('hanger')}<span>${esc('Add the outfit to a free slot')}</span></button>` : '';
+    const outfit = p.outfit ? `<button type="button" class="btn small quiet" data-act="cl-outfit" data-who="${who}" data-id="${esc(p.id)}" ${on && room ? '' : 'disabled'} title="${esc(T(npc && room ? CL_NPC_SLOT : room ? 'Goes into a free outfit slot through the Outfit editor.' : 'No free outfit slots: empty or replace one in Your outfit slots.'))}">${ic('hanger')}<span>${esc('Add the outfit to a free slot')}</span></button>` : '';
     const notes = [];
     if (p.src === 'pick') notes.push(`<li>${esc('The look from a community outfit file, checked piece by piece against the game’s data for this character.')}</li>`);
     if (p.confirmed) notes.push(`<li>${esc('Matches a save confirmed working on PS5 and Xbox.')}</li>`, ...CL_TIPS.map(t => `<li>${esc(t)}</li>`));   // charlooks CW: the look of a working save, and what players do to see it
@@ -11770,7 +11770,7 @@
   // Finalchapter boss and guard outfits, 1.59.3). "Add the outfit to a free slot" is off for such a look and says why;
   // the look itself (Use this look) still works and is unchanged.
   const clNpcN = p => (Array.isArray(p?.npcOnly) ? p.npcOnly.length : Number(p?.npcOnly) | 0);
-  const CL_NPC_SLOT = 'This outfit uses pieces only NPCs can wear, so the game leaves a saved outfit slot empty. Use the NPC look instead.';
+  const CL_NPC_SLOT = 'This outfit has pieces only NPCs wear. Save Garage adds the drawing data they need, as long as the game has room for it. Not tested on a console yet.';
   // 1.70.0 (npcplaces, ui/npcplaces.js): the looks by where the person is from (strip clubs, gangs, police, beach ...) in
   // place of "Other people"; without that script the two groups there were
   const NPL = globalThis.SGNpcPlaces || {PLACES: [['story', 'Story characters'], ['people', 'Other people']], of: p => (p.kind === 'people' || p.fullBody ? 'people' : 'story'),
@@ -12519,7 +12519,12 @@
       if (!wdExp()) return;
       const p = (R.presets?.[who] || []).find(x => x.id === b.dataset.id);
       if (!p?.outfit) return;
-      if (clNpcN(p)) { toast(T(CL_NPC_SLOT)); return; }
+      if (clNpcN(p)) {                                          // 1.70.0: with its drawing data (outfitdrawing.py), as the clothes made for a character
+        const w = nsWears(p).find(x => x.key === p.id + '|own');
+        await myoPut(s, who, w ? nsWearFit(w, who) : {character: who, ...clOutfit(p)});
+        wdRender(true);
+        return;
+      }
       if (!oeChar(s.file, who)) await oeLoad(s.file);
       const oc = oeChar(s.file, who), slot = mdFreeSlot(s.file, who);
       if (!oc || oc.problem) { toast(oeErr[oc?.problem] || 'The Outfit editor can’t read this save’s outfits.', 'error'); return; }
@@ -13424,14 +13429,20 @@
       return custom.length ? [{key: p.id + '|' + id, p, id, name, title: name || (/^\d+$/.test(id) ? `Look ${id}` : 'Usual clothes'), by, missing: [...new Set((missing || '').split(',').filter(k => NSW_KIND[k]))], custom}] : [];
     });
   }
+  // "Top, Shoes, 2 more pieces" of the pieces' slots (null: a kind without a slot)
+  function ahKinds(slots) {
+    const kinds = slots.map(x => AH_SLOTS.find(([k]) => k === x)?.[1]).filter(Boolean), more = slots.length - kinds.length;
+    return [...new Set(kinds)].map(k => esc(T(k))).join(', ') + (more ? (kinds.length ? ', ' : '') + esc(T(more === 1 ? (kinds.length ? '1 more piece' : '1 piece') : `${nf.format(more)} ${kinds.length ? 'more ' : ''}pieces`)) : '');
+  }
   const nsWearOn = (o, pick) => { const has = new Set((pick?.custom || []).filter(e => e.part === 'piece').map(e => e.hash)); return o.custom.every(e => has.has(e.hash)); };
   function nsWearRow(o, who, pick, on) {
     const worn = nsWearOn(o, pick), title = o.title;
-    const kinds = o.custom.map(e => AH_SLOTS.find(([k]) => k === e.slot)?.[1]).filter(Boolean), more = o.custom.length - kinds.length;
-    const what = [...new Set(kinds)].map(k => esc(T(k))).join(', ') + (more ? (kinds.length ? ', ' : '') + esc(T(more === 1 ? '1 more piece' : `${nf.format(more)} more pieces`)) : '');
+    const what = ahKinds(o.custom.map(e => e.slot));
     const miss = o.missing.length ? `<span class="ns-wear-miss">${sign('caution')}<span>${esc(T('Not included, Save Garage has no drawing data for it:'))} ${o.missing.map(k => esc(T(NSW_KIND[k]))).join(', ')}</span></span>` : '';
     return `<li class="ns-wear-row${worn ? ' is-on' : ''}"><div class="ns-wear-txt"><strong><span data-no-i18n>${esc(o.p.name)}</span>: <span>${esc(title)}</span></strong><span class="ns-wear-what" data-no-i18n>${what}</span>${miss}${o.by ? `<span class="ns-wear-by"><span>${esc('Pieces found by')}</span> <span data-no-i18n>${esc(o.by)}</span></span>` : ''}</div>
-      <button type="button" class="btn small${worn ? '' : ' primary'}" data-act="${worn ? 'ns-wear-x' : 'ns-wear'}" data-who="${who}" data-key="${esc(o.key)}" aria-label="${esc(`${T(worn ? 'Take off' : 'Put it on')}: ${o.p.name}, ${T(title)}`)}" ${on || worn ? '' : 'disabled'}>${esc(worn ? 'Take off' : 'Put it on')}</button></li>`;
+      <button type="button" class="btn small${worn ? '' : ' primary'}" data-act="${worn ? 'ns-wear-x' : 'ns-wear'}" data-who="${who}" data-key="${esc(o.key)}" aria-label="${esc(`${T(worn ? 'Take off' : 'Put it on')}: ${o.p.name}, ${T(title)}`)}" ${on || worn ? '' : 'disabled'}>${esc(worn ? 'Take off' : 'Put it on')}</button>
+      <span class="ns-wear-more"><button type="button" class="btn small quiet" data-act="ns-wear-slot" data-who="${who}" data-key="${esc(o.key)}" aria-label="${esc(`${T('Put in an outfit slot')}: ${o.p.name}, ${T(title)}`)}" ${on ? '' : 'disabled'}>${ic('plus')}<span>Put in an outfit slot</span></button>
+        <button type="button" class="btn small quiet" data-act="ns-wear-keep" data-who="${who}" data-key="${esc(o.key)}" aria-label="${esc(`${T('Save to My outfits')}: ${o.p.name}, ${T(title)}`)}">${ic('hanger')}<span>Save to My outfits</span></button></span></li>`;
   }
   // the outfits to show: the picked look's, the look in the save, then the search's hits, or without one the mission outfits
   function nsWearList(list, pick, nowId, q) {
@@ -13453,6 +13464,7 @@
     return `<details class="ns-wear ns-fold" id="ns-wear" data-keep="nsWearFold" ${open ? 'open' : ''}><summary class="ns-fold-h"><span class="icon" aria-hidden="true">${ic('chevron-down')}</span><h3 id="ns-wear-h">${esc('Clothes made for a character')}</h3>${riskTag('experimental')}</summary>
         <div class="ns-fold-body"><p class="note">${esc('Put on the clothes a character wears in the game, with that character’s look or without it. They go on when you save your edits, and putting the own look back takes them off again. Not tested on a PS5 or an Xbox as whole outfits yet.')}</p>
         <p class="note">${esc('The game keeps only so much drawing data for each character. If a piece doesn’t show, put the outfit on without the character’s look.')}</p>
+        <p class="note">${esc('Want several in one save? Press Put in an outfit slot for each one, then change between them at a wardrobe in the game. About seven fit for each character, fewer with an NPC’s look on.')}</p>
         <div class="finder wd-tools"><span class="search">${ic('search')}<input type="search" placeholder="${esc(T('Search outfits by character, like “Mandy”'))}" aria-label="${esc(T('Search outfits'))}" value="${esc(q)}" id="ns-wear-q" data-ns-wear-q data-who="${who}" autocomplete="off" spellcheck="false"></span></div>
         <label class="check"><input type="checkbox" id="ns-bare" data-ns-bare data-who="${who}" ${bare ? 'checked' : ''} ${on ? '' : 'disabled'} aria-describedby="ns-bare-n"><span>${esc(NSW_BARE[who])}</span></label>
         <p class="note" id="ns-bare-n">${esc('Nothing leaves the wardrobe. A part of the body the outfit has nothing for keeps what it has on.')}</p>
@@ -13460,11 +13472,24 @@
         ${rows.length ? `<ul class="ns-wear-list" role="list">${rows.slice(0, most).map(o => nsWearRow(o, who, pick, on)).join('')}</ul>` : `<p class="note" role="status">${esc('No outfit matches that search.')}</p>`}
         ${rows.length > most ? `<p class="note">${esc(T(`${nf.format(rows.length - most)} more outfits match. Type more of the name.`))}</p>` : q ? '' : `<p class="note">${esc('Type a name to find any other character’s clothes.')}</p>`}</div></details>`;
   }
+  // an NPC's outfit as a saved outfit: its pieces, each once, named after the character
+  const nsWearFit = (o, who) => ({character: who, label: 'cbe62f7c', flag: 0, kits: [...new Map(o.custom.map(e => [e.hash, [e.hash, e.state || AH_BASE]])).values()],
+    pieces: Object.fromEntries(o.custom.map(e => [e.hash, AH_SLOTS.find(([k]) => k === e.slot)?.[1]]).filter(([, n]) => n)),
+    name: `${o.p.name}: ${T(o.title)}`.replace(/[<>]/g, '').slice(0, 100)});
   // put one on, take it off, or change whether the own clothes come off
   async function onNsWear(a, b, who) {
     const s = slotOf(S.slot), list = S.items[s?.file]?.charLooks?.presets?.[who] || [], pick = clEdit(draftOf(s.file).charLooks)[who];
     const o = list.flatMap(nsWears).find(x => x.key === b.dataset.key);
     if (!o) return;
+    if (a === 'ns-wear-slot' || a === 'ns-wear-keep') {        // 1.70.0: into the next free outfit slot, or into My outfits
+      const x = nsWearFit(o, who);
+      if (a === 'ns-wear-keep') { await myoSave([{who, t: x, name: x.name}]); return; }
+      if (!wdExp()) return;
+      await myoPut(s, who, x);
+      wdRender(true);
+      $(`[data-act="ns-wear-slot"][data-key="${CSS.escape(o.key)}"]`)?.focus({preventScroll: true});
+      return;
+    }
     const outfits = list.flatMap(nsWears).filter(x => nsWearOn(x, pick)), out = [...new Set(outfits.flatMap(x => x.custom.map(e => e.hash)))];
     if (a === 'ns-wear') {
       await onCharLooks('cl-ah-add', {dataset: {who}, ahEntries: o.custom, ahOut: out, ahBare: nsBareOn(pick)});
@@ -13667,7 +13692,7 @@
       $('[data-ah-hash]')?.focus({preventScroll: true});
       return;
     }
-    if (a === 'ns-wear' || a === 'ns-wear-x') { await onNsWear(a, b, who); return; }   // 1.69.0 (npcoutfits)
+    if (['ns-wear', 'ns-wear-x', 'ns-wear-slot', 'ns-wear-keep'].includes(a)) { await onNsWear(a, b, who); return; }   // 1.69.0 (npcoutfits)
     if (a === 'ns-wear-go') { const f = $('#ns-wear'); if (f) { f.open = true; f.scrollIntoView({block: 'nearest'}); $('[data-ns-wear-q]')?.focus({preventScroll: true}); } return; }
     const cl = {'ns-from-x': 'cl-from-x', 'ns-use': 'cl-use', 'ns-unpick': 'cl-unpick', 'ns-restore': 'cl-restore', 'ns-own': 'cl-own', 'ns-anyway': 'cl-anyway', 'ns-pierce': 'cl-pierce'}[a];
     if (!cl) return;
@@ -14885,10 +14910,14 @@
     const c = oeChar(s.file, who);
     if (!c || c.problem) return head + `<div class="callout danger">${esc(ERR.save_outfits_layout)}${c?.problemDetail ? `<br><span class="note" data-no-i18n>${esc(c.problemDetail)}</span>` : ''}</div>`;
     if (OSH.file !== s.file) oshReset(s.file);
+    if (MYO.open) return head + `<div class="w3e osh-wrap">${w3eWho(who)}${myoPanel(s, who, c)}</div>`;       // My outfits, the same way
     if (OSH.open) return head + `<div class="w3e osh-wrap">${w3eWho(who)}${oshPanel(s, who, c)}</div>`;   // Import a shared outfit, in place of the editor until it closes
     const sel = (OE.sel[s.file] ||= {})[who] || 'current', dr = draftOf(s.file).outfitEditor?.[who] || {slots: {}};
     // Import a shared outfit: under step 2, a quiet second way to fill an outfit
-    const imp = `<div class="osh-bar wd3-imp"><button type="button" class="btn small quiet" data-act="osh-open">${ic('upload')}<span>Import a shared outfit</span></button>
+    if (!MYO.list) myoLoad();
+    const nMine = (MYO.list || []).filter(o => o.character === who).length;
+    const imp = `<div class="osh-bar wd3-imp"><button type="button" class="btn small" data-act="myo-open">${ic('hanger')}<span>My outfits</span>${nMine ? ` <span class="myo-n" data-no-i18n>${nf.format(nMine)}</span>` : ''}</button>
+      <button type="button" class="btn small quiet" data-act="osh-open">${ic('upload')}<span>Import a shared outfit</span></button>
       <span class="w3e-fine">${esc(T('From a code (SG2-… or SG1-…) or an outfit file.'))}</span></div>`;
     const ready = w3dReady(who), name = id => w3eNice(w3dName(id, who), who, id), kind = id => w3eKindName(who, id);
     // the flat stage: the outfit's picture, else (1.53.1) a placeholder while the 3D models are still coming, else the
@@ -14913,6 +14942,7 @@
       const wearExtra = `${takeable.size ? `<p class="w3e-fine">${riskTag('tested')} Take off clears the item’s worn mark in the wardrobe. On a PS5, Lucia’s glasses came off with it and stayed off after the game saved and loaded again. A hat isn’t tested yet.</p>` : ''}
         ${full && takeable.size > takingOff.size ? '<p class="w3e-fine" id="oe-off-full">At most 8 pieces come off in one save. Save these first, then take off the rest.</p>' : ''}
         <div class="w3e-newfrom"><button class="btn primary" data-act="oe-from-current" ${empties.length && cur.kits.length ? '' : 'disabled aria-describedby="oe-from-why"'}>${ic('plus')}<span>Copy into a new outfit</span></button>
+          <button type="button" class="btn quiet" data-act="myo-save" data-key="now:${who}:x" ${cur.kits.length ? '' : 'disabled'}>${ic('hanger')}<span>Save to My outfits</span></button>
           ${elsewhere.length ? '<label class="toggle"><input type="checkbox" role="switch" data-oe="with-props" checked><span class="track" aria-hidden="true"></span> with the hat and glasses</label>' : ''}
           <p class="w3e-fine" ${empties.length && cur.kits.length ? '' : 'id="oe-from-why"'}>${esc(!cur.kits.length ? 'Nothing to copy: the game lists no clothes here.' : empties.length ? 'Copies these clothes into the first empty outfit, where you can change them.' : 'Every outfit is in use. Empty one under Advanced options first.')}</p></div>`;
       const adv = `<details class="w3e-adv"${W3E.adv ? ' open' : ''}><summary data-act="w3e-adv" aria-expanded="${W3E.adv}">${ic('wrench')}<span>Advanced options</span><span class="w3e-adv-sub">${esc(T('Codes of the pieces worn'))}</span></summary>
@@ -14961,7 +14991,8 @@
             ${ch?.detail ? `<details class="w3e-why"><summary><span class="w3e-why-q">Details</span></summary><p data-no-i18n>${esc(`${oeErr[block[0]] || block[0]} ${ch.detail}`)}</p></details>` : ''}`
           : `<p>${n && block && !block.length ? ic('check-circle') : ''}<span>${esc(msg)}</span></p>${allowedNote ? `<p class="w3e-fine">${esc(oeSays('unwritten_garment'))}</p>` : ''}${guessNote ? `<p class="w3e-fine">${esc(oeSays('untested_state'))}</p>` : ''}`}</div>
         ${maskHit ? `<p class="w3e-save-trunk">${ic('car')}<span>${esc(MASK_TIP)}</span></p>` : ''}
-        <div class="w3e-save-acts">${t?.kits?.length && t.label !== '00000000' ? oshMenu(`oe:${who}:${sel}`, x.name || `Outfit ${i + 1}`) : ''}<button type="button" class="btn quiet" data-act="oe-undo" ${undo ? '' : 'disabled'}>${ic('restore')}<span>Undo</span></button>
+        ${oeRoomHtml(s, who, c)}
+        <div class="w3e-save-acts">${t?.kits?.length && t.label !== '00000000' ? oshMenu(`oe:${who}:${sel}`, x.name || `Outfit ${i + 1}`) + `<button type="button" class="btn quiet" data-act="myo-save" data-key="oe:${who}:${esc(sel)}">${ic('hanger')}<span>Save to My outfits</span></button>` : ''}<button type="button" class="btn quiet" data-act="oe-undo" ${undo ? '' : 'disabled'}>${ic('restore')}<span>Undo</span></button>
           <button type="button" class="btn primary" data-act="oe-save" ${n && !block?.length && !running() ? '' : 'disabled'}>${ic('save')}<span>Save edits to this save</span></button></div>
         ${n ? '<p class="w3e-fine w3e-save-same">This saves the outfit together with your other edits, the same as the bar at the bottom of the page.</p>' : ''}</div>`;
       const stateRows = kits.map(([id, st]) => `<li><span class="w3e-adv-nm" data-no-i18n>${esc(name(id))}</span>${oeStatePick(c, {id, state: st})}${oeHash(id)}</li>`).join('');
@@ -15253,14 +15284,19 @@
   const oshSays = code => oshErr[code] || oeErr[code] || 'Couldn’t read that outfit.';
   function oshReset(file) { Object.assign(OSH, {file, open: false, text: '', err: null, detail: '', list: null, pick: 0, who: '', slot: '', allow: false, allowSet: false, autoAllow: null, check: null, checking: false, reading: null, src: ''}); }
   // a piece's name for the file (display only: the importing page uses its own names)
-  const oshPieceName = (who, id) => { try { return w3eNice(w3dName(id, who), who, id) || null; } catch { return null; } };
+  const oshPieceName = (who, id) => { try { const n = w3eNice(w3dName(id, who), who, id); return n && n !== 'Other' && n !== T('Other') ? n : null; } catch { return null; } };
   const oshOutfit = (who, t, name) => ({character: who, label: t.label, flag: t.flag || 0, kits: t.kits.map(k => [k[0], k[1]]), name: name || '',
-    pieces: Object.fromEntries(t.kits.map(([id]) => [id, oshPieceName(who, id)]).filter(([, n]) => n))});
+    pieces: Object.fromEntries(t.kits.map(([id]) => [id, oshPieceName(who, id) || t.pieces?.[id]]).filter(([, n]) => n))});
   // what a Share button shares: 'oe:<who>:<slot>' (the Outfit editor's outfit as it is now), 'of:<who>:<id>' (a
   // ready-made outfit), 'ofs:<who>:<slot>' (a slot under Your outfit slots, as it will be when you save)
   function oshResolve(key) {
     const s = slotOf(S.slot), [kind, who, id] = String(key).split(':');
     if (!s || !['lucia', 'jason'].includes(who)) return null;
+    if (kind === 'my') { const o = MYO.list?.find(x => x.id === id); return o ? {who, t: o, name: o.name} : null; }   // one of My outfits (1.70.0)
+    if (kind === 'now') {                                      // what the character has on, without an NPC look's face, hair and skin
+      const c = oeChar(s.file, who), look = new Set(c?.current?.lookPieces || []);
+      return c?.current ? {who, t: {kits: (c.current.kits || []).filter(k => !look.has(k.id)).map(k => [k.id, k.state]), label: 'cbe62f7c', flag: 0}, name: ''} : null;
+    }
     if (kind === 'md') { const lk = mdLooks(who).find(x => x.id === id); return lk ? {who, t: lk.target, name: lk.title} : null; }
     if (kind === 'oe') {
       const c = oeChar(s.file, who), sl = c?.slots.find(x => x.slot === id);
@@ -15281,10 +15317,221 @@
     }
     return null;
   }
+  // ---- My outfits (1.70.0, the owner, 28 Dec 2026: "save a fit to save garage on the app so you don't always have to find
+  // the share code or remember it"; engine/myoutfits.py): the player's own library, kept in Save Garage's data folder and in
+  // no save. An outfit goes in from any Share menu, from what a character has on, from an imported code or file and from an NPC's
+  // clothes, and from here into an outfit slot of any save through oeSet, as an imported one does. savegarage.dev's demo and web
+  // editor have no data folder of the player's: there the list stays in this browser.
+  const MYO = {list: null, max: 300, loading: false, failed: '', open: false, edit: '', q: '', last: '', busy: false};
+  const MYO_LOCAL = 'save-garage-my-outfits';
+  const myoHere = () => !!(window.SG_DEMO || S.state?.webEdit);
+  const myoErr = {my_outfit_empty: 'Only an outfit with clothes can be saved.', my_outfits_full: 'My outfits is full (300). Delete one you don’t need first.',
+    my_outfit_name: 'Type a name first.', my_outfit_gone: 'That outfit isn’t in My outfits any more.', my_outfits_newer: 'My outfits was saved by a newer version of Save Garage. Update Save Garage to use it.',
+    my_outfits_not_kept: 'My outfits couldn’t be saved to Save Garage’s folder. Check that the disk isn’t full, then try again.'};
+  const myoSays = code => myoErr[code] || oshErr[code] || 'My outfits couldn’t be changed. Try again.';
+  function myoBrowser(body) {                                  // the same as the engine's act(), in this browser
+    let list = [];
+    try { const v = JSON.parse(localStorage.getItem(MYO_LOCAL) || '[]'); if (Array.isArray(v)) list = v.filter(o => o?.id && Array.isArray(o.kits) && ['lucia', 'jason'].includes(o.character)); } catch { /* none yet */ }
+    if (!body) return {outfits: list, max: 300};
+    const out = {}, sig = o => o.character + [...o.kits].map(k => k.join('.')).sort().join(' ');
+    if (body.op === 'add') {
+      out.ids = []; out.again = 0;
+      for (const o of body.outfits) {
+        const old = list.find(x => sig(x) === sig(o));
+        if (old) { out.ids.push(old.id); out.again++; continue; }
+        const x = {...o, name: o.name || 'Outfit', id: Array.from({length: 12}, () => Math.floor(Math.random() * 16).toString(16)).join(''), at: Math.floor(Date.now() / 1000)};
+        list.unshift(x); out.ids.push(x.id);
+      }
+      if (list.length > 300) return {refused: 'my_outfits_full'};
+    } else if (body.op === 'rename') { const o = list.find(x => x.id === body.id); if (!o) return {refused: 'my_outfit_gone'}; o.name = String(body.name).slice(0, 100); }
+    else if (body.op === 'delete') list = list.filter(x => x.id !== body.id);
+    try { localStorage.setItem(MYO_LOCAL, JSON.stringify(list)); } catch { return {refused: 'my_outfits_not_kept'}; }
+    return {...out, outfits: list, max: 300};
+  }
+  async function myoLoad() {
+    if (MYO.loading) return;
+    MYO.loading = true;
+    let r;
+    try { r = myoHere() ? myoBrowser() : await api('/api/my-outfits'); } catch { r = {refused: 'my_outfits_unread'}; }
+    Object.assign(MYO, {list: r.outfits || [], max: r.max || 300, failed: r.refused || '', loading: false});
+    if (S.tab === 'wardrobe') wdRender(true);
+  }
+  // one change; the answer when it went in, else null (said in a toast)
+  async function myoDo(body) {
+    if (MYO.busy) return null;
+    MYO.busy = true;
+    let r;
+    try { r = myoHere() ? myoBrowser(body) : await api('/api/my-outfits', body); } catch { r = {refused: 'request_failed'}; } finally { MYO.busy = false; }
+    if (r.refused) { toast(T(myoSays(r.refused)), 'error'); return null; }
+    Object.assign(MYO, {list: r.outfits, max: r.max || 300, failed: ''});
+    return r;
+  }
+  // a name to start with: the outfit's own, unless it is only the game's "Outfit"
+  function myoName(who, name) {
+    const n = String(name || '').replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, 100);
+    if (n && !/^Outfit( \d+)?$/.test(n)) return n;
+    const used = new Set((MYO.list || []).map(o => o.name));
+    let i = 1;
+    while (used.has(`${whoName(who)} ${i}`)) i++;
+    return `${whoName(who)} ${i}`;
+  }
+  async function myoSave(xs) {
+    if (!MYO.list) await myoLoad();
+    const had = new Set((MYO.list || []).map(o => o.name)), outfits = [];
+    for (const x of xs) { const o = oshOutfit(x.who, x.t, myoName(x.who, x.name)); had.add(o.name); outfits.push(o); }
+    const r = await myoDo({op: 'add', outfits});
+    if (!r) return;
+    MYO.last = r.ids[0];
+    const act = {act: 'myo-open', label: T('My outfits')};
+    if (xs.length === 1) toast(T(r.again ? 'This outfit is in My outfits already.' : 'Saved to My outfits. You can use it in every save now.'), 'ok', act);
+    else toast(T(`${nf.format(xs.length - r.again)} outfits saved to My outfits.`), 'ok', act);
+  }
+  // an outfit into a slot of this save (the next free one, or slot): fitted, and with the outfit's allow switch on when its
+  // pieces need it, as Import a shared outfit does. The slot's number, or 0
+  async function myoPut(s, who, o, slot = '') {
+    if (!oeChar(s.file, who)) await oeLoad(s.file);
+    const c = oeChar(s.file, who);
+    if (!c || c.problem) { toast(T(oeErr[c?.problem] || 'The Outfit editor can’t read this save’s outfits.'), 'error'); return 0; }
+    const at = slot || (ofLeft(s.file, who) ? oshSlots(c).find(sl => oeFree(s.file, who, c, sl))?.slot : '');
+    if (!at) { toast(T(who === 'jason' ? 'All of Jason’s outfit slots are in use. Empty one in the Outfit editor first.' : 'All of Lucia’s outfit slots are in use. Empty one in the Outfit editor first.')); return 0; }
+    const [x] = oshFit(o, c, at), dr = draftOf(s.file).outfitEditor?.[who] || {};
+    const target = {kits: x.kits.map(k => [k[0], k[1]]), label: x.label && x.label !== '00000000' ? x.label : 'cbe62f7c', flag: x.flag || 0};
+    let r = null;
+    try { r = await api('/api/outfit-editor/check', {file: s.file, edit: {[who]: {slots: {[at]: target}, ...(dr.allowUntested ? {allowUntested: true} : {})}}}); } catch { /* the editor's own check says what is wrong */ }
+    oeSet(s.file, who, at, {...target, ...(oshNeedsAllow(r, who, at).length ? {allowUnwritten: true} : {})});
+    if (!oeSame(oeNow(s.file, who, c, at)?.kits, target.kits)) return 0;       // Saved outfits holds that slot (oeSet said so)
+    (OE.sel[s.file] ||= {})[who] = at;
+    const n = c.slots.findIndex(sl => sl.slot === at) + 1;
+    toast(T(`Put in Outfit ${n}. It is written when you save your edits.`), 'ok', {act: 'oe-undo', label: T('Undo')});
+    return n;
+  }
+  // the outfits of this save that hold these clothes now
+  const myoIn = (s, who, c, o) => { const k = oshKits(o.kits); return c.slots.map((sl, i) => { const t = oeNow(s.file, who, c, sl.slot); return t && oshKits(t.kits) === k ? i + 1 : 0; }).filter(Boolean); };
+  const oshKits = ks => ks.map(k => k[0]).sort().join(' ');
+  function myoRow(s, who, c, o) {
+    const ids = o.kits.map(k => k[0]), at = myoIn(s, who, c, o), xs = ids.slice(0, 4);
+    const pics = `<span class="w3e-mos n${xs.length}" aria-hidden="true">${xs.map(id => w3ePic(who, id, 'w3e-mimg')).join('')}</span>`;
+    const what = [...new Set(ids.map(id => oshPieceName(who, id) || (o.pieces?.[id] ? T(o.pieces[id]) : '')).filter(Boolean))].join(', ');
+    if (MYO.edit === o.id) return `<li class="myo-row"><form class="myo-form" data-myo-form data-id="${esc(o.id)}"><label class="myo-lab" for="myo-name">Name</label>
+        <input type="text" id="myo-name" class="in" data-myo-name maxlength="100" value="${esc(o.name)}" autocomplete="off" dir="auto">
+        <button type="submit" class="btn small primary">${ic('check')}<span>Save the name</span></button><button type="button" class="btn small quiet" data-act="myo-noname">Cancel</button></form></li>`;
+    return `<li class="myo-row${o.id === MYO.last ? ' is-new' : ''}">${pics}<div class="myo-txt"><strong data-no-i18n dir="auto">${esc(o.name)}</strong>
+        <span class="myo-sub"><span>${esc(ids.length === 1 ? '1 piece' : `${nf.format(ids.length)} pieces`)}</span>${at.length ? ` <span class="w3e-pill is-new">${esc(`Outfit ${at[0]}`)}</span>` : ''}</span>
+        ${what ? `<span class="myo-what" data-no-i18n>${esc(what)}</span>` : ''}</div>
+      <div class="myo-acts"><button type="button" class="btn small" data-act="myo-put" data-id="${esc(o.id)}" aria-label="${esc(`${T('Put in an outfit slot')}: ${o.name}`)}">${ic('plus')}<span>Put in an outfit slot</span></button>
+        ${oshMenu(`my:${who}:${o.id}`, o.name)}
+        <button type="button" class="w3e-icon" data-act="myo-name" data-id="${esc(o.id)}" title="${esc(T('Rename'))}" aria-label="${esc(`${T('Rename')}: ${o.name}`)}">${ic('pencil')}</button>
+        <button type="button" class="w3e-icon" data-act="myo-del" data-id="${esc(o.id)}" title="${esc(T('Delete'))}" aria-label="${esc(`${T('Delete')}: ${o.name}`)}">${ic('trash')}</button></div></li>`;
+  }
+  // the clothes this save has no room to keep drawing data for, with the outfits they are in (the check's 'room')
+  function oeRoomHtml(s, who, c) {
+    const left = OE.check[s.file]?.room?.[who]?.left || [];
+    if (!left.length) return '';
+    // by outfit, the ones that miss clothes first: "Outfit 8: Shoes, 1 more piece"
+    const by = c.slots.map((sl, i) => { const has = new Set((oeNow(s.file, who, c, sl.slot)?.kits || []).map(k => k[0])); return {n: i + 1, xs: left.filter(x => has.has(x[0]))}; }).filter(x => x.xs.length)
+      .sort((x, y) => y.xs.some(z => !z[2]) - x.xs.some(z => !z[2]) || x.n - y.n);
+    const rows = by.map(({n, xs}) => `<li><strong>${esc(`Outfit ${n}`)}</strong>: ${ahKinds(xs.map(x => x[1]))}</li>`).join('');
+    return `<div class="w3e-note oe-room" role="note">${ic('info')}<div><p>${esc('There is no room left for the drawing data of these pieces, so the game may leave them out or show default clothes:')}</p><ul class="oe-room-list">${rows}</ul>
+      <p class="w3e-fine">${esc('The game keeps drawing data for about 20 pieces per character, a look from NPC swap included. Clothes get a place before jewellery, watches and glasses.')}</p></div></div>`;
+  }
+  function myoPanel(s, who, c) {
+    if (!MYO.list) myoLoad();
+    const all = (MYO.list || []).filter(o => o.character === who), words = MYO.q.toLowerCase().trim().split(/\s+/).filter(Boolean), other = who === 'lucia' ? 'jason' : 'lucia';
+    const rows = all.filter(o => { const t = `${o.name} ${Object.values(o.pieces || {}).join(' ')}`.toLowerCase(); return words.every(w => t.includes(w)); });
+    const nOther = (MYO.list || []).length - all.length, free = ofLeft(s.file, who), now = oshResolve(`now:${who}:x`);
+    const body = !MYO.list ? `<p class="w3e-fine" role="status">${esc('Reading My outfits…')}</p>`
+      : MYO.failed ? `<div class="w3e-note is-bad" role="alert">${ic('sign-caution')}<div><p>${esc(MYO.failed === 'my_outfits_unread' ? 'My outfits couldn’t be read. Close this list and open it again.' : myoSays(MYO.failed))}</p></div></div>`
+      : rows.length ? `<ul class="myo-list">${rows.map(o => myoRow(s, who, c, o)).join('')}</ul>`
+      : all.length ? `<p class="w3e-fine" role="status">${esc('No outfit matches that search.')}</p>`
+      : `<div class="w3e-empty">${ic('hanger')}<div><p>${esc(who === 'jason' ? 'No outfits for Jason yet.' : 'No outfits for Lucia yet.')}</p><p class="w3e-fine">${esc('Open an outfit and press Save to My outfits. It is also in every Share menu, and next to the clothes in NPC swap.')}</p></div></div>`;
+    const nPending = Object.values(draftOf(s.file).outfitEditor?.[who]?.slots || {}).filter(Boolean).length;
+    return `<section class="osh-imp myo" aria-labelledby="myo-h"><div class="w3e-sec-h"><h4 class="w3e-h" id="myo-h" tabindex="-1">My outfits</h4><button type="button" class="btn small quiet" data-act="myo-close">${ic('x')}<span>Back to the Outfit editor</span></button></div>
+      <p class="w3e-fine">${esc(myoHere() ? 'Outfits you keep in this browser. They work in every save.' : 'Outfits you keep in Save Garage on this computer. They work in every save, and stay when you delete a save.')}</p>
+      <div class="myo-bar">${all.length > 6 ? `<label class="search">${ic('search')}<input type="search" id="myo-q" data-myo-q value="${esc(MYO.q)}" placeholder="${esc(T('Search My outfits'))}" aria-label="${esc(T('Search My outfits'))}" autocomplete="off" spellcheck="false"></label>` : ''}
+        ${oshCan(now) ? `<button type="button" class="btn small" data-act="myo-save" data-key="now:${who}:x">${ic('save')}<span>${esc(who === 'jason' ? 'Save what Jason has on' : 'Save what Lucia has on')}</span></button>` : ''}
+        ${all.length ? `<button type="button" class="btn small quiet" data-act="myo-file">${ic('download')}<span>Download them as a file</span></button>` : ''}
+        <span class="w3e-fine">${esc(T(free === 1 ? '1 outfit slot free in this save' : `${nf.format(free)} outfit slots free in this save`))}</span></div>
+      ${body}
+      ${nPending ? `<div class="w3e-note is-info">${ic('info')}<div><p>${esc(T(nPending === 1 ? '1 outfit is waiting to be saved. Press Save edits when you are done.' : `${nf.format(nPending)} outfits are waiting to be saved. Press Save edits when you are done.`))}</p></div></div>` : ''}
+      ${oeRoomHtml(s, who, c)}
+      ${nOther ? `<p class="w3e-fine">${esc(T(other === 'jason' ? `${nf.format(nOther)} more for Jason: pick him above to see them.` : `${nf.format(nOther)} more for Lucia: pick her above to see them.`))}</p>` : ''}</section>`;
+  }
+  async function onMyOutfits(a, b) {
+    const s = slotOf(S.slot); if (!s) return;
+    const who = b.dataset.who === 'jason' || b.dataset.who === 'lucia' ? b.dataset.who : S.wd.who === 'jason' ? 'jason' : 'lucia', o = MYO.list?.find(x => x.id === b.dataset.id);
+    const back = sel => $(sel)?.focus({preventScroll: true});
+    if (a === 'myo-open') {                                    // the button in the Outfit editor, or the toast's
+      Object.assign(MYO, {open: true, edit: '', q: ''});
+      if (OSH.open) oshReset(s.file);
+      toastEl.classList.remove('show');
+      S.wd.who = who; S.wd.sub = 'editor';
+      if (S.tab === 'wardrobe') wdRender(true); else { S.tab = 'wardrobe'; S.mainKey = ''; renderMain(); renderPending(); }
+      back('#myo-h');
+      $('#myo-h')?.scrollIntoView({block: 'nearest'}); return;
+    }
+    if (a === 'myo-close') { MYO.open = false; MYO.edit = ''; wdRender(true); back('[data-act="myo-open"]'); return; }
+    if (a === 'myo-save') {
+      const x = oshResolve(b.dataset.key);
+      b.closest('details')?.removeAttribute('open');
+      if (!x?.t.kits.length) { toast(T('Only an outfit with clothes can be saved.')); return; }
+      if (b.dataset.key.startsWith('now:')) {                  // the hat and glasses are kept outside the outfit worn: with it, as Copy into a new outfit does
+        const cur = oeChar(s.file, x.who).current, look = new Set(cur.lookPieces || []), on = (cur.wornElsewhere || []).filter(h => !look.has(h) && !x.t.kits.some(k => k[0] === h));
+        x.t.kits.push(...await Promise.all(on.map(h => api(`/api/equip?file=${encodeURIComponent(s.file)}&who=${x.who}&hash=${h}`).then(r => [h, r.item?.state || AH_BASE], () => [h, AH_BASE]))));
+      }
+      await myoSave([x]);
+      if (MYO.open) wdRender(true);
+      return;
+    }
+    if (a === 'myo-save-in') {                                 // the outfits of a code or file someone shared
+      const xs = (b.dataset.all ? OSH.list || [] : [oshPicked()]).filter(x => x?.kits.length).map(x => ({who: x.character, t: x, name: x.name || ''}));
+      if (xs.length) await myoSave(xs);
+      return;
+    }
+    if (a === 'myo-file') {
+      const list = (MYO.list || []).filter(x => x.character === who).map(x => oshOutfit(who, x, x.name)), most = window.SGOutfitShare.MAX_OUTFITS;
+      try { for (let i = 0; i < list.length; i += most) oshDownload(list.slice(i, i + most), `${whoName(who)}-my-outfits${list.length > most ? `-${i / most + 1}` : ''}`);
+        toast(T('Outfit file saved to your downloads.'), 'ok'); } catch (e) { toast(oshSays(e.code), 'error'); }
+      return;
+    }
+    if (a === 'myo-noname') { const id = MYO.edit; MYO.edit = ''; wdRender(true); back(`[data-act="myo-name"][data-id="${CSS.escape(id)}"]`); return; }
+    if (!o) return;
+    if (a === 'myo-put') { await myoPut(s, o.character, o); wdRender(true); back(`[data-act="myo-put"][data-id="${CSS.escape(o.id)}"]`); return; }
+    if (a === 'myo-name') { MYO.edit = o.id; wdRender(true); const f = $('#myo-name'); f?.focus({preventScroll: true}); f?.select(); return; }
+    if (a === 'myo-del') {
+      const at = $$('.myo-row [data-act="myo-del"]').findIndex(x => x.dataset.id === o.id);
+      if (!await myoDo({op: 'delete', id: o.id})) return;
+      MYO.gone = o; wdRender(true);
+      toast(T('Deleted from My outfits. Your saves keep theirs.'), 'info', {act: 'myo-undo', label: T('Undo')});
+      const left = $$('.myo-row [data-act="myo-del"]'); (left[Math.min(at, left.length - 1)] || $('#myo-h'))?.focus({preventScroll: true});
+    }
+  }
+  async function myoUndo() {                                   // a deleted one back in
+    const {id: _i, at: _a, ...o} = MYO.gone || {};
+    if (!o.kits) return;
+    MYO.gone = null;
+    const r = await myoDo({op: 'add', outfits: [o]});
+    if (!r) return;
+    MYO.last = r.ids[0]; toastEl.classList.remove('show'); wdRender(true); $('#myo-h')?.focus({preventScroll: true});
+  }
+  document.addEventListener('submit', async e => {
+    const f = e.target.closest?.('[data-myo-form]');
+    if (!f) return;
+    e.preventDefault();
+    const name = f.querySelector('[data-myo-name]').value.replace(/[\u0000-\u001f\u007f<>]/g, '').trim(), id = f.dataset.id;
+    if (!name) { toast(T(myoErr.my_outfit_name)); return; }
+    if (!await myoDo({op: 'rename', id, name})) return;
+    MYO.edit = ''; wdRender(true); $(`[data-act="myo-name"][data-id="${CSS.escape(id)}"]`)?.focus({preventScroll: true});
+  });
+  document.addEventListener('input', e => {
+    if (!e.target?.matches?.('[data-myo-q]')) return;
+    MYO.q = e.target.value; const pos = e.target.selectionStart;
+    wdRender(true);
+    const n = $('[data-myo-q]'); if (n) { n.focus({preventScroll: true}); n.setSelectionRange(pos, pos); }
+  });
   const oshCan = x => !!(x && x.t.kits.length && x.t.label && x.t.label !== '00000000');
   // the Share control: Copy code and Download file, folded under one button
   const oshMenu = (key, label) => `<details class="osh-menu"><summary class="btn small quiet">${ic('send')}<span>Share</span></summary>
-      <div class="osh-pop" role="group" aria-label="${esc(`${T('Share')}: ${label}`)}"><button type="button" class="btn small quiet" data-act="osh-copy" data-key="${esc(key)}">${ic('copy')}<span>Copy code</span></button>
+      <div class="osh-pop" role="group" aria-label="${esc(`${T('Share')}: ${label}`)}">${key.startsWith('my:') ? '' : `<button type="button" class="btn small quiet" data-act="myo-save" data-key="${esc(key)}">${ic('save')}<span>Save to My outfits</span></button>`}<button type="button" class="btn small quiet" data-act="osh-copy" data-key="${esc(key)}">${ic('copy')}<span>Copy code</span></button>
         <button type="button" class="btn small quiet" data-act="osh-file" data-key="${esc(key)}">${ic('download')}<span>Download file</span></button></div></details>`;
   function oshClip(text) {
     const done = () => toast(T('Code copied. Paste it in a chat, or in Import a shared outfit in the Outfit editor.'), 'ok');
@@ -15413,7 +15660,9 @@
           <div class="w3e-save${block?.length ? ' is-bad' : ''}"><div class="w3e-save-txt" role="status" aria-live="polite">${verdict}</div></div>
           ${allowSw}${ackSw}
           <div class="row osh-put"><label class="ga-sel"><span>Put it in</span><select data-osh="slot"><option value="">${esc(T('Choose an outfit'))}</option>${opts}</select></label>
-            <button type="button" class="btn primary" data-act="osh-put" ${OSH.slot ? '' : 'disabled'}>${ic('plus')}<span>Put it in this outfit</span></button></div>
+            <button type="button" class="btn primary" data-act="osh-put" ${OSH.slot ? '' : 'disabled'}>${ic('plus')}<span>Put it in this outfit</span></button>
+            <button type="button" class="btn quiet" data-act="myo-save-in">${ic('save')}<span>Save to My outfits</span></button>
+            ${OSH.list.length > 1 ? `<button type="button" class="btn quiet" data-act="myo-save-in" data-all="1"><span>${esc(T(`Save all ${nf.format(OSH.list.length)} to My outfits`))}</span></button>` : ''}</div>
           <p class="w3e-fine">Nothing is saved yet: it goes into the Outfit editor, where Save edits to this save writes it after the same check as any outfit.</p></div>`;
       }
     }
@@ -32026,7 +32275,7 @@
         para('Open Wardrobe and gear, then Tools & hair, and type the code under Add by item code. It takes a hash of 8 hexadecimal digits, with or without 0x, or the internal name another tool shows. Clothes, hair, guns, costume pieces and other characters’ pieces are all found.',
           'It says what the item is, whose it is, whether the character has it and whether the game has ever written it, then adds it the way Save Garage adds that kind of item: to the wardrobe, in the Barber, with a game outfit under Saved outfits, or in the Outfit editor.',
           'An item Save Garage has never seen the game write that way needs Experimental options: keep a backup of your save. A code Save Garage doesn’t know is never written.',
-          'Codes of other characters’ outfit pieces are named too, with who wears them and whose body they suit. A player got one to show in the game by mixing it into an outfit with the character’s own clothes, but an outfit made only of NPC pieces comes out empty. The Outfit editor adds one by its code when you turn on its experimental “Allow pieces the game hasn’t given”.')],
+          'Codes of other characters’ outfit pieces are named too, with who wears them and whose body they suit. The game shows such a piece only with drawing data, which Save Garage adds when you save, as long as there is room for it. The Outfit editor adds one by its code when you turn on its experimental “Allow pieces the game hasn’t given”.')],
       // 1.70.0 (Discord: phantomslayer._, kelvin04154, sleepietv, 26 Dec 2026): added jets looked for under their own name, or
       // parked without the call, which never list (GA_CALL_OFF, GA_CALL_NOTE)
       ['jet-call', 'My jet or helicopter isn’t in ScooterBrothers',
@@ -32335,6 +32584,7 @@
     ['Ready-made outfits', [W_EDIT, W_WD, 'Saved outfits'], 'ready made outfits share codes import', {tab: 'wardrobe', wd: 'outfits', ofv: 'ready', find: 'Ready-made outfits'}],
     ['Outfits in the car trunk', [W_EDIT, W_WD, 'Saved outfits'], 'trunk outfits full 5/5 empty clear invisible stuck add to trunk', {tab: 'wardrobe', wd: 'outfits', ofv: 'slots', find: 'Outfits in the car trunk'}],
     ['Your outfit slots', [W_EDIT, W_WD, 'Saved outfits'], 'empty replace remove outfit slot download outfits file', {tab: 'wardrobe', wd: 'outfits', ofv: 'slots', find: 'Your outfit slots'}],
+    ['My outfits', [W_EDIT, W_WD, 'Outfit editor'], 'my outfits save outfit fit keep library favourite reuse remember own list wardrobe collection', {tab: 'wardrobe', wd: 'editor', find: 'My outfits'}],
     ['Import a shared outfit', [W_EDIT, W_WD, 'Outfit editor'], 'share code SG2 SG1 outfit file import paste put insert outfit code', {tab: 'wardrobe', wd: 'editor', find: 'Import a shared outfit'}],
     ['Outfit editor', [W_EDIT, W_WD], 'outfit editor remove all clothing naked nude undress bare build custom outfit hash pieces 3d costume bondage suit gimp latex bodysuit furry mascot animal onesie fursuit tail mermaid antlers werewolf rabbit bunny mask try on other characters advanced options put insert piece code chains rings glasses jewelry vest holster swap order reorder move outfit slot number', {tab: 'wardrobe', wd: 'editor'}],
     // 1.54.0: the costume looks under Ready-made outfits (moddedlooks.py, group 'costume')
@@ -32474,7 +32724,7 @@
     for (const [t, line, go] of FIXES) list.push({t, w: [W_EDIT, 'Fix a problem'], k: fold(line), go, line});
     return list;
   }
-  const FIND_START = ['Open a save on this computer', 'Which save should I edit?', 'Bank account', 'Unlock all clothing for both', 'Add a car', 'Import a shared car', 'Import a shared outfit', 'Play as another character', 'Body sliders', 'Allow Save Garage through Windows Firewall', 'What does Experimental mean?', 'My edits don’t show in the game'];
+  const FIND_START = ['Open a save on this computer', 'Which save should I edit?', 'Bank account', 'Unlock all clothing for both', 'Add a car', 'Import a shared car', 'Import a shared outfit', 'My outfits', 'Play as another character', 'Body sliders', 'Allow Save Garage through Windows Firewall', 'What does Experimental mean?', 'My edits don’t show in the game'];
   // 1.61.x (qolfind-161: about 25 players asked where a code goes, "where do I put the outfit code", "0x88... shirt"): a
   // pasted car code, outfit code or 8 digit hex hash gives the places it goes as the first results, the code carried into
   // that place's box (go.paste, findPaste). Nothing is read or written until the player does it there.
@@ -35359,6 +35609,8 @@
     if (a.startsWith('eq-')) { onEquip(a, b); return; }
     if (a.startsWith('ic-')) { onItemCode(a, b); return; }   // Add by item code (1.57.0)
     if (a.startsWith('oe-')) { onOutfitEditor(a, b); return; }
+    if (a === 'myo-undo') { myoUndo(); return; }
+    if (a.startsWith('myo-')) { onMyOutfits(a, b); return; }   // My outfits (1.70.0)
     if (a.startsWith('osh-')) { onShare(a, b); return; }
     if (a === 'to-clear') { onTrunk(b); return; }
     if (a.startsWith('vsh-')) { onVsh(a, b); return; }

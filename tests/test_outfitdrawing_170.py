@@ -6,6 +6,7 @@ entries the game keeps have room."""
 import pathlib
 import sys
 import unittest
+import unittest.mock
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import synth  # noqa: F401  (puts engine on sys.path)
@@ -118,8 +119,72 @@ class SavedOutfits(unittest.TestCase):
         parts = [fam('lucia', p, 8) for p in ('tops', 'bottoms', 'feet', 'acc')]
         t = fl.Save(savedit.apply(self.b, edit({at[i]: [p[i] for p in parts] for i in range(6)}))[0]).text(L.LOOKS)
         got = [k for k in D._outfits(t, 'lucia', [at[5]])[0] if D.garment(k)]
-        self.assertEqual(got[:4], [p[5] for p in parts])
-        self.assertNotEqual([k for k in D._outfits(t, 'lucia')[0] if D.garment(k)][:4], got[:4])
+        mine = [p[5] for p in parts]
+        self.assertEqual([k for k in got if not D.small(k)][:3], mine[:3])
+        self.assertEqual([k for k in got if D.small(k)][0], mine[3])                     # an accessory (jewellery)
+        self.assertNotEqual([k for k in D._outfits(t, 'lucia')[0] if D.garment(k)][:3], got[:3])
+
+    def test_clothes_before_jewellery(self):
+        """The owner, 28 Dec 2026: NPC outfits without a save for each. Seven outfits of three clothes and two small pieces: the
+        clothes get the places, the jewellery what is left, and an outfit put in later gets the place of jewellery."""
+        for who in L.WHO:
+            with self.subTest(who):
+                tag = {'lucia': '_fr', 'jason': '_mr'}[who]
+                gems = [k for k in sorted(npcpiecedata.PIECES) if D.garment(k) and D.small(k) and tag in npcpiecedata.PIECES[k][0]]
+                self.assertGreater(len(gems), 20)
+                parts = [fam(who, p, 9) for p in ('tops', 'bottoms', 'feet')]
+                self.assertFalse(any(D.small(k) for p in parts for k in p))
+                at = [s for s, _ in sorted(slots(self.b, who).items())]
+                have = lambda b: set(ids(b, who)[:L.CACHE_N])
+                n = ids(self.b, who)[:L.CACHE_N - 1].count('00000000')
+                fits = {at[i]: [p[i] for p in parts] + gems[2 * i:2 * i + 2] for i in range(7)}
+                clothes = lambda i: {p[i] for p in parts}
+                b, log = savedit.apply(self.b, edit(fits, who))                               # all at once
+                self.assertGreaterEqual(sum(clothes(i) <= have(b) for i in range(7)), min(7, n // 3))
+                self.assertTrue(all(D.small(k) for x in log for k in x.get('noRoom', [])) or n < 21)
+                one = self.b                                                                  # one save after the other
+                for s in at[:7]:
+                    one, log = savedit.apply(one, edit({s: fits[s]}, who))
+                self.assertGreaterEqual(sum(clothes(i) <= have(one) for i in range(7)), min(7, n // 3))
+                self.assertEqual(have(one) >= clothes(0), True)                               # the first one still whole
+                left = next(x['noRoom'] for x in log if 'noRoom' in x)
+                self.assertTrue(left)
+                self.assertFalse(set(left) & have(one))                                       # what gave way is named too
+
+    def test_what_is_worn_keeps_its_jewellery(self):
+        who = 'lucia'
+        gem = next(k for k in sorted(npcpiecedata.PIECES) if D.garment(k) and D.small(k) and '_fr' in npcpiecedata.PIECES[k][0])
+        s = fl.Save(self.b)
+        t = s.text(L.LOOKS)
+        parts = [fam(who, p, 9) for p in ('tops', 'bottoms', 'feet')]
+        at = sorted(slots(self.b, who))
+        full = savedit.apply(self.b, edit({at[i]: [p[i] for p in parts] for i in range(8)}))[0]
+        t = fl.Save(full).text(L.LOOKS)
+        real = L.worn_state
+        def worn(t, w):                                                                       # as if she had the piece on
+            st = dict(real(t, w))
+            if w == who:
+                st['kits'] = (st['kits'][0], list(st['kits'][1]) + [(gem, BASE)])
+            return st
+        with unittest.mock.patch.object(L, 'worn_state', worn):
+            order = [k for k in D._outfits(t, who, [at[0]])[0] if D.garment(k)]
+        self.assertIn(gem, order[:1 + sum(1 for k, _ in real(t, who)['kits'][1] if D.garment(k))])
+
+    def test_room_for_the_editor(self):
+        """The Outfit editor says before saving which pieces have no room (/api/outfit-editor/check 'room')."""
+        at = sorted(slots(self.b))
+        parts = [fam('lucia', p, 9) for p in ('tops', 'bottoms', 'feet')]
+        few, many = ({at[i]: [p[i] for p in parts] for i in range(n)} for n in (2, 9))
+        for want, some in ((few, False), (many, True)):
+            e = edit(want)['outfitEditor']
+            import outfiteditor
+            after = outfiteditor.apply(self.b, e)[0]
+            room = D.room(after, self.b, e)
+            self.assertEqual(bool(room['lucia']['left']), some)
+            self.assertNotIn('jason', room)
+            _, log = savedit.apply(self.b, edit(want))
+            self.assertEqual([x[0] for x in room['lucia']['left']], next(x['noRoom'] for x in log if 'noRoom' in x))
+        self.assertTrue(all(len(x) == 3 for x in room['lucia']['left']))
 
     def test_one_piece_of_each_model_first(self):
         by = {}

@@ -173,7 +173,7 @@ class OnASaveInOrdinaryClothes(unittest.TestCase):
 
 class Page(unittest.TestCase):
     def test_wired_in(self):
-        for s in ('${nsWearHtml(who, list, pick, cw?.now, on)}', "if (a === 'ns-wear' || a === 'ns-wear-x')", "['Clothes made for a character', [W_EDIT, 'NPC swap']",
+        for s in ('${nsWearHtml(who, list, pick, cw?.now, on)}', "if (['ns-wear', 'ns-wear-x', 'ns-wear-slot', 'ns-wear-keep'].includes(a))", "['Clothes made for a character', [W_EDIT, 'NPC swap']",
                   "...(v.bare === true ? {bare: true} : {})", 'data-ns-wear-q'):
             self.assertIn(s, JS)
 

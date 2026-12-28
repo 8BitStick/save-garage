@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import urlsplit, parse_qs, quote, unquote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import textcodecs  # noqa: F401  (first: Python's text codecs, before any thread; GitHub #767)
-import money, garlic, garlicstats, savedit, updater, slotreuse, savetimes, gtatitles, drafts, slotnotes
+import money, garlic, garlicstats, savedit, updater, slotreuse, savetimes, gtatitles, drafts, myoutfits, slotnotes
 import garlicbackups
 import removedsaves
 import poolrouting
@@ -4099,6 +4099,11 @@ def read_slot(name, top, standalone=False):
 def draft_store():
     """The unsaved edits the page keeps here across a restart (drafts.py), in the data folder."""
     return drafts.Store(DATA / 'drafts')
+
+
+def my_outfits():
+    """My outfits (myoutfits.py, 1.70.0): the player's own library of outfits, in the data folder."""
+    return myoutfits.Store(DATA)
 
 
 def draft_scope():
@@ -9646,7 +9651,7 @@ class _Parts:
 # statespeed-161: every other POST may change the downloads (open, delete, send, take a save out), so what /api/state
 # read from the folders is read again after it (scans_changed). These change none and come often (a preview on each
 # pick).
-SCAN_QUIET_POSTS = frozenset(('/api/preview', '/api/discover', '/api/network', '/api/drafts', '/api/slot-note',
+SCAN_QUIET_POSTS = frozenset(('/api/preview', '/api/discover', '/api/network', '/api/drafts', '/api/my-outfits', '/api/slot-note',
                               '/api/garage/buildpreset-preview', '/api/worker/test', '/api/update/check',
                               '/api/outfit-editor/check', '/api/local-open-folder'))
 
@@ -11197,6 +11202,11 @@ class H(BaseHTTPRequestHandler):
             keys = [k for k in parse_qs(url.query).get('keys', [''])[0].split(',') if k][:64]
             mine = draft_keys()
             return self._send(200, {'drafts': draft_store().get([k for k in keys if k in mine])})
+        if path == '/api/my-outfits':              # 1.70.0: the player's own library of outfits (myoutfits.py)
+            try:
+                return self._send(200, {'outfits': my_outfits().list(), 'max': myoutfits.MAX})
+            except myoutfits.fl.FeatureError as e:
+                return self._send(200, {'refused': str(e), 'outfits': [], 'max': myoutfits.MAX})
         if path == '/api/local-library':
             return self._send(200, {'files': local_edit_files()})
         if path == '/api/local-history':
@@ -11744,6 +11754,14 @@ class H(BaseHTTPRequestHandler):
                 except OSError as e:             # the data folder can't be written: the page keeps its own copy
                     raise Fail('draft_not_kept', repr(e))
                 return self._send(200, {'ok': True})
+            if path == '/api/my-outfits':              # 1.70.0: keep an outfit, name it or take it out (myoutfits.py); no save is touched
+                try:
+                    return self._send(200, myoutfits.act(my_outfits(), body))
+                except myoutfits.fl.FeatureError as e:
+                    return self._send(200, {'refused': str(e), 'detail': getattr(e, 'detail', None)})
+                except OSError as e:             # the data folder can't be written
+                    print('my outfits: %r' % e, flush=True)
+                    return self._send(200, {'refused': 'my_outfits_not_kept'})
             if path == '/api/slot-note':              # 1.58.0 (#306): {key, name, note}, a save's own name and note (slotnotes.py)
                 return self._send(200, set_slot_note(body))
             if path in ('/api/remove-save', '/api/put-back-save'):     # 1.60.1: {file, selectionId} (removedsaves.py)
@@ -12174,8 +12192,9 @@ class H(BaseHTTPRequestHandler):
                     pieces = None
                 try:
                     problems = outfiteditor.check(b, edit)
-                    _, plog = outfiteditor.apply(b, {**{w: {**v, 'acknowledgeUnverified': True} for w, v in raw.items() if w in outfiteditor.WHO}, 'xbox': xbox, **clash})
-                    return self._send(200, {'problems': problems, 'preview': plog, 'pieces': pieces})
+                    after, plog = outfiteditor.apply(b, {**{w: {**v, 'acknowledgeUnverified': True} for w, v in raw.items() if w in outfiteditor.WHO}, 'xbox': xbox, **clash})
+                    import outfitdrawing
+                    return self._send(200, {'problems': problems, 'preview': plog, 'pieces': pieces, 'room': outfitdrawing.room(after, b, raw)})
                 except _fl.FeatureError as e:
                     return self._send(200, {'refused': str(e), 'detail': getattr(e, 'detail', None), 'field': getattr(e, 'field', None),
                                             'pieces': pieces})

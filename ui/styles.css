@@ -4400,6 +4400,24 @@ details.note-fold > summary:focus-visible { outline: 2px solid var(--sg-focus); 
 .osh-grid { display: grid; gap: var(--sg-space-3); grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 900px) { .osh-grid:has(> .w3e-view) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .osh-put { align-items: flex-end; }
+/* My outfits (1.70.0): the player's own library in the Outfit editor */
+.myo .w3e-sec-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .8rem; }
+.myo #myo-h:focus { outline: none; }
+.myo-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; }
+.myo-bar .search { flex: 0 1 18rem; }
+.myo-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.myo-row { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; align-items: center; gap: .5rem var(--sg-space-3); padding: .6rem; border: 1px solid var(--sg-line-1); border-radius: var(--sg-radius-md); background: var(--sg-surface-1); }
+.myo-row.is-new { border-color: color-mix(in srgb, var(--sg-lagoon) 50%, transparent); }
+.myo-txt { min-width: 0; display: grid; gap: .15rem; overflow-wrap: anywhere; }
+.myo-sub { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .5rem; font-size: var(--sg-text-label); color: var(--sg-text-2); }
+.myo-what { font-size: var(--sg-text-label); color: var(--sg-text-2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.myo-acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .35rem; }
+.myo-form { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.myo-form .in { flex: 1 1 14rem; min-width: 0; }
+.myo-lab { font-size: var(--sg-text-small); color: var(--sg-text-2); }
+.myo-n { min-width: 1.4em; padding: 0 .35em; border-radius: 999px; background: var(--sg-surface-3, var(--sg-surface-2)); font-size: var(--sg-text-label); text-align: center; }
+.oe-room-list { margin: .3rem 0; padding-inline-start: 1.1rem; }
+@media (max-width: 760px) { .myo-row { grid-template-columns: 4rem minmax(0, 1fr); } .myo-acts { grid-column: 1 / -1; justify-content: flex-start; } }
 
 /* ================================================================ 1.53.0: a calmer, task-first Edit step
    The save being edited heads every Edit screen; the Edit home asks "What do you want to change?" with one card a
