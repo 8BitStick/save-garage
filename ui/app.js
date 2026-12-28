@@ -35146,10 +35146,13 @@
       : s.file === AUTOSAVE ? autosaveWarn('save') : '';     // 1.52.0: edits to it are easy to lose
     const localLine = localErrLine(gate, s) + (isDirty || S.saveAsk?.kind === 'undo' ? saveAskLine(S.saveAsk, s) : '') + (isDirty ? saveWaitLine(st) : '');
     const trunk = oeDraftMask(s.file) ? `<div class="job-line pb-trunk">${ic('car')}<span>${esc(MASK_TIP)}</span></div>` : '';   // 1.55.0: an edited outfit holds a mask
-    // Only a plain unsaved edit may fold. A message, running task or open panel always takes precedence.
-    const panels = big + auto + trunk + (S.copyOpen ? copyPanel(st, s) : '') + review;
-    const foldable = isDirty && n > 0 && !busy && !localLine && !jobLine && !panels;
-    if (!foldable || S.pendingFold?.file !== s.file || S.pendingFold?.selectionId !== st.selectionId) S.pendingFold = null;
+    // An unsaved edit folds. A message, a running task or a save that is too big keeps the bar open; Copy to other saves,
+    // the review list and the notes fold away with it (GitHub #891), what is ticked in them stays. A note that comes up
+    // while the bar is folded opens it again, so nobody misses it.
+    const foldable = isDirty && n > 0 && !busy && !localLine && !jobLine && !big, notes = `${!!auto}|${!!trunk}`;
+    if (!foldable || S.pendingFold?.file !== s.file || S.pendingFold?.selectionId !== st.selectionId
+      || (S.pendingFold.notes ??= notes) !== notes && (auto || trunk)) S.pendingFold = null;
+    const panels = S.pendingFold ? '' : big + auto + trunk + (S.copyOpen ? copyPanel(st, s) : '') + review;
     const count = n === 1 ? '1 change not saved yet' : `${nf.format(n)} changes not saved yet`;
     const title = foldable
       ? `<button type="button" class="pending-fold" id="pending-title" data-act="pending-fold" aria-expanded="${!S.pendingFold}">${count}${ic('chevron-down')}</button>`
@@ -35195,6 +35198,7 @@
   // the page keeps room for the bar, and toasts sit above it
   const barHeight = () => document.documentElement.style.setProperty('--bar-h', pendingEl.hidden ? '0px' : pendingEl.offsetHeight + 'px');
   new ResizeObserver(barHeight).observe(pendingEl);
+  pendingEl.addEventListener('scroll', () => pendingEl.classList.toggle('is-scrolled', pendingEl.scrollTop > 4), {passive: true});   // its first line stays at the top, over what scrolls (styles.css)
 
   // ------------------------------------------------------------ input handling
   function onEdit(el) {
