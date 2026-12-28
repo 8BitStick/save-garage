@@ -7433,7 +7433,7 @@
     const root = NW3.root;
     NW3.again = false;
     NW3.run = import('./wardrobe/index.js' + m3dVer()).then(m => m.mount(root, nw3Host()))
-      .then(inst => { if (NW3.root === root) { NW3.inst = inst; nw3Reveal(); if (NW3.again) { NW3.again = false; inst?.update?.(); } } else inst?.unmount?.(); })
+      .then(inst => { if (NW3.root === root) { NW3.inst = inst; nw3Reveal(); renderPending(); if (NW3.again) { NW3.again = false; inst?.update?.(); } } else inst?.unmount?.(); })
       .catch(e => { console.error('New Wardrobe:', e); if (NW3.root === root) { nw3Close(); NW3.failed = String(e?.message || 'module'); S.mainKey = ''; renderMain(); } })
       .finally(() => { NW3.run = null; if (NW3.root && !NW3.inst && !NW3.failed) nw3Mount(); });
   }
@@ -32964,7 +32964,7 @@
     // Saving… on this save's button only: the request just sent for it (or for several saves), or a save job that is for it
     const busy = running() || !!S.saving, saving = !!S.saving && (!S.saving.file || S.saving.file === s.file) || (running() && st.job.kind === 'patch' && jobFor(st.job, s));
     main.querySelector('[data-act="attach-local"]')?.classList.toggle('primary', !n && !s.modified);
-    if (!n && !s.modified && !S.saveAsk && !S.localError) { hideBar(true); return; }
+    if (!n && !s.modified && !S.saveAsk && !S.localError && !document.querySelector('[data-wdx-host] [data-wdx-write]')) { hideBar(true); return; }
     const w = d.world || {}, now = S.world[s.file], P = now?.player, F = now?.fog;
     const who = k => P?.characters?.find(x => x.key === k);
     const worldList = [w.time && {label: 'Time of day', value: now?.clock ? `${two(now.clock.hour)}:${two(now.clock.minute)}` : '', newValue: `${two(w.time.hour)}:${two(w.time.minute)}`},
@@ -33115,10 +33115,12 @@
       ? `<button class="btn quiet" data-act="discard">Discard changes</button>
            <button class="btn primary" data-act="save" ${busy ? 'disabled' : ''}${saving ? ' aria-busy="true"' : ''}>${ic(saving ? 'spinner' : 'save')}${saving ? 'Saving…' : 'Save edits to this save'}</button>`
       : '';
-    const full = (!isDirty && !hasSaveError && !askLine && !saving)
+    const wardrobeWrite = document.querySelector('[data-wdx-host] [data-wdx-write]')
+      ? `<button type="button" class="btn" data-act="wdx-write">${ic('save')}Write to save</button>` : '';
+    const full = (!isDirty && !hasSaveError && !askLine && !saving && !wardrobeWrite)
       ? ''
       : `<span id="pending-title" class="vh">${esc(isDirty ? count : (hasSaveError ? 'Save error' : 'Save'))}</span>
-         <div class="row mast-save-actions">${errBtn}${saveBtns}</div>${askLine}${waitLine}`;
+         <div class="row mast-save-actions">${wardrobeWrite}${errBtn}${saveBtns}</div>${askLine}${waitLine}`;
     if (!full) { hideBar(true); return; }
     if (pendingEl.dataset.html !== full) {
       const had = pendingEl.querySelector('.sv3-msg')?.outerHTML || '', back = keepLogs(pendingEl);
@@ -34740,6 +34742,7 @@
       renderPending(); renderCounts(); return;
     }
     if (a === 'save') { saveGuard(() => saveSlot(S.slot)); return; }
+    if (a === 'wdx-write') { document.querySelector('[data-wdx-host] [data-wdx-write]')?.click(); return; }
     if (a === 'sv3-keep' || a === 'sv3-drop') {   // the drafts kept from before a restart: back, or gone
       const key = b.dataset.key, o = DK.offers[key];
       if (!o) return;

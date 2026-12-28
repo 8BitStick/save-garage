@@ -89,7 +89,7 @@ out.quick = [more.hidden, sh.dataset.wdxQuick, root.querySelectorAll('button[dat
 class Css(unittest.TestCase):
     def test_grid_gives_the_stage_the_room(self):
         shell = CSS[CSS.index('.wdx-shell {'):CSS.index('}', CSS.index('.wdx-shell {'))]
-        self.assertIn('grid-template-areas: "bar bar" "stage side" "wear foot";', shell)
+        self.assertIn('grid-template-areas: "bar bar" "stage side" "wear wear" "foot foot";', shell)
         self.assertIn('grid-template-columns: minmax(min(360px, 100%), 1fr) var(--wdx-browse-w);', shell)
         self.assertNotIn('--wdx-rail-w', CSS, 'no Looks rail column')
         # one tab at a time beside the stage; the phone keeps its sheet (the side panel's parts join its grid)

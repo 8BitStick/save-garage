@@ -6481,9 +6481,11 @@ details.sp-fold > summary .cp3-picked { margin-inline-start: auto; }
 
 /* slim chrome: compact header, no legal footer, save/discard in the header */
 .mast {
+  position: static; top: auto;
   flex-wrap: wrap; align-items: center; justify-content: flex-start;
   gap: .4rem .7rem; padding: .45rem var(--sg-gutter);
 }
+main:has(.wdx-host) { width: calc(100% - 2 * var(--sg-gutter)); }
 .mast::after { display: none; }
 .brand { margin-inline-end: .2rem; }
 .brand img { height: 22px; }

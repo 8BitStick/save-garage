@@ -33,8 +33,8 @@
   --wdx-dir: 1;
   position: relative; display: grid; gap: var(--wdx-gap);
   grid-template-columns: minmax(min(360px, 100%), 1fr) var(--wdx-browse-w);
-  grid-template-areas: "bar bar" "stage side" "wear foot";
-  grid-template-rows: auto var(--wdx-main-h) auto;
+  grid-template-areas: "bar bar" "stage side" "wear wear" "foot foot";
+  grid-template-rows: auto var(--wdx-main-h) auto auto;
   color: var(--sg-text-1); font: var(--sg-text-weight) var(--sg-text-body)/var(--sg-leading-ui) var(--sg-font-text);
 }
 .wdx-shell[data-wdx-who-now="jason"] { --wdx-tube: var(--sg-tube-jason); --wdx-tube-glow: var(--sg-glow-lagoon); }
@@ -291,8 +291,8 @@
 .wdx-wearbox {
   grid-area: wear; display: flex; align-items: center; gap: var(--sg-space-3); min-inline-size: 0; padding: .45rem .6rem .5rem .8rem;
   border-radius: 0; border-start-start-radius: var(--sg-radius-lg); border-end-start-radius: var(--sg-radius-lg); background: var(--sg-surface-sunken); border: 0; box-shadow: var(--wdx-cut);
-  position: sticky; inset-block-end: 0; z-index: 3;
-  max-block-size: min(60dvh, 32rem); overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: .5rem;
+  position: static; inset-block-end: auto; z-index: 3;
+  max-block-size: none; overflow: visible; scroll-padding-block: .5rem;
 }
 .wdx-wearing { flex: 1; min-inline-size: 0; min-block-size: 52px; }   /* the builder's strip: its head (title, count, Clear all) and chips */
 /* what the keyboard lands on never hides under the sticky dock */
@@ -313,10 +313,10 @@
 
 /* ---- the dock's end: the check's words per status, then Share and Write to save (sticky with the strip) */
 .wdx-foot {
-  grid-area: foot; position: sticky; inset-block-end: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: var(--sg-space-2) var(--sg-space-3);
-  margin-inline-start: calc(-1 * var(--wdx-gap)); padding: .5rem .6rem .5rem 1rem;
-  border-radius: 0; border-start-end-radius: var(--sg-radius-lg); border-end-end-radius: var(--sg-radius-lg); background: var(--sg-surface-sunken); box-shadow: var(--wdx-cut);
-  border-inline-start: 1px solid var(--sg-line-1);
+  grid-area: foot; position: static; inset-block-end: auto; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: var(--sg-space-2) var(--sg-space-3);
+  margin-inline-start: 0; padding: .5rem .6rem .5rem 1rem;
+  border-radius: var(--sg-radius-lg); background: var(--sg-surface-sunken); box-shadow: var(--wdx-cut);
+  border-inline-start: 0;
 }
 .wdx-sum { flex: 1 1 8rem; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; min-inline-size: 0; }
 .wdx-status { margin: 0; color: var(--sg-text-2); font-size: var(--sg-text-small); }
@@ -337,6 +337,7 @@
 .wdx-load-bar > span { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 0; border-radius: inherit; background: var(--wdx-tube); box-shadow: 0 0 8px var(--wdx-tube); transition: inline-size var(--sg-dur-base) var(--sg-ease-out); }
 .wdx-fnote { flex-basis: 100%; order: 5; margin: 0; font-size: var(--sg-text-small); color: var(--sg-sign-yellow-text); }
 .wdx-acts { display: flex; align-items: center; gap: var(--sg-space-2); margin-inline-start: auto; }
+.wdx-acts [data-wdx-write] { display: none; }
 .wdx-acts .btn.primary { padding-inline: 1.25rem 1.4rem; }
 .wdx-acts [aria-disabled="true"] { opacity: .55; }
 .wdx-acts .wdx-is-demo { border-style: dashed; }

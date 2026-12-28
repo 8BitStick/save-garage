@@ -33,8 +33,7 @@
 
 /* the strip (1.60.0, wdxnext): one row of low chips that scrolls sideways (a swipe on a phone); about 56 px high */
 .wdx .wdx-chips {
-  list-style: none; margin: 0; padding: .15rem .1rem .3rem; display: flex; align-items: stretch; gap: .4rem; overflow-x: auto;
-  scroll-snap-type: x proximity; overscroll-behavior-inline: contain; scrollbar-width: thin; scroll-padding-inline: .5rem;
+  list-style: none; margin: 0; padding: .15rem .1rem .3rem; display: flex; flex-wrap: wrap; align-items: stretch; gap: .4rem; overflow: visible;
 }
 .wdx .wdx-chip {
   position: relative; flex: 0 0 auto; inline-size: max-content; min-inline-size: 11rem; max-inline-size: 18rem; display: flex; align-items: center;
