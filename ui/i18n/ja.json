@@ -12225,5 +12225,6 @@
 "Race challenge gold medals, counted again (experimental)": "レースチャレンジの金メダル、数え直し（実験的）",
 "A skin tone code doesn’t show, or face and body have different skin": "肌の色のコードが表示されない、または顔と体の肌の色が違う",
 "Skin tone has the game’s own tones to pick from, and the order that worked for players.": "「肌の色」にはゲーム内の色の選択肢と、プレイヤーがうまくいった順番があります。",
-"Use a free slot instead: Outfit {0}": "代わりに空きスロットを使う：衣装{0}"
+"Use a free slot instead: Outfit {0}": "代わりに空きスロットを使う：衣装{0}",
+"Remove takes this car out of the save.": "「外す」はこの車をセーブから取り除きます。"
 }

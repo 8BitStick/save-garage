@@ -6654,6 +6654,14 @@ def _locate_vehicle(v, r, main_garage):
     return ('impound' if c[V_IMPOUND] else 'storage'), None
 
 
+def _guest_spot(where, spot, main_garage):
+    """True for an edition car the player parked in an ordinary garage of theirs (Shore Court, not the Paradise Garage):
+    its row stays in the edition cars' container, but it takes a normal spot, which another car can have. Taking such a
+    car out leaves the garage as it is, so the page doesn't say the garage goes too (Discord, .gov_, 1.70.0)."""
+    return where == 'exclusive' and spot is not None and (spot[0], spot[1]) in main_garage and \
+        PROPERTIES.get(spot[0], {}).get('kind') in ('garage', 'safehouse')
+
+
 def _subtree(v, guid):
     """The vehicle row at `guid` and all its parts (every descendant), by walking the inventory's parent links. These
     are the rows add would have written for the car (the vehicle row and, under it, its trunk, kit, registration and
@@ -6914,7 +6922,7 @@ def _apply_removes(b, req):
             continue
         where, spot = _locate_vehicle(v, row, main_garage)
         if d['need_spot']:
-            if where != 'garage' or spot is None:
+            if spot is None or not (where == 'garage' or _guest_spot(where, spot, main_garage)):
                 raise fl.FeatureError('bad_spot')       # replace puts a car in a garage spot: its car must stand in one
             if row['guid'] in remove_guids or row['guid'] in replace_guids:
                 raise fl.FeatureError('bad_request')    # same car named by different idents for remove and replace
@@ -8384,6 +8392,8 @@ def read(b):
                              'untagWhy': tags.get(r['guid']) if r['guid'] in tags else None,
                              'property': fl.hexid(r['cols'][V_PROP]) if r['cols'][V_PROP] else None,
                              'spot': SPOT_INDEX.get(r['cols'][V_PARK] & M32), 'spotId': spot_id, 'record': bool(r['cols'][V_KEY]),
+                             # an edition car parked in an ordinary garage: Replace works, and its garage stays
+                             'guest': _guest_spot(*_locate_vehicle(v, r, main_garage), main_garage),
                              'key': (cars.get(r['guid']) or {}).get('key'), 'plate': (cars.get(r['guid']) or {}).get('plate'),
                              # the plate_text word its record holds, if any (PLATE WORD): the game shows that word's plate
                              'plateWord': (cars.get(r['guid']) or {}).get('word'),

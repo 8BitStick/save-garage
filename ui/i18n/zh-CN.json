@@ -12228,5 +12228,6 @@
 "Race challenge gold medals, counted again (experimental)": "比赛挑战金牌，重新统计（实验性）",
 "A skin tone code doesn’t show, or face and body have different skin": "肤色代码不显示，或者脸和身体的肤色不一样",
 "Skin tone has the game’s own tones to pick from, and the order that worked for players.": "“肤色”里有游戏自带的色调可选，还有对玩家有效的操作顺序。",
-"Use a free slot instead: Outfit {0}": "改用空槽位：服装 {0}"
+"Use a free slot instead: Outfit {0}": "改用空槽位：服装 {0}",
+"Remove takes this car out of the save.": "“移除”会把这辆车从存档中去掉。"
 }

@@ -17845,7 +17845,7 @@
       if (o.garage.kind === 'impound' || o.garage.planned) continue;
       const where = `${gaPropText(o.garage.prop)}${o.garage.ambient ? ` · ${T('Parking')}` : ''} · ${T(`Spot ${o.index + 1}`)}`;
       if (!o.car) (o.garage.ambient ? parking : free).push({id: 's:' + o.id, text: where, rank: rank.get(o.garage) ?? rank.size, index: o.index});
-      else if (o.car.v && o.car.v.where === 'garage' && !g.remove[o.id] && !g.replace[o.id] && !vshAt(g, o.id))
+      else if (o.car.v && (o.car.v.where === 'garage' || o.car.v.guest) && !g.remove[o.id] && !g.replace[o.id] && !vshAt(g, o.id))
         cars.push({id: 'r:' + o.id, text: `${gaCarAt(file, o.id).label}${o.car.v.plate ? ` (${o.car.v.plate})` : ''} · ${where}`, parking: !!o.garage.ambient});
     }
     free.sort((a, b) => a.rank - b.rank || a.index - b.index);
@@ -19064,7 +19064,7 @@
   function ga3MoreActs(file, v, o, sid) {
     const g = gaDraft(file), ident = v.key || o.id, spot = esc(o.id);
     const replacing = S.ga.replaceFor && S.ga.replaceFor.file === file && S.ga.replaceFor.spot === o.id;
-    const canReplace = v.where === 'garage';
+    const canReplace = v.where === 'garage' || !!v.guest;   // guest: an edition car parked in an ordinary garage
     // the tracker removal of this car (garage.py REMOVE TRACKER): only where read() offers it
     // Move (garage.py MOVING CARS): with Experimental on, for a car read() says can move
     const moveOk = !!(v.moveEdit && gaMoveKey(v) && gaExpOn(file)), moveOpen = moveOk && (S.ga.moveFor === `${file}:${o.id}` || !!gaMoveOf(file, v));
@@ -19076,7 +19076,8 @@
       <div class="ga-car-acts">${v.key ? geBtn('v:' + v.key, v.label) : ''}${v.shareable && v.key ? vshMenu(v.key, v.label) : ''}${trackBtn}
       ${canReplace ? `<button class="btn small ga-repl${replacing ? ' is-on' : ''}" data-act="ga-replace" data-spot="${spot}" data-ident="${esc(ident)}" aria-pressed="${!!replacing}" aria-describedby="${sid}-n">${ic('refresh')}${replacing ? 'Choosing…' : 'Replace'}</button>` : ''}
       ${moveBtn}<button class="btn small ga-danger" data-act="ga-rmcar" data-spot="${spot}" data-ident="${esc(ident)}" aria-describedby="${sid}-n">${ic('trash')}Remove</button></div>
-      <p class="ga-mod-note">${esc(T('Replace swaps this car for another one in the same spot. Remove takes it out of the save.'))}</p>${moveOpen ? gaMoveCtl(file, v, sid) : ''}</div>`;
+      <p class="ga-mod-note">${canReplace ? esc(T('Replace swaps this car for another one in the same spot. Remove takes it out of the save.'))
+        : gaOnlyCar(file, v) ? esc(T(GA_ONLY_CAR)) : esc(T('Remove takes this car out of the save.'))}</p>${moveOpen ? gaMoveCtl(file, v, sid) : ''}</div>`;
   }
   // where a parked car can go (garage.py MOVING CARS): the other indoor spots of its own garage, saying which are
   // empty and which car would swap with it; Don't move it takes the move back
@@ -28124,9 +28125,10 @@
   }
   function gaLooseId(v) { return v?.guid ? `guid:${v.guid}` : (v?.key || ''); }
   // the Dominator Buggy and the '55 Stanier (garage.py EDITION_GARAGE_ONLY): their edition garage holds only that car and
-  // goes with it, so removing one frees nothing useful. The page asks first (1.48.0)
+  // goes with it, so removing one frees nothing useful. The page asks first (1.48.0); not for one the player parked in an
+  // ordinary garage (v.guest, 1.70.0): that garage stays and its spot is free
   const GA_ONLY_CAR = 'This garage only holds this car; removing the car removes the garage too.';
-  const gaOnlyCar = (file, v) => !!v && v.where === 'exclusive' && (S.garage[file]?.editionCars || []).some(e => e.model === v.model && e.garageOnly);
+  const gaOnlyCar = (file, v) => !!v && v.where === 'exclusive' && !v.guest && (S.garage[file]?.editionCars || []).some(e => e.model === v.model && e.garageOnly);
   // 1.57.0 (addcar-157): a car standing in a garage shows with the loose cars when another car holds its spot, or its
   // spot isn't one the page lists; it said "Personal vehicle" and hid from that filter. It says In a garage now
   function gaLooseWhere(v) { return v.where === 'impound' && !v.inWorld ? 'Impounded' : v.where === 'exclusive' ? (v.record ? 'Edition car' : 'Waiting for delivery') : v.where === 'garage' ? 'In a garage' : v.storage === 'pool' ? 'Phone list' : 'Personal vehicle'; }
@@ -33196,7 +33198,7 @@
     ['Take the restored homes out again', [W_EDIT, W_GA, 'Garages and properties'], 'remove undo reverse delete get rid of jasons house key lento motel bayside y hotel hotel apartment restored safehouse permanently burnt again experimental', {tab: 'garage', ga: 'props', find: 'Restore Jason’s house'}],
     ['Make Bulletproof', [W_EDIT, W_GA, 'Your garages'], 'bulletproof windows glass run flat tires tyres body armor armour protection experimental', {tab: 'garage', ga: 'mine', find: 'Experimental'}],
     ['Drive: front, all or rear', [W_EDIT, W_GA, 'Your garages'], 'awd fwd rwd 4wd drivetrain drive bias front rear all wheel handling experimental', {tab: 'garage', ga: 'mine', find: 'Change this car'}],
-    ['Change a car: plate, upgrades, remove or replace', [W_EDIT, W_GA, 'Your garages'], 'customize customise plate licence license turbo nitrous transmission upgrade remove replace delete car', {tab: 'garage', ga: 'mine', find: 'Change this car'}],
+    ['Change a car: plate, upgrades, remove or replace', [W_EDIT, W_GA, 'Your garages'], 'customize customise plate licence license turbo nitrous transmission upgrade remove replace delete car sell get rid of dominator buggy paradise garage stanier ultimate edition car', {tab: 'garage', ga: 'mine', find: 'Change this car'}],
     ['Add a car to a free spot', [W_EDIT, W_GA, 'Your garages'], 'empty spot free spot park add car here', {tab: 'garage', ga: 'mine', find: 'Add a car here'}],
     ['Underglow and window tint', [W_EDIT, W_GA], 'neon under glow lights limo dark windows blacked out glass pure black windscreen windshield tints indicator tint', {tab: 'garage', ga: 'studio'}, 'In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.'],
     ['Car Editor Studio', [W_EDIT, W_GA], 'mod shop mods car colour color body paint two tone rim colour rim color gold rims chrome rims underglow neon wheels rims spoiler bumper tint paint plate tuning bigger wheel size tires tyres camber stance wheel spacing wider rear axle wheels stick out wide stance track width spacers decal decals livery liveries unique livery standout livery charred toros livery wrap fitment stanced suspension lift kit lowered drift drag donk windscreen', {tab: 'garage', ga: 'studio'}],
