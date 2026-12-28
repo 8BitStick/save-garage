@@ -1749,17 +1749,18 @@ SLOT_DEFAULT = 0xc1e908d2                                # the Banshee, the slot
 # (CRASH_WARN_TEXT, with a keep-a-backup line) on the card. Keep the list here, in one place, so it is easy to extend as
 # reports are confirmed or cleared.
 #   CRASH_WARN_MODELS: adding and spawning the model is reported to crash ('20 Marshall: dacooderr, im.fam; Pulsebike:
-#     xey1337; Police Riot: zpd3, rolm, oosf_, 030forever).
+#     xey1337; Police Riot: zpd3, rolm, oosf_, 030forever; '79 Youga XL: mattia39casti, GitHub #903, one report).
 #   CRASH_WARN_POLICE_SPEC: the model on police spec is reported to crash (the "police Lamborghini" / Sovereign 107 and
-#     the Police Riot on police spec: zpd3, rolm, oosf_, 030forever).
+#     the Police Riot on police spec: zpd3, rolm, oosf_, 030forever; the police Aleutian, called and driven out of its
+#     garage: mattia39casti, GitHub #903, one report).
 #   The ScooterBrothers aircraft/APC/helicopter calls (CALLABLE above and the CALLED aircraft standouts) are reported to
 #     crash on call as a whole category (Buzzard, APC, P-996 LAZER, helicopters: drkush1738, beeb.o, 0gk, fmorais1337),
 #     so the warning is carried by the catalogue's "callable" flag and a standout's "called" flag rather than a separate
 #     per-model list. The ScooterBrothers default stays on (owner's decision); this is a warning only.
 CRASH_WARN_TEXT = ('Some players report this can crash the game when it is spawned or called in game. Keep a backup of '
                    'your save before you load it.')
-CRASH_WARN_MODELS = frozenset({J('marshall'), J('pulsebike'), J('riot')})
-CRASH_WARN_POLICE_SPEC = frozenset({J('sovereign107'), J('riot')})
+CRASH_WARN_MODELS = frozenset({J('marshall'), J('pulsebike'), J('riot'), J('yougaxl')})
+CRASH_WARN_POLICE_SPEC = frozenset({J('sovereign107'), J('riot'), J('aleutian')})
 # BOOST ON A VEHICLE WITH NO ENGINE TO TUNE (1.64.0, branch nitrocrash-164; Discord #support, rcg5). The game's vehicle
 # data gives a few utility and emergency vehicles a boost slot (nitrous or KERS) but no real engine to tune, and fitting
 # one crashes the game when the vehicle is called or spawned: "nitro on my firetruck crashed the game after calling
