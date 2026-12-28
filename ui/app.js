@@ -24411,7 +24411,7 @@
   // the place of the word of that kind the record has; the 3D view draws it (viewer3d mmTints, mmNeon).
   // Picked from the record: only the headlight tint was ever seen in a save, so the rest is experimental
   const ST_LIGHT = [
-    ['Neon', 'The game’s underglow: lamps on the car’s own neon mount points, with front, sides and back each in a colour of its own. A car without those mount points has no neon.',
+    ['Underglow (neon)', 'The game’s underglow: lamps on the car’s own neon mount points, with front, sides and back each in a colour of its own. A car without those mount points has no neon.',
       [['nf', 'Neon, front'], ['ns', 'Neon, sides'], ['nb', 'Neon, back']]],
     ['Headlight bulbs', 'The bulbs in the headlights: halogen or LED, in a white or in a colour. The game has each for five lamp layouts; the list shows the 15 that fit this car’s. The 3D view lights the headlights in the bulb’s colour.',
       [['hb', 'Headlight bulbs']]],

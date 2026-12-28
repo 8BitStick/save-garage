@@ -396,6 +396,10 @@ const M = {cats:[{lk:'if'}, {lk:'ir'}], words:[], d:{opts:{}, optCat:new Map()}}
 const panel = () => stLightUi({}, car, M, sl => '[' + sl.slot + ']');
 assert.match(panel(), /Lamp tint[\s\S]*\[light_tint_front\]\[light_tint_rear\]/);
 assert.doesNotMatch(panel(), /data-k="l[fr]"/);
+// Players look for "underglow" and did not find it under "Neon" (1.70.0): the heading carries both words
+MMHQ.game.neon = {'1':['front','White','ffffff'], '2':['back','White','ffffff']};
+M.cats.push({lk:'nf'}, {lk:'nb'});
+assert.match(panel(), /<h4[^>]*>\s*Underglow \(neon\)/);
 slots = [front];
 assert.match(panel(), /\[light_tint_front\][\s\S]*data-k="lr"/);
 slots = [front, rear];
