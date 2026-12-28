@@ -2496,7 +2496,7 @@
 "The save’s param.sfo has no account ID, so Save Garage can’t tell which PS5 user to encrypt it for.": "セーブデータのparam.sfoにアカウントIDがないため、Save GarageはどのPS5ユーザー向けに暗号化すればよいか判断できません。",
 "An account ID is {0} hex digits, {1} to {2} and A to F, in the order param.sfo keeps them.": "アカウントIDは{0}桁の16進数（{1}〜{2}とA〜F）で、param.sfoに保存されている順序で入力します。",
 "The save’s header doesn’t add up, so Save Garage won’t write it back.": "セーブデータのヘッダーが整合しないため、Save Garageは書き戻しません。",
-"The encrypted save came back a different size from the one you opened, so it wasn’t kept. Try again.": "暗号化されたセーブデータが、開いたものと違うサイズで戻ってきたため、保存しませんでした。もう一度お試しください。",
+"The encrypted save came back a different size from the one you opened, so it wasn’t kept. Your edits are still here. Try again. If your PS5 has Garlic Manager, you can do it without encrypting: open Other ways to use this save, choose PS5, then Jailbroken PS5 with Garlic Manager.": "暗号化されたセーブのサイズが開いたものと違っていたため、保存しませんでした。編集内容は残っています。もう一度試してください。PS5にGarlic Managerがある場合は、暗号化せずに戻せます。「このセーブデータのその他の使い方」を開き、PS5、「Garlic Managerを使う脱獄したPS5」の順に選んでください。",
 "No encrypted save is open. Open one first.": "暗号化されたセーブデータが開かれていません。先に開いてください。",
 "There’s no encrypted file to download yet. Encrypt the save first.": "ダウンロードできる暗号化ファイルはまだありません。先にセーブデータを暗号化してください。",
 "Copies ready-made saved outfits into Lucia’s and Jason’s outfit slots: the outfits of two finished saves from other players, and nine of Lucia’s and seven of Jason’s that were tested on a PS5.": "保存済みの衣装をLuciaとJasonの衣装スロットにコピーします。ほかのプレイヤーがクリアした2つのセーブデータの衣装と、PS5で検証済みのLuciaの衣装9着とJasonの衣装7着です。",

@@ -654,7 +654,7 @@
     enc_no_account: 'The save’s param.sfo has no account ID, so Save Garage can’t tell which PS5 user to encrypt it for.',
     enc_bad_account: 'An account ID is 16 hex digits, 0 to 9 and A to F, in the order param.sfo keeps them.',
     enc_bad_checksum: 'The save’s header doesn’t add up, so Save Garage won’t write it back.',
-    enc_size_changed: 'The encrypted save came back a different size from the one you opened, so it wasn’t kept. Try again.',
+    enc_size_changed: 'The encrypted save came back a different size from the one you opened, so it wasn’t kept. Your edits are still here. Try again. If your PS5 has Garlic Manager, you can do it without encrypting: open Other ways to use this save, choose PS5, then Jailbroken PS5 with Garlic Manager.',
     // the image's allocation (engine/encsave.py check_allocation; CE-100028-1, found by someasshole)
     enc_bad_layout: 'The decrypted copy describes its image in a way that doesn’t add up, so Save Garage won’t encrypt it. The save on your PS5 is unchanged. Try again later.',
     // the encrypt worker's CoW rebuild (engine/encsave.py check_cow; JobFailed 'Cannot finalize the populated CoW image')

@@ -2498,7 +2498,7 @@
 "The save’s param.sfo has no account ID, so Save Garage can’t tell which PS5 user to encrypt it for.": "存档的 param.sfo 中没有账号 ID，所以 Save Garage 无法判断要为哪个 PS5 用户加密。",
 "An account ID is {0} hex digits, {1} to {2} and A to F, in the order param.sfo keeps them.": "账号 ID 是 {0} 位十六进制数字（{1} 到 {2} 以及 A 到 F），按 param.sfo 中保存的顺序。",
 "The save’s header doesn’t add up, so Save Garage won’t write it back.": "存档的文件头对不上，所以 Save Garage 不会写回它。",
-"The encrypted save came back a different size from the one you opened, so it wasn’t kept. Try again.": "加密后的存档返回的大小与你打开的不同，所以没有保留。请再试一次。",
+"The encrypted save came back a different size from the one you opened, so it wasn’t kept. Your edits are still here. Try again. If your PS5 has Garlic Manager, you can do it without encrypting: open Other ways to use this save, choose PS5, then Jailbroken PS5 with Garlic Manager.": "加密后的存档大小与你打开的存档不同，因此没有保留。你的修改还在。请再试一次。如果你的 PS5 上有 Garlic Manager，可以不用加密：打开“这个存档的其他用法”，选择 PS5，再选择“使用 Garlic Manager 的已越狱 PS5”。",
 "No encrypted save is open. Open one first.": "没有打开加密存档。请先打开一个。",
 "There’s no encrypted file to download yet. Encrypt the save first.": "还没有可以下载的加密文件。请先加密存档。",
 "Copies ready-made saved outfits into Lucia’s and Jason’s outfit slots: the outfits of two finished saves from other players, and nine of Lucia’s and seven of Jason’s that were tested on a PS5.": "将现成的已保存服装复制到 Lucia 和 Jason 的服装槽位：其他玩家两个已通关存档中的服装，以及已在 PS5 上测试过的 9 套 Lucia 服装和 7 套 Jason 服装。",
