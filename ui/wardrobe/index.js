@@ -112,6 +112,8 @@ function shellHtml(who) {
         <button type="button" class="btn small" data-wdx-outfit-new>New outfit</button>
       </div>
       <div class="wdx-bar-end">
+        <button type="button" class="btn primary wdx-save-b" data-wdx-write aria-haspopup="dialog">${icon('save')}<span>Save</span></button>
+        <button type="button" class="btn wdx-close-b" data-wdx-close>Close</button>
         <button type="button" class="wdx-quick-on" data-wdx-quick aria-pressed="false" title="No 3D view: faster, like the classic editor">${icon('gauge')}<span>Quick mode</span></button>
         <div class="wdx-hist">
           <button type="button" class="wdx-sb" data-wdx-undo aria-label="Undo" aria-keyshortcuts="Control+Z" disabled>${icon('undo', true)}</button>
@@ -1035,7 +1037,7 @@ export async function mount(root, host = {}) {
     const st = t.closest?.('[data-wdx-side-tab]');
     if (st) { openPanel(ctx, st.dataset.wdxSideTab); return; }
     if (t.closest?.('button[data-wdx-quick]')) { setQuick(ctx, sh.dataset.wdxQuick !== 'true'); return; }   // (the shell carries data-wdx-quick too)
-    if (t.closest?.('[data-wdx-classic]')) { host.close?.(); return; }
+    if (t.closest?.('[data-wdx-classic], [data-wdx-close]')) { host.close?.(); return; }
     if (t.closest?.('[data-wdx-undo]')) { ctx.builder.undo(); return; }
     if (t.closest?.('[data-wdx-redo]')) { ctx.builder.redo(); return; }
     if (t.closest?.('[data-wdx-snack-undo]')) { ctx.builder.undo(); q(ctx, '[data-wdx-snack]').hidden = true; return; }

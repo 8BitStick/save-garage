@@ -541,7 +541,8 @@
 .wdx-npc-wear .btn { justify-self: start; }
 .wdx-shell[data-wdx-layout="phone"] .wdx-npc-tag, .wdx-shell[data-wdx-layout="tablet"] .wdx-npc-tag { display: none; }
 
-/* desktop takeover: the preview editor fills the window under the main header */
+.wdx-save-b, .wdx-close-b { flex: none; }
+/* desktop takeover: the preview editor is a fullscreen modal with its own Save and Close */
 .wdx-shell[data-wdx-takeover="true"] {
   block-size: 100%; min-block-size: 0;
   grid-template-rows: auto minmax(0, 1fr) auto;

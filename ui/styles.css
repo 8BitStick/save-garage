@@ -1012,8 +1012,8 @@ html:has(.wdx-shell[data-wdx-full="true"]) { overflow: hidden; }
 html:has(.wdx-host) { overflow: hidden; }
 body:has(.wdx-host) { overflow: hidden; }
 body:has(.wdx-host) .wdx-host {
-  position: fixed; inset-block-start: var(--sg-mast-h, 3.4rem); inset-inline: 0; inset-block-end: 0;
-  z-index: 15; display: block; padding: .45rem .6rem .5rem; background: var(--sg-bg); overflow: hidden;
+  position: fixed; inset: 0; z-index: 40; display: block;
+  padding: .45rem .6rem .5rem; background: var(--sg-bg); overflow: hidden;
 }
 body:has(.wdx-host) .wdx-host .wdx-root,
 body:has(.wdx-host) .wdx-host .wdx { block-size: 100%; min-block-size: 0; }

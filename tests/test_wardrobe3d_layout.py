@@ -55,6 +55,8 @@ out.acts = q('.wdx-acts').children.map(b => b.dataset.wdxShare !== undefined ? '
 out.sumHidden = !!q('[data-wdx-sum]')?.hidden;
 out.slots = !!q('[data-wdx-outfit-slot]');
 out.newOutfit = !!q('[data-wdx-outfit-new]');
+out.saveBtn = !!q('[data-wdx-region="bar"]').querySelector('[data-wdx-write]');
+out.closeBtn = !!q('[data-wdx-close]');
 // the More menu opens, Esc closes it again with focus back on its button
 fire(root, 'click', q('[data-wdx-more]'));
 out.opened = [more.hidden, q('[data-wdx-more]').getAttribute('aria-expanded')];
@@ -84,6 +86,8 @@ out.quick = [more.hidden, sh.dataset.wdxQuick, root.querySelectorAll('button[dat
         self.assertTrue(out['sumHidden'], 'the status and Safe box is gone')
         self.assertTrue(out['slots'], 'outfit slots are in the editor')
         self.assertTrue(out['newOutfit'], 'a new outfit can be started here')
+        self.assertTrue(out['saveBtn'], 'the preview editor has its own Save button')
+        self.assertTrue(out['closeBtn'], 'Close returns to the normal clothes editor')
         self.assertEqual(out['opened'], [False, 'true'])
         self.assertEqual(out['closed'], [True, 'false', True])
         self.assertEqual(out['keys'], [True, True])
