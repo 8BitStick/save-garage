@@ -88,6 +88,7 @@ const GE_EXP = 'Writing mods and liveries into a save is experimental and not te
 const gaPlatePic = p => p, GA_PLATE_WHY = {layout: 'Read only.'}, gaNoPlate = () => 'No plate.', GA_NO_PLATE_HELP = {}, gaNoPlateKind = () => '';
 const geDonorOf = () => '';
 const geFinishUi = (file, c, st) => c.kind === 'car' ? `<h4 class="st-gh">Paint finish</h4><button type="button" class="st-chip" data-act="ge-finish" data-item="0000f001">Flip</button>` : '';
+const gePaintNote = () => '';
 // the Mod shop's own sections: Force any part and Parts from other cars, as the page has them
 eval(take('  function geForceCtl(file, car, live) {', "  // EXPCODES' FORK: Merge Cars, the Garage tab beside"));
 const gePsSection = (s, c) => `<section class="ge-sec ge-ps"><button type="button" class="btn small" data-act="ge-ps-open">Show parts from other cars</button></section>`;

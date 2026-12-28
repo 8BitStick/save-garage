@@ -21426,6 +21426,10 @@
     const n = all.filter(x => x.shift && !x.name).findIndex(x => x.item === it) + 1;
     return `${T('Colour shift')} ${n}`;
   }
+  // 1.70.0 (al3ssandr0__o1): under the swatches that only colour the picture, what can be saved: the finish below them
+  function gePaintNote(file, car, st) {
+    return !geFinishUi(file, car, st) ? '' : `<p class="${st ? 'st-note' : 'ge-fine'}">${esc(T('These colours only change the picture, your save doesn’t get them. What you can save is the paint finish below.'))}</p>`;
+  }
   function geFinishUi(file, car, st) {
     const items = S.garage[file]?.paintFinishes?.items || [];
     if (car.kind !== 'car' || !items.length) return '';
@@ -21616,7 +21620,7 @@
             liv: () => pmPanel(s, car, src, 'liv'),
             stk: () => pmPanel(s, car, src, 'stk'),          // EXPCODES' FORK 1.57.0: Stickers and the Glitch lab
             lab: () => pmPanel(s, car, src, 'lab'),
-            paint: () => `${sw.length ? `<section class="ge-sec"><h4 class="ge-sec-h" id="ge-paint-h">${ic('palette')}Paint <span class="ge-only">${esc(T('Shown only, not written'))}</span></h4><div role="radiogroup" aria-labelledby="ge-paint-h" class="gp-swatches">${sw.map((c, i) => `<button type="button" class="gp-sw ge-sw" role="radio" aria-checked="${c === paint}" tabindex="${c === paint || (!sw.includes(paint) && i === 0) ? 0 : -1}" data-act="ge-paint" data-rgb="${c}" style="--sw:${c}" aria-label="${esc(`${T('Paint colour')} ${c}`)}" title="${c}" ${dis}></button>`).join('')}</div></section>` : ''}
+            paint: () => `${sw.length ? `<section class="ge-sec"><h4 class="ge-sec-h" id="ge-paint-h">${ic('palette')}Paint <span class="ge-only">${esc(T('Shown only, not written'))}</span></h4><div role="radiogroup" aria-labelledby="ge-paint-h" class="gp-swatches">${sw.map((c, i) => `<button type="button" class="gp-sw ge-sw" role="radio" aria-checked="${c === paint}" tabindex="${c === paint || (!sw.includes(paint) && i === 0) ? 0 : -1}" data-act="ge-paint" data-rgb="${c}" style="--sw:${c}" aria-label="${esc(`${T('Paint colour')} ${c}`)}" title="${c}" ${dis}></button>`).join('')}</div>${gePaintNote(s.file, car, false)}</section>` : ''}
               ${geFinishUi(s.file, car, false)}
               <section class="ge-sec"><h4 class="ge-sec-h" id="ge-tint-h">${ic('eye')}Window tint <span class="ge-only">${esc(T('Shown only, not written'))}</span></h4>
                 <div class="ge-chips" role="radiogroup" aria-labelledby="ge-tint-h">${GE_TINTS.map((t, i) => `<button type="button" class="ge-chip" role="radio" aria-checked="${(E.tint[car.id] || 0) === i}" data-act="ge-tint" data-tint="${i}" ${dis}>${esc(T(t))}</button>`).join('')}</div><p class="note ge-tint-note">${esc(T('These change the 3D preview only; they are not saved. Save Garage saves window tint as the game’s own tint options, which show under Window tint once it has this car’s tint data. Pure black is a preview look: the game does not store a fully black windscreen, so it shows here but is not written.'))}</p></section>
@@ -21831,7 +21835,7 @@
           ${stArmorUi(s, car)}
           <p class="st-note">${esc(T(GE_EXP))} ${esc(T('Save edits, at the bottom of the page, writes them.'))}</p>
           <p class="st-note">${PM_BADGE} ${esc(T(ST_MINE))}</p>`,
-        paint: (sw.length ? `<h4 class="st-gh">${esc(T('Paint'))} <span class="st-only">${esc(T('Shown only, not written'))}</span></h4><div class="st-sw">${sw.map(c => `<button type="button" class="st-swb${c === paint ? ' is-on' : ''}" data-act="ge-paint" data-rgb="${c}" style="--sw:${c}" aria-label="${esc(`${T('Paint colour')} ${c}`)}" title="${c}"></button>`).join('')}</div>` : '') + geFinishUi(s.file, car, true),
+        paint: (sw.length ? `<h4 class="st-gh">${esc(T('Paint'))} <span class="st-only">${esc(T('Shown only, not written'))}</span></h4><div class="st-sw">${sw.map(c => `<button type="button" class="st-swb${c === paint ? ' is-on' : ''}" data-act="ge-paint" data-rgb="${c}" style="--sw:${c}" aria-label="${esc(`${T('Paint colour')} ${c}`)}" title="${c}"></button>`).join('')}</div>${gePaintNote(s.file, car, true)}` : '') + geFinishUi(s.file, car, true),
         presets: stPreUi(s, car, live, X) + stPresetUi(s, car),
         lights: `${car.kind === 'add' && canWrite ? `<div class="st-siren">${gaSirenCtl(s.file, null, car.key, car.a)}</div>` : ''}${(car?.v?.sirenEdit || car?.a?.police) ? `<p class="st-note st-police-signpost">${esc(T('Looking for the police lights or siren? The flashing light pattern and the siren sound are on this car’s 3D preview, under More tools, then Workbench. The roof light bar, the department livery and the flashing colour, such as the Highway Patrol’s blue, are under Lights and siren in Customize. They are not in this window tint list.'))}</p>` : ''}<h4 class="st-gh">${esc(T('Window tint'))} <span class="st-only">${esc(T('Shown only, not written'))}</span></h4><div class="st-chips">${GE_TINTS.map((t, i) => `<button type="button" class="st-chip${(E.tint[car.id] || 0) === i ? ' is-on' : ''}" data-act="ge-tint" data-tint="${i}">${esc(T(t))}</button>`).join('')}</div><p class="note ge-tint-note">${esc(T('These change the 3D preview only; they are not saved. Save Garage saves window tint as the game’s own tint options, which show under Window tint once it has this car’s tint data. Pure black is a preview look: the game does not store a fully black windscreen, so it shows here but is not written.'))}</p>`,
         plate: stPlateUi(s, car),
@@ -32905,7 +32909,7 @@
     ['Fix Lucia’s look after a story hairstyle', [W_EDIT, W_WD, 'Tools & hair'], 'piercings look fix', {tab: 'wardrobe', wd: 'tools', find: 'Fix Lucia’s look after a story hairstyle'}],
     ['Add by item code', [W_EDIT, W_WD, 'Tools & hair'], 'add item code hash id ids 0x internal name paste outfit ids npc hair lookup put insert hair clothes advanced', {tab: 'wardrobe', wd: 'tools', find: 'Add by item code'}],
     ['Wear it now with this look', [W_EDIT, W_WD, 'Outfit editor'], 'wear it now wear outfit on npc look dress npc change npc clothes keep npc face equip outfit now own face comes back wardrobe in game loses face', {tab: 'wardrobe', wd: 'editor', find: 'Wear it now with this look'}, 'Wear it now is only for a character with an NPC look on. Pick the look in NPC swap first, or save it.'],
-    ['Add a whole list of item codes', [W_EDIT, W_WD, 'Outfit editor'], 'list of codes hashes several item codes outfit hashes paste list npc hashes fit hashes state where do i put insert enter', {tab: 'wardrobe', wd: 'editor', paste: {list: true}}, 'Pick an outfit, open Advanced options, then Have a whole list of codes?'],
+    ['Add a whole list of item codes', [W_EDIT, W_WD, 'Outfit editor'], 'list of codes hashes several item codes outfit hashes paste list npc hashes fit hashes state insert enter', {tab: 'wardrobe', wd: 'editor', paste: {list: true}}, 'Pick an outfit, open Advanced options, then Have a whole list of codes?'],
     ['Equip item by hash', [W_EDIT, W_WD, 'Tools & hair'], 'hash code equip 0x', {tab: 'wardrobe', wd: 'tools', find: 'Equip item by hash'}],
     ['Remove weapons', [W_EDIT, W_WD, 'Tools & hair'], 'remove delete take out guns weapons melee knives bats golf club wheel locker', {tab: 'wardrobe', wd: 'tools', find: 'Remove weapons'}],
     ['Remove owned clothing', [W_EDIT, W_WD, 'Tools & hair'], 'remove clothes take off mission merch', {tab: 'wardrobe', wd: 'tools', find: 'Remove owned clothing'}],

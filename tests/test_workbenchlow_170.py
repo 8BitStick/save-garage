@@ -56,5 +56,17 @@ class LowWindow(unittest.TestCase):
         self.assertIn("pick && getComputedStyle(pick).position === 'sticky' ?", APP)
 
 
+class PaintSwatches(unittest.TestCase):
+    """al3ssandr0__o1, the same day: how do you change the colours that say "Shown only, not written"? They only colour the
+    picture. Both places say so now, and that the paint finish under them is what a save can get."""
+    def test_both_places_say_what_is_saved(self):
+        self.assertIn('${gePaintNote(s.file, car, false)}</section>', APP)
+        self.assertIn("${gePaintNote(s.file, car, true)}` : '') + geFinishUi(s.file, car, true)", APP)
+
+    def test_only_where_there_is_a_finish_to_pick(self):
+        a = APP.index('  function gePaintNote(')
+        self.assertIn("return !geFinishUi(file, car, st) ? '' :", APP[a:a + 200])
+
+
 if __name__ == '__main__':
     unittest.main()
