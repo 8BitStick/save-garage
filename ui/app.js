@@ -20432,13 +20432,15 @@
       : gaTwin(v) ? `<p class="note warn ga-card-note">${esc(GA_TWIN_NOTE)}</p>`
       : v.look && v.fromSave ? `<p class="note ga-card-note">${esc(GA_FROM_SAVE)}</p>`
       : !v.look && !v.game && !v.called && !v.mission && v.note ? `<p class="note warn ga-card-note">${esc(v.note)}</p>` : '';
+    // 1.70.0 (dxzq, Discord): six standouts were cars players had changed (standoutplayers.py OWN_170)
+    const own = `${v.ownCar ? `<p class="note ga-card-note">${esc(GA_OWN_CAR)}</p>` : ''}${v.unshownPaint ? `<p class="note ga-card-note">${esc(GA_UNSHOWN_PAINT)}</p>` : ''}`;
     // a mission look's configuration number is the mission version's: its 3D view is that version's model, if there is one
     const m3 = v.mission ? (m ? gaM3d({...m, model: v.mission}, v.config) : '') : gaM3d(m, v.config);
     return `<li class="ga-card${picked ? ' on' : ''}">
           <div class="ga-card-media">${gaPic(m || {model: v.model}, 'ga-card-pic', v.look || v.game || v.called || v.mission ? null : v)}${picked ? `<div class="ga-card-badges"><span class="wd-tag ga-tag--picked">${esc(`${nf.format(picked)} picked`)}</span></div>` : ''}</div>
           <div class="ga-card-body"><span class="nm" data-no-i18n>${esc(v.name)}</span>
             <span class="sub"><span>Base model:</span> <span data-no-i18n>${esc(m?.label || m?.name || v.model)}</span>${m ? ` · <span>${esc(gaClass(m.class))}</span>` : ''}</span>
-            <div class="ga-card-tags">${tags}</div>${note}</div>
+            <div class="ga-card-tags">${tags}</div>${note}${own}</div>
           <div class="ga-card-foot">${m3}${geBtn('m:' + m.model, m.label || m.name)}${(() => {
             // while replacing a parked car the card swaps that car for this configuration; a called (aircraft) standout
             // can't be a replacement (it goes in only called), so it is disabled for the duration of the replace
@@ -20454,6 +20456,8 @@
   // the garage and spot picked above. Not tested on a PS5.
   // 1.57.0: a look first found through a player's own save (garage.py read() fromSave: the Anime Akane)
   const GA_FROM_SAVE = 'Found in a player’s own save: they shared this car as a code, and it turned out to be one of the game’s own versions of the Akane.';
+  const GA_OWN_CAR = 'New: this is the car as the game gives it. Before, it was one a player had changed. Not loaded on a console yet.';
+  const GA_UNSHOWN_PAINT = 'The picture can’t show its paint: in the game it is pink with a blue fade.';
   // a list of standouts with nothing the search finds: its place stays in the page, for when the search changes
   const gaNoLooks = id => `<div class="ga-looks" id="${id}" hidden></div>`;
   function gaConfigLooks(s, query, can) {

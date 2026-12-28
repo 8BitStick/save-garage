@@ -8243,6 +8243,9 @@ def read(b):
                                  # players report can crash on call, so its card shows crashWarnText (a warning only)
                                  'crashWarn': standout.called(mh, preset),
                                  'crashWarnCall': (mh, preset) in CRASH_WARN_CALL_STANDOUT,
+                                 # 1.70.0: the game's own car now, before one a player had changed; and a paint no picture shows
+                                 'ownCar': (mh, preset) in standout.standoutplayers.OWN_170,
+                                 'unshownPaint': (mh, preset) in standout.standoutplayers.UNSHOWN_PAINT,
                                  **({'mission': fl.hexid(mi[0]), 'dropped': mi[1]}
                                     if (mi := standout.mission(mh, preset)) else {'mission': None, 'dropped': 0})})
     try:

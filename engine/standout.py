@@ -16,7 +16,7 @@ import standoutdata
 import standoutplayers
 
 # the Charred Toros, the Endurance Mamba GT, the Firebug Dominator and Moses' Sultan come from players' own cars instead
-# (standoutplayers.py, GitHub #766, #827, #831, #883)
+# (standoutplayers.py, GitHub #766, #827, #831, #883), and six more since 1.70.0 (standoutplayers.OWN_170)
 RECIPES = {**standoutdata.RECIPES, **standoutplayers.REPLACED}
 
 ART = Path(getattr(sys, '_MEIPASS', None) or Path(__file__).resolve().parents[1]) / 'ui' / 'art' / 'standouts'
@@ -135,8 +135,14 @@ WRONG_FACING_CAPTURES = frozenset({
     (0xd3be5f0c, 0x9cf77514),   # '97 Penumbra FF (Snapmatic)
     (0x0bba2261, 0x0f7cea84),   # Yago's Elegy
 })
-# a capture of the plain dark Toros the old recipe gave (standoutplayers.py, GitHub #766): not the car that is added now
-OLD_CAPTURES = frozenset({(0xba5334ac, 0x842a9a8f)})
+# captures of the cars the old recipes gave (standoutplayers.py, GitHub #766 and 1.70.0): not the cars that are added now
+OLD_CAPTURES = frozenset({
+    (0xba5334ac, 0x842a9a8f),   # Charred Toros
+    (0x3e3d1f59, 0x9f91b4b6),   # Andrew Node's Thrax
+    (0x4ee74355, 0xc40c688d),   # Purple Drank Emerus
+    (0x831a21d5, 0xdcad3f31),   # Bloodbath Phoenix
+    (0x462fe277, 0xbea54383),   # Freddie's Dubsta
+})
 
 
 def picture(model, preset):
