@@ -1791,6 +1791,11 @@ CRASH_WARN_CALL = {
     J('mambagt'): "mfuery (Discord, 26 Dec 2026, Xbox Series X): the '64 Mamba GT crashed on the white transition screen, "
                   'more than once, in a save that had not reached the mission that gives the car',
 }
+# the same for one Standout Vehicle whose plain model isn't on the list. {(model, saved preset): why it is listed}
+CRASH_WARN_CALL_STANDOUT = {
+    (J('sultan'), 0x701f3482): "mattia39casti (GitHub #883, 28 Dec 2026, PS5): Moses' Sultan crashed the game when called, the "
+                               'other cars he added did not',
+}
 CRASH_WARN_CALL_TEXT = ('Players report the game can crash when ScooterBrothers delivers this car after it was added. Get '
                         'it from its garage instead of calling it, and keep a backup of your save before you load it.')
 PROPERTIES = {p[0]: dict(zip(('id', 'kind', 'name', 'label', 'storage', 'containers', 'layout', 'section', 'state', 'counted',
@@ -8232,6 +8237,7 @@ def read(b):
                                  # CRASH-PRONE: a called aircraft standout is in the ScooterBrothers call category
                                  # players report can crash on call, so its card shows crashWarnText (a warning only)
                                  'crashWarn': standout.called(mh, preset),
+                                 'crashWarnCall': (mh, preset) in CRASH_WARN_CALL_STANDOUT,
                                  **({'mission': fl.hexid(mi[0]), 'dropped': mi[1]}
                                     if (mi := standout.mission(mh, preset)) else {'mission': None, 'dropped': 0})})
     try:

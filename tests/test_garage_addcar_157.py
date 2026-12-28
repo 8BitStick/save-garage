@@ -271,6 +271,9 @@ class CallWarning(unittest.TestCase):
         cat = {c['model']: c for c in out['catalogue']}
         self.assertTrue(cat['%08x' % g.J('sandking_4dr')]['crashWarnCall'])
         self.assertFalse(cat[ALLANDER]['crashWarnCall'])
+        # 1.70.0 (GitHub #883, mattia39casti): one standout of a model whose plain car isn't listed
+        self.assertFalse(cat['%08x' % g.J('sultan')]['crashWarnCall'])
+        self.assertEqual([x['name'] for x in out['standouts'] if x['crashWarnCall']], ["Moses' Sultan"])
         self.assertFalse(cat[ALLANDER]['crashWarn'])
 
     def test_the_warning_changes_nothing_written(self):
@@ -289,6 +292,7 @@ const S = {garage: {f: {crashWarnText: 'SPAWN', crashWarnCallText: 'CALL', maxVe
 eval((line('  const gaCrashProne =') + line('  const gaCrashWarn =')).replace(/^  const /gm, 'var ') + grab('gaLooseWhere'));
 const out = {};
 out.call = gaCrashWarn('f', {}, {crashWarnCall: true});
+out.callStandout = gaCrashWarn('f', {standout: '701f3482'}, {}, {crashWarnCall: true});
 out.callSlot = gaCrashWarn('f', {slotModel: 'c1e908d2'}, {crashWarnCall: true});
 out.plain = gaCrashWarn('f', {}, {});
 out.spawn = gaCrashWarn('f', {}, {crashWarn: true});
@@ -319,6 +323,7 @@ class Page(unittest.TestCase):
 
     def test_call_warning_on_the_add_card(self):
         self.assertIn('CALL', self.out['call'])
+        self.assertIn('CALL', self.out['callStandout'])
         self.assertNotIn('SPAWN', self.out['call'])
         self.assertEqual(self.out['plain'], '')
         self.assertIn('SPAWN', self.out['spawn'])

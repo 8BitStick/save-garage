@@ -17217,7 +17217,8 @@
     : p?.kind === 'safehouse' ? `This car goes to the outside parking of a story safehouse (property ${p?.id || ''}).`
     : `This car goes to the outside parking of ${gaPropText(p)}.`;
   const GA_PARK_WARN = ['ScooterBrothers can’t deliver cars from there, and they may not show up.', 'Free a spot inside a garage (or use Replace) to keep it callable.'];
-  const gaParkWords = p => `<span>${esc(gaParkPlace(p))}</span> <span>${esc(GA_PARK_WARN[0])}</span> <span>${esc(GA_PARK_WARN[1])}</span>`;
+  const GA_PARK_CRASH = 'A player reports that the game crashed when calling a car from there.';   // 1.70.0 (GitHub #882, PS5)
+  const gaParkWords = p => `<span>${esc(gaParkPlace(p))}</span> <span>${esc(GA_PARK_WARN[0])}</span> <span>${esc(GA_PARK_CRASH)}</span> <span>${esc(GA_PARK_WARN[1])}</span>`;
   // the warning under Next car goes to (box), or under a picked car's Spot list (a pick's note)
   const gaParkWarn = (p, box = true) => box ? `<div class="w3e-note is-warn vsh-park ga-park-warn" id="ga-park-warn">${ic('sign-caution')}<p>${gaParkWords(p)}</p></div>`
     : `<p class="note warn ga-call-note ga-park-note">${gaParkWords(p)}</p>`;
@@ -20189,7 +20190,7 @@
   // to get it from its garage instead
   const gaCrashWarn = (file, a, m, so) => (gaCrashProne(a, m, so)
     ? `<p class="note warn ga-crash-note">${esc(T(S.garage[file]?.crashWarnText || ''))}</p>` : '')
-    + (m?.crashWarnCall && !a.slotModel && !a.edition ? `<p class="note warn ga-crash-note ga-crash-call">${esc(T(S.garage[file]?.crashWarnCallText || ''))}</p>` : '');
+    + ((m?.crashWarnCall || so?.crashWarnCall) && !a.slotModel && !a.edition ? `<p class="note warn ga-crash-note ga-crash-call">${esc(T(S.garage[file]?.crashWarnCallText || ''))}</p>` : '');
   // armed (garage.py ARMED BUILDS, 1.54.0; experimental): the game's configuration with its weapon mounts (the Buzzard's
   // gun and rocket pods), offered on a call of a model read() gives one (catalogue 'armed'). 1.56.0 (GitHub #195,
   // bruhmometum, Xbox): the first player confirmation that the Armed Valkyrie's and Buzzard's weapons fire, picked on
