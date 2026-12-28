@@ -30701,7 +30701,7 @@
   const tpName = x => { const b = x.kind === 'save' ? T('Save spot') + (x.what ? ': ' + x.what : '') : T(x.what); return x.n ? `${b} ${x.n}` : b; };
   const tpFull = x => `${x.area}, ${tpName(x)}`;
   const TP_CONF = {ground: 'At street level', shore: 'At the water’s edge', lower: 'Lowest level', upper: 'Upper floor or roof', deck: 'Probably a road deck', named: 'A named spot', custom: 'Your own height'};
-  const TP_RISK = {ground: 'tested', shore: 'caution', lower: 'caution', upper: 'caution', deck: 'danger', named: 'caution', custom: 'danger'};
+  const TP_RISK = {ground: 'tested', shore: 'caution', lower: 'caution', upper: 'danger', deck: 'danger', named: 'caution', custom: 'danger'};
   const TP_LEVELS = [['street', 'Street level'], ['lowest', 'Lowest level'], ['upper', 'Upper floor or roof']];
   const tpLevel = st => TP_LEVELS.some(([k]) => k === st.level) ? st.level : 'street';
   const r1 = v => Math.round(v * 10) / 10;
@@ -30726,7 +30726,7 @@
     const c = t?.custom ? {x: t.custom.x, y: t.custom.y, z: t.custom.z} : (st.raw || {});
     const cell = (a, label) => `<div class="cell narrow"><label for="tp-${a}">${label}</label><span class="with-unit"><input id="tp-${a}" type="number" step="any" min="${B[a][0]}" max="${B[a][1]}" value="${esc(c[a] ?? '')}" data-tp="${a}"></span></div>`;
     const custom = `<details class="plat-more tp-custom" data-keep="tpCustom" ${S.keep.tpCustom || t?.custom ? 'open' : ''}><summary><span class="pm-text"><span>Custom x, y and z</span>${riskTag('experimental')}</span></summary>
-      <div class="plat-more-body"><p class="note">For advanced users, and an alternative to the map. x and y must be on walkable ground (x ${nf.format(B.x[0])} to ${nf.format(B.x[1])}, y ${nf.format(B.y[0])} to ${nf.format(B.y[1])}). The height is your own: ${nf.format(P.lift)} m is added to it, so a ground height puts the player on the ground rather than in it, and a height more than ${nf.format(P.belowM)} m under the lowest walkable ground there is refused.</p>
+      <div class="plat-more-body"><p class="note">For advanced users, and an alternative to the map. x and y must be on walkable ground (x ${nf.format(B.x[0])} to ${nf.format(B.x[1])}, y ${nf.format(B.y[0])} to ${nf.format(B.y[1])}). The height is your own: ${nf.format(P.lift)} m is added to it, so a ground height puts the player on the ground rather than in it, and a height more than ${nf.format(P.belowM)} m under the lowest walkable ground there is refused. The game most likely ignores a height far above the ground.</p>
       <div class="fields"><div class="field"><div class="name">Custom position<span class="help" data-tp-help>${t?.custom ? 'Will load in here. Save edits to apply it.' : 'Fill in all three to use it.'}</span></div>
         <div class="inputs">${cell('x', 'X (east)')}${cell('y', 'Y (north)')}${cell('z', 'Z (height)')}
           <div class="world-acts"><button class="btn small" data-act="tp-fill">${st.m && st.res && !st.problem ? 'Start from the marker' : 'Start from the current position'}</button></div></div></div></div></div></details>`;
@@ -30756,7 +30756,7 @@
         </div>
       </div>
       <details class="other-save adv st3-fold" data-keep="tpRisk" ${S.keep.tpRisk ? 'open' : ''}><summary>${ic('chevron-down')}What can go wrong with Teleport</summary>
-        <div class="adv-body"><div class="callout">Street markers loaded on a PS5 in the owner’s test, but a rooftop or upper-floor marker can load the player under a bridge or an overpass instead. ${whoLine} The save keeps a position for that character alone. Inside a building, or somewhere only open during a mission, the game may not let them in. A save made during a mission may put them back where the mission needs them. The car they parked stays where it was. Keep a backup.</div></div></details>
+        <div class="adv-body"><div class="callout">Street markers loaded in the owner’s tests on a PS5 and on PC. A rooftop, an upper floor or a height far above the ground did not: the game put the player on the ground below instead. ${whoLine} The save keeps a position for that character alone. Inside a building, or somewhere only open during a mission, the game may not let them in. A save made during a mission may put them back where the mission needs them. The car they parked stays where it was. Keep a backup.</div></div></details>
       ${custom}</div>`;
   }
   // the draft's choice when the tab is drawn again (another tab, a reload): the marker goes back where it was
@@ -30798,13 +30798,13 @@
     if (c === 'ground' || c === 'shore') lines.push(`The walkable surface at street level in this ${m} m square of the game’s navigation mesh, plus ${lift} m, so the player drops a little rather than loading into the ground.`);
     if (c === 'lower') lines.push(`The lowest walkable surface in this ${m} m square, plus ${lift} m: a canal path, an underpass, a basement or a tunnel.`);
     if (c === 'deck') lines.push(`The highest walkable surface in this ${m} m square, plus ${lift} m. A motorway or a main road runs through here, so this is probably that road on a bridge or an overpass, not a roof. In the owner’s PS5 test the game moved the player off one, to the ground under it.`);
-    if (c === 'upper') lines.push(`The highest walkable surface in this ${m} m square, plus ${lift} m: a roof, an upper floor, a bridge or a hillside. Inside a building, the game may not let the player in.`);
+    if (c === 'upper') lines.push(`The highest walkable surface in this ${m} m square, plus ${lift} m: a roof, an upper floor, a bridge or a hillside. Inside a building, the game may not let the player in.`, 'In the owner’s tests on a PS5 and on PC the game put the player on the ground below instead, so don’t count on it.');
     if (r.same && r.level === 'upper') lines.push('Nothing walkable is higher than street level here, so street level is used.');
     if (r.same && r.level === 'lowest') lines.push('Nothing walkable is lower than street level here, so street level is used.');
     if (c === 'ground' || c === 'shore') {
       if (r.low != null) lines.push(`A lower walkable level is ${nf2.format(r.street - r.low)} m down here (a canal path, an underpass, a basement or a tunnel). Choose Lowest level to use it.`);
       if (r.high != null) lines.push(r.deck ? `Something walkable is ${nf2.format(r.high - r.street)} m higher here, probably a road on a bridge or an overpass. The game may move the player off it.`
-        : `Something walkable is ${nf2.format(r.high - r.street)} m higher here (a roof, a bridge, an upper floor or a slope). Choose Upper floor or roof to use it.`);
+        : `Something walkable is ${nf2.format(r.high - r.street)} m higher here (a roof, a bridge, an upper floor or a slope). The game will most likely still put the player at street level.`);
     }
     if (c === 'shore') lines.push('At sea level next to water: this may be the beach or shallow water.');
     if (c === 'named') lines.push(r.spot.kind === 'save' ? 'Where the game itself loaded a player in.' : 'A place the game recorded a crime at.', r.spot.high ? 'High up, maybe indoors.' : '');
@@ -33359,7 +33359,7 @@
     ['Jason', [W_EDIT, W_WORLD], 'strength cardio focus skills levels health stamina special meter max maxed stats full bar bars', {tab: 'world', find: 'Jason'}],
     ['Teleport', [W_EDIT], 'teleport position location move spawn', {tab: 'teleport'}],
     ['Map builder', [W_EDIT], 'map builder creator editor ramp ramps loop deck stunt stunts track race racing container barrier place spawn objects props cars vehicles helicopter in the world sky base start there stunt map maps preset ready made race track creator custom race ai drivers opponents checkpoint checkpoints laps lap grid test drive street races make my own', {tab: 'builder'}],
-    ['What can go wrong with Teleport', [W_EDIT, 'Teleport'], 'teleport risk bridge overpass rooftop building mission backup', {tab: 'teleport', open: 'tpRisk', find: 'What can go wrong with Teleport'}],
+    ['What can go wrong with Teleport', [W_EDIT, 'Teleport'], 'teleport risk bridge overpass rooftop roof height ground building mission backup', {tab: 'teleport', open: 'tpRisk', find: 'What can go wrong with Teleport'}],
     ['More map controls and how to use the map', [W_EDIT, 'Teleport'], 'teleport map view 2d 3d detailed top-down legend keyboard heights', {tab: 'teleport', open: 'tpMore', find: 'More map controls and how to use the map'}],
     ['All stats', [W_EDIT], 'every stat raw stats search', {tab: 'all'}],
     ['Save data', [W_EDIT], 'json raw save data inspect read-only', {tab: 'data'}],

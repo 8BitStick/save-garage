@@ -3451,7 +3451,6 @@
 "A lower walkable level is {0} m down here (a canal path, an underpass, a basement or a tunnel).": "此處 {0} 米下方還有一層可行走的地方（運河步道、地下通道、地下室或隧道）。",
 "Choose Lowest level to use it.": "選擇「最低一層」即可使用。",
 "Something walkable is {0} m higher here (a roof, a bridge, an upper floor or a slope).": "此處有高出 {0} 米的可行走表面（屋頂、橋樑、樓上或斜坡）。",
-"Choose Upper floor or roof to use it.": "選擇「樓上或屋頂」即可使用。",
 "Pick a point on land, or choose Upper floor or roof for a pier or a bridge.": "請選擇陸地上的一點；如果是碼頭或橋樑，請選擇「樓上或屋頂」。",
 "A place the game recorded a crime at.": "遊戲記錄過犯罪的地點。",
 "Operations": "操作",
@@ -3540,7 +3539,6 @@
 "Experimental, doesn’t fully work yet": "實驗性，尚未完全可用",
 "Experimental: it doesn’t fully work yet.": "實驗性：尚未完全可用。",
 "Experimental, and it doesn’t fully work yet.": "實驗性功能，尚未完全可用。",
-"Street markers loaded on a PS5 in the owner’s test, but a rooftop or upper-floor marker can load the player under a bridge or an overpass instead.": "在所有者的 PS5 測試中，街道上的標記可以正常使用，但屋頂或樓上的標記可能會讓玩家出現在橋下或高架路下。",
 "Keep a backup.": "請保留備份。",
 "Probably a road deck": "可能是路面",
 "The highest walkable surface in this {0} m square, plus {1} m.": "這個 {0} 米方格內最高的可行走表面，再加 {1} 米。",
@@ -12314,5 +12312,10 @@
 "Is this safe?": "這樣安全嗎？",
 "Is Save Garage safe, and what happens to my save?": "Save Garage 安全嗎？我的存檔會怎麼樣？",
 "Save Garage keeps none of your saves, passwords or accounts. The Safety page says what goes where, who sees it and what the ban risk is.": "Save Garage 不會留下你的任何存檔、密碼或帳號。「安全性」頁面說明了什麼內容會傳到哪裡、誰會看到，以及停權風險如何。",
-"Open the Safety page": "開啟「安全性」頁面"
+"Open the Safety page": "開啟「安全性」頁面",
+"Street markers loaded in the owner’s tests on a PS5 and on PC.": "在作者的 PS5 和 PC 測試中，街道高度的標記可以正常載入。",
+"A rooftop, an upper floor or a height far above the ground did not: the game put the player on the ground below instead.": "屋頂、樓上或遠高於地面的位置則不行：遊戲把玩家放到了下方的地面上。",
+"In the owner’s tests on a PS5 and on PC the game put the player on the ground below instead, so don’t count on it.": "在作者的 PS5 和 PC 測試中，遊戲把玩家放到了下方的地面上，所以別指望它能生效。",
+"The game will most likely still put the player at street level.": "遊戲很可能仍會把玩家放在街道高度。",
+"The game most likely ignores a height far above the ground.": "遠高於地面的高度很可能會被遊戲忽略。"
 }

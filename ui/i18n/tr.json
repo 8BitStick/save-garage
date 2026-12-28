@@ -3451,7 +3451,6 @@
 "A lower walkable level is {0} m down here (a canal path, an underpass, a basement or a tunnel).": "Daha alçak bir yürünebilir seviye burada {0} m aşağıda (bir kanal yolu, bir alt geçit, bir bodrum veya bir tünel).",
 "Choose Lowest level to use it.": "Kullanmak için En alçak seviye’yi seçin.",
 "Something walkable is {0} m higher here (a roof, a bridge, an upper floor or a slope).": "Yürünebilir bir şey burada {0} m daha yüksekte (bir çatı, bir köprü, bir üst kat veya bir yamaç).",
-"Choose Upper floor or roof to use it.": "Kullanmak için Üst kat veya çatı’yı seçin.",
 "Pick a point on land, or choose Upper floor or roof for a pier or a bridge.": "Karada bir nokta seçin veya bir iskele ya da köprü için Üst kat veya çatı’yı seçin.",
 "A place the game recorded a crime at.": "Oyunun bir suç kaydettiği yer.",
 "Operations": "Operasyonlar",
@@ -3540,7 +3539,6 @@
 "Experimental, doesn’t fully work yet": "Deneysel, henüz tam çalışmıyor",
 "Experimental: it doesn’t fully work yet.": "Deneysel: henüz tam çalışmıyor.",
 "Experimental, and it doesn’t fully work yet.": "Deneysel ve henüz tam çalışmıyor.",
-"Street markers loaded on a PS5 in the owner’s test, but a rooftop or upper-floor marker can load the player under a bridge or an overpass instead.": "Sokak işaretçileri sahibinin testinde bir PS5’te yüklendi, ancak bir çatı veya üst kat işaretçisi oyuncuyu bunun yerine bir köprünün veya üst geçidin altına yükleyebilir.",
 "Keep a backup.": "Bir yedek saklayın.",
 "Probably a road deck": "Muhtemelen bir yol tabliyesi",
 "The highest walkable surface in this {0} m square, plus {1} m.": "Bu {0} m’lik karedeki en yüksek yürünebilir yüzey, artı {1} m.",
@@ -12314,5 +12312,10 @@
 "Is this safe?": "Bu güvenli mi?",
 "Is Save Garage safe, and what happens to my save?": "Save Garage güvenli mi ve kaydıma ne oluyor?",
 "Save Garage keeps none of your saves, passwords or accounts. The Safety page says what goes where, who sees it and what the ban risk is.": "Save Garage kayıtlarınızın, parolalarınızın veya hesaplarınızın hiçbirini saklamaz. Güvenlik sayfası neyin nereye gittiğini, kimin gördüğünü ve yasaklanma riskinin ne olduğunu anlatır.",
-"Open the Safety page": "Güvenlik sayfasını aç"
+"Open the Safety page": "Güvenlik sayfasını aç",
+"Street markers loaded in the owner’s tests on a PS5 and on PC.": "Geliştiricinin PS5 ve PC testlerinde sokak seviyesindeki işaretler çalıştı.",
+"A rooftop, an upper floor or a height far above the ground did not: the game put the player on the ground below instead.": "Bir çatı, üst kat ya da yerden çok yüksek bir nokta çalışmadı: oyun, oyuncuyu aşağıdaki zemine koydu.",
+"In the owner’s tests on a PS5 and on PC the game put the player on the ground below instead, so don’t count on it.": "Geliştiricinin PS5 ve PC testlerinde oyun, oyuncuyu aşağıdaki zemine koydu; buna güvenmeyin.",
+"The game will most likely still put the player at street level.": "Oyun büyük olasılıkla oyuncuyu yine de sokak seviyesine koyar.",
+"The game most likely ignores a height far above the ground.": "Oyun, yerden çok yüksek bir noktayı büyük olasılıkla yok sayar."
 }

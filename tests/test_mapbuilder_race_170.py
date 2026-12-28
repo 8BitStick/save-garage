@@ -2,6 +2,7 @@
 ready map goes into a save as it is, every one with a race can be driven to the end by the drivers, and a build code
 with a track in it comes back whole while a damaged one is refused."""
 import json
+import math
 import pathlib
 import re
 import shutil
@@ -36,6 +37,7 @@ const race = (world, track, laps, width, n, seconds, skill = 0.88) => {
 };
 for (const [id, M] of Object.entries(MAPS)) {
   const m = placeMap(id, floor), row = out.maps[id] = {name: M.name, note: M.note, kind: M.kind, items: m.items, start: m.start, gates: m.race?.gates || null, closed: m.race?.closed, laps: m.race?.laps, width: m.race?.width};
+  row.up = m.start[2] - floor(m.start[0], m.start[1]);
   if (m.items.some(i => !T.has(i.k)) || !m.race) continue;
   const world = makeWorld({floor, items: m.items.filter(i => !i.k.startsWith('v:') || i.f), boxOf});
   Object.assign(row, race(world, makeTrack(m.race.gates, m.race.closed), m.race.laps, m.race.width, 3, 300));
@@ -96,6 +98,18 @@ class Maps(unittest.TestCase):
             for a, c in zip(got, items):
                 for x, y in zip(a['p'], c['p']):
                     self.assertAlmostEqual(x, y, 2, name)
+
+    def test_every_map_starts_on_the_ground(self):
+        """The game puts the player on the nearest ground, whatever height the save asks for (the owner's tests of Sky road
+        and of a roof), so a map in the sky has a helicopter next to the start."""
+        for name, m in self.maps.items():
+            self.assertLess(abs(m['up']), 0.5, name)
+            x, y, z = m['start']
+            near = [i for i in m['items'] if i['k'].startswith('v:') and math.dist(i['p'], (x, y, z)) < 25]
+            self.assertTrue(near, name)
+            if min(i['p'][2] for i in m['items'] if i['f']) > z + 50:
+                self.assertIn('heli', [placed.VEHICLES[i['k']][0] for i in near], name)
+        self.assertEqual({n for n, m in self.maps.items() if min(i['p'][2] for i in m['items'] if i['f']) > 50}, {'sky', 'halo', 'cloud'})
 
     def test_every_race_can_be_finished(self):
         raced = [n for n, m in self.maps.items() if m['gates']]

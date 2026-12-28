@@ -54,6 +54,12 @@ files; the page reads the same file, so the map shows the height this module wri
   REFUSED: teleport_water (the water itself, and no pier or bridge there for 'upper'), teleport_no_ground (no walkable
   surface in the cell: off the map, or ground nobody can stand on), out_of_range (outside bounds()).
 
+HEIGHTS (the owner's PC tests, 28 Dec 2026)
+  A height far above the ground isn't kept. The upper marker at x -1404, y 1084 (z 23.1, a roof 19 m over a street at
+  2.5 m) started him on that street; a start at x 161, y 1509, z 161.5 over the bay started him on the small island at
+  x 110, y 1575, the nearest walkable ground; the road deck above (PS5) fits too. So the game seems to look for the
+  nearest walkable ground at street level. The upper choice stays for a pier or a bridge over water, and the page warns.
+
 OLD SAVES (read from the game's script; 26 Dec 2026)
   After a load the spawn script compares the real-world clock with RealWorldTimeStamp (next to LastSavePosition, when
   the game last saved). More than 21 days apart, or a stamp in the future, and it drops the saved position and starts
@@ -62,7 +68,8 @@ OLD SAVES (read from the game's script; 26 Dec 2026)
   in the future). In two stages of the story the same script also goes home from any position outside Key Lento, or
   outside Port Gellhorn; nothing here changes that. Owner's PC test the same day, saves with a stamp of 3 Dec: a
   street spot (SARC0010) started him in his apartment, as this rule says, but four saves with a start on the airport
-  runway did start there, which it does not explain; the renewed stamp has not been tried in the game yet.
+  runway did start there, which it does not explain. 28 Dec 2026: the same street spot with the renewed stamp started
+  him on that street.
 
 REFUSED (FeatureError, nothing written): the three above; teleport_below_ground (a custom z more than BELOW_M under
   the lowest walkable surface); teleport_no_player (PlayerPed is zeroed: no character and position 0,0,0, as in 2 of

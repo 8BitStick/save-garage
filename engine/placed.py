@@ -26,11 +26,12 @@ WHAT IS WRITTEN
   The rows this app made are replaced by the ones asked for; every other row is kept byte for byte, and first. Our rows
   are known by their number: 0x53 in the top byte, then the piece they belong to (0 for none), then a count, together
   with a model this app offers. SPARE rows of zeros follow, so the game has room for its own.
-  'start' puts the player on the build (teleport.place): the same two positions the Teleport tab sets.
+  'start' puts the player on the build (teleport.place): the same two positions the Teleport tab sets. Only near the
+  ground: with a height far above it the game puts the player on the nearest ground (teleport.py, HEIGHTS).
 
 LIMITS
-  MAX_ITEMS and MAX_VEHICLES are this app's own. A save with both full (44 barriers and 16 cars) loaded with all rows of
-  them there; how many more the game takes isn't known."""
+  MAX_ITEMS and MAX_VEHICLES are this app's own: 120 barriers and 40 cars in one save loaded with all of them there (the
+  owner's PC test, 28 Dec 2026; no console yet). How many more the game takes isn't known."""
 import math
 
 import featurelib as fl
@@ -45,7 +46,7 @@ CONFIG, POS0, ROT0, MODEL, FLAGS, RESET = '$0xb442a806', '$0x8fee59af', '$0x2717
 POS, ROT, ID = '$0x0c928991', '$0x8d559faf', '$0xe30a73b2'
 FROZEN, VEHICLE = 16, 64
 MARK = 0x53
-MAX_ITEMS, MAX_VEHICLES, MAX_PIECES = 60, 16, 255
+MAX_ITEMS, MAX_VEHICLES, MAX_PIECES = 160, 40, 255
 SPARE = 4
 Z_RANGE = (-50.0, 1500.0)
 

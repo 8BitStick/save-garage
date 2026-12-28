@@ -3451,7 +3451,6 @@
 "A lower walkable level is {0} m down here (a canal path, an underpass, a basement or a tunnel).": "이곳에는 {0} m 아래에 걸을 수 있는 층이 있습니다(운하 길, 지하도, 지하실 또는 터널).",
 "Choose Lowest level to use it.": "쓰려면 가장 낮은 층을 고르세요.",
 "Something walkable is {0} m higher here (a roof, a bridge, an upper floor or a slope).": "이곳에는 {0} m 더 높은 걸을 수 있는 면이 있습니다(지붕, 다리, 위층 또는 경사).",
-"Choose Upper floor or roof to use it.": "쓰려면 위층 또는 지붕을 고르세요.",
 "Pick a point on land, or choose Upper floor or roof for a pier or a bridge.": "육지의 지점을 고르거나, 부두나 다리라면 위층 또는 지붕을 고르세요.",
 "A place the game recorded a crime at.": "게임이 범죄를 기록한 장소입니다.",
 "Operations": "작업",
@@ -3540,7 +3539,6 @@
 "Experimental, doesn’t fully work yet": "실험적, 아직 완전히 작동하지 않음",
 "Experimental: it doesn’t fully work yet.": "실험적 기능으로, 아직 완전히 작동하지 않습니다.",
 "Experimental, and it doesn’t fully work yet.": "실험적 기능이며 아직 완전히 작동하지 않습니다.",
-"Street markers loaded on a PS5 in the owner’s test, but a rooftop or upper-floor marker can load the player under a bridge or an overpass instead.": "소유자의 PS5 테스트에서 거리의 마커는 잘 작동했지만, 지붕이나 위층의 마커는 대신 다리나 고가도로 아래에서 불러와질 수 있습니다.",
 "Keep a backup.": "백업을 보관하세요.",
 "Probably a road deck": "아마도 도로 상판",
 "The highest walkable surface in this {0} m square, plus {1} m.": "이 {0} m 칸에서 가장 높은 걸을 수 있는 면에 {1} m를 더한 높이입니다.",
@@ -12314,5 +12312,10 @@
 "Is this safe?": "이거 안전한가요?",
 "Is Save Garage safe, and what happens to my save?": "Save Garage는 안전한가요? 내 세이브는 어떻게 되나요?",
 "Save Garage keeps none of your saves, passwords or accounts. The Safety page says what goes where, who sees it and what the ban risk is.": "Save Garage는 당신의 세이브, 비밀번호, 계정을 전혀 보관하지 않아요. 무엇이 어디로 가는지, 누가 보는지, 계정 정지 위험은 어떤지 ‘안전’ 페이지에 나와 있어요.",
-"Open the Safety page": "‘안전’ 페이지 열기"
+"Open the Safety page": "‘안전’ 페이지 열기",
+"Street markers loaded in the owner’s tests on a PS5 and on PC.": "제작자가 PS5와 PC에서 테스트했을 때 도로 높이의 마커는 제대로 작동했습니다.",
+"A rooftop, an upper floor or a height far above the ground did not: the game put the player on the ground below instead.": "옥상이나 위층, 지면보다 훨씬 높은 위치는 되지 않았습니다. 게임이 플레이어를 아래 지면에 놓았습니다.",
+"In the owner’s tests on a PS5 and on PC the game put the player on the ground below instead, so don’t count on it.": "제작자가 PS5와 PC에서 테스트했을 때 게임이 플레이어를 아래 지면에 놓았으니 기대하지 마세요.",
+"The game will most likely still put the player at street level.": "그래도 게임은 플레이어를 도로 높이에 놓을 가능성이 큽니다.",
+"The game most likely ignores a height far above the ground.": "지면보다 훨씬 높은 위치는 게임이 무시할 가능성이 큽니다."
 }

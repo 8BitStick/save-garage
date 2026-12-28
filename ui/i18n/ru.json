@@ -3451,7 +3451,6 @@
 "A lower walkable level is {0} m down here (a canal path, an underpass, a basement or a tunnel).": "Здесь есть проходимый уровень на {0} м ниже (дорожка у канала, подземный переход, подвал или тоннель).",
 "Choose Lowest level to use it.": "Выберите «Нижний уровень», чтобы использовать его.",
 "Something walkable is {0} m higher here (a roof, a bridge, an upper floor or a slope).": "Здесь есть что-то проходимое на {0} м выше (крыша, мост, верхний этаж или склон).",
-"Choose Upper floor or roof to use it.": "Выберите «Верхний этаж или крыша», чтобы использовать его.",
 "Pick a point on land, or choose Upper floor or roof for a pier or a bridge.": "Выберите точку на суше или выберите «Верхний этаж или крыша» для причала или моста.",
 "A place the game recorded a crime at.": "Место, где игра записала преступление.",
 "Operations": "Операции",
@@ -3540,7 +3539,6 @@
 "Experimental, doesn’t fully work yet": "Экспериментально, пока работает не полностью",
 "Experimental: it doesn’t fully work yet.": "Экспериментально: пока работает не полностью.",
 "Experimental, and it doesn’t fully work yet.": "Экспериментально, и пока работает не полностью.",
-"Street markers loaded on a PS5 in the owner’s test, but a rooftop or upper-floor marker can load the player under a bridge or an overpass instead.": "В тесте владельца на PS5 метки на улице сработали, но метка на крыше или верхнем этаже может вместо этого загрузить игрока под мостом или эстакадой.",
 "Keep a backup.": "Сохраните резервную копию.",
 "Probably a road deck": "Вероятно, полотно дороги",
 "The highest walkable surface in this {0} m square, plus {1} m.": "Самая высокая проходимая поверхность в этом квадрате {0} м плюс {1} м.",
@@ -12314,5 +12312,10 @@
 "Is this safe?": "Это безопасно?",
 "Is Save Garage safe, and what happens to my save?": "Безопасен ли Save Garage и что происходит с моим сохранением?",
 "Save Garage keeps none of your saves, passwords or accounts. The Safety page says what goes where, who sees it and what the ban risk is.": "Save Garage не хранит твоих сохранений, паролей и аккаунтов. На странице «Безопасность» сказано, что куда попадает, кто это видит и каков риск бана.",
-"Open the Safety page": "Открыть страницу «Безопасность»"
+"Open the Safety page": "Открыть страницу «Безопасность»",
+"Street markers loaded in the owner’s tests on a PS5 and on PC.": "В тестах автора на PS5 и на ПК метки на уровне улицы сработали.",
+"A rooftop, an upper floor or a height far above the ground did not: the game put the player on the ground below instead.": "Крыша, верхний этаж или высота намного выше земли не сработали: игра поставила игрока на землю внизу.",
+"In the owner’s tests on a PS5 and on PC the game put the player on the ground below instead, so don’t count on it.": "В тестах автора на PS5 и на ПК игра поставила игрока на землю внизу, так что не рассчитывай на это.",
+"The game will most likely still put the player at street level.": "Скорее всего, игра всё равно поставит игрока на уровень улицы.",
+"The game most likely ignores a height far above the ground.": "Высоту намного выше земли игра, скорее всего, не учитывает."
 }

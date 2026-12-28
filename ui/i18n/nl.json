@@ -3451,7 +3451,6 @@
 "A lower walkable level is {0} m down here (a canal path, an underpass, a basement or a tunnel).": "Hier ligt een lager beloopbaar niveau {0} m lager (een kanaalpad, een onderdoorgang, een kelder of een tunnel).",
 "Choose Lowest level to use it.": "Kies Laagste niveau om het te gebruiken.",
 "Something walkable is {0} m higher here (a roof, a bridge, an upper floor or a slope).": "Hier ligt iets beloopbaars {0} m hoger (een dak, een brug, een bovenverdieping of een helling).",
-"Choose Upper floor or roof to use it.": "Kies Bovenverdieping of dak om het te gebruiken.",
 "Pick a point on land, or choose Upper floor or roof for a pier or a bridge.": "Kies een punt op het land, of kies voor een steiger of brug Bovenverdieping of dak.",
 "A place the game recorded a crime at.": "Een plek waar het spel een misdaad vastlegde.",
 "Operations": "Bewerkingen",
@@ -3540,7 +3539,6 @@
 "Experimental, doesn’t fully work yet": "Experimenteel, werkt nog niet helemaal",
 "Experimental: it doesn’t fully work yet.": "Experimenteel: het werkt nog niet helemaal.",
 "Experimental, and it doesn’t fully work yet.": "Experimenteel, en het werkt nog niet helemaal.",
-"Street markers loaded on a PS5 in the owner’s test, but a rooftop or upper-floor marker can load the player under a bridge or an overpass instead.": "In de test van de eigenaar op een PS5 startten markeringen op straat goed, maar een markering op een dak of bovenverdieping kan de speler in plaats daarvan onder een brug of viaduct laten starten.",
 "Keep a backup.": "Bewaar een back-up.",
 "Probably a road deck": "Waarschijnlijk een rijdek",
 "The highest walkable surface in this {0} m square, plus {1} m.": "Het hoogste beloopbare oppervlak in dit vierkant van {0} m, plus {1} m.",
@@ -12314,5 +12312,10 @@
 "Is this safe?": "Is dit veilig?",
 "Is Save Garage safe, and what happens to my save?": "Is Save Garage veilig, en wat gebeurt er met mijn savegame?",
 "Save Garage keeps none of your saves, passwords or accounts. The Safety page says what goes where, who sees it and what the ban risk is.": "Save Garage bewaart geen van je savegames, wachtwoorden of accounts. Op de pagina Veiligheid staat wat waarheen gaat, wie het ziet en wat het risico op een ban is.",
-"Open the Safety page": "De pagina Veiligheid openen"
+"Open the Safety page": "De pagina Veiligheid openen",
+"Street markers loaded in the owner’s tests on a PS5 and on PC.": "Markeringen op straatniveau werkten in de tests van de maker op een PS5 en op pc.",
+"A rooftop, an upper floor or a height far above the ground did not: the game put the player on the ground below instead.": "Een dak, een hogere verdieping of een hoogte ver boven de grond niet: het spel zette de speler beneden op de grond.",
+"In the owner’s tests on a PS5 and on PC the game put the player on the ground below instead, so don’t count on it.": "In de tests van de maker op een PS5 en op pc zette het spel de speler beneden op de grond, dus reken er niet op.",
+"The game will most likely still put the player at street level.": "Het spel zet de speler waarschijnlijk toch op straatniveau.",
+"The game most likely ignores a height far above the ground.": "Een hoogte ver boven de grond negeert het spel waarschijnlijk."
 }

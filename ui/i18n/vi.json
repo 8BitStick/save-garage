@@ -3477,7 +3477,6 @@
 "A lower walkable level is {0} m down here (a canal path, an underpass, a basement or a tunnel).": "Mức đi bộ thấp hơn là {0} m ở dưới đây (đường kênh, đường chui, tầng hầm hoặc đường hầm).",
 "Choose Lowest level to use it.": "Chọn mức thấp nhất để sử dụng nó.",
 "Something walkable is {0} m higher here (a roof, a bridge, an upper floor or a slope).": "Ở đây có thứ gì đó có thể đi bộ được là {0} m cao hơn (mái nhà, cây cầu, tầng trên hoặc con dốc).",
-"Choose Upper floor or roof to use it.": "Chọn Tầng trên hoặc mái nhà để sử dụng.",
 "Pick a point on land, or choose Upper floor or roof for a pier or a bridge.": "Chọn một điểm trên đất liền hoặc chọn Tầng trên hoặc mái nhà cho bến tàu hoặc cây cầu.",
 "A place the game recorded a crime at.": "Một nơi trò chơi ghi lại một tội ác.",
 "Operations": "Hoạt động",
@@ -3566,7 +3565,6 @@
 "Experimental, doesn’t fully work yet": "Đang thử nghiệm, chưa hoạt động hoàn toàn",
 "Experimental: it doesn’t fully work yet.": "Thử nghiệm: nó chưa hoạt động hoàn toàn.",
 "Experimental, and it doesn’t fully work yet.": "Đang thử nghiệm và nó chưa hoạt động hoàn toàn.",
-"Street markers loaded on a PS5 in the owner’s test, but a rooftop or upper-floor marker can load the player under a bridge or an overpass instead.": "Điểm đánh dấu đường phố được tải trên PS5 trong thử nghiệm của chủ sở hữu, nhưng điểm đánh dấu trên sân thượng hoặc tầng trên có thể tải trình phát dưới cầu hoặc cầu vượt.",
 "Keep a backup.": "Hãy giữ một bản sao lưu.",
 "Probably a road deck": "Có lẽ là mặt đường",
 "The highest walkable surface in this {0} m square, plus {1} m.": "Bề mặt có thể đi bộ cao nhất trong quảng trường {0} m này, cộng với {1} m.",
@@ -12314,5 +12312,10 @@
 "Is this safe?": "Việc này có an toàn không?",
 "Is Save Garage safe, and what happens to my save?": "Save Garage có an toàn không, và điều gì xảy ra với bản lưu của tôi?",
 "Save Garage keeps none of your saves, passwords or accounts. The Safety page says what goes where, who sees it and what the ban risk is.": "Save Garage không giữ bản lưu, mật khẩu hay tài khoản nào của bạn. Trang An toàn cho biết thứ gì đi đâu, ai thấy được và rủi ro bị cấm tài khoản ra sao.",
-"Open the Safety page": "Mở trang An toàn"
+"Open the Safety page": "Mở trang An toàn",
+"Street markers loaded in the owner’s tests on a PS5 and on PC.": "Trong các lần thử của tác giả trên PS5 và trên PC, điểm đánh dấu ở mặt đường đã hoạt động.",
+"A rooftop, an upper floor or a height far above the ground did not: the game put the player on the ground below instead.": "Mái nhà, tầng trên hoặc độ cao cách xa mặt đất thì không: trò chơi đã đặt người chơi xuống mặt đất bên dưới.",
+"In the owner’s tests on a PS5 and on PC the game put the player on the ground below instead, so don’t count on it.": "Trong các lần thử của tác giả trên PS5 và trên PC, trò chơi đã đặt người chơi xuống mặt đất bên dưới, nên đừng trông chờ vào nó.",
+"The game will most likely still put the player at street level.": "Nhiều khả năng trò chơi vẫn đặt người chơi ở mặt đường.",
+"The game most likely ignores a height far above the ground.": "Nhiều khả năng trò chơi bỏ qua độ cao cách xa mặt đất."
 }

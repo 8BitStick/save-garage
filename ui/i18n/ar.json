@@ -3451,7 +3451,6 @@
 "A lower walkable level is {0} m down here (a canal path, an underpass, a basement or a tunnel).": "يوجد هنا مستوى أدنى يمكن المشي عليه على عمق {0} م (ممر بجوار قناة أو نفق للمشاة أو قبو أو نفق).",
 "Choose Lowest level to use it.": "اختر أدنى مستوى لاستخدامه.",
 "Something walkable is {0} m higher here (a roof, a bridge, an upper floor or a slope).": "يوجد هنا شيء يمكن المشي عليه أعلى بـ{0} م (سطح أو جسر أو طابق علوي أو منحدر).",
-"Choose Upper floor or roof to use it.": "اختر طابق علوي أو سطح لاستخدامه.",
 "Pick a point on land, or choose Upper floor or roof for a pier or a bridge.": "اختر نقطة على اليابسة، أو اختر طابق علوي أو سطح لرصيف أو جسر.",
 "A place the game recorded a crime at.": "مكان سجّلت فيه اللعبة جريمة.",
 "Operations": "العمليات",
@@ -3540,7 +3539,6 @@
 "Experimental, doesn’t fully work yet": "تجريبي، لا يعمل بالكامل بعد",
 "Experimental: it doesn’t fully work yet.": "تجريبي: لا يعمل بالكامل بعد.",
 "Experimental, and it doesn’t fully work yet.": "تجريبي، ولا يعمل بالكامل بعد.",
-"Street markers loaded on a PS5 in the owner’s test, but a rooftop or upper-floor marker can load the player under a bridge or an overpass instead.": "في اختبار المالك على PS5 نجحت العلامات في الشارع، لكن العلامة على سطح أو طابق علوي قد تُظهر اللاعب تحت جسر أو جسر علوي بدلًا من ذلك.",
 "Keep a backup.": "احتفظ بنسخة احتياطية.",
 "Probably a road deck": "على الأرجح سطح طريق",
 "The highest walkable surface in this {0} m square, plus {1} m.": "أعلى سطح يمكن المشي عليه في هذا المربع البالغ {0} م، زائد {1} م.",
@@ -12314,5 +12312,10 @@
 "Is this safe?": "هل هذا آمن؟",
 "Is Save Garage safe, and what happens to my save?": "هل Save Garage آمن، وماذا يحدث لملف حفظي؟",
 "Save Garage keeps none of your saves, passwords or accounts. The Safety page says what goes where, who sees it and what the ban risk is.": "لا يحتفظ Save Garage بأي من ملفات حفظك أو كلمات مرورك أو حساباتك. توضح صفحة الأمان ما الذي يذهب وإلى أين، ومن يراه، وما خطر الحظر.",
-"Open the Safety page": "افتح صفحة الأمان"
+"Open the Safety page": "افتح صفحة الأمان",
+"Street markers loaded in the owner’s tests on a PS5 and on PC.": "وضعت العلامات على مستوى الشارع اللاعبَ في مكانها في اختبارات المالك على PS5 وعلى الكمبيوتر.",
+"A rooftop, an upper floor or a height far above the ground did not: the game put the player on the ground below instead.": "أما السطح أو الطابق العلوي أو الارتفاع البعيد عن الأرض فلم ينجح: وضعت اللعبة اللاعب على الأرض في الأسفل بدلًا من ذلك.",
+"In the owner’s tests on a PS5 and on PC the game put the player on the ground below instead, so don’t count on it.": "في اختبارات المالك على PS5 وعلى الكمبيوتر وضعت اللعبة اللاعب على الأرض في الأسفل بدلًا من ذلك، فلا تعتمد على هذا الخيار.",
+"The game will most likely still put the player at street level.": "على الأرجح ستضع اللعبة اللاعب على مستوى الشارع رغم ذلك.",
+"The game most likely ignores a height far above the ground.": "على الأرجح تتجاهل اللعبة الارتفاع البعيد عن الأرض."
 }

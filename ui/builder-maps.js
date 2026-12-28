@@ -6,6 +6,11 @@
 // MAPS[id] = {name, note, kind ('stunt' or 'race'), at, make()}, make() giving {items, start, gates, closed, laps, width}:
 // start is where the player stands, gates the checkpoints of its race and test drive. placeMap(id, floor) turns it into
 // the map's own numbers.
+//
+// THE PLAYER STARTS ON THE GROUND: a save that asks for a height loads the player on the nearest ground instead (tests
+// in the game, 28 Dec 2026: Sky road 160 m over the bay put him on the little island below it, a roof on the street in
+// front). So a map with a deck starts at the bottom of a way up, and one in the sky on that island (PAD) with a
+// helicopter next to him.
 
 import {RAD, r2, r3, wrap, moved, curve, topAt, LONG, SHORT, PIECES} from './builder-pieces.js';
 
@@ -45,9 +50,11 @@ function road(p, heading, {box = LONG, wide = 2, slope = 0} = {}) {
     get end() { return [...q]; }, get heading() { return h; }};
   return R;
 }
+const at2 = (line, y) => line.map(p => [p[0], p[1] + y, p[2]]);
 const every = (line, n) => line.filter((_, i) => i % n === 0 || i === line.length - 1);
 
-const RUNWAY = {x: -3250, y: -248, h: -90}, APRON = {x: -2264, y: -1230, h: 0}, BAY = {x: 160, y: 1500, h: 0, sky: true}, BEACH = {x: 2120, y: 420, h: -8};
+const RUNWAY = {x: -3250, y: -248, h: -90}, APRON = {x: -2264, y: -1230, h: 0}, BAY = {x: 160, y: 1500, h: 0, sky: true, pad: true}, BEACH = {x: 2120, y: 420, h: -8};
+const PAD = {start: [115, 1586], heli: [107.5, 1576]};
 export const MAPS = {
   hops: {name: 'Runway hops', kind: 'stunt', note: 'Six wide ramps down the long runway with cars parked behind them. Keep your foot down and you clear every row.', at: RUNWAY,
     make() {
@@ -66,29 +73,33 @@ export const MAPS = {
       return {items: [car(CAR.super, 0, -118), car(CAR.sport, 4, -118), ...PIECES.gate.make({barriers: 2}).map(i => ({...i, p: [i.p[0], i.p[1] - 100, i.p[2]]})), ...a, ...at(b, 9, 62), put('race_arch', 18, 150)],
         start: [-4, -118, 0], gates: [[0, -100, 0], [0, -12, 0], [9, 30, 0], [9, 52, 0], [18, 100, 0], [18, 150, 0]], width: 12};
     }},
-  drop: {name: 'The big drop', kind: 'stunt', note: 'Start on a deck 45 m up, race down the slope and fly off the kicker at the bottom.', at: {x: -3150, y: -248, h: -90},
+  drop: {name: 'The big drop', kind: 'stunt', note: 'Drive up the long ramp to a deck 45 m up, race down the other side and fly off the kicker at the bottom.', at: {x: -3150, y: -248, h: -90},
     make() {
       const r = road([0, 0, 45], 0, {wide: 2}).go(2).slope(-14).go(1).slope(-28).go(5).slope(-20).go(1).slope(-10).go(1), low = r.end;
+      // the way up, laid from the ground: as long as it takes to reach the deck
+      const way = () => road([0, 0, 0], 0, {wide: 2}).slope(8).go(1).slope(16).go(1), steep = 12, rest = 1, plain = way().slope(16).go(steep).slope(8).go(rest).end;
+      const s = Math.asin(Math.sin(16 * RAD) + (45 - plain[2]) / (LONG.l * steep)) / RAD, rise = way().slope(s).go(steep).slope(8).go(rest), foot = -rise.end[1];
       // from here on it is on the ground, level, then up the kicker
       const up = road([0, low[1] + 24, 0.05], 0, {wide: 2, slope: 5}).go(1).slope(12).go(1).slope(18).go(1), side = [];
       for (const x of [-3.2, 3.2]) side.push({k: 'barrier', p: [x, 2, 45], r: [0, 0, 90], f: true}, {k: 'barrier', p: [x, 8, 45], r: [0, 0, 90], f: true});
       const land = up.end[1] + 62;
-      return {items: [...on([...dye(r.items, [ORANGE, ORANGE, WHITE], 2), ...side, car(CAR.super, -1.3, 4, 45), car(CAR.bike, 1.6, 4, 45)], 0, 0), ...on(dye(up.items, [WHITE, ORANGE], 2), 0, low[1] + 24), ...[-6, 0, 6].flatMap(x => [car(CAR.old, x / 1.7, up.end[1] + 14, 0, 90, true)]), put('race_arch', 0, land + 60)],
-        o: [0, 0], start: [1.3, 9, 45], gates: [[0, 23, 45], [0, low[1], Math.max(0, low[2])], up.end, [0, land + 60, 0]], width: 8};
+      return {items: [...on([...dye(at(rise.items, 0, foot), [WHITE, WHITE, BLACK], 2), ...dye(r.items, [ORANGE, ORANGE, WHITE], 2), ...side], 0, 0), car(CAR.super, -1.3, foot - 14), car(CAR.bike, 1.6, foot - 14), ...on(dye(up.items, [WHITE, ORANGE], 2), 0, low[1] + 24), ...[-6, 0, 6].flatMap(x => [car(CAR.old, x / 1.7, up.end[1] + 14, 0, 90, true)]), put('race_arch', 0, land + 60)],
+        start: [4, foot - 14, 0], gates: [[0, foot - 4, 0], ...every(at2(rise.line, foot), 4).slice(1), [0, 23, 45], [0, low[1], Math.max(0, low[2])], up.end, [0, land + 60, 0]], width: 8};
     }},
-  sky: {name: 'Sky road', kind: 'stunt', note: 'A road in the clouds over the bay: a slalom, a gap to jump and a wide deck to stop on. Falling off is a long way down.', at: {...BAY, z: 160},
+  sky: {name: 'Sky road', kind: 'stunt', note: 'A road in the clouds over the bay: a slalom, a gap to jump and a wide deck to stop on. You start on the island below, next to a helicopter to fly up with.', at: {...BAY, z: 160},
     make() {
       const r = road([0, 0, 0], 0).go(4).turn(-9).go(3).turn(9).go(6).turn(-9).go(3).turn(0).climb(4).go(2).climb(0).gap(22, 1).slope(0).go(3), e = r.end;
       const deck = [];
       for (let j = 0; j < 5; j++) deck.push(topAt(LONG, [e[0] + (j - 2) * LONG.w, e[1] + LONG.l / 2, e[2]], [0, 0, 0]), topAt(LONG, [e[0] + (j - 2) * LONG.w, e[1] + LONG.l * 1.5, e[2]], [0, 0, 0]));
       return {items: [...dye(r.items, [BLACK, BLACK, WHITE], 2), ...dye(deck, [ORANGE]), car(CAR.super, -1.3, 4), car(CAR.bike, 1.5, 4)], start: [1.3, 9, 0], gates: [[0, 23, 0], [0, 47, 0], ...every(r.line, 3).slice(3), [e[0], e[1] + 18, e[2]]], width: 6};
     }},
-  screw: {name: 'Corkscrew', kind: 'stunt', note: 'A spiral ramp round a tower of air. Start at the top and slide all the way down, or climb it from below.', at: {x: -2310, y: -1200, h: 0},
+  screw: {name: 'Corkscrew', kind: 'stunt', note: 'A spiral ramp round a tower of air. Climb it to the deck at the top, turn round and slide all the way down.', at: {x: -2310, y: -1200, h: 0},
     make() {
       const top = 26, deck = PIECES.deck.make({across: 3, along: 3, height: top}).map(i => ({...i, p: [i.p[0], i.p[1] - LONG.l * 1.5, i.p[2]]}));
       const r = road([0, 0, top], 0, {box: SHORT, wide: 2, slope: -9}).turn(15).go(24), e = r.end;
       const f = moved([0, 0, 0], [0, 0, r.heading], [0, 1, 0]);
-      return {items: [...deck, ...r.items, car(CAR.muscle, 0, -18, top), car(CAR.bike, 2.4, -18, top)], start: [-2.4, -18, top], gates: [[0, -13, top], [0, 0, top], ...every(r.line, 4).slice(1), [e[0] + f[0] * 45, e[1] + f[1] * 45, 0]], width: 7};
+      const from = d => [e[0] + f[0] * d, e[1] + f[1] * d, 0], h = wrap(r.heading + 180), by = (d, x) => { const p = from(d); return [p[0] + f[1] * x, p[1] - f[0] * x]; };
+      return {items: [...deck, ...r.items, car(CAR.muscle, ...by(24, -1.6), 0, h), car(CAR.bike, ...by(24, 1.6), 0, h)], start: [...by(24, 5), 0], gates: [from(14), ...every([...r.line].reverse(), 4), [0, -13, top]], width: 7};
     }},
   pipe: {name: 'Half pipe', kind: 'stunt', note: 'Two curved walls facing each other. Swing from side to side on a bike or in a buggy.', at: {x: -2300, y: -1180, h: 0},
     make() {
@@ -133,12 +144,13 @@ export const MAPS = {
       });
       return {items: [...items, car(CAR.fast, 1.8, -20), car(CAR.super, -1.8, -27)], start: [5, -20, 0], gates, closed: true, laps: 3, width: 14};
     }},
-  halo: {name: 'Halo ring', kind: 'race', note: 'A ring of road high over the bay. Two laps, no walls, and the other cars push.', at: {...BAY, z: 120},
+  halo: {name: 'Halo ring', kind: 'race', note: 'A ring of road high over the bay, with a deck beside it to land on. Two laps, no walls, and the other cars push. You start on the island below, next to a helicopter.', at: {...BAY, z: 120},
     make() {
-      const r = road([0, 0, 0], 0).turn(360 / 26).go(26), items = dye(r.items.slice(0, 52), [ORANGE, WHITE], 2);
-      return {items: [...items, car(CAR.super, 1.2, 6), car(CAR.fast, -1.4, 6)], start: [-1.3, 1.5, 0], gates: r.line.slice(0, 26).filter((_, i) => i % 2 === 0), closed: true, laps: 2, width: 5};
+      const r = road([0, 0, 0], 0).turn(360 / 26).go(26), items = dye(r.items.slice(0, 52), [ORANGE, WHITE], 2), land = [];
+      for (let j = 0; j < 5; j++) land.push(topAt(LONG, [LONG.w * (1.5 + j), -LONG.l / 2, 0], [0, 0, 0]), topAt(LONG, [LONG.w * (1.5 + j), LONG.l / 2, 0], [0, 0, 0]));
+      return {items: [...items, ...dye(land, [BLACK]), car(CAR.super, 1.2, 6), car(CAR.fast, -1.4, 6)], start: [-1.3, 1.5, 0], gates: r.line.slice(0, 26).filter((_, i) => i % 2 === 0), closed: true, laps: 2, width: 5};
     }},
-  cloud: {name: 'Cloud party', kind: 'stunt', note: 'A deck far above the city with music, cars and a helicopter to leave with.', at: {x: 300, y: 1100, h: 0, z: 260, sky: true},
+  cloud: {name: 'Cloud party', kind: 'stunt', note: 'A deck far above the bay with music and cars. You start on the island below, next to a helicopter to fly up with.', at: {...BAY, z: 260},
     make() {
       return {items: [...dye(PIECES.deck.make({across: 9, along: 3, height: 0}), [WHITE, BLACK]), car(CAR.fast, -9, 10, 0, -120), car(CAR.super, -9, 4, 0, -120), car(CAR.sport, -9, -2, 0, -120), car(CAR.heli, 5, 9, 0, 0), put('beer', -2, -13), put('speaker', -5, -14, 3), put('speaker', 1, -14, 3),
         put('sofa', 4, -11, 0, 0), put('sofa', 7, -11, 0, 0), put('parasol_table', 9, -7), put('pool_table', 4, -5), put('table_tennis', 8, -3), put('paddling_pool', 0, -7), put('flamingo_b', 2.2, -8), put('balloons', -11, -15), put('balloons', 11, -15), put('statue_ball', -10, -10), put('floodlight', -11, 16, 0, 180), put('floodlight', 11, 16, 0, 180), put('gazebo_big', 7, -15), put('flag_state', 11.5, 0, 0.8), put('flag_state', -11.5, 0, 0.8)],
@@ -157,8 +169,10 @@ export const MAPS = {
 
 // a map at its place: {items, start, race: {gates, closed, laps, width} or null, look: [x, y, z]}
 export function placeMap(id, floor) {
-  const M = MAPS[id], {x, y, h, z = 0, sky} = M.at, got = M.make();
+  const M = MAPS[id], {x, y, h, z = 0, sky, pad} = M.at, got = M.make();
   const c = Math.cos(h * RAD), s = Math.sin(h * RAD), xy = p => [x + p[0] * c - p[1] * s, y + p[0] * s + p[1] * c], to = (p, o) => [...xy(p).map(r2), r2(z + (sky ? 0 : floor(...xy(o || p))) + p[2])];
-  return {items: got.items.map(i => ({k: i.k, p: to(i.p, i.o), r: [r3(i.r[0]), r3(i.r[1]), r3(wrap(i.r[2] + h))], f: i.f, g: 1})), start: to(got.start, got.o),
+  const flat = (k, [px, py]) => [px, py, r2(floor(px, py) + (k ? RIDE[k] + 0.03 : 0))];
+  const heli = pad ? [{k: CAR.heli, p: flat(CAR.heli, PAD.heli), r: [0, 0, 0], f: false, g: 0}] : [];
+  return {items: [...heli, ...got.items.map(i => ({k: i.k, p: to(i.p, i.o), r: [r3(i.r[0]), r3(i.r[1]), r3(wrap(i.r[2] + h))], f: i.f, g: 1}))], start: pad ? flat(null, PAD.start) : to(got.start, got.o),
     race: got.gates ? {gates: got.gates.map(p => to(p)), closed: !!got.closed, laps: got.laps || 1, width: got.width || 12} : null};
 }

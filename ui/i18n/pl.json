@@ -3451,7 +3451,6 @@
 "A lower walkable level is {0} m down here (a canal path, an underpass, a basement or a tunnel).": "Niższy poziom do chodzenia jest tu {0} m niżej (ścieżka przy kanale, przejście podziemne, piwnica albo tunel).",
 "Choose Lowest level to use it.": "Wybierz Najniższy poziom, aby z niego skorzystać.",
 "Something walkable is {0} m higher here (a roof, a bridge, an upper floor or a slope).": "Coś do chodzenia jest tu {0} m wyżej (dach, most, piętro albo stok).",
-"Choose Upper floor or roof to use it.": "Wybierz Piętro lub dach, aby z tego skorzystać.",
 "Pick a point on land, or choose Upper floor or roof for a pier or a bridge.": "Wybierz punkt na lądzie albo wybierz Piętro lub dach dla pomostu lub mostu.",
 "A place the game recorded a crime at.": "Miejsce, w którym gra zapisała przestępstwo.",
 "Operations": "Operacje",
@@ -3540,7 +3539,6 @@
 "Experimental, doesn’t fully work yet": "Eksperymentalne, jeszcze nie działa w pełni",
 "Experimental: it doesn’t fully work yet.": "Eksperymentalne: jeszcze nie działa w pełni.",
 "Experimental, and it doesn’t fully work yet.": "Eksperymentalne i jeszcze nie działa w pełni.",
-"Street markers loaded on a PS5 in the owner’s test, but a rooftop or upper-floor marker can load the player under a bridge or an overpass instead.": "W teście właściciela na PS5 znaczniki na ulicy zadziałały, ale znacznik na dachu lub piętrze może zamiast tego wczytać gracza pod mostem lub wiaduktem.",
 "Keep a backup.": "Zachowaj kopię zapasową.",
 "Probably a road deck": "Prawdopodobnie jezdnia na estakadzie",
 "The highest walkable surface in this {0} m square, plus {1} m.": "Najwyższa powierzchnia do chodzenia w tym kwadracie {0} m plus {1} m.",
@@ -12314,5 +12312,10 @@
 "Is this safe?": "Czy to jest bezpieczne?",
 "Is Save Garage safe, and what happens to my save?": "Czy Save Garage jest bezpieczny i co się dzieje z moim zapisem?",
 "Save Garage keeps none of your saves, passwords or accounts. The Safety page says what goes where, who sees it and what the ban risk is.": "Save Garage nie przechowuje żadnych twoich zapisów, haseł ani kont. Strona Bezpieczeństwo mówi, co dokąd trafia, kto to widzi i jakie jest ryzyko bana.",
-"Open the Safety page": "Otwórz stronę Bezpieczeństwo"
+"Open the Safety page": "Otwórz stronę Bezpieczeństwo",
+"Street markers loaded in the owner’s tests on a PS5 and on PC.": "W testach autora na PS5 i na PC znaczniki na poziomie ulicy zadziałały.",
+"A rooftop, an upper floor or a height far above the ground did not: the game put the player on the ground below instead.": "Dach, wyższe piętro ani wysokość dużo powyżej ziemi już nie: gra postawiła gracza na ziemi poniżej.",
+"In the owner’s tests on a PS5 and on PC the game put the player on the ground below instead, so don’t count on it.": "W testach autora na PS5 i na PC gra postawiła gracza na ziemi poniżej, więc nie licz na to.",
+"The game will most likely still put the player at street level.": "Gra najpewniej i tak postawi gracza na poziomie ulicy.",
+"The game most likely ignores a height far above the ground.": "Wysokość dużo powyżej ziemi gra najpewniej zignoruje."
 }

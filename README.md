@@ -249,21 +249,23 @@ finishes, underglow, window tint, lights, handling in plain words, and Undo. Sav
 ### Teleport
 
 Tap the map where you want to be, and the save loads in there *(experimental)*. The map comes as 2D, 3D and satellite,
-with places to search for and levels for bridges and roofs.
+with places to search for. Street level works best: in our tests a roof put the player on the street below.
 
 ### Map builder (experimental)
 
 Build on the real map, in a 3D studio with the game's own objects and vehicles. Open it under **Edit, Map builder**.
 
 - **Ready stunt maps:** 13 of them, such as Runway hops, Twin loops, Sky road, Corkscrew and Bus jump. One click puts a map in
-  your save, with cars to drive and the game starting on it. Change it as you like.
+  your save, with cars to drive and the game starting at it. For a map in the sky you start on the ground, next to a helicopter.
+  Change it as you like.
 - **Free build:** ready ramps, loops, decks, quarter pipes and walls, 1,132 single objects and nearly 300 vehicles. Drag,
-  raise, turn and copy them. Edges snap together, and Undo takes anything back. A build holds up to 60 things, 16 of them
+  raise, turn and copy them. Edges snap together, and Undo takes anything back. A build holds up to 160 things, 40 of them
   vehicles.
 - **Race:** click checkpoints onto the map, choose up to 20 laps, up to 7 other drivers and how good they are, and press
   **Race it now**. You race in Save Garage itself, with the keyboard, a controller or your thumbs.
 - **Races in the game:** see the course of 12 of the game's own street races, put ramps on it and let the game start there.
-- **Test drive** any build, and **Start** picks where you load in, even on a deck in the sky.
+- **Test drive** any build, and **Start** picks where you load in. Keep it on the ground: from a height, the game puts you on the ground
+  below.
 - **Share** a build as an `SGMB1-` code.
 
 <p align="center"><img src="assets/screens/map-builder-track.jpg" alt="The Map builder in Race: nine numbered checkpoints of a lap track on the airport, with laps, other drivers and how good they are on the left" width="49%">&nbsp;<img src="assets/screens/map-builder-race.jpg" alt="Racing that track in Save Garage against five other cars, with place, lap, time and speed on the screen" width="49%"></p>
@@ -278,7 +280,7 @@ has been tested on a console yet, so keep a backup and start with a small build.
 |---|---|
 | **Stats** | 90 stats by the names the game uses, each with a sensible maximum. |
 | **Trophies** | Sets the progress behind 12 trophies *(experimental)*. The trophies themselves can't be edited; the game decides. |
-| **Map builder** | Stunt maps, your own builds and race tracks: up to 60 objects and vehicles placed on the real map, and where the save loads in. See [Map builder](#map-builder-experimental). | Experimental, not tested on a console yet |
+| **Map builder** | Stunt maps, your own builds and race tracks: up to 160 objects and vehicles placed on the real map, and where the save loads in. See [Map builder](#map-builder-experimental). | Experimental, not tested on a console yet |
 | **All stats** | All 23,760 stats of the save, with search. Can break your save. |
 | **Save data** | Every section of the save, with names where they are known. Can break your save. |
 

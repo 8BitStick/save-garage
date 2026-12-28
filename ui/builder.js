@@ -384,8 +384,8 @@ export function createBuilder(o) {
     if (!D) { say('The map is still loading. Try again in a moment.'); return; }
     const m = placeMap(id, floor), had = S.items.length;
     change(() => { S.items = m.items.map(withId); S.start = m.start; S.sel = new Set(); setRace(m.race && {...m.race, rivals: MAPS[id].kind === 'race' ? 5 : 3}); });
-    if (view) fit(true);
-    say(had ? 'The map is in place of what you had. Undo brings it back.' : 'The map is there, and the game starts on it. Save edits writes it.');
+    if (view) fit(true, S.items.filter(x => !MAPS[id].at.pad || x.f));      // not the helicopter on the ground below
+    say(had ? 'The map is in place of what you had. Undo brings it back.' : 'The map is there, and the game starts at it. Save edits writes it.');
   }
   const lookAll = pts => { const lo = [0, 1].map(i => Math.min(...pts.map(p => p[i]))), hi = [0, 1].map(i => Math.max(...pts.map(p => p[i]))), x = (lo[0] + hi[0]) / 2, y = (lo[1] + hi[1]) / 2; view?.look(x, y, floor(x, y), Math.min(9000, Math.max(60, Math.hypot(hi[0] - lo[0], hi[1] - lo[1]) * 1.15))); };
   function lay(p) {                                      // one more checkpoint where the view was clicked
@@ -464,7 +464,9 @@ export function createBuilder(o) {
     } else {                                              // the parked vehicle next to the start, or a car where the view looks
       const q = S.start || (() => { const v = target(); return [v.x, v.y, surface(v.x, v.y, Math.max(v.z, floor(v.x, v.y)) + 3)]; })();
       const mine = parked.map(x => [Math.hypot(x.p[0] - q[0], x.p[1] - q[1], x.p[2] - q[2]), x]).sort((a, b) => a[0] - b[0])[0];
-      const it = mine && mine[0] < 25 ? mine[1] : null;
+      // a map in the sky starts next to a helicopter on the ground: the drive is up there, in the car nearest to it
+      const fly = S.items.some(x => isCar(x.k) && thing.get(x.k).kind === 'heli' && Math.hypot(x.p[0] - q[0], x.p[1] - q[1], x.p[2] - q[2]) < 25);
+      const it = mine && (fly || mine[0] < 25) ? mine[1] : null;
       cars = [{id: 'c0', key: it ? it.k : FAST[0], player: true}];
       race = createRace({world: w, cars, start: {p: it ? [it.p[0], it.p[1], it.p[2] + boxOf(it.k)[2] + 0.2] : q, h: it ? it.r[2] : view.heading()}, count: 0});
       S.hidden = it?.id;
@@ -540,8 +542,8 @@ export function createBuilder(o) {
     if (!p) return;
     view.look(p[0], p[1], to === 'bay' ? 0 : floor(p[0], p[1]), 110);
   }
-  function fit(all) {
-    const L = all ? S.items : chosen(), st = S.start && (all || S.sel.has('start'));
+  function fit(all, some = S.items) {
+    const L = all ? some : chosen(), st = S.start && (all || S.sel.has('start'));
     if (!view) return;
     if (!L.length) { if (st) view.look(...S.start, 25); return; }
     const b = span(L), m = middle(L);
@@ -566,7 +568,7 @@ export function createBuilder(o) {
     for (const b of el.querySelectorAll('[data-mb-tab]')) { const on = b.dataset.mbTab === S.tab; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('is-on', on); }
     const race = el.querySelector('[data-mb-tab="race"]'), maps = el.querySelector('[data-mb-tab="maps"]');
     race.hidden = S.mode !== 'race'; maps.hidden = S.mode === 'race';
-    if (S.tab === 'maps') box.innerHTML = `<p class="st-note mb-lead">One click puts a finished map in your save, with cars to drive and the game starting on it.</p><div class="mb-maps">${mapCards('stunt')}</div><h4 class="st-gh">Tracks for racing</h4><div class="mb-maps">${mapCards('race')}</div>`;
+    if (S.tab === 'maps') box.innerHTML = `<p class="st-note mb-lead">One click puts a finished map in your save, with cars to drive and the game starting at it. For a map in the sky you start on the ground, next to a helicopter.</p><div class="mb-maps">${mapCards('stunt')}</div><h4 class="st-gh">Tracks for racing</h4><div class="mb-maps">${mapCards('race')}</div>`;
     else if (S.tab === 'race') box.innerHTML = raceTab();
     else if (S.tab === 'pieces') {
       box.innerHTML = Object.entries(PIECES).map(([id, P]) => `<div class="mb-piece${S.piece === id ? ' is-open' : ''}">
@@ -640,7 +642,7 @@ export function createBuilder(o) {
     for (const x of el.querySelectorAll('[data-sec]')) x.hidden = x.dataset.sec !== S.sec;
     $('[data-mb-count]').innerHTML = `<span>Placed</span> <b>${S.items.length}</b> / ${LIM.maxItems} · <span>Vehicles</span> <b>${cars()}</b> / ${LIM.maxVehicles}`;
     $('[data-mb-start]').innerHTML = `<h4 class="st-gh">Start the game here</h4><p class="st-note">${S.start ? 'The save loads you in at the yellow figure.' : 'Load in on your build instead of where you saved. Select the piece you want to stand on first.'}</p>
-      ${S.start && S.start[2] - floor(S.start[0], S.start[1]) > 5 ? '<p class="st-note">If the game loads you before the deck, you fall. Try it at a low height first.</p>' : ''}
+      ${S.start && S.start[2] - floor(S.start[0], S.start[1]) > 5 ? '<p class="st-note">This is above the ground. In our tests the game put the player on the ground below instead, so start on the ground and build a ramp, or park a helicopter next to you.</p>' : ''}
       <div class="mb-row mb-duo is-one"><button type="button" class="st-chip" data-mb="start">${ic('flag')}<span>${S.start ? 'Move the start here' : 'Start here'}</span></button>${S.start ? `<button type="button" class="st-chip" data-mb="nostart">${ic('x')}<span>Load in where I saved</span></button>` : ''}</div>`;
     const list = $('.mb-all'), y = list ? list.scrollTop : 0;
     $('[data-mb-all]').innerHTML = `<h4 class="st-gh">Everything placed</h4>${S.items.length ? `<div class="mb-row"><button type="button" class="st-chip" data-mb="all"><span>Select everything</span></button><button type="button" class="st-chip" data-mb="empty">${ic('trash')}<span>Remove everything</span></button></div>
