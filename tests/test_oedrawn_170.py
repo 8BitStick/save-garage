@@ -24,7 +24,7 @@ class Drawn(unittest.TestCase):
             self.assertTrue(outfitdrawing.garment(kit))
         self.assertIn("if (force && !tr && !np?.confirmed)", APP)
         self.assertIn("?.cache === true) drawn = T(OE_DRAWN)", APP)
-        self.assertIn("else if (drawn) toast(", APP)
+        self.assertIn("else if (drawn) say(", APP)
 
 
 if __name__ == '__main__':

@@ -13354,7 +13354,7 @@
         ${ndForce() ? `<label class="check nd-wear-on"><input type="checkbox" data-act="nd-wear-on" data-who="${who}" ${ndWearOn() ? 'checked' : ''}><span>${esc(T(ND_WEAR_ON_LABEL))}</span></label>
         <p class="w3e-fine">${esc(ND_WEAR_ON_NOTE)}</p>` : ''}
         <button type="button" class="btn small" data-act="nd-wear" data-who="${who}" ${kits.length && wdExp() ? '' : 'disabled aria-describedby="nd-wear-why"'}>${ic('hanger')}<span>${esc('Wear it now with this look')}</span></button>
-        ${!wdExp() ? `<span class="w3e-fine" id="nd-wear-why">${esc(WD_EXP_GO)}</span>` : kits.length ? '' : `<span class="w3e-fine" id="nd-wear-why">${esc('Pick or make an outfit first, then wear it now.')}</span>`}</div>`;
+        ${!wdExp() ? `<span class="w3e-fine" id="nd-wear-why">${esc(WD_EXP_GO)}</span>` : kits.length ? '' : `<span class="w3e-fine" id="nd-wear-why">${esc(sel && sel !== 'current' ? T('This outfit has no clothes in it. Put at least one piece in, or pick another outfit, then wear it now.') : 'Pick or make an outfit first, then wear it now.')}</span>`}</div>`;
     return `<section class="nd-card${npc ? ' is-npc' : ''}" aria-labelledby="nd-h-${who}">
       <div class="nd-top"><h4 id="nd-h-${who}" class="nd-label">${ic('user')}<span>${esc(npc ? T(ndLabel(who, x)) : T(`Dressing ${whoName(who)}`))}</span></h4>
         <span class="wd-tag of-tag-exp">${esc('Experimental, not tested on a PS5 yet')}</span></div>

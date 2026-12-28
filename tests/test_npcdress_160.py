@@ -333,6 +333,7 @@ const tick = async () => { for (let i = 0; i < 5; i++) await new Promise(r => se
   ctx.OEC = {current: {lookPieces: ['da41b1ae']}, slots: [{slot: '9dc7a0b3', t: {kits: [['da41b1ae', '44e21c90'], ['239be3cc', '44e21c90']]}}]};
   out.card = A.ndCard(ctx.SLOT, 'lucia', '9dc7a0b3');
   out.cardCurrent = A.ndCard(ctx.SLOT, 'lucia', 'current');
+  { const keep = ctx.OEC; ctx.OEC = {current: {}, slots: [{slot: '9dc7a0b3', t: {kits: []}}]}; out.cardEmpty = A.ndCard(ctx.SLOT, 'lucia', '9dc7a0b3'); ctx.OEC = keep; }
   // Wear it now: the outfit's clothes, the look's own pieces left out
   ctx.OE.sel.f = {lucia: '9dc7a0b3'};
   A.onNpcDress('nd-wear', {dataset: {who: 'lucia'}}); out.dress = JSON.parse(JSON.stringify(ctx.D.npcDress || null));
@@ -406,6 +407,10 @@ class PageRun(unittest.TestCase):
         self.assertIn(KEYS[11], c)
         self.assertIn('data-act="nd-wear"', c)
         self.assertIn('Pick or make an outfit first, then wear it now.', o['cardCurrent'])
+        # 1.70.0 (ovelroad): an outfit is picked and it is empty: say that, not "pick an outfit first"
+        self.assertIn('This outfit has no clothes in it.', o['cardEmpty'])
+        self.assertIn('disabled aria-describedby="nd-wear-why"', o['cardEmpty'])
+        self.assertNotIn('This outfit has no clothes in it.', o['cardCurrent'])
 
     def test_wear_now_from_the_outfit_editor(self):
         o = self.o
