@@ -17227,8 +17227,7 @@
     : p?.kind === 'safehouse' ? `This car goes to the outside parking of a story safehouse (property ${p?.id || ''}).`
     : `This car goes to the outside parking of ${gaPropText(p)}.`;
   const GA_PARK_WARN = ['ScooterBrothers can’t deliver cars from there, and they may not show up.', 'Free a spot inside a garage (or use Replace) to keep it callable.'];
-  const GA_PARK_CRASH = 'A player reports that the game crashed when calling a car from there.';   // 1.70.0 (GitHub #882, PS5)
-  const gaParkWords = p => `<span>${esc(gaParkPlace(p))}</span> <span>${esc(GA_PARK_WARN[0])}</span> <span>${esc(GA_PARK_CRASH)}</span> <span>${esc(GA_PARK_WARN[1])}</span>`;
+  const gaParkWords = p => `<span>${esc(gaParkPlace(p))}</span> <span>${esc(GA_PARK_WARN[0])}</span> <span>${esc(GA_PARK_WARN[1])}</span>`;
   // the warning under Next car goes to (box), or under a picked car's Spot list (a pick's note)
   const gaParkWarn = (p, box = true) => box ? `<div class="w3e-note is-warn vsh-park ga-park-warn" id="ga-park-warn">${ic('sign-caution')}<p>${gaParkWords(p)}</p></div>`
     : `<p class="note warn ga-call-note ga-park-note">${gaParkWords(p)}</p>`;
