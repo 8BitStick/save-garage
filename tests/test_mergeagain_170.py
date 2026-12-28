@@ -24,9 +24,11 @@ const num = h => parseInt(h, 16) >>> 0, optCat = o => new Map(o.map(([h, c]) => 
 const MMHQ = {fitWords: {[String(num(TORQUE))]: ['x', TINT, 'h_torque'], [String(num(TORQUE2))]: ['x', TINT, 'h_torque']}, data: {pmp: {optCat: optCat([[NONE, TINT], [T70, TINT], [TORQUE, TINT], [TORQUE2, TINT]])}, w: {optCat: optCat([[OWN, 5]])}, bad: {failed: true}}};
 const stChModel = () => ({d: MMHQ.data.w, words: WORDS.map(num), cats: []}), MM_TYRE_DECAL = 7, stDecMemo = {}, stFitClashHq = () => [];
 const stMgKey = (from, cat) => 'mg:' + cat, S = {}, s = {file: 'f'}, car = {model: 'windsor', kind: 'car', v: {key: 'k'}};
-const run = new Function('SD', 'pmStore', 'pmDropEmpty', 'gaTidy', 'stBuildOf', 'stCarData', 'pmGarage', 'geSource', 'pmOwnWords', 'stFitKind', 'pmWords', 'pmWrites', 'MMHQ', 'stChModel', 'MM_TYRE_DECAL', 'stDecMemo', 'stFitClashHq', 'stMgKey', 'ST',
+const run = new Function('SD', 'pmStore', 'pmDropEmpty', 'gaTidy', 'stBuildOf', 'stCarData', 'pmGarage', 'geSource', 'pmOwnWords', 'stFitKind', 'pmWords', 'pmWrites', 'MMHQ', 'stChModel', 'MM_TYRE_DECAL', 'stDecMemo', 'stFitClashHq', 'stMgKey', 'ST', 'stLightKind', 'stLightPick', 'GE_REAR_NONE',
   take('  function stWordSlot() {', '  const stCh = (s, car') + take('  function stFitClash(s, car, slot) {', '  // what is on this car from other cars:') + take('  function stMgPickHq(', "  // EXPCODES' FORK: FULL CARBON") + 'return {stMgPick, stMgPickHq};');
-const F = run(SD, pmStore, pmDropEmpty, gaTidy, stBuildOf, stCarData, pmGarage, geSource, pmOwnWords, stFitKind, pmWords, pmWrites, MMHQ, stChModel, MM_TYRE_DECAL, stDecMemo, stFitClashHq, stMgKey, ST);
+// the tint words of the Lights lists, and None there (stLightPick)
+const REAR = 'ef849027', TINTS = {[NONE]: 'lr', [T70]: 'lr'}, stLightKind = w => TINTS[(w >>> 0).toString(16).padStart(8, '0')] || null, took = [], stLightPick = (s, car, k, w) => { took.push([k, w]); };
+const F = run(SD, pmStore, pmDropEmpty, gaTidy, stBuildOf, stCarData, pmGarage, geSource, pmOwnWords, stFitKind, pmWords, pmWrites, MMHQ, stChModel, MM_TYRE_DECAL, stDecMemo, stFitClashHq, stMgKey, ST, stLightKind, stLightPick, REAR);
 const out = {}, one = () => { const e = Object.values(store)[0]; store = {}; return [e.put, e.drop.sort()]; };
 WORDS = [OWN, T70, RIM, BUMP];
 F.stMgPick(s, car, 'pmp', 'light_tint_rear', NONE); out.none = one();
@@ -36,6 +38,12 @@ WORDS = [OWN, RIM];
 F.stMgPick(s, car, 'pmp', 'light_tint_rear', T70); out.first = one();
 WORDS = [OWN, TORQUE];
 F.stMgPickHq(s, car, TINT, num(TORQUE2)); out.torque = one();
+store = {'mg:lt:lr': {put: [T70]}}; WORDS = [OWN];
+F.stMgPick(s, car, 'pmp', 'light_tint_rear', T70); out.light = Object.keys(store);
+store = {'mg:lt:lr': {put: [T70]}};
+F.stMgPickHq(s, car, TINT, num(T70)); out.lightHq = Object.keys(store);
+store = {};
+F.stMgPick(s, car, 'pmp', 'light_tint_rear', REAR); F.stMgPickHq(s, car, TINT, num(REAR)); out.rearNone = [took, Object.keys(store)];
 console.log(JSON.stringify(out));
 """
 
@@ -50,6 +58,9 @@ class MergeAgain(unittest.TestCase):
         self.assertEqual(out['noneHq'], [['00000011'], ['00000070']])
         self.assertEqual(out['bumper'], [['000000b2'], ['00000001', '000000b1']])  # its own bumper and the borrowed one
         self.assertEqual(out['first'], [['00000070'], []])                        # nothing else of the car is touched
+        self.assertEqual(out['light'], ['mg:light_tint_rear'])                    # the pick under Lights goes
+        self.assertEqual(out['lightHq'], ['mg:4660'])
+        self.assertEqual(out['rearNone'], [[['lr', None], ['lr', None]], []])     # the game has no word for this None
         self.assertEqual(out['torque'], [['0000007f'], []])                       # several engine options stay side by side
 
 

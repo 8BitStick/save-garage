@@ -33,6 +33,7 @@ PREFIX = PREFIX.replace("const pmGarage = () => ({aabbccdd: {}, '11223344': {}, 
 PREFIX = PREFIX.replace("const geSource = () => ({gv: null});", "const geSource = c => (c.model === 'aabbccdd' ? {gv: {mods: {}, configs: {}}} : {gv: null});\nconst pmWords = (car, src, m) => ({put: [m.part], drop: ['0000000a']});")
 # 1.70.0: the record a car is added with (a spoiler, no livery)
 PREFIX = PREFIX.replace("stBuildPart = () => null,", "gaBuild = c => (c.kind === 'add' ? {words: ['aaaa2222']} : null), stBuildPart = (c, sl) => (c.kind === 'add' && sl.slot === 'spoiler' ? 'aaaa2222' : null),")
+PREFIX += "const GE_REAR_NONE = 'ef849027', stLightKind = () => null;\n"
 assert 'aaaa2222' in PREFIX
 assert 'pmWords' in PREFIX and "f00dbeef" in PREFIX
 

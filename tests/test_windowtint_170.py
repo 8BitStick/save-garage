@@ -3,6 +3,7 @@ imported car files, and the windscreen's and the rear windows' tint each under i
 import json
 import re
 import shutil
+import sys
 import unittest
 from pathlib import Path
 
@@ -48,6 +49,15 @@ let h = rows();
 out.rows = [...h.matchAll(/data-k="(\w+)"/g)].map(m => m[1]); out.fromSet = (h.match(/from the set/g) || []).length; out.bulbs = /Headlight bulbs: it sets/.test(h);
 SLOTS = [{slot: 'light_tint_front'}, {slot: 'light_tint_rear'}]; h = rows();
 out.shopRows = [...h.matchAll(/data-k="(\w+)"/g)].map(m => m[1]).filter(k => 'lf lr'.includes(k)).length + (h.match(/\[shop/g) || []).length;
+SLOTS = [];
+// a car without lamp tints of its own (GitHub #899): a pick from another car not saved yet goes, a saved one is swapped
+const w = {file: 'f'}, wd = {id: 'v:2', kind: 'car', model: 'w', v: {key: '2'}, words: ['758f0146', 'aaaaaaaa']};
+pmStore('f', wd, true)['mg:light_tint_rear'] = {from: 'pmp', slot: 'light_tint_rear', put: ['24de9186'], drop: ['758f0146'], mg: true};
+stLightPick(w, wd, 'lr', W('ee04746f'));
+out.lamp = [Object.keys(PM['v:2']), PM['v:2']['mg:lt:lr'].put, PM['v:2']['mg:lt:lr'].drop, hex(stLightM(w, wd))];
+stLightPick(w, wd, 'lr', null);
+out.lampOff = [PM['v:2']['mg:lt:lr'].put, hex(stLightM(w, wd))];
+out.lampNames = [['lf', '23ec9125'], ['lf', '094b7189'], ['lr', '758f0146'], ['lr', '6d956233']].map(([k, h]) => stLightOpts(k).find(o => o[0] === W(h))?.[1]);
 out.locked = [stLightM(s, {...car, writes: false}), stGlass(s, {...car, writes: false})];
 console.log(JSON.stringify(out));
 """
@@ -69,9 +79,9 @@ class Tints(unittest.TestCase):
         self.assertEqual(self.o['names'][5], 'Windscreen 20%, front 70%, rear 90%')
 
     def test_the_words_without_imported_files(self):
-        self.assertEqual(self.o['counts'], {'gA': 19, 'gB': 19, 'gC': 19, 'if': 14, 'ir': 13})
+        self.assertEqual(self.o['counts'], {'gA': 19, 'gB': 19, 'gC': 19, 'if': 14, 'ir': 13, 'lf': 14, 'lr': 13})
         self.assertEqual((self.o['neon'], self.o['kit']), (33, 20))
-        self.assertEqual(self.o['uniq'], 84 + 33 + 20, 'no word twice')
+        self.assertEqual(self.o['uniq'], 111 + 33 + 20, 'no word twice')
         self.assertEqual(self.o['kinds'], ['gA', 'gB', 'gC', 'ns', 'gk', None])
         self.assertEqual(self.o['names'][:5], ['5% black', '70% black', '90% black', 'Blue', 'Windscreen 5%, front 70%, rear 70%'])
         self.assertEqual(self.o['own'], ['gA', None, 1], 'imported files go first')
@@ -83,8 +93,26 @@ class Tints(unittest.TestCase):
         self.assertEqual(self.o['fromSet'], 3, 'the three tints say they come from the set')
         self.assertEqual(self.o['locked'], [None, ''], 'nothing for a car that can\'t be written')
 
+    def test_lamp_tints_on_a_car_without_its_own(self):
+        """GitHub #899: the Mod shop's lamp tints for a car that has no list of them, and off again."""
+        self.assertEqual(self.o['lamp'], [['mg:lt:lr'], ['ee04746f'], ['758f0146'], ['aaaaaaaa', 'ee04746f']])
+        self.assertEqual(self.o['lampOff'], [[], ['aaaaaaaa']])
+        self.assertEqual(self.o['lampNames'], ['No tint', '90% black', '70% black', 'Red'])
+
+    def test_the_words_are_the_mod_shops(self):
+        sys.path.insert(0, str(APP_JS.parents[1] / 'engine'))
+        import garagemods as gm
+        js = APP_JS.read_text(encoding='utf-8')
+        for k, slot in (('lf', 'light_tint_front'), ('lr', 'light_tint_rear')):
+            mine = re.search(r"put\('%s', LAMP[^,]*, '([0-9a-f ]+)'\)" % k, js).group(1).split()
+            shop = {'%08x' % w for w in gm.words(gm.LISTS[slot])} - {'ef849027'}
+            self.assertEqual(set(mine), shop, slot)
+            order = ['No tint', '10%', '30%', '50%', '70%', '90%', 'Blue', 'Cyan', 'Green', 'Orange', 'Pink', 'Purple', 'Red', 'Yellow'][k == 'lr':]
+            for w, n in zip(mine, order):
+                self.assertIn(n.lower(), gm.NAME[int(w, 16)].lower(), w)
+
     def test_the_rows(self):
-        self.assertEqual(self.o['rows'], ['nf', 'ns', 'nb', 'if', 'ir', 'gk', 'gA', 'gB', 'gC'])
+        self.assertEqual(self.o['rows'], ['nf', 'ns', 'nb', 'lf', 'lr', 'if', 'ir', 'gk', 'gA', 'gB', 'gC'])
         self.assertFalse(self.o['bulbs'], 'no word about a list that isn\'t there')
         self.assertEqual(self.o['shopRows'], 0, 'the Mod shop lists the lamp tints already')
 

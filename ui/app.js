@@ -22549,6 +22549,8 @@
   // a merge picked (again: taken off): the other car's word in, this car's own words of that slot out
   function stMgPick(s, car, from, slot, w) {
     const G = pmGarage(), d = G[from], mo = d?.mods?.[w] || d?.decals?.[w], src = geSource(car), st = pmStore(s.file, car, true);
+    // the rear lamps' None has no word in the game: whatever tint is on goes (stLightPick)
+    if (w === GE_REAR_NONE) { stLightPick(s, car, 'lr', null, true); return true; }
     const fit = stFitKind(slot), key = mo && src.gv ? mo.slot : 'mg:' + slot;
     if (st[key]?.part === w && st[key].from === from) { delete st[key]; pmDropEmpty(s.file, car); return false; }
     const old = stFitClash(s, car, slot), cd = stCarData(car.model);
@@ -22561,6 +22563,8 @@
     e.drop = [...new Set([...(e.drop || []), ...old, ...other])].filter(x => x !== w);
     e.mg = true;
     if (fit) { e.x = true; e.fit = slot; }
+    const lk = stLightKind(parseInt(w, 16) >>> 0);
+    if (lk) delete st['mg:lt:' + lk];                // the same kind picked under Lights
     st[key] = e;
     return true;
   }
@@ -24856,6 +24860,11 @@
     put('gC', GLASS, '6a8052c9 1d21b72d 01477e15 ce31970a ad0af0d9 a139da57 a364dfcd c7962957 40801c99 256fe791 622a782f 291414d3 c93de0ef 21ae4eb2 f68f2033 3f743d96 1d7a8a42 8511acb6 69bbbc71');
     put('if', LAMP, '606434c7 8e58abd0 7231f5b3 4da807bc 7023e483 8e3122cd 6b67bfce 9be0fd10 587d2bd8 fd418471 619d791b 6ca41845 a541695b 8e3a7586');
     put('ir', LAMP.filter(n => n !== 'Blue'), '6ddd22dd 6f0c1df1 5bac716a 68260ba5 abef5466 d191a1ee 59803541 4d64a41c ad04da35 990dafd3 0efa82fc c3b5e57d 9eb4c60d');
+    // the lamp tints of the Mod shop (engine/garagemods.py LISTS, the same words on every car that has them): for a car
+    // without a list of its own. Yungdab's Windsor Drop shows the PMP's 70 % in the game on a PS5 (GitHub #899). The rear
+    // has no "No tint": the game has no word for it
+    put('lf', LAMP, '23ec9125 60c13f50 808b0177 4c177b88 b576d0dd 094b7189 7cbe8f76 1696f267 cdd1ee8d bc710f8a 8019a39f f1a7326b 701cdf46 87781935');
+    put('lr', LAMP.slice(1), '46439b70 24de9186 174ff8a9 758f0146 ee04746f 33003d0a aced1616 9ee476b4 3da95474 85d43c26 50bee929 6d956233 c92ebbd3');
     const NEON = 'ffffff 1846ff ff2d95 22ff44 00e5ff ffc21a 7dffc0 ff7a00 a020ff ff1a1a ffee00'.split(' ');
     for (const [z, words] of [['front', '2a18a730 43ab09b5 785f13e4 d5457b3f c2ae7761 ab153b59 febad218 c93e3450 3526364f 4b582ef5 eab7c4e7'],
       ['side', '469fdd01 7ea2cfd7 e811a2df 7de955b9 0e175337 7da1fd65 c95f128b 0e648f6f 924557af 7f011fa7 677c080c'],
@@ -24934,6 +24943,8 @@
     const kinds = k === 'gk' && w != null ? ['gk', 'gA', 'gB', 'gC'] : [k];
     const saved = kinds.flatMap(x => stLightSaved(car, x)), was = st[key];
     delete st[key];
+    // the same kind picked from another car and not saved yet goes with it
+    for (const [x, e] of Object.entries(st)) if (e?.mg && !e.lt && !e.saved && (e.put || []).some(h => kinds.includes(stLightKind(parseInt(h, 16) >>> 0)))) delete st[x];
     if (GE_FINISH_LAY.includes(k) && car.kind === 'car') delete gaDraft(s.file).finish?.[car.v.key];
     const again = !keep && was && !was.saved && (w == null ? !(was.put || []).length : was.part === hex(w));   // picked again: back to what the save has
     if (!again) {
@@ -25736,6 +25747,9 @@
   }
   function stMgPickHq(s, car, cat, w) {
     const st = pmStore(s.file, car, true), k = stMgKey(ST.mgFrom, cat, w), hex = x => (x >>> 0).toString(16).padStart(8, '0');
+    if (hex(w) === GE_REAR_NONE) return stLightPick(s, car, 'lr', null, true);        // as in stMgPick
+    const lk = stLightKind(w >>> 0);
+    if (lk) delete st['mg:lt:' + lk];
     // a borrowed fitment option of the same kind already in the save (a tyre width written earlier): the new pick
     // takes its place; picked again itself, it is taken off
     const was = [k, 'mg:' + cat].filter(x => st[x]?.part === hex(w) && st[x].from === ST.mgFrom), same = was.length > 0;   // the one key per list of an earlier pick counts too
