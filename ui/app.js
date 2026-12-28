@@ -8621,7 +8621,7 @@
     const out = new Map(), base = [];
     let last = '';
     for (const line of String(text || '').slice(0, 20000).split(/[\n\r;,]+/)) {
-      const hex = [...line.matchAll(/(?<![0-9a-z])(?:0x)?([0-9a-f]{8})(?![0-9a-z])/gi)].map(m => ({id: m[1].toLowerCase(), before: line.slice(0, m.index)}));
+      const hex = [...line.matchAll(/(^|[^0-9a-z])(?:0x)?([0-9a-f]{8})(?![0-9a-z])/gi)].map(m => ({id: m[2].toLowerCase(), before: line.slice(0, m.index + m[1].length)}));   // no lookbehind: Safari before 16.4 can't read it (boot-check.js)
       hex.forEach((h, k) => {
         const said = /\b(default\s+)?(?:state|version)[\s:=#]*$/i.exec(h.before);     // right before the code, not in a piece's name
         if (said?.[1]) base.push(h.id);
