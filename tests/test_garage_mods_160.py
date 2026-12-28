@@ -419,8 +419,8 @@ assert.deepEqual(mmHqWords('file', car, M.d), [0x87781935, 0xef849027]);
 
     def test_labels_in_every_language(self):
         keys = [gm.LABELS[s] for s in NEW] + ['Bike parts', 'Written as the game keeps them: one word in the car’s record. '
-                                                            'Cars in real saves carry window tints, lamp tints and underglow. Indicator tints and '
-                                                            'headlight bulbs were not seen in one yet, so keep a backup.']
+                                                            'Cars in real saves carry window tints, lamp tints, underglow and headlight bulbs. '
+                                                            'Indicator tints were not seen in one yet, so keep a backup.']
         for code in LANGS:
             d = json.loads((ROOT / 'ui' / 'i18n' / ('%s.json' % code)).read_text(encoding='utf-8'))
             for k in keys:

@@ -58,6 +58,11 @@ out.lamp = [Object.keys(PM['v:2']), PM['v:2']['mg:lt:lr'].put, PM['v:2']['mg:lt:
 stLightPick(w, wd, 'lr', null);
 out.lampOff = [PM['v:2']['mg:lt:lr'].put, hex(stLightM(w, wd))];
 out.lampNames = [['lf', '23ec9125'], ['lf', '094b7189'], ['lr', '758f0146'], ['lr', '6d956233']].map(([k, h]) => stLightOpts(k).find(o => o[0] === W(h))?.[1]);
+// headlight bulbs (15 for each of five lamp layouts): by the model, by the bulb the car has, none known
+const c1 = {id: 'v:3', kind: 'car', model: 'afca1a4f', v: {key: '3'}, words: ['aaaaaaaa']}, c2 = {id: 'v:4', kind: 'car', model: 'x', v: {key: '4'}, words: ['9cce7afb']}, h1 = stLightUi(w, c1, stLightM(w, c1), () => '');
+out.bulb = [stLightFor(stLightM(w, c1), 'hb').map(o => o[1]), /data-k="hb"/.test(h1), /Headlight bulbs: it sets/.test(h1), stLightFor(stLightM(w, c2), 'hb').map(o => o[3]), stLightNow(w, c2, stLightM(w, c2), 'hb').w === W('9cce7afb')];
+const red = stLightFor(stLightM(w, c1), 'hb').find(o => o[1] === 'Red LEDs')[0]; stLightPick(w, c1, 'hb', red); out.bulbPick = [PM['v:3']['mg:lt:hb'].put, hex(stLightM(w, c1)), mmHqTints([red]).bulb];
+out.bulbs15 = [Object.keys(ST_BASIC.bulb).length, Object.keys(ST_BASIC.fit).length, new Set(Object.values(ST_BASIC.fit)).size, Object.values(ST_BASIC.fit).every(f => f.size === 15), Object.keys(ST_BASIC.fit).every(m => /^[0-9a-f]{8}$/.test(m))];
 out.locked = [stLightM(s, {...car, writes: false}), stGlass(s, {...car, writes: false})];
 console.log(JSON.stringify(out));
 """
@@ -98,6 +103,17 @@ class Tints(unittest.TestCase):
         self.assertEqual(self.o['lamp'], [['mg:lt:lr'], ['ee04746f'], ['758f0146'], ['aaaaaaaa', 'ee04746f']])
         self.assertEqual(self.o['lampOff'], [[], ['aaaaaaaa']])
         self.assertEqual(self.o['lampNames'], ['No tint', '90% black', '70% black', 'Red'])
+
+    def test_headlight_bulbs(self):
+        """The game's own bulbs for a player without imported car files: only those of the car's lamp layout."""
+        names, row, intro, own, now = self.o['bulb']
+        self.assertEqual(len(names), 15)
+        self.assertEqual(names[:5] + names[-2:], ['Warm Halogen bulbs', 'Halogen bulbs', 'White Halogen bulbs', 'White LEDs', 'Cool White LEDs', 'Red LEDs', 'Yellow LEDs'])
+        self.assertEqual((row, intro, now), (True, True, True))
+        self.assertEqual(sorted(own), [0, 1, 2, 3, 14, 45, 48, 51, 54, 57, 60, 63, 66, 69, 72], 'the layout of the bulb the car has')
+        put, words, colour = self.o['bulbPick']
+        self.assertEqual((len(put), words, colour), (1, ['aaaaaaaa'] + put, 'ff1a1a'))
+        self.assertEqual(self.o['bulbs15'], [75, 176, 5, True, True])
 
     def test_the_words_are_the_mod_shops(self):
         sys.path.insert(0, str(APP_JS.parents[1] / 'engine'))

@@ -24833,7 +24833,7 @@
   const ST_LIGHT = [
     ['Underglow (neon)', 'The game’s underglow: lamps on the car’s own neon mount points, with front, sides and back each in a colour of its own. A car without those mount points has no neon.',
       [['nf', 'Neon, front'], ['ns', 'Neon, sides'], ['nb', 'Neon, back']]],
-    ['Headlight bulbs', 'The bulbs in the headlights: halogen or LED, in a white or in a colour. The game has each for five lamp layouts; the list shows the 15 that fit this car’s. The 3D view lights the headlights in the bulb’s colour.',
+    ['Headlight bulbs', 'The bulbs in the headlights: halogen or LED, in a white or in a colour. The list shows the ones that fit this car.',
       [['hb', 'Headlight bulbs']]],
     ['Lamp tint', 'A tint film over the lamps, in the game’s own tint values.',
       [['lf', 'Headlights'], ['lr', 'Rear lights'], ['if', 'Front indicators'], ['ir', 'Rear indicators']]],
@@ -24876,7 +24876,26 @@
       const [w, v] = x.split(':'), [a, b, c] = v.split(',');
       kit[num(w)] = HUE[v] ? [HUE[v], HUE[v], HUE[v], v] : !v ? ['', '', '', 'No tint'] : [SHADE[a], SHADE[b], SHADE[c] || '', `Windscreen ${a}%, front ${b}%, rear ${c ? c + '%' : 'none'}`];
     }
-    return {tint, neon, kit};
+    // 1.70.0 (Discord: dajoker811, hhhgrd, cjpy, rkebk23; Yungdab, GitHub #899): the headlight bulbs, for a player without imported car
+    // files too. The game has 15 for each of five lamp layouts; `fit` says which layout a car has. Seen in players' saves: 399
+    // bulbs on parked cars, red, blue and yellow LEDs among them, every one of the car's own layout
+    const bulb = {}, fit = {}, BULB = 'Warm Halogen bulbs:ffc57a,Halogen bulbs:ffd9a3,White Halogen bulbs:fff0dc,White LEDs:ffffff,Cool White LEDs:d6e6ff,Blue LEDs:1846ff,Hot Pink LEDs:ff2d95,Green LEDs:22ff44,Cyan LEDs:00e5ff,Gold LEDs:ffc21a,Mint LEDs:7dffc0,Orange LEDs:ff7a00,Purple LEDs:a020ff,Red LEDs:ff1a1a,Yellow LEDs:ffee00'.split(',').map(x => x.split(':'));
+    for (const [first, words, cars] of [
+      [[1, 2, 14, 0, 3, 45, 3], '056465f6 4d3b95be 1c3a23d8 acfaa807 330f127e b7edbe6b 49275060 5272e097 199b2c24 7e8bbc28 9eeca83e e507fe49 e9217720 9cce7afb 54132d00',
+        '00e83c170443b4f4067bc037070da0560b6cd7a41004eda41044926f16c43d151742010223ca25f22a0830602b7f9de32bd3b84633f2dea536f2d2cf3adb97583dee5eda457926d1462fe2774c3fff494dc079d74e39379650a8bee252db01e056d4297157a536c662d848c463171d466f946279734c5e50737daec27836ce2f898eccea98f65a5ea6a7128aab092c04ac33179cb802dd46b9ab1496bb6b404fbb78956ac189e231cf37bcc3d2389392d757d97dd7c7b446e2234987e3788bb1e43c11e5e5b3aca1ea6a047ff8c2e0e7fd128dfdfe6d9e0be5ba6858d80f4a44'],
+      [[13, 6, 7, 4, 5, 47, 3], 'a08e90a2 3762cb7c 4d158a02 59c886bd 1492985c e7e43552 f1645433 f02428a8 887c1697 2902bec4 74ca107e 3de436c2 f6f5e255 aa305136 3da870d0',
+        '04ce68ac0885285512516aec161863451635c0071779bdf317b17bf8185e2ff31b8165d320fe4623258c936428b67aca28eab80f32f4582134cfa6fa368486023944d5a039da275439dd8bb83a196cea3e3d1f59440851d84543b74d47bbcf2e49863e9c4ee743555255a73756cdee7d5f1cde4368a5d1ef785295957b8ab45f875550ce8777ee438a6354b88cf5cae191ca96ee9628879ca42fc3a5a4a4e453a4d99b7dae2cc02aae679517afbb2ca4b5d306a4b8e2ae18b98738f8ba5334acc1e908d2c29f8f4ecc8a305cce0b9f22cfb3870ccff986ebd3d366b1e1b7c320e550775be8ee6ce3e9805550ed7eada4edb3aebdf38c4245f3a5f200fc878c91fdaebf27fefd644fff2cd77b'],
+      [[9, 8, 10, 11, 12, 46, 3], 'e5cdbee9 61c69e85 386bc994 f07367d0 5e35a255 f8ad47d5 f8c0dd73 4d881682 19faac8c 42a51ce2 83317f40 78cee3f7 fc54ef62 bc222935 62813987',
+        '0bba22610d4e5f4d1159810514d690101677cbb9194c4397196f941834dd8aa13c4e21133d29cd2b3e5dc1173fc5d4404454643959e0fbf3615872f57eaac5f481634188817afaad831a21d58e08ec828ef5e388a774b5a6a7ede74dcb84df29cc891febd3be5f0cd7278283d756460cd77e5276dcbe2e3fddc0337eedd516c6f26ceff9f55d2f7af8d48e7afa9d4065'],
+      [[17, 15, 19, 21, 23, 25, 2], '91b47b38 3ac6deb4 2ab3090d 9779fd10 c143f1c4 4793577f cd870076 32c3d1ae cc872fc7 cb3d6d76 4f594a79 8b719ea8 25e5173c 49feb467 4bda2d28',
+        '0aaa8b4326321e672ef89e466882fa73794cb30c81e38f7f8a7c7ac3a5325278a91f52d1afca1a4fde05fb87'],
+      [[18, 16, 20, 22, 24, 26, 2], '30bfc9c2 c80300a4 e4cdc77c 4beb02c6 c5dca8a3 6c9a681c d6c44783 e02d0ede e3e9244d faf402cb 4aa10758 6584aa5f 3ba0422c a7083834 adc08dad',
+        '00abb0c025676eaf2d6d913b4b70d4274e4efe369c669788']]) {
+      words.split(' ').forEach((h, i) => { bulb[num(h)] = [i < 5 ? first[i] : first[5] + (i - 5) * first[6], ...BULB[i]]; });
+      const own = new Set(words.split(' ').map((h, i) => bulb[num(h)][0]));
+      for (let i = 0; i < cars.length; i += 8) fit[cars.slice(i, i + 8)] = own;
+    }
+    return {tint, neon, kit, bulb, fit};
   })();
   const stGame = () => (MMHQ.game?.tint ? MMHQ.game : ST_BASIC);
   // the body paint's lists the same way: from game.json, else from ui/paint-words.js (tools/gen_paintwords.py)
@@ -24924,8 +24943,15 @@
     return (stLightMemo.by[k] = out);
   };
   const ST_BULB_ORDER = ['Warm Halogen bulbs', 'Halogen bulbs', 'White Halogen bulbs', 'White LEDs', 'Cool White LEDs'];
-  // the bulbs that fit a car: its file lists their numbers (option_entries.headlights); null: the file lists none
-  const stBulbFits = M => { const e = M?.d?.opts?.option_entries?.headlights; return Array.isArray(e) && e.length ? new Set(e.map(Number)) : null; };
+  // the bulbs that fit a car: its file lists their numbers (option_entries.headlights); without the file, the layout known for
+  // the model, else the one of the bulb it has; null: none known
+  const stBulbFits = M => {
+    const e = M?.d?.opts?.option_entries?.headlights;
+    if (Array.isArray(e) && e.length) return new Set(e.map(Number));
+    if (!M || M.d) return null;
+    const n = M.words.map(w => ST_BASIC.bulb[String(w >>> 0)]?.[0]).find(x => x != null);
+    return ST_BASIC.fit[M.model] || (n != null ? Object.values(ST_BASIC.fit).find(f => f.has(n)) : null) || null;
+  };
   const stLightFor = (M, k) => { const o = stLightOpts(k); if (k !== 'hb') return o; const f = stBulbFits(M); return f ? o.filter(x => f.has(x[3])) : []; };
   const stLightNone = k => (ST_NEON[k] ? 'Off' : k === 'hb' ? 'As the model comes' : 'Not set');
   const stLightSaved = (car, k) => (stBuildOf(car) || []).map(h => parseInt(h, 16) >>> 0).filter(x => stLightKind(x) === k);
@@ -24987,10 +25013,10 @@
     };
     // 1.68.0 (Discord: players look for a headlight-colour control and set Lamp tint by mistake): say which control is
     // the headlight colour and which only tints the glass, before the groups.
-    const colourIntro = G.bulb ? `<p class="st-note st-light-intro">${esc(T('To change the headlight colour, use Headlight bulbs: it sets the colour of the bulbs themselves, and the 3D view lights them in that colour. Lamp tint only lays a tinted film over the lamp glass, so it darkens or tints the lamp but does not change the bulb colour.'))}</p>` : '';
+    const colourIntro = G.bulb && stBulbFits(M) ? `<p class="st-note st-light-intro">${esc(T('To change the headlight colour, use Headlight bulbs: it sets the colour of the bulbs themselves. Lamp tint only lays a tinted film over the lamp glass, so it darkens or tints the lamp but does not change the bulb colour.'))}</p>` : '';
     return colourIntro + ST_LIGHT.map(([head, note, rows]) => { const body = rows.map(row).join('');
       return body ? `<h4 class="st-gh">${PM_BADGE} ${esc(T(head))} <span class="st-only">${esc(T('Experimental'))}</span></h4><p class="st-note">${esc(T(note))}</p>${body}` : ''; }).join('')
-      + `<p class="st-note">${esc(T('Written as the game keeps them: one word in the car’s record. Cars in real saves carry window tints, lamp tints and underglow. Indicator tints and headlight bulbs were not seen in one yet, so keep a backup.'))}</p>`;
+      + `<p class="st-note">${esc(T('Written as the game keeps them: one word in the car’s record. Cars in real saves carry window tints, lamp tints, underglow and headlight bulbs. Indicator tints were not seen in one yet, so keep a backup.'))}</p>`;
   }
   function stLightList(s, car, M) {
     const k = ST.light, grp = [...ST_LIGHT, ST_PAINT_GRP, ST_RIM_GRP, ST_DOOR_GRP].find(g => g[2].some(r => r[0] === k)), row = grp[2].find(r => r[0] === k);
@@ -25019,7 +25045,7 @@
     if (!pmWrites(s.file, car)) return null;
     const lt = Object.entries(pmStore(s.file, car, false) || {}).filter(([k, m]) => k.startsWith('mg:lt:') && m && !m.saved && !m.gone && !m.hidden).map(([, m]) => m);
     const off = new Set(lt.flatMap(m => m.drop || [])), shop = new Set((geSlots(s.file, car.model) || []).map(sl => sl.slot));
-    return {d: null, words: [...(stBuildOf(car) || []).filter(h => !off.has(h)), ...lt.flatMap(m => m.put || [])].map(h => parseInt(h, 16) >>> 0),
+    return {d: null, model: car.model, words: [...(stBuildOf(car) || []).filter(h => !off.has(h)), ...lt.flatMap(m => m.put || [])].map(h => parseInt(h, 16) >>> 0),
       cats: Object.values(ST_LIGHT_SLOT).filter(x => shop.has(x)).map(slot => ({slot: {slot}}))};
   }
   // the colour its 3D view gives the glass, 'rrggbb' or '': these models have one kind of glass, so the front windows'

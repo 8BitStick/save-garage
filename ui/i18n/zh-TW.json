@@ -9168,7 +9168,6 @@
 "Suspension value {0}": "懸吊數值 {0}",
 "Tertiary": "第三",
 "That can’t be opened.": "無法開啟它。",
-"The bulbs in the headlights: halogen or LED, in a white or in a colour. The game has each for five lamp layouts; the list shows the {0} that fit this car’s. The 3D view lights the headlights in the bulb’s colour.": "大燈裡的燈泡：鹵素或 LED，白色系或彩色。遊戲為五種燈具配置各準備了一套；清單顯示適合這輛車的 {0} 個。3D 檢視會用燈泡的顏色點亮大燈。",
 "The game has tint sets (one option for all the glass) and three tints to set one by one: the windscreen takes the first, the front side windows the second, the rear side windows and the rear window the third, unless a window is told to take another.": "遊戲有車窗膜套組（一個選項涵蓋所有玻璃），以及三種可逐一設定的膜：前擋風玻璃採用第一種，前側窗採用第二種，後側窗和後窗採用第三種，除非指定某扇窗採用其他的。",
 "The game’s handling file gives every brake option no change ({0} or {1}), so none of them changes the brakes.": "遊戲的操控檔案將每個煞車選項都設為無變化（{0} 或 {1}），所以它們都不會改變煞車。",
 "The game’s own door options: every door in carbon or in one of the body paint layers, a door taken off, or one door in a replacement colour of its own. The two replacement colours are picked in the rows under the doors. The rear door options need a car with rear doors.": "遊戲本身的車門選項：所有車門改為碳纖維或某一個車身噴漆層、卸下一扇車門，或讓一扇車門使用自己的替換顏色。兩種替換顏色在車門下方的列中選擇。後車門選項需要有後車門的車。",
@@ -10653,7 +10652,6 @@
 "Then send again.": "然後再傳送一次。",
 "If not, go back to the screen that asks what to transfer on the PS5, tick only User data and untick Console Settings, then send again.": "如果沒有，請在 PS5 上返回詢問要傳輸什麼的畫面，只勾選「使用者資料」，取消勾選「主機設定」，然後再傳送一次。",
 "That screen is the first of Data Transfer. If you clicked past it, back out of Data Transfer and open it again to pick again.": "那是資料傳輸的第一個畫面。如果你已經跳過了它，請退出資料傳輸再重新開啟，就能重新選擇。",
-"To change the headlight colour, use Headlight bulbs: it sets the colour of the bulbs themselves, and the 3D view lights them in that colour. Lamp tint only lays a tinted film over the lamp glass, so it darkens or tints the lamp but does not change the bulb colour.": "要改變大燈的顏色，請使用「大燈燈泡」：它設定的是燈泡本身的顏色，3D 檢視也會以這種顏色點亮。「燈色」只是在燈罩上加一層有色薄膜，會讓車燈變暗或帶上顏色，但不會改變燈泡的顏色。",
 "This is where a police car’s roof light bar (including taking it off for a bare roof), its department livery and its flashing light colour, such as the Highway Patrol’s blue, are set. These are not in the Lights tab. Turn on Experimental options to show them.": "警車的車頂警燈條（也可以拆掉，讓車頂什麼都不裝）、所屬部門的塗裝，以及閃燈顏色（例如公路巡警的藍色）都在這裡設定。它們不在「燈光」分頁裡。開啟實驗性選項即可顯示。",
 "So a trophy such as Fair Game can show done here while it has not popped in the game. That is expected, not a bug: the trophy comes from the game’s own records, usually the next time the real thing happens, such as the next hunt for Bret. Save Garage sets the save progress behind it, never the trophy.": "所以，像 Fair Game 這樣的獎盃，可能在這裡顯示已完成，在遊戲裡卻還沒有解鎖。這是正常現象，不是錯誤：獎盃依據遊戲本身的記錄解鎖，通常要等到下一次真正發生時，例如下一次為 Bret 打獵。Save Garage 設定的是存檔裡的進度，絕不會設定獎盃本身。",
 "Use the Completion tab for most of the way, then finish the rest in the game. Even at {0} on the checklist, this trophy pops from the game’s own records, so if it shows done but hasn’t popped, that is expected, not a bug: play on and it comes when the game next records the last step.": "大部分可以用「完成度」分頁完成，剩下的在遊戲中完成。即使清單達到 {0}，這個獎盃也要依據遊戲本身的記錄解鎖。如果顯示已完成卻還沒有解鎖，這是正常現象，不是錯誤：繼續玩下去，等遊戲下次記錄最後一步時就會解鎖。",
@@ -12172,7 +12170,6 @@
 "Press Share on the car, then Duplicate, and pick a free spot.": "在車輛上點「分享」，再點「建立副本」，然後選一個空車位。",
 "Pick the look again and tick Keep Jason’s own skin (or Lucia’s). Two players say it fixed Raul. To keep the skin of the look, try Leave out the skin marks instead.": "重新選擇這個外觀，勾選「保留 Jason 本身的皮膚」（或 Lucia 的）。兩位玩家說這樣修好了 Raul。想保留外觀的皮膚，可以改試「去掉皮膚痕跡」。",
 "These change the 3D preview only; they are not saved. To save a tint, open a car of your garages in the Car Editor Studio: Lights has the game’s own window tints, the windscreen’s too.": "這裡只改變 3D 預覽，不會儲存。要儲存車窗膜，請在 Car Editor Studio 中開啟你車庫裡的一輛車：「燈光」裡有遊戲內建的車窗膜，前擋風玻璃也有。",
-"Written as the game keeps them: one word in the car’s record. Cars in real saves carry window tints, lamp tints and underglow. Indicator tints and headlight bulbs were not seen in one yet, so keep a backup.": "依照遊戲的儲存方式寫入：車輛記錄中的一個詞。真實存檔裡的車帶有車窗膜、燈色和底盤燈。方向燈顏色和大燈燈泡尚未在任何存檔中見過，請保留備份。",
 "This 3D view shows one tint on all the glass, the front windows’. It doesn’t show the underglow or the indicator tints.": "此 3D 檢視在所有玻璃上只顯示一種膜，即前車窗的膜。它不顯示底盤燈和方向燈顏色。",
 "Underglow and window tint": "底盤燈和車窗膜",
 "In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.": "在 Car Editor Studio 的「燈光」中：每一側一種顏色，每扇車窗一種膜。",
@@ -12344,5 +12341,8 @@
 "You find them in the PS5’s Settings, under Network. Have your Wi-Fi password ready.": "它們在 PS5 的設定裡，位於「網路」下。請先準備好 Wi-Fi 密碼。",
 "Restart the PS5, then join your Wi-Fi again.": "重新啟動 PS5，然後重新連接你的 Wi-Fi。",
 "Your saves are not affected.": "你的存檔不受影響。",
-"For the other player only the {0} GHz network kept failing, and the {1} GHz one worked.": "另一位玩家只有 {0} GHz 網路仍然連不上，{1} GHz 網路可以用。"
+"For the other player only the {0} GHz network kept failing, and the {1} GHz one worked.": "另一位玩家只有 {0} GHz 網路仍然連不上，{1} GHz 網路可以用。",
+"The bulbs in the headlights: halogen or LED, in a white or in a colour. The list shows the ones that fit this car.": "大燈裡的燈泡：鹵素或 LED，白色系或彩色。清單顯示適合這輛車的燈泡。",
+"To change the headlight colour, use Headlight bulbs: it sets the colour of the bulbs themselves. Lamp tint only lays a tinted film over the lamp glass, so it darkens or tints the lamp but does not change the bulb colour.": "要改變大燈的顏色，請使用「大燈燈泡」：它設定的是燈泡本身的顏色。「燈色」只是在燈罩上加一層有色薄膜，會讓車燈變暗或帶上顏色，但不會改變燈泡的顏色。",
+"Written as the game keeps them: one word in the car’s record. Cars in real saves carry window tints, lamp tints, underglow and headlight bulbs. Indicator tints were not seen in one yet, so keep a backup.": "依照遊戲的儲存方式寫入：車輛記錄中的一個詞。真實存檔裡的車帶有車窗膜、燈色、底盤燈和大燈燈泡。方向燈顏色尚未在任何存檔中見過，請保留備份。"
 }

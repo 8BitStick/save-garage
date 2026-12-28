@@ -9168,7 +9168,6 @@
 "Suspension value {0}": "서스펜션 값 {0}",
 "Tertiary": "세 번째",
 "That can’t be opened.": "그것은 열 수 없습니다.",
-"The bulbs in the headlights: halogen or LED, in a white or in a colour. The game has each for five lamp layouts; the list shows the {0} that fit this car’s. The 3D view lights the headlights in the bulb’s colour.": "헤드라이트 전구: 할로겐 또는 LED, 흰색 계열 또는 컬러. 게임에는 다섯 가지 램프 배치마다 각각 있으며, 목록에는 이 차량에 맞는 {0}개가 보입니다. 3D 보기에서는 헤드라이트가 전구 색으로 켜집니다.",
 "The game has tint sets (one option for all the glass) and three tints to set one by one: the windscreen takes the first, the front side windows the second, the rear side windows and the rear window the third, unless a window is told to take another.": "게임에는 틴트 세트(모든 유리에 옵션 하나)와 하나씩 정하는 틴트 세 가지가 있습니다: 앞유리는 첫 번째, 앞 옆 창문은 두 번째, 뒤 옆 창문과 뒤 창문은 세 번째를 씁니다. 창문에 다른 것을 쓰도록 지정하면 예외입니다.",
 "The game’s handling file gives every brake option no change ({0} or {1}), so none of them changes the brakes.": "게임의 핸들링 파일은 모든 브레이크 옵션에 변경 없음({0} 또는 {1})을 주므로, 어느 것도 브레이크를 바꾸지 않습니다.",
 "The game’s own door options: every door in carbon or in one of the body paint layers, a door taken off, or one door in a replacement colour of its own. The two replacement colours are picked in the rows under the doors. The rear door options need a car with rear doors.": "게임 자체 도어 옵션: 모든 도어를 카본이나 차체 도색 레이어 중 하나로, 도어 떼어 내기, 또는 도어 하나를 별도 교체 색상으로. 두 교체 색상은 도어 아래 줄에서 고릅니다. 뒤 도어 옵션에는 뒤 도어가 있는 차량이 필요합니다.",
@@ -10653,7 +10652,6 @@
 "Then send again.": "그런 다음 다시 보내세요.",
 "If not, go back to the screen that asks what to transfer on the PS5, tick only User data and untick Console Settings, then send again.": "그렇지 않다면 PS5에서 무엇을 전송할지 묻는 화면으로 돌아가, 사용자 데이터만 선택하고 본체 설정 선택을 해제한 다음 다시 보내세요.",
 "That screen is the first of Data Transfer. If you clicked past it, back out of Data Transfer and open it again to pick again.": "그 화면은 데이터 전송의 첫 화면이에요. 이미 지나쳤다면 데이터 전송에서 나갔다가 다시 열어 새로 고르세요.",
-"To change the headlight colour, use Headlight bulbs: it sets the colour of the bulbs themselves, and the 3D view lights them in that colour. Lamp tint only lays a tinted film over the lamp glass, so it darkens or tints the lamp but does not change the bulb colour.": "헤드라이트 색을 바꾸려면 ‘헤드라이트 전구’를 쓰세요. 전구 자체의 색을 정하는 항목이고, 3D 보기에서도 그 색으로 켜져요. ‘램프 틴트’는 램프 유리에 색 필름을 씌울 뿐이라, 램프가 어두워지거나 색이 돌지만 전구 색은 바뀌지 않아요.",
 "This is where a police car’s roof light bar (including taking it off for a bare roof), its department livery and its flashing light colour, such as the Highway Patrol’s blue, are set. These are not in the Lights tab. Turn on Experimental options to show them.": "경찰차의 지붕 경광등 바(떼어 내서 빈 지붕으로 만드는 것 포함), 소속 부서 리버리, 하이웨이 패트롤의 파란색 같은 점멸등 색을 여기서 설정해요. 조명 탭에는 없어요. 표시하려면 실험적 옵션을 켜세요.",
 "So a trophy such as Fair Game can show done here while it has not popped in the game. That is expected, not a bug: the trophy comes from the game’s own records, usually the next time the real thing happens, such as the next hunt for Bret. Save Garage sets the save progress behind it, never the trophy.": "그래서 Fair Game 같은 트로피는 게임에서 아직 풀리지 않았어도 여기서는 완료로 보일 수 있어요. 정상이며 버그가 아니에요. 트로피는 게임 자체의 기록에 따라 풀리고, 보통 다음에 그 일이 실제로 일어날 때, 예를 들어 다음번에 Bret을 위해 사냥할 때 풀려요. Save Garage는 세이브의 진행 상황만 설정하고 트로피는 절대 설정하지 않아요.",
 "Use the Completion tab for most of the way, then finish the rest in the game. Even at {0} on the checklist, this trophy pops from the game’s own records, so if it shows done but hasn’t popped, that is expected, not a bug: play on and it comes when the game next records the last step.": "대부분은 ‘달성도’ 탭으로 채우고, 나머지는 게임에서 끝내세요. 체크리스트가 {0}여도 이 트로피는 게임 자체의 기록에 따라 풀려요. 완료로 보이는데 풀리지 않았다면 정상이며 버그가 아니에요. 계속 플레이하면 게임이 다음에 마지막 단계를 기록할 때 풀려요.",
@@ -12172,7 +12170,6 @@
 "Press Share on the car, then Duplicate, and pick a free spot.": "차의 공유를 누른 다음 복제를 누르고 빈자리를 고르세요.",
 "Pick the look again and tick Keep Jason’s own skin (or Lucia’s). Two players say it fixed Raul. To keep the skin of the look, try Leave out the skin marks instead.": "외형을 다시 선택하고 ‘Jason 자신의 피부 유지’(또는 Lucia)를 선택하세요. 플레이어 두 명이 이 방법으로 Raul이 고쳐졌다고 했습니다. 외형의 피부를 유지하려면 대신 ‘피부 자국 제외’를 써 보세요.",
 "These change the 3D preview only; they are not saved. To save a tint, open a car of your garages in the Car Editor Studio: Lights has the game’s own window tints, the windscreen’s too.": "이 설정은 3D 미리보기만 바꾸며 저장되지 않습니다. 틴트를 저장하려면 차고의 차를 Car Editor Studio에서 여세요. 조명에 게임의 윈도 틴트가 있으며 앞유리도 고를 수 있습니다.",
-"Written as the game keeps them: one word in the car’s record. Cars in real saves carry window tints, lamp tints and underglow. Indicator tints and headlight bulbs were not seen in one yet, so keep a backup.": "게임이 저장하는 방식 그대로, 차량 기록에 한 단어로 씁니다. 실제 세이브의 차에는 윈도 틴트, 램프 틴트, 언더글로가 들어 있습니다. 방향지시등 틴트와 헤드라이트 전구는 아직 확인된 적이 없으니 백업을 남겨 두세요.",
 "This 3D view shows one tint on all the glass, the front windows’. It doesn’t show the underglow or the indicator tints.": "이 3D 화면은 모든 유리에 앞 창문 틴트 하나만 보여 줍니다. 언더글로와 방향지시등 틴트는 보이지 않습니다.",
 "Underglow and window tint": "언더글로와 윈도 틴트",
 "In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.": "Car Editor Studio의 조명에서 면마다 색을, 창문마다 틴트를 고릅니다.",
@@ -12344,5 +12341,8 @@
 "You find them in the PS5’s Settings, under Network. Have your Wi-Fi password ready.": "PS5 설정의 네트워크에서 찾을 수 있습니다. Wi-Fi 비밀번호를 준비해 두세요.",
 "Restart the PS5, then join your Wi-Fi again.": "PS5를 재시작한 다음 Wi-Fi에 다시 연결하세요.",
 "Your saves are not affected.": "세이브에는 영향이 없습니다.",
-"For the other player only the {0} GHz network kept failing, and the {1} GHz one worked.": "다른 플레이어는 {0}GHz 네트워크만 계속 안 되고 {1}GHz는 작동했습니다."
+"For the other player only the {0} GHz network kept failing, and the {1} GHz one worked.": "다른 플레이어는 {0}GHz 네트워크만 계속 안 되고 {1}GHz는 작동했습니다.",
+"The bulbs in the headlights: halogen or LED, in a white or in a colour. The list shows the ones that fit this car.": "헤드라이트 전구: 할로겐 또는 LED, 흰색 계열 또는 컬러. 목록에는 이 차량에 맞는 것이 보입니다.",
+"To change the headlight colour, use Headlight bulbs: it sets the colour of the bulbs themselves. Lamp tint only lays a tinted film over the lamp glass, so it darkens or tints the lamp but does not change the bulb colour.": "헤드라이트 색을 바꾸려면 ‘헤드라이트 전구’를 쓰세요. 전구 자체의 색을 정하는 항목이에요. ‘램프 틴트’는 램프 유리에 색 필름을 씌울 뿐이라, 램프가 어두워지거나 색이 돌지만 전구 색은 바뀌지 않아요.",
+"Written as the game keeps them: one word in the car’s record. Cars in real saves carry window tints, lamp tints, underglow and headlight bulbs. Indicator tints were not seen in one yet, so keep a backup.": "게임이 저장하는 방식 그대로, 차량 기록에 한 단어로 씁니다. 실제 세이브의 차에는 윈도 틴트, 램프 틴트, 언더글로, 헤드라이트 전구가 들어 있습니다. 방향지시등 틴트는 아직 확인된 적이 없으니 백업을 남겨 두세요."
 }

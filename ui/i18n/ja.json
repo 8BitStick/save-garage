@@ -9168,7 +9168,6 @@
 "Suspension value {0}": "サスペンション値 {0}",
 "Tertiary": "3番目",
 "That can’t be opened.": "それは開けません。",
-"The bulbs in the headlights: halogen or LED, in a white or in a colour. The game has each for five lamp layouts; the list shows the {0} that fit this car’s. The 3D view lights the headlights in the bulb’s colour.": "ヘッドライトのバルブ：ハロゲンかLEDで、白系か色付き。ゲームには5つのランプレイアウトそれぞれ用があり、リストにはこの車に合う {0} 個を表示します。3Dビューではヘッドライトがバルブの色で点灯します。",
 "The game has tint sets (one option for all the glass) and three tints to set one by one: the windscreen takes the first, the front side windows the second, the rear side windows and the rear window the third, unless a window is told to take another.": "ゲームにはスモークセット（すべてのガラスに1つのオプション）と、個別に設定する3つのスモークがあります：フロントガラスは1つ目、フロントサイドウィンドウは2つ目、リアサイドウィンドウとリアウィンドウは3つ目を使います。ウィンドウに別のものを使うよう指定した場合は除きます。",
 "The game’s handling file gives every brake option no change ({0} or {1}), so none of them changes the brakes.": "ゲームのハンドリングファイルでは、すべてのブレーキオプションが変更なし（{0} または {1}）になっているため、どれもブレーキを変えません。",
 "The game’s own door options: every door in carbon or in one of the body paint layers, a door taken off, or one door in a replacement colour of its own. The two replacement colours are picked in the rows under the doors. The rear door options need a car with rear doors.": "ゲーム自身のドアオプション：すべてのドアをカーボンかボディ塗装レイヤーのいずれかにする、ドアを外す、または1枚のドアを専用の交換カラーにする。2つの交換カラーはドアの下の行で選びます。リアドアのオプションにはリアドアのある車が必要です。",
@@ -10653,7 +10652,6 @@
 "Then send again.": "そのあと、もう一度送信してください。",
 "If not, go back to the screen that asks what to transfer on the PS5, tick only User data and untick Console Settings, then send again.": "変更が反映されていなければ、PS5で転送する内容をたずねる画面に戻り、ユーザーデータだけにチェックを入れ、本体設定のチェックを外して、もう一度送信してください。",
 "That screen is the first of Data Transfer. If you clicked past it, back out of Data Transfer and open it again to pick again.": "その画面はデータ転送の最初の画面です。先に進んでしまった場合は、データ転送をいったん終了して開き直すと選び直せます。",
-"To change the headlight colour, use Headlight bulbs: it sets the colour of the bulbs themselves, and the 3D view lights them in that colour. Lamp tint only lays a tinted film over the lamp glass, so it darkens or tints the lamp but does not change the bulb colour.": "ヘッドライトの色を変えるには「ヘッドライトバルブ」を使ってください。バルブそのものの色が変わり、3D表示でもその色で光ります。「ランプの色」はランプのガラスに色付きのフィルムを重ねるだけなので、ランプが暗くなったり色味が付いたりしますが、バルブの色は変わりません。",
 "This is where a police car’s roof light bar (including taking it off for a bare roof), its department livery and its flashing light colour, such as the Highway Patrol’s blue, are set. These are not in the Lights tab. Turn on Experimental options to show them.": "パトカーの屋根のライトバー（外して屋根に何も付けないことも可能）、所属部署のラッピング、ハイウェイパトロールの青などの点滅ライトの色は、ここで設定します。「ライト」タブにはありません。表示するには実験的なオプションをオンにしてください。",
 "So a trophy such as Fair Game can show done here while it has not popped in the game. That is expected, not a bug: the trophy comes from the game’s own records, usually the next time the real thing happens, such as the next hunt for Bret. Save Garage sets the save progress behind it, never the trophy.": "そのため、Fair Gameのようなトロフィーは、ゲームでまだ獲得していなくても、ここでは達成済みと表示されることがあります。これは想定どおりの動作で、不具合ではありません。トロフィーはゲーム自身の記録をもとに獲得するもので、たいていは次に実際にその出来事が起きたとき、たとえば次にBretのために狩りをしたときに獲得できます。Save Garageが設定するのはセーブの進行状況だけで、トロフィーそのものは設定しません。",
 "Use the Completion tab for most of the way, then finish the rest in the game. Even at {0} on the checklist, this trophy pops from the game’s own records, so if it shows done but hasn’t popped, that is expected, not a bug: play on and it comes when the game next records the last step.": "ほとんどは「達成率」タブで進め、残りはゲーム内で終わらせてください。チェックリストが{0}になっていても、このトロフィーはゲーム自身の記録をもとに獲得します。達成済みと表示されているのに獲得できていなくても、想定どおりの動作で、不具合ではありません。そのままプレイを続ければ、ゲームが次に最後のステップを記録したときに獲得できます。",
@@ -12172,7 +12170,6 @@
 "Press Share on the car, then Duplicate, and pick a free spot.": "車の「共有」を押し、「複製」を押して、空きスペースを選びます。",
 "Pick the look again and tick Keep Jason’s own skin (or Lucia’s). Two players say it fixed Raul. To keep the skin of the look, try Leave out the skin marks instead.": "外見をもう一度選び、「Jason自身の肌を残す」（またはLucia）をオンにしてください。2人のプレイヤーが、これでRaulが直ったと報告しています。外見の肌を使いたい場合は、代わりに「肌の跡を付けない」を試してください。",
 "These change the 3D preview only; they are not saved. To save a tint, open a car of your garages in the Car Editor Studio: Lights has the game’s own window tints, the windscreen’s too.": "これは3Dプレビューだけの変更で、保存されません。スモークを保存するには、ガレージの車をCar Editor Studioで開いてください。「ライト」にゲーム本来のウインドウスモークがあり、フロントガラスも選べます。",
-"Written as the game keeps them: one word in the car’s record. Cars in real saves carry window tints, lamp tints and underglow. Indicator tints and headlight bulbs were not seen in one yet, so keep a backup.": "ゲームが保存するとおり、車の記録に1語として書き込みます。実際のセーブの車には、ウインドウスモーク、ランプの色、アンダーグローが入っています。ウインカーの色とヘッドライトバルブはまだ確認されていないので、バックアップを残してください。",
 "This 3D view shows one tint on all the glass, the front windows’. It doesn’t show the underglow or the indicator tints.": "この3D表示では、すべてのガラスにフロントウィンドウのスモークを表示します。アンダーグローとウインカーの色は表示されません。",
 "Underglow and window tint": "アンダーグローとウインドウスモーク",
 "In the Car Editor Studio, under Lights: a colour for each side, a tint for each window.": "Car Editor Studioの「ライト」で、面ごとに色、ウインドウごとにスモークを選べます。",
@@ -12344,5 +12341,8 @@
 "You find them in the PS5’s Settings, under Network. Have your Wi-Fi password ready.": "PS5の設定の「ネットワーク」にあります。Wi-Fiのパスワードを用意しておいてください。",
 "Restart the PS5, then join your Wi-Fi again.": "PS5を再起動してから、もう一度Wi-Fiに接続します。",
 "Your saves are not affected.": "セーブデータに影響はありません。",
-"For the other player only the {0} GHz network kept failing, and the {1} GHz one worked.": "もう1人は{0} GHzのネットワークだけがつながらず、{1} GHzは使えました。"
+"For the other player only the {0} GHz network kept failing, and the {1} GHz one worked.": "もう1人は{0} GHzのネットワークだけがつながらず、{1} GHzは使えました。",
+"The bulbs in the headlights: halogen or LED, in a white or in a colour. The list shows the ones that fit this car.": "ヘッドライトのバルブ：ハロゲンかLEDで、白系か色付き。リストにはこの車に合うものを表示します。",
+"To change the headlight colour, use Headlight bulbs: it sets the colour of the bulbs themselves. Lamp tint only lays a tinted film over the lamp glass, so it darkens or tints the lamp but does not change the bulb colour.": "ヘッドライトの色を変えるには「ヘッドライトバルブ」を使ってください。バルブそのものの色が変わります。「ランプの色」はランプのガラスに色付きのフィルムを重ねるだけなので、ランプが暗くなったり色味が付いたりしますが、バルブの色は変わりません。",
+"Written as the game keeps them: one word in the car’s record. Cars in real saves carry window tints, lamp tints, underglow and headlight bulbs. Indicator tints were not seen in one yet, so keep a backup.": "ゲームが保存するとおり、車の記録に1語として書き込みます。実際のセーブの車には、ウインドウスモーク、ランプの色、アンダーグロー、ヘッドライトバルブが入っています。ウインカーの色はまだ確認されていないので、バックアップを残してください。"
 }
