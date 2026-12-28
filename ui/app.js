@@ -21384,7 +21384,9 @@
     const addon = k => /^(aerials|bullbars|bumper_f_canards|induction|livery|roof_attachments|roof_scoops|sidesteps|skidplate|snorkel|spoiler|splitter|towing|towing_front)$/.test(k);
     const out = {}, cur = car.kind === 'car' ? car.v.mods?.slots || {} : {};
     for (const [k, x] of Object.entries(cur)) if (x?.part) out[joaat(k)] = x.part; else if (x && addon(k)) out[joaat(k)] = 'off';
-    if (car.kind !== 'car') for (const sl of slots || []) { const w = stBuildPart(car, sl); if (w) out[joaat(sl.slot)] = w; }
+    // a car being added: the record it is added with, so an add-on that has none is off too (a look or a police car has its own)
+    const plain = car.kind === 'add' && !car.a.standout && !car.a.police && !!gaBuild(car)?.words;
+    if (car.kind !== 'car') for (const sl of slots || []) { const w = stBuildPart(car, sl); if (w) out[joaat(sl.slot)] = w; else if (plain && addon(sl.slot)) out[joaat(sl.slot)] = 'off'; }
     for (const [k, p] of Object.entries(gePicks(file, car))) { const h = /^[0-9a-f]{8}$/.test(k) ? k : joaat(k); if (p) out[h] = p; else if (addon(k)) out[h] = 'off'; else delete out[h]; }
     // EXPCODES' FORK 1.57.0: a list's pick saved as words (Car Editor Studio, 'ch:<slot>') shows on the car too
     if (car.kind === 'car' && car.v?.key) for (const m of Object.values(gaDraft(file).mm?.[car.v.key] || {})) if (m?.ch) { const h = /^[0-9a-f]{8}$/.test(m.ch) ? m.ch : joaat(m.ch); if (m.put?.[0]) out[h] = m.put[0]; else delete out[h]; }
@@ -32978,7 +32980,7 @@
     ['Drive: front, all or rear', [W_EDIT, W_GA, 'Your garages'], 'awd fwd rwd 4wd drivetrain drive bias front rear all wheel handling experimental', {tab: 'garage', ga: 'mine', find: 'Change this car'}],
     ['Change a car: plate, upgrades, remove or replace', [W_EDIT, W_GA, 'Your garages'], 'customize customise plate licence license turbo nitrous transmission upgrade remove replace delete car', {tab: 'garage', ga: 'mine', find: 'Change this car'}],
     ['Add a car to a free spot', [W_EDIT, W_GA, 'Your garages'], 'empty spot free spot park add car here', {tab: 'garage', ga: 'mine', find: 'Add a car here'}],
-    ['Car Editor Studio', [W_EDIT, W_GA], 'mod shop mods underglow neon wheels rims spoiler bumper tint paint plate tuning bigger wheel size tires tyres camber stance wheel spacing wider rear axle wheels stick out wide stance track width spacers decal decals livery liveries fitment stanced suspension lift kit lowered drift drag donk windscreen', {tab: 'garage', ga: 'studio'}],
+    ['Car Editor Studio', [W_EDIT, W_GA], 'mod shop mods underglow neon wheels rims spoiler bumper tint paint plate tuning bigger wheel size tires tyres camber stance wheel spacing wider rear axle wheels stick out wide stance track width spacers decal decals livery liveries unique livery standout livery charred toros livery wrap fitment stanced suspension lift kit lowered drift drag donk windscreen', {tab: 'garage', ga: 'studio'}],
     ['Paint finish', [W_EDIT, W_GA, 'Car Editor Studio'], 'paint finish type holographic hologram rainbow chameleon colour color shift flip flop pearlescent iridescent glitter giorgio zorrusso', {tab: 'garage', ga: 'studio', stcat: 'paint', find: 'Paint finish'}],
     ['Add a car', [W_EDIT, W_GA], 'add car vehicle new spawn bike pulsebike rocket bike', {tab: 'garage', ga: 'add'}],
     ['Import a shared car', [W_EDIT, W_GA, 'Share & import'], 'share code paste sgv sgv2 sgv1 car vehicle friend import file sgvehicle', {tab: 'garage', ga: 'share', find: 'Import a shared car'}],

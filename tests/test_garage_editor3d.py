@@ -7,6 +7,7 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 import unittest
 from pathlib import Path
 import nodescript  # noqa: E402  node scripts from a file, not -e (GitHub #280)
@@ -43,6 +44,8 @@ SAMPLE = {
             '5': {'colour_rgb': '#5b5a5c', 'parts': ['aaaa0000', '11111111', '44444444'], 'implied': ['dddd0000'],
                   'pieces': ['p_bf0', 'w@lf_lr'], 'body_hidden': [], 'emergency': True, 'exact': True,
                   'hd': {'file': 'hd/garage/%s/5.glb' % H, 'bytes': 3000}}}}}}
+
+ASSETS = Path('/home/helm/srv/assets3d/manifest.json')
 
 
 @unittest.skipUnless(shutil.which('node'), 'Node.js is not installed')
@@ -86,6 +89,43 @@ console.log(JSON.stringify({own: on({}), nul: on({e7a4b1f5: null}), off: on({e7a
         self.assertEqual(out['liv'], [x for x in out['own'] if x != livery])
         self.assertNotIn(['hd/garage/%s/0.glb' % H, 'body'], out['whole'])   # not the whole-car file, which has the part
         self.assertEqual(out['none'], out['own'])
+
+    def test_a_livery_without_stickers_here_isnt_drawn_as_another(self):
+        # 1.70.0 (al3ssandr0__o1's Charred Toros): picking a livery the 3D data has no stickers for showed the livery of the
+        # configuration on the car. An unknown bumper leaves the car its own one, as a car without a bumper isn't whole
+        out = self.node("""const at = p => G.assemble(V, 3, 'web', {mods: p}), a = at({'805d8f10': '23c81d59'}), b = at({e7a4b1f5: '23c81d59'});
+console.log(JSON.stringify({own: urls(at({})), liv: urls(a), miss: a.missing, bump: urls(b)}));""")
+        livery = ['garage/%s/decal_bbbb0001.glb' % H, 'decal']
+        self.assertIn(livery, out['own'])
+        self.assertEqual(out['liv'], [x for x in out['own'] if x != livery])
+        self.assertEqual(out['miss'], ['23c81d59'])
+        self.assertEqual(out['bump'], out['own'])
+
+    def test_a_configuration_with_a_livery_of_its_own_gets_no_other(self):
+        # the Toros' configurations 1 and 2 (OWN_LIVERY) name a shared shop livery and the export guessed one of the model's
+        out = self.node("""const at = (h, n) => { const m = structuredClone(M); m.vehicles = {[h]: m.vehicles['%s']};
+  const c = m.vehicles[h].configurations; c[n] = {...c[5], emergency: false, slots: {'805d8f10': 'dddd0000'}}; const v = G.readGarage(m, base)[h];
+  return [v.configs[n].slots['805d8f10'] ?? null, urls(G.assemble(v, n, 'web')).filter(f => f[1] === 'decal').length]; };
+console.log(JSON.stringify({charred: at('ba5334ac', 2), four: at('ba5334ac', 4), other: at('ba5334ad', 2)}));""" % H)
+        self.assertEqual(out['charred'], [None, 0])
+        self.assertEqual(out['four'], ['dddd0000', 1])
+        self.assertEqual(out['other'], ['dddd0000', 1])
+
+    @unittest.skipUnless(ASSETS.exists(), "the 3D assets aren't on this machine")
+    def test_the_list_of_those_configurations_is_the_assets(self):
+        sys.path.insert(0, str(ROOT / 'engine'))
+        import garagemods as gm
+        want = {}
+        for h, v in json.loads(ASSETS.read_text())['vehicles'].items():
+            for n, c in v['configurations'].items():
+                s = (c.get('slots') or {}).get('805d8f10')
+                if s and not c['emergency'] and s not in c['parts'] and s in (c.get('implied') or []) \
+                        and any(gm.LOOSE_SLOT.get(int(p, 16)) == 'livery' for p in c['parts']):
+                    want.setdefault(h, []).append(int(n))
+        src = (ROOT / 'ui' / 'garage3d.js').read_text('utf-8')
+        table = src[src.index('const OWN_LIVERY = {'):].split('};')[0]
+        got = {h: [int(x) for x in ns.split()] for h, ns in re.findall(r"'([0-9a-f]{8})': '([0-9 ]+)'", table)}
+        self.assertEqual(got, {h: sorted(ns) for h, ns in want.items()})
 
     def test_livery_decals(self):
         out = self.node("""console.log(JSON.stringify({police: urls(G.assemble(V, 3, 'web')), on0: urls(G.assemble(V, 0, 'web', {mods: {'805d8f10': 'bbbb0001'}})),
