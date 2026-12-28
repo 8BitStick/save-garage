@@ -157,7 +157,10 @@ class Races(unittest.TestCase):
         self.assertEqual(len(d['races']), 12)
         bounds = placed.read(mb.make())['bounds']
         for r in d['races']:
-            self.assertEqual(set(r), {'name', 'series', 'at', 'gates'})
+            vc = r['series'] == "Hit 'n' Run VC"
+            self.assertEqual(set(r), {'name', 'series', 'at', 'gates'} | ({'meet'} if vc else set()))
+            if vc:                                           # the game starts these at one of its four car meets
+                self.assertIn(r['meet'], ('Salton', 'La Perle', 'Ocean Beach', 'Gloriana Key'))
             self.assertRegex(r['name'], r"^[A-Z][A-Za-z ]+$")
             self.assertGreaterEqual(len(r['gates']), 8)
             for g in r['gates']:
