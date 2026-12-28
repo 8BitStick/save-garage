@@ -1378,7 +1378,10 @@ export function create(ctx = {}) {
       const U = L.pieceUniforms(THREE);
       U.sgFade.value = 0;
       const tmp = `${j.id}#hd`, m3d = s.item.m3d;
-      ctx.paint?.(j.id, v.putSlot(tmp, instance(e, U), {tint: m3d.tint ?? null, layer: m3d.layer || '', hides: m3d.hides || [], defer: true}), THREE);
+      // its own statement (1.70.0): inside an optional call the piece was only put on when the page had a paint function,
+      // so without one every piece vanished when its HD version arrived
+      const put = v.putSlot(tmp, instance(e, U), {tint: m3d.tint ?? null, layer: m3d.layer || '', hides: m3d.hides || [], defer: true});
+      ctx.paint?.(j.id, put, THREE);
       if (lit === s.id) setRim(U, ACCENT);
       afterChange();
       await crossFade([U], [s.uniforms]);
