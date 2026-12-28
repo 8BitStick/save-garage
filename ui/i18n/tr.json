@@ -12222,5 +12222,8 @@
 "Gold medals in this save: {0} of {1}.": "Bu kayıttaki altın madalyalar: {0}/{1}.",
 "Race challenge gold medals say Done, but I haven’t won them all": "Yarış meydan okumalarındaki altın madalyalar tamam görünüyor, ama hepsini kazanmadım",
 "Find the line under Activities and use “Count my medals again”.": "Aktiviteler altında satırı bul ve “Madalyalarımı yeniden say”ı kullan.",
-"Race challenge gold medals, counted again (experimental)": "Yarış meydan okumalarında altın madalyalar, yeniden sayıldı (deneysel)"
+"Race challenge gold medals, counted again (experimental)": "Yarış meydan okumalarında altın madalyalar, yeniden sayıldı (deneysel)",
+"A skin tone code doesn’t show, or face and body have different skin": "Ten rengi kodu görünmüyor ya da yüz ve vücudun teni farklı",
+"Skin tone has the game’s own tones to pick from, and the order that worked for players.": "Ten rengi bölümünde oyunun kendi tonları ve oyuncularda işe yarayan sıra var.",
+"Use a free slot instead: Outfit {0}": "Bunun yerine boş bir yuva kullan: Kıyafet {0}"
 }

@@ -261,6 +261,24 @@ out.staged = staged; out.draftSlot = ctx.store.outfit().slot; out.toasts = toast
         self.assertEqual(out['toasts'], [['It’s in outfit 2 now. Press Save edits to this save to write it.', 'ok']])
         self.assertTrue(out['closed'])
 
+    def test_a_slot_in_use_offers_the_next_free_one(self):
+        """hwlsz (Discord, 28 Dec 2026): a second outfit kept going to the slot of the first."""
+        out = self.run_shell('''
+ctx.bus.emit('item:try', {id: '0008a1ae', who: 'lucia'});
+fire(root, 'click', q('[data-wdx-write]')); await sleep(30);
+const dlg = q('[data-wdx-write-dlg]'), sel = dlg.querySelector('[data-wdx-slot]'), b = dlg.querySelector('[data-wdx-slot-free]');
+out.free = b.hidden;
+const choose = v => { for (const o of sel.children) { if (o.attrs.value === v) o.attrs.selected = ''; else delete o.attrs.selected; } };
+Object.defineProperty(sel, 'value', {get: () => sel.children.find(o => 'selected' in o.attrs)?.attrs.value, set: choose});
+sel.value = '00001001'; for (const f of sel.listeners.change) f({target: sel});
+out.used = [b.hidden, b.textContent, b.value];
+for (const f of b.listeners.click) f({target: b});
+out.freeSlot = [sel.value, b.hidden];
+''')
+        self.assertTrue(out['free'], 'a free slot is picked already')
+        self.assertEqual(out['used'], [False, 'Use a free slot instead: Outfit 2', '00001002'])
+        self.assertEqual(out['freeSlot'], ['00001002', True])
+
     def test_write_in_the_demo_and_without_a_save(self):
         demo = self.run_shell('''
 fire(root, 'click', q('[data-wdx-write]')); await sleep(20);

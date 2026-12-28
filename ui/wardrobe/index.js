@@ -526,7 +526,7 @@ async function openWrite(ctx) {
     const body = `${row('Comes on', d.added, 'wdx-wdiff-on')}${row('Comes off', d.removed, 'wdx-wdiff-off')}${row('Worn differently', d.changed.map(c => c.id), 'wdx-wdiff-changed')}
       ${!d.added.length && !d.removed.length && !d.changed.length ? '<p>This is the outfit as it is in your save.</p>' : ''}
       <ul class="wdx-counts">${statusCounts(o, check).map(([s, k]) => `<li class="wdx-st wdx-st-${s}">${icon(STATUS_ICON[s])}<span>${STATUS_TEXT[s].replace('{0}', k)}</span></li>`).join('')}</ul>
-      ${slots.length ? `<label class="wdx-field"><span>Outfit slot</span><select data-wdx-slot>${slots.map(opt).join('')}</select></label><p class="wdx-fine" data-wdx-slot-note></p>`
+      ${slots.length ? `<label class="wdx-field"><span>Outfit slot</span><select data-wdx-slot>${slots.map(opt).join('')}</select></label><p class="wdx-fine" data-wdx-slot-note></p><button type="button" class="btn small" data-wdx-slot-free hidden></button>`
         : '<p class="wdx-warn">This save has no outfit slot the editor can write to.</p>'}
       ${counts.refused ? refusedHtml(ctx, who, o) : ''}
       ${counts.experimental ? `<p class="wdx-fine">${icon('flask')}<span>Experimental pieces are in this outfit. The game may not show them.</span></p>` : ''}
@@ -543,7 +543,15 @@ async function openWrite(ctx) {
       noteEl.textContent = !s ? '' : s.staged ? 'Saved outfits is changing this slot. Pick another one, or undo it there first.' : s.free ? 'This slot is free.' : 'This replaces the outfit in this slot.';
       const go = dlg.querySelector('[data-wdx-write-go]');
       if (go) go.disabled = !ok || !s || !!s.staged;
+      // the slot stays the one the outfit came from or went to last, so a second outfit went over the first (hwlsz on
+      // Discord, 28 Dec 2026: "it keeps stuck on 1"): the next free slot, one press away
+      const next = s && !s.free ? slots.find(x => x.free && !x.staged) : null, fb = dlg.querySelector('[data-wdx-slot-free]');
+      if (!fb) return;
+      fb.hidden = !next; fb.value = next?.slot || '';
+      fb.textContent = next ? ctx.t('Use a free slot instead: Outfit {0}', next.number) : '';
     };
+    const freeBtn = dlg.querySelector('[data-wdx-slot-free]');
+    freeBtn?.addEventListener('click', () => { sel.value = freeBtn.value; say(); sel.focus(); });
     sel?.addEventListener('change', say);
     say();
     dlg.querySelector('h2')?.focus();

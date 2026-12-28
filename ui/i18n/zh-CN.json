@@ -12225,5 +12225,8 @@
 "Gold medals in this save: {0} of {1}.": "这个存档里的金牌：{0}/{1}。",
 "Race challenge gold medals say Done, but I haven’t won them all": "比赛挑战金牌显示已完成，但我没有全部赢得",
 "Find the line under Activities and use “Count my medals again”.": "在“活动”下找到这一行，使用“重新统计我的奖牌”。",
-"Race challenge gold medals, counted again (experimental)": "比赛挑战金牌，重新统计（实验性）"
+"Race challenge gold medals, counted again (experimental)": "比赛挑战金牌，重新统计（实验性）",
+"A skin tone code doesn’t show, or face and body have different skin": "肤色代码不显示，或者脸和身体的肤色不一样",
+"Skin tone has the game’s own tones to pick from, and the order that worked for players.": "“肤色”里有游戏自带的色调可选，还有对玩家有效的操作顺序。",
+"Use a free slot instead: Outfit {0}": "改用空槽位：服装 {0}"
 }

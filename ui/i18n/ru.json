@@ -12222,5 +12222,8 @@
 "Gold medals in this save: {0} of {1}.": "Золотых медалей в этом сохранении: {0} из {1}.",
 "Race challenge gold medals say Done, but I haven’t won them all": "Золотые медали гоночных испытаний отмечены выполненными, но я выиграл не все",
 "Find the line under Activities and use “Count my medals again”.": "Найди эту строку в разделе «Занятия» и нажми «Пересчитать мои медали».",
-"Race challenge gold medals, counted again (experimental)": "Золотые медали гоночных испытаний, пересчитаны (экспериментально)"
+"Race challenge gold medals, counted again (experimental)": "Золотые медали гоночных испытаний, пересчитаны (экспериментально)",
+"A skin tone code doesn’t show, or face and body have different skin": "Код тона кожи не виден, или у лица и тела разная кожа",
+"Skin tone has the game’s own tones to pick from, and the order that worked for players.": "В разделе «Тон кожи» есть тона самой игры на выбор и порядок, который сработал у игроков.",
+"Use a free slot instead: Outfit {0}": "Взять свободную ячейку: Наряд {0}"
 }

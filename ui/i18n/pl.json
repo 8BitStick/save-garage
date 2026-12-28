@@ -12222,5 +12222,8 @@
 "Gold medals in this save: {0} of {1}.": "Złote medale w tym zapisie: {0} z {1}.",
 "Race challenge gold medals say Done, but I haven’t won them all": "Złote medale za wyzwania wyścigowe są oznaczone jako ukończone, ale nie mam wszystkich",
 "Find the line under Activities and use “Count my medals again”.": "Znajdź ten wiersz w Aktywnościach i użyj „Policz moje medale ponownie”.",
-"Race challenge gold medals, counted again (experimental)": "Złote medale za wyzwania wyścigowe, policzone ponownie (eksperymentalne)"
+"Race challenge gold medals, counted again (experimental)": "Złote medale za wyzwania wyścigowe, policzone ponownie (eksperymentalne)",
+"A skin tone code doesn’t show, or face and body have different skin": "Kod odcienia skóry nie działa albo twarz i ciało mają różną skórę",
+"Skin tone has the game’s own tones to pick from, and the order that worked for players.": "W sekcji Odcień skóry są odcienie z gry do wyboru i kolejność, która zadziałała u graczy.",
+"Use a free slot instead: Outfit {0}": "Użyj wolnego miejsca: Strój {0}"
 }

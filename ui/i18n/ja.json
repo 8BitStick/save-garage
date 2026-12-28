@@ -12222,5 +12222,8 @@
 "Gold medals in this save: {0} of {1}.": "このセーブの金メダル：{1}個中{0}個。",
 "Race challenge gold medals say Done, but I haven’t won them all": "レースチャレンジの金メダルが完了になっているが、全部は獲得していない",
 "Find the line under Activities and use “Count my medals again”.": "「アクティビティ」の中でその行を見つけ、「メダルを数え直す」を使ってください。",
-"Race challenge gold medals, counted again (experimental)": "レースチャレンジの金メダル、数え直し（実験的）"
+"Race challenge gold medals, counted again (experimental)": "レースチャレンジの金メダル、数え直し（実験的）",
+"A skin tone code doesn’t show, or face and body have different skin": "肌の色のコードが表示されない、または顔と体の肌の色が違う",
+"Skin tone has the game’s own tones to pick from, and the order that worked for players.": "「肌の色」にはゲーム内の色の選択肢と、プレイヤーがうまくいった順番があります。",
+"Use a free slot instead: Outfit {0}": "代わりに空きスロットを使う：衣装{0}"
 }

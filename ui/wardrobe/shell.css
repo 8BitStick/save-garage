@@ -375,6 +375,8 @@
 .wdx-wdiff.wdx-wdiff-off li { text-decoration: line-through; color: var(--sg-text-3); }
 .wdx-field { display: grid; gap: .35rem; font-weight: 600; font-size: var(--sg-text-small); }
 .wdx-field select { inline-size: 100%; }
+.wdx-dlg-box [data-wdx-slot-free] { justify-self: start; align-self: start; }
+.wdx-dlg-box [data-wdx-slot-free][hidden] { display: none; }
 .wdx-fine, .wdx-warn { display: flex; gap: .5rem; align-items: flex-start; font-size: var(--sg-text-small); }
 .wdx-fine .icon, .wdx-warn .icon { flex: none; inline-size: 1.05rem; block-size: 1.05rem; margin-block-start: .1rem; }
 .wdx-dlg .wdx-warn { color: var(--sg-sign-red-text); }

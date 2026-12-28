@@ -12962,7 +12962,7 @@
         <div class="ns-fold-body"><p class="note">${esc(who === 'jason' ? 'Put any hash on a part of Jason’s look: his face, hair, brows, beard, make-up, skin tone, a tattoo, or a piece of the outfit he wears.' : 'Put any hash on a part of Lucia’s look: her face, hair, brows, make-up, skin tone, a tattoo, or a piece of the outfit she wears.')}</p>
         <div class="callout danger ah-warn" role="note"><p><strong>${esc(AH_WARN_H)}</strong></p><p>${esc(AH_WARN)}</p><p>${esc(AH_BACKUP[who])}</p></div>
         ${on ? '' : `<p class="note">${esc('Turn on Experimental options at the top of this page to add a custom hash.')}</p>`}
-        ${form}<p class="note">${esc(NS_ROOM)}</p>${ahResult(who, A, on)}${picked}${inSave}${after}</div></details>`;
+        ${form}${part === 'skin' ? `<p class="note">${esc(TONE_ORDER)}</p>` : ''}<p class="note">${esc(NS_ROOM)}</p>${ahResult(who, A, on)}${picked}${inSave}${after}</div></details>`;
   }
   // 1.69.0 (GitHub #788: "Can't find how to add body piercing"): Lucia's body piercings by name, without looking up
   // their hash. They are one custom hash with a version (AH_STATE_NAMES), added and taken off as Custom hash does.
@@ -33277,6 +33277,8 @@
     ['The hair, make-up or tattoo shop is stuck', 'Take out the hair, make-up and tattoos an older edit filled the save with.', {tab: 'wardrobe', wd: 'tools', find: 'Why the salon may be stuck'}],
     ['Lucia’s look broke after a story hairstyle', 'Put back the piercings and make-up the game expects.', {tab: 'wardrobe', wd: 'tools', find: 'Fix Lucia’s look after a story hairstyle'}],
     ['A look from NPC swap is sunburnt in the game', 'Pick the look again and tick Keep Jason’s own skin (or Lucia’s). Two players say it fixed Raul. To keep the skin of the look, try Leave out the skin marks instead.', {tab: 'npcswap'}, 'sunburn sunburned burnt burned red skin darker tanned wrong skin tone raul vicki mandy drequan cal kat'],
+    // lennover, miles324565950, xoti2, bona, badspender on Discord (28 Dec 2026)
+    ['A skin tone code doesn’t show, or face and body have different skin', 'Skin tone has the game’s own tones to pick from, and the order that worked for players.', {tab: 'npcswap', open: 'nsToneFold', find: 'Skin tone'}, 'skin tone hash not applying complexion body skin and face skin different tanned lighter mandy valentina vicki deselect body and skin head body mismatch'],
     // apocv. and koi.leray on Discord (28 Dec 2026), jdpc-dev on GitHub #771: right after the game starts only hair, teeth and clothes show
     ['A character has no head or no face after NPC swap', 'In the game, load another save, then the edited one again, two or three times. It can be needed after each start of the game.', {tab: 'npcswap'}, 'missing head headless invisible teeth only hair and teeth teeth and eyes only face doesnt appear body gone'],
     ['Race challenge gold medals say Done, but I haven’t won them all', 'Find the line under Activities and use “Count my medals again”.', {tab: 'completion', find: 'Race challenge gold medals'}, 'reset race challenge gold medal undo uncheck checkbox retry again set without its items remove completed'],

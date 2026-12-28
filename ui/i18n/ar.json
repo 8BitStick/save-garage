@@ -12222,5 +12222,8 @@
 "Gold medals in this save: {0} of {1}.": "الميداليات الذهبية في هذا الحفظ: {0} من {1}.",
 "Race challenge gold medals say Done, but I haven’t won them all": "الميداليات الذهبية لتحديات السباق مكتملة، لكنني لم أفز بها كلها",
 "Find the line under Activities and use “Count my medals again”.": "ابحث عن السطر ضمن الأنشطة واستخدم «احسب ميدالياتي من جديد».",
-"Race challenge gold medals, counted again (experimental)": "ميداليات تحديات السباق الذهبية، محسوبة من جديد (تجريبي)"
+"Race challenge gold medals, counted again (experimental)": "ميداليات تحديات السباق الذهبية، محسوبة من جديد (تجريبي)",
+"A skin tone code doesn’t show, or face and body have different skin": "رمز لون البشرة لا يظهر، أو للوجه والجسم بشرة مختلفة",
+"Skin tone has the game’s own tones to pick from, and the order that worked for players.": "في «لون البشرة» ألوان اللعبة نفسها لتختار منها، والترتيب الذي نجح مع اللاعبين.",
+"Use a free slot instead: Outfit {0}": "استخدم خانة فارغة بدلًا من ذلك: الزي {0}"
 }

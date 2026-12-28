@@ -12222,5 +12222,8 @@
 "Gold medals in this save: {0} of {1}.": "Gouden medailles in deze save: {0} van {1}.",
 "Race challenge gold medals say Done, but I haven’t won them all": "Gouden medailles van race-uitdagingen staan op klaar, maar ik heb ze niet allemaal gewonnen",
 "Find the line under Activities and use “Count my medals again”.": "Zoek de regel onder Activiteiten en gebruik ‘Mijn medailles opnieuw tellen’.",
-"Race challenge gold medals, counted again (experimental)": "Gouden medailles van race-uitdagingen, opnieuw geteld (experimenteel)"
+"Race challenge gold medals, counted again (experimental)": "Gouden medailles van race-uitdagingen, opnieuw geteld (experimenteel)",
+"A skin tone code doesn’t show, or face and body have different skin": "Een huidskleurcode is niet te zien, of gezicht en lichaam hebben een andere huid",
+"Skin tone has the game’s own tones to pick from, and the order that worked for players.": "Bij Huidskleur staan de kleuren van de game zelf en de volgorde die bij spelers werkte.",
+"Use a free slot instead: Outfit {0}": "Liever een vrije plek gebruiken: Outfit nr. {0}"
 }

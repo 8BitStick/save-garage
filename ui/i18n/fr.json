@@ -12222,5 +12222,8 @@
 "Gold medals in this save: {0} of {1}.": "Médailles d’or dans cette sauvegarde : {0} sur {1}.",
 "Race challenge gold medals say Done, but I haven’t won them all": "Les médailles d’or des défis de course sont marquées terminées, mais je ne les ai pas toutes gagnées",
 "Find the line under Activities and use “Count my medals again”.": "Trouve la ligne sous Activités et utilise « Recompter mes médailles ».",
-"Race challenge gold medals, counted again (experimental)": "Médailles d’or des défis de course, recomptées (expérimental)"
+"Race challenge gold medals, counted again (experimental)": "Médailles d’or des défis de course, recomptées (expérimental)",
+"A skin tone code doesn’t show, or face and body have different skin": "Un code de teint ne s’affiche pas, ou le visage et le corps ont une peau différente",
+"Skin tone has the game’s own tones to pick from, and the order that worked for players.": "Teint propose les teints du jeu à choisir, et l’ordre qui a marché pour des joueurs.",
+"Use a free slot instead: Outfit {0}": "Prendre plutôt un emplacement libre : Tenue {0}"
 }

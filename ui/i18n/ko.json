@@ -12222,5 +12222,8 @@
 "Gold medals in this save: {0} of {1}.": "이 세이브의 금메달: {1}개 중 {0}개.",
 "Race challenge gold medals say Done, but I haven’t won them all": "레이스 도전 금메달이 완료로 나오는데 모두 따지는 않았어요",
 "Find the line under Activities and use “Count my medals again”.": "활동에서 해당 줄을 찾아 “메달 다시 세기”를 사용하세요.",
-"Race challenge gold medals, counted again (experimental)": "레이스 도전 금메달, 다시 셈(실험적)"
+"Race challenge gold medals, counted again (experimental)": "레이스 도전 금메달, 다시 셈(실험적)",
+"A skin tone code doesn’t show, or face and body have different skin": "피부 톤 코드가 안 보이거나 얼굴과 몸의 피부 톤이 달라요",
+"Skin tone has the game’s own tones to pick from, and the order that worked for players.": "피부 톤에는 게임의 색을 고르는 목록과 플레이어들에게 통했던 순서가 있어요.",
+"Use a free slot instead: Outfit {0}": "대신 빈 슬롯 사용: 의상 {0}"
 }
