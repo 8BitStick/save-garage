@@ -12125,5 +12125,7 @@
 "To get the save the way you picked it, undo the saved edits.": "選んだとおりのセーブにするには、保存した編集を元に戻してください。",
 "This save already has that": "このセーブにはすでに入っています",
 "What you picked is in this save already, so there is nothing new to write.": "選んだ内容はすでにこのセーブに入っているので、新しく書き込むものはありません。",
-"Choose Discard to clear the pick, or change something else and save.": "「破棄」を選んで選択を消すか、ほかの何かを変更して保存してください。"
+"Choose Discard to clear the pick, or change something else and save.": "「破棄」を選んで選択を消すか、ほかの何かを変更して保存してください。",
+"Edits sent to the PS5": "編集をPS5に送りました",
+"The PS5 has taken them.": "PS5が受け取りました。"
 }

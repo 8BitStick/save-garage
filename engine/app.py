@@ -5007,6 +5007,24 @@ def edited_copy(path):
         return False
 
 
+def edits_sent(sess, slots):
+    """1.70.0 (arran592_26103 on Discord: "still says that after I've sent to PS5"): the slots of the open session whose
+    saved edits went to the PS5: the send-back that ended well (the download's 'uploaded' mark) is newer than the edits
+    kept in mod/ (saved_edit_files). Edits saved after it, or ones with no such file, count as not sent."""
+    try:
+        sent = (source_snapshot(sess) / 'uploaded').stat().st_mtime_ns
+    except OSError:
+        return []
+    out = []
+    for s in slots:
+        try:
+            if s.get('modified') and (sess / 'mod' / (s['file'] + SAVED_EDITS[0])).stat().st_mtime_ns <= sent:
+                out.append(s)
+        except OSError:
+            pass
+    return out
+
+
 def kept_send(wait=True):
     """1.60.0 (nostory-160): state.keptSend, for a player who deleted the GTA VI save on the PS5 and has nothing to send
     open (no download, one with no story save, or one with no edits saved): the download of this PS5 on this computer to
@@ -5898,6 +5916,10 @@ def put_back_save(name, selection_id):
         elif r.get('skip'):
             STATE['skipped'] = sorted((STATE.get('skipped') or []) + [r['skip']], key=lambda x: x['file'])
         CACHE.clear()
+        try:                                    # its edits weren't in a send-back made while it was out (edits_sent)
+            os.utime(sess / 'mod' / (name + SAVED_EDITS[0]))
+        except OSError:
+            pass
     log('%s put back in the send-back of this download.' % name)
 
 
@@ -9769,6 +9791,8 @@ def public_state(polling=False):
                          'older': snapshot.name < max(snapshot_history(cached=True, wait=not polling), default=snapshot.name)}
         if recovered_key:
             s['snapshot']['recovery'] = recovered_key
+        for sl in edits_sent(active, s['slots']):
+            sl['sentEdits'] = True
     parts.mark('the download open (snapshot_history)')
     # 1.60.0 (nostory-160): nothing to send open (no download, or one without edits saved): the download to send instead,
     # for a player who already deleted the PS5's save
