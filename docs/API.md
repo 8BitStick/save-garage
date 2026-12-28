@@ -3546,7 +3546,9 @@ Nothing is written; the page stages the change through the route's own edit and 
   `dropped` counts what was left out (`trackerWords`,
   `trackerRows`, `marker`, `plateWords`, `cargoRows`, and since 1.58.0 `spec`: 1 for a record on a spec that is neither the
   model's base nor its police spec, which goes in on the base spec). A car whose record is on its model's police spec
-  carries `"spec": "police"` (1.58.0). `code` is SGV2 (1.57.0); `length` is its length, `tablesLength`
+  carries `"spec": "police"` (1.58.0). A car on another handling set (a changed drive) carries `"drive":
+  "<8 hex digits>"` (1.70.0); `dropped.drive` is 1 for a set the drive swap doesn't offer for the model, which goes in on
+  the model's own. `code` is SGV2 (1.57.0); `length` is its length, `tablesLength`
   the SGV2 code without a build to start from, `plainLength` every hash whole. Nothing is written. Since truckcode-160
   the body may carry `"garage"`, the page's Garage edit as Save sends it: each car is then exported as that edit leaves
   it (garage.apply, nothing kept), so a car changed in Save Garage (a Studio merge, a livery, a part) is shared with the

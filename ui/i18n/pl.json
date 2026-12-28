@@ -12147,5 +12147,7 @@
 "Left out, these can’t go in this outfit:": "Pominięte, nie mogą być w tym stroju:",
 "There is no item code in that list. A code is 8 characters, 0 to 9 and A to F.": "Na tej liście nie ma kodu przedmiotu. Kod ma 8 znaków, od 0 do 9 i od A do F.",
 "Add a whole list of item codes": "Dodaj całą listę kodów przedmiotów",
-"Pick an outfit, open Advanced options, then Have a whole list of codes?": "Wybierz strój, otwórz opcje zaawansowane, a potem „Masz całą listę kodów?”"
+"Pick an outfit, open Advanced options, then Have a whole list of codes?": "Wybierz strój, otwórz opcje zaawansowane, a potem „Masz całą listę kodów?”",
+"It comes with its changed drive:": "Ma ze sobą zmieniony napęd:",
+"Weight, engine and grip come from that car too. Experimental.": "Masa, silnik i przyczepność też pochodzą z tamtego auta. Eksperymentalne."
 }

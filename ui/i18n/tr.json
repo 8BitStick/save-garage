@@ -12147,5 +12147,7 @@
 "Left out, these can’t go in this outfit:": "Dışarıda bırakıldı, bu kıyafete konamaz:",
 "There is no item code in that list. A code is 8 characters, 0 to 9 and A to F.": "Bu listede öğe kodu yok. Bir kod 8 karakterdir, 0 ile 9 ve A ile F arası.",
 "Add a whole list of item codes": "Bir öğe kodu listesini topluca ekle",
-"Pick an outfit, open Advanced options, then Have a whole list of codes?": "Bir kıyafet seçin, gelişmiş seçenekleri açın, ardından “Elinizde bir kod listesi mi var?” bölümünü açın."
+"Pick an outfit, open Advanced options, then Have a whole list of codes?": "Bir kıyafet seçin, gelişmiş seçenekleri açın, ardından “Elinizde bir kod listesi mi var?” bölümünü açın.",
+"It comes with its changed drive:": "Değiştirilmiş çekişiyle gelir:",
+"Weight, engine and grip come from that car too. Experimental.": "Ağırlık, motor ve yol tutuş da o arabadan gelir. Deneysel."
 }

@@ -12147,5 +12147,7 @@
 "Left out, these can’t go in this outfit:": "تم تركها، لا يمكن وضعها في هذا الزي:",
 "There is no item code in that list. A code is 8 characters, 0 to 9 and A to F.": "لا يوجد رمز عنصر في هذه القائمة. يتكون الرمز من 8 خانات، من 0 إلى 9 ومن A إلى F.",
 "Add a whole list of item codes": "إضافة قائمة كاملة من رموز العناصر",
-"Pick an outfit, open Advanced options, then Have a whole list of codes?": "اختر زيًا، وافتح الخيارات المتقدمة، ثم «هل لديك قائمة كاملة من الرموز؟»"
+"Pick an outfit, open Advanced options, then Have a whole list of codes?": "اختر زيًا، وافتح الخيارات المتقدمة، ثم «هل لديك قائمة كاملة من الرموز؟»",
+"It comes with its changed drive:": "تأتي بنظام دفعها المعدَّل:",
+"Weight, engine and grip come from that car too. Experimental.": "الوزن والمحرك والتماسك تأتي من تلك السيارة أيضًا. تجريبي."
 }

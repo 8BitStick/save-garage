@@ -12150,5 +12150,7 @@
 "Left out, these can’t go in this outfit:": "未加入，不能放进这套服装：",
 "There is no item code in that list. A code is 8 characters, 0 to 9 and A to F.": "这份列表里没有物品代码。代码是 8 个字符，由 0 到 9 和 A 到 F 组成。",
 "Add a whole list of item codes": "添加一整份物品代码列表",
-"Pick an outfit, open Advanced options, then Have a whole list of codes?": "选择一套服装，打开高级选项，然后打开“有一整份代码列表？”"
+"Pick an outfit, open Advanced options, then Have a whole list of codes?": "选择一套服装，打开高级选项，然后打开“有一整份代码列表？”",
+"It comes with its changed drive:": "附带其修改过的驱动方式：",
+"Weight, engine and grip come from that car too. Experimental.": "重量、引擎和抓地力也来自那辆车。实验性功能。"
 }

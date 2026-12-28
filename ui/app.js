@@ -17845,6 +17845,9 @@
           <p>${esc(T('This car has no place for them: the game has no such slot on this model.'))}</p></div></div>`;
       if (n.kind === 'police_spec') return `<div class="w3e-note is-warn vsh-park vsh-pspec">${ic('sign-caution')}<div><p>${esc(T('It was shared on its police spec and goes in on it: the game treats it as a police car, and on the police spec it takes no fuel and no mods.'))}</p>
           ${n.tested ? '' : `<p>${esc(T('Police spec on this model hasn’t been tested on a PS5 yet.'))}</p>`}${n.crash && G.crashWarnText ? `<p>${esc(T(G.crashWarnText))}</p>` : ''}</div></div>`;
+      // 1.70.0 (dtrappleyea): the handling set the car was shared on goes with it (GA_DRIVE)
+      if (n.kind === 'drive') return `<div class="w3e-note vsh-park vsh-drive">${ic('info')}<div><p><span>${esc(T('It comes with its changed drive:'))}</span> <span data-no-i18n>${esc(`${gaDriveSay(n)} (${n.label})`)}</span></p>
+          <p>${esc(T('Weight, engine and grip come from that car too. Experimental.'))}</p></div></div>`;
       // UNSAVED STATE (sharecodemodel-164): the code's record is exactly the model's stock build, so it comes in as the
       // plain base car. A car built in the game but never parked and saved first shares this way. Said honestly, so a
       // player whose build "looks fine" in the code knows why the car looks stock.

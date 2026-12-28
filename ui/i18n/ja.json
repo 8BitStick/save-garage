@@ -12147,5 +12147,7 @@
 "Left out, these can’t go in this outfit:": "除外しました。この衣装には入れられません：",
 "There is no item code in that list. A code is 8 characters, 0 to 9 and A to F.": "この一覧にアイテムコードがありません。コードは0から9とAからFの8文字です。",
 "Add a whole list of item codes": "アイテムコードの一覧をまとめて追加",
-"Pick an outfit, open Advanced options, then Have a whole list of codes?": "衣装を選び、詳細オプションを開いて「コードの一覧がありますか？」を開きます。"
+"Pick an outfit, open Advanced options, then Have a whole list of codes?": "衣装を選び、詳細オプションを開いて「コードの一覧がありますか？」を開きます。",
+"It comes with its changed drive:": "変更済みの駆動方式も一緒に入ります：",
+"Weight, engine and grip come from that car too. Experimental.": "重量、エンジン、グリップもその車のものになります。実験的機能です。"
 }

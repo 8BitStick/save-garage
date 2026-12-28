@@ -12147,5 +12147,7 @@
 "Left out, these can’t go in this outfit:": "제외됨, 이 의상에 넣을 수 없습니다:",
 "There is no item code in that list. A code is 8 characters, 0 to 9 and A to F.": "이 목록에 아이템 코드가 없습니다. 코드는 0~9와 A~F로 된 8자입니다.",
 "Add a whole list of item codes": "아이템 코드 목록 한 번에 추가",
-"Pick an outfit, open Advanced options, then Have a whole list of codes?": "의상을 고르고 고급 옵션을 연 다음 “코드 목록이 통째로 있나요?”를 여세요."
+"Pick an outfit, open Advanced options, then Have a whole list of codes?": "의상을 고르고 고급 옵션을 연 다음 “코드 목록이 통째로 있나요?”를 여세요.",
+"It comes with its changed drive:": "바꾼 구동 방식이 함께 적용됩니다:",
+"Weight, engine and grip come from that car too. Experimental.": "무게, 엔진, 접지력도 그 차의 것을 따릅니다. 실험적 기능입니다."
 }

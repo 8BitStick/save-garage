@@ -12147,5 +12147,7 @@
 "Left out, these can’t go in this outfit:": "未加入，不能放進這套服裝：",
 "There is no item code in that list. A code is 8 characters, 0 to 9 and A to F.": "這份清單裡沒有物品代碼。代碼是 8 個字元，由 0 到 9 和 A 到 F 組成。",
 "Add a whole list of item codes": "加入一整份物品代碼清單",
-"Pick an outfit, open Advanced options, then Have a whole list of codes?": "選擇一套服裝，打開進階選項，然後打開「有一整份代碼清單？」"
+"Pick an outfit, open Advanced options, then Have a whole list of codes?": "選擇一套服裝，打開進階選項，然後打開「有一整份代碼清單？」",
+"It comes with its changed drive:": "附帶其修改過的驅動方式：",
+"Weight, engine and grip come from that car too. Experimental.": "重量、引擎和抓地力也來自那輛車。實驗性功能。"
 }

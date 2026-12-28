@@ -12147,5 +12147,7 @@
 "Left out, these can’t go in this outfit:": "Пропущены, их нельзя добавить в этот наряд:",
 "There is no item code in that list. A code is 8 characters, 0 to 9 and A to F.": "В этом списке нет кода предмета. Код состоит из 8 символов: от 0 до 9 и от A до F.",
 "Add a whole list of item codes": "Добавить целый список кодов предметов",
-"Pick an outfit, open Advanced options, then Have a whole list of codes?": "Выбери наряд, открой дополнительные параметры, затем «Есть целый список кодов?»"
+"Pick an outfit, open Advanced options, then Have a whole list of codes?": "Выбери наряд, открой дополнительные параметры, затем «Есть целый список кодов?»",
+"It comes with its changed drive:": "Приходит с изменённым приводом:",
+"Weight, engine and grip come from that car too. Experimental.": "Вес, двигатель и сцепление тоже берутся от той машины. Экспериментально."
 }

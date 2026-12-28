@@ -6442,7 +6442,7 @@ def _stock_record_raw(d, plate=None, footer=DEFAULT_FOOTER, key=None):
     parts_len = 4 * wc + 4
     total = 42 + len(parts_bytes) + 12 + PLATE_LEN + 12
     out = bytearray(total)
-    struct.pack_into('<IIIIII', out, 0, total, 0, 10, 1, d['spec'] & M32, d['model'] & M32)
+    struct.pack_into('<IIIIII', out, 0, total, 0, 10, 1, d['spec'] & M32, d.get('handling', d['model']) & M32)   # 1.70.0: a shared car's set
     struct.pack_into('<H', out, 24, _record_number(key & M32) if key else 0)
     struct.pack_into('<IIII', out, 26, 1, parts_len, 0, wc)
     out[42:42 + len(parts_bytes)] = parts_bytes
@@ -8143,7 +8143,7 @@ def _same_shared(v, ctx, row, sh):
     raw = _record_raw(entry) if entry else None
     p = record_plate(raw) if raw else None
     return bool(p) and p[2] == sh['plate'] and tuple(record_words(raw) or ()) == tuple(sh['build']['parts']) and \
-        struct.unpack_from('<I', raw, 16)[0] == sh['build']['spec']
+        struct.unpack_from('<II', raw, 16) == (sh['build']['spec'], sh['build'].get('handling', sh['model']))
 
 
 def _verify_shared(out, objects):
@@ -8171,7 +8171,7 @@ def _verify_shared(out, objects):
                 any(k['list'] != 1 or v['kids'].get(k['guid']) for k in kids) or _shared_rows(v, r) != list(sh['rows']) or \
                 p is None or p[0] != 'garage' or p[2] != sh['plate'] or \
                 tuple(record_words(raw) or ()) != tuple(sh['build']['parts']) or \
-                struct.unpack_from('<II', raw, 16) != (sh['build']['spec'], mh):
+                struct.unpack_from('<II', raw, 16) != (sh['build']['spec'], sh['build'].get('handling', mh)):
             raise fl.FeatureError('verify_failed')
 
 
