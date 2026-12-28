@@ -12326,5 +12326,16 @@
 "Go back to the step you were on and try again.": "Vuelve al paso en el que estabas e inténtalo de nuevo.",
 "Save Garage isn’t connected to your Xbox account right now.": "Save Garage no está conectado a tu cuenta de Xbox ahora mismo.",
 "Choose Check Xbox account, then Use this account.": "Elige Comprobar cuenta de Xbox y luego Usar esta cuenta.",
-"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded. Your edits are still on this computer.": "Save Garage no está conectado a tu cuenta de Xbox ahora mismo, así que no se envió ni se descargó nada. Tus cambios siguen en este equipo."
+"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded. Your edits are still on this computer.": "Save Garage no está conectado a tu cuenta de Xbox ahora mismo, así que no se envió ni se descargó nada. Tus cambios siguen en este equipo.",
+"It has no analytics either, and we get nothing when you open it. The app only asks GitHub for updates and Discord how many members our server has.": "Tampoco tiene analíticas, y no recibimos nada cuando la abres. La app solo pregunta a GitHub si hay actualizaciones y a Discord cuántos miembros tiene nuestro servidor.",
+"I saw a ban screen that names Save Garage": "He visto una pantalla de bloqueo que nombra a Save Garage",
+"A picture going around shows a PlayStation screen that says an account was banned for using Save Garage. We don’t know who made it, but it doesn’t match what Sony describes.": "Circula una imagen de una pantalla de PlayStation que dice que se bloqueó una cuenta por usar Save Garage. No sabemos quién la hizo, pero no coincide con lo que describe Sony.",
+"It has no error code.": "No tiene código de error.",
+"Sony says that a suspended account gets an error code when it tries to sign in. The picture shows none.": "Sony dice que una cuenta suspendida recibe un código de error al intentar iniciar sesión. La imagen no muestra ninguno.",
+"Its link goes nowhere.": "Su enlace no lleva a ninguna parte.",
+"The picture sends people to playstation.com/terms-of-service. That page didn’t exist when we checked on 28 December 2026.": "La imagen envía a playstation.com/terms-of-service. Esa página no existía cuando lo comprobamos el 28 de diciembre de 2026.",
+"There is no email with it.": "No hay ningún correo.",
+"Sony says it usually emails the reason and how long it lasts. Nobody has shown us one.": "Sony dice que normalmente envía por correo el motivo y la duración. Nadie nos ha enseñado uno.",
+"A picture of a screen is easy to make. If you were suspended over a story save edit, please send us the error code and Sony’s email on Discord, with your personal details covered.": "Es fácil hacer una imagen de una pantalla. Si suspendieron tu cuenta por editar una partida de la historia, envíanos por Discord el código de error y el correo de Sony, con tus datos personales tapados.",
+"Sony’s page about suspended accounts": "La página de Sony sobre cuentas suspendidas"
 }

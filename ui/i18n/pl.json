@@ -12326,5 +12326,16 @@
 "Go back to the step you were on and try again.": "Wróć do kroku, na którym byłeś, i spróbuj ponownie.",
 "Save Garage isn’t connected to your Xbox account right now.": "Save Garage nie jest teraz połączony z twoim kontem Xbox.",
 "Choose Check Xbox account, then Use this account.": "Wybierz Sprawdź konto Xbox, a potem Użyj tego konta.",
-"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded. Your edits are still on this computer.": "Save Garage nie jest teraz połączony z twoim kontem Xbox, więc nic nie zostało wysłane ani pobrane. Twoje zmiany nadal są na tym komputerze."
+"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded. Your edits are still on this computer.": "Save Garage nie jest teraz połączony z twoim kontem Xbox, więc nic nie zostało wysłane ani pobrane. Twoje zmiany nadal są na tym komputerze.",
+"It has no analytics either, and we get nothing when you open it. The app only asks GitHub for updates and Discord how many members our server has.": "Nie ma też statystyk użycia i nic do nas nie dociera, gdy ją otwierasz. Aplikacja pyta tylko GitHub o aktualizacje, a Discord o liczbę członków naszego serwera.",
+"I saw a ban screen that names Save Garage": "Widziałem ekran bana z nazwą Save Garage",
+"A picture going around shows a PlayStation screen that says an account was banned for using Save Garage. We don’t know who made it, but it doesn’t match what Sony describes.": "Krąży obrazek z ekranem PlayStation, według którego konto zbanowano za używanie Save Garage. Nie wiemy, kto go zrobił, ale nie zgadza się z tym, co opisuje Sony.",
+"It has no error code.": "Nie ma na nim kodu błędu.",
+"Sony says that a suspended account gets an error code when it tries to sign in. The picture shows none.": "Sony podaje, że zawieszone konto dostaje kod błędu przy próbie logowania. Na obrazku go nie ma.",
+"Its link goes nowhere.": "Jego link prowadzi donikąd.",
+"The picture sends people to playstation.com/terms-of-service. That page didn’t exist when we checked on 28 December 2026.": "Obrazek odsyła na playstation.com/terms-of-service. Ta strona nie istniała, gdy sprawdzaliśmy to 28 grudnia 2026.",
+"There is no email with it.": "Nie ma żadnego e-maila.",
+"Sony says it usually emails the reason and how long it lasts. Nobody has shown us one.": "Sony podaje, że powód i czas trwania zwykle wysyła e-mailem. Nikt nam takiego nie pokazał.",
+"A picture of a screen is easy to make. If you were suspended over a story save edit, please send us the error code and Sony’s email on Discord, with your personal details covered.": "Obrazek ekranu łatwo zrobić. Jeśli zawieszono ci konto za edycję zapisu fabuły, wyślij nam na Discordzie kod błędu i e-mail od Sony, z zakrytymi danymi osobowymi.",
+"Sony’s page about suspended accounts": "Strona Sony o zawieszonych kontach"
 }

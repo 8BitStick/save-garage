@@ -12326,5 +12326,16 @@
 "Go back to the step you were on and try again.": "Вернись к шагу, на котором ты был, и попробуй ещё раз.",
 "Save Garage isn’t connected to your Xbox account right now.": "Save Garage сейчас не подключён к твоей учётной записи Xbox.",
 "Choose Check Xbox account, then Use this account.": "Выбери «Проверить учётную запись Xbox», затем «Использовать эту запись».",
-"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded. Your edits are still on this computer.": "Save Garage сейчас не подключён к твоей учётной записи Xbox, поэтому ничего не отправлено и не скачано. Твои правки остались на этом компьютере."
+"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded. Your edits are still on this computer.": "Save Garage сейчас не подключён к твоей учётной записи Xbox, поэтому ничего не отправлено и не скачано. Твои правки остались на этом компьютере.",
+"It has no analytics either, and we get nothing when you open it. The app only asks GitHub for updates and Discord how many members our server has.": "В нём нет и аналитики, и мы ничего не получаем, когда ты его открываешь. Приложение только спрашивает у GitHub про обновления и у Discord, сколько участников на нашем сервере.",
+"I saw a ban screen that names Save Garage": "Я видел экран бана, где указан Save Garage",
+"A picture going around shows a PlayStation screen that says an account was banned for using Save Garage. We don’t know who made it, but it doesn’t match what Sony describes.": "По сети ходит картинка экрана PlayStation, где сказано, что аккаунт забанен за использование Save Garage. Мы не знаем, кто её сделал, но она не совпадает с тем, что описывает Sony.",
+"It has no error code.": "На ней нет кода ошибки.",
+"Sony says that a suspended account gets an error code when it tries to sign in. The picture shows none.": "Sony пишет, что заблокированный аккаунт при попытке входа получает код ошибки. На картинке его нет.",
+"Its link goes nowhere.": "Её ссылка никуда не ведёт.",
+"The picture sends people to playstation.com/terms-of-service. That page didn’t exist when we checked on 28 December 2026.": "Картинка отправляет на playstation.com/terms-of-service. Этой страницы не существовало, когда мы проверяли 28 декабря 2026 года.",
+"There is no email with it.": "К ней нет письма.",
+"Sony says it usually emails the reason and how long it lasts. Nobody has shown us one.": "Sony пишет, что причину и срок обычно сообщает по электронной почте. Такого письма нам никто не показал.",
+"A picture of a screen is easy to make. If you were suspended over a story save edit, please send us the error code and Sony’s email on Discord, with your personal details covered.": "Картинку экрана сделать легко. Если твой аккаунт заблокировали из-за правки сюжетного сохранения, пришли нам в Discord код ошибки и письмо от Sony, закрыв личные данные.",
+"Sony’s page about suspended accounts": "Страница Sony о заблокированных аккаунтах"
 }

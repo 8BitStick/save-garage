@@ -12326,5 +12326,16 @@
 "Go back to the step you were on and try again.": "回到剛才的步驟，再試一次。",
 "Save Garage isn’t connected to your Xbox account right now.": "Save Garage 目前沒有連接到你的 Xbox 帳號。",
 "Choose Check Xbox account, then Use this account.": "請選擇「檢查 Xbox 帳號」，然後選擇「使用此帳號」。",
-"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded. Your edits are still on this computer.": "Save Garage 目前沒有連接到你的 Xbox 帳號，所以沒有傳送或下載任何內容。你的修改仍在這台電腦上。"
+"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded. Your edits are still on this computer.": "Save Garage 目前沒有連接到你的 Xbox 帳號，所以沒有傳送或下載任何內容。你的修改仍在這台電腦上。",
+"It has no analytics either, and we get nothing when you open it. The app only asks GitHub for updates and Discord how many members our server has.": "它也沒有任何使用統計，你開啟它時我們什麼都不會收到。應用程式只會向 GitHub 查詢有沒有更新，並向 Discord 查詢我們的伺服器有多少成員。",
+"I saw a ban screen that names Save Garage": "我看到一張提到 Save Garage 的封鎖畫面",
+"A picture going around shows a PlayStation screen that says an account was banned for using Save Garage. We don’t know who made it, but it doesn’t match what Sony describes.": "網路上流傳一張 PlayStation 畫面的圖片，說有帳號因使用 Save Garage 被封鎖。我們不知道是誰做的，但它與索尼的說明不符。",
+"It has no error code.": "它沒有錯誤代碼。",
+"Sony says that a suspended account gets an error code when it tries to sign in. The picture shows none.": "索尼表示，被停用的帳號在嘗試登入時會收到錯誤代碼。圖片裡沒有。",
+"Its link goes nowhere.": "它的連結打不開。",
+"The picture sends people to playstation.com/terms-of-service. That page didn’t exist when we checked on 28 December 2026.": "圖片要人前往 playstation.com/terms-of-service。我們在 2026 年 12 月 28 日查看時，該頁面並不存在。",
+"There is no email with it.": "沒有對應的電子郵件。",
+"Sony says it usually emails the reason and how long it lasts. Nobody has shown us one.": "索尼表示通常會以電子郵件告知原因和期限。沒有人給我們看過這樣的郵件。",
+"A picture of a screen is easy to make. If you were suspended over a story save edit, please send us the error code and Sony’s email on Discord, with your personal details covered.": "畫面圖片很容易製作。如果你的帳號因編輯劇情存檔而被停用，請在 Discord 上把錯誤代碼和索尼的郵件傳給我們，並遮住你的個人資料。",
+"Sony’s page about suspended accounts": "索尼關於被停用帳號的頁面"
 }

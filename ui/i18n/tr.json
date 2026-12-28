@@ -12326,5 +12326,16 @@
 "Go back to the step you were on and try again.": "Bulunduğunuz adıma geri dönüp yeniden deneyin.",
 "Save Garage isn’t connected to your Xbox account right now.": "Save Garage şu anda Xbox hesabınıza bağlı değil.",
 "Choose Check Xbox account, then Use this account.": "Xbox hesabını denetle’yi, sonra Bu hesabı kullan’ı seçin.",
-"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded. Your edits are still on this computer.": "Save Garage şu anda Xbox hesabınıza bağlı değil, bu yüzden hiçbir şey gönderilmedi veya indirilmedi. Düzenlemeleriniz hâlâ bu bilgisayarda."
+"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded. Your edits are still on this computer.": "Save Garage şu anda Xbox hesabınıza bağlı değil, bu yüzden hiçbir şey gönderilmedi veya indirilmedi. Düzenlemeleriniz hâlâ bu bilgisayarda.",
+"It has no analytics either, and we get nothing when you open it. The app only asks GitHub for updates and Discord how many members our server has.": "Kullanım istatistiği de toplamaz ve sen açtığında bize hiçbir şey ulaşmaz. Uygulama yalnızca GitHub’a güncelleme olup olmadığını, Discord’a da sunucumuzun kaç üyesi olduğunu sorar.",
+"I saw a ban screen that names Save Garage": "Save Garage adının geçtiği bir ban ekranı gördüm",
+"A picture going around shows a PlayStation screen that says an account was banned for using Save Garage. We don’t know who made it, but it doesn’t match what Sony describes.": "Ortalıkta dolaşan bir resim, Save Garage kullandığı için bir hesabın banlandığını söyleyen bir PlayStation ekranı gösteriyor. Kimin yaptığını bilmiyoruz ama Sony’nin anlattığıyla uyuşmuyor.",
+"It has no error code.": "Hata kodu yok.",
+"Sony says that a suspended account gets an error code when it tries to sign in. The picture shows none.": "Sony, askıya alınan bir hesabın oturum açmaya çalışırken hata kodu aldığını söylüyor. Resimde kod yok.",
+"Its link goes nowhere.": "Bağlantısı hiçbir yere gitmiyor.",
+"The picture sends people to playstation.com/terms-of-service. That page didn’t exist when we checked on 28 December 2026.": "Resim insanları playstation.com/terms-of-service adresine yönlendiriyor. 28 Aralık 2026’da baktığımızda böyle bir sayfa yoktu.",
+"There is no email with it.": "Yanında bir e-posta yok.",
+"Sony says it usually emails the reason and how long it lasts. Nobody has shown us one.": "Sony, nedenini ve süresini genellikle e-postayla bildirdiğini söylüyor. Bize böyle bir e-posta gösteren olmadı.",
+"A picture of a screen is easy to make. If you were suspended over a story save edit, please send us the error code and Sony’s email on Discord, with your personal details covered.": "Bir ekranın resmini yapmak kolaydır. Hesabın bir hikâye kaydını düzenlediğin için askıya alındıysa, kişisel bilgilerini kapatarak hata kodunu ve Sony’nin e-postasını Discord’da bize gönder.",
+"Sony’s page about suspended accounts": "Sony’nin askıya alınan hesaplar sayfası"
 }

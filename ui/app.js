@@ -32732,6 +32732,7 @@
   const SAFE_MORE = [
     ['steals', 'Does Save Garage steal data?', () =>
       para('No. Save Garage is a save editor that runs on this computer. It has no accounts, no ads and no tracking, and it doesn’t look through your files. It reads the save your PS5 gives it and keeps it in one folder here.',
+        'It has no analytics either, and we get nothing when you open it. The app only asks GitHub for updates and Discord how many members our server has.',
         'All of its code is public, so anyone can read what it does.')
       + `<p>${safeOut('https://github.com/NotHGM/save-garage', 'Read the code on GitHub')}</p>`],
     ['transfer', 'Why does the PS5 say “User data”?', () =>
@@ -32769,6 +32770,15 @@
         'A few people on our Discord have said that they or a friend were banned. Some said right after that they were joking, some blamed achievements or something they had posted, and none of the reports we looked at came with proof.',
         'Trophies and achievements carry the most risk, above all many at once. Loading someone else’s finished save can unlock dozens in one go.',
         'Save Garage edits story saves only. It has nothing for GTA Online. If losing the account would be a disaster for you, don’t edit saves on it.')],
+    // a picture seen on TikTok, 28 Dec 2026; the same answer is on savegarage.dev/safety
+    ['picture', 'I saw a ban screen that names Save Garage', () =>
+      para('A picture going around shows a PlayStation screen that says an account was banned for using Save Garage. We don’t know who made it, but it doesn’t match what Sony describes.')
+      + safeList([
+        ['It has no error code.', 'Sony says that a suspended account gets an error code when it tries to sign in. The picture shows none.'],
+        ['Its link goes nowhere.', 'The picture sends people to playstation.com/terms-of-service. That page didn’t exist when we checked on 28 December 2026.'],
+        ['There is no email with it.', 'Sony says it usually emails the reason and how long it lasts. Nobody has shown us one.']])
+      + para('A picture of a screen is easy to make. If you were suspended over a story save edit, please send us the error code and Sony’s email on Discord, with your personal details covered.')
+      + `<p>${safeOut('https://www.playstation.com/en-us/support/account/suspensions-psn/', 'Sony’s page about suspended accounts')}</p>`],
     ['off', 'How do I turn these services off?', () =>
       para('Once you’re signed in to GarlicSaves, open Advanced options on the Sign in step. There is a switch for Velocity, one for Save Garage’s backup service and two for the Save Garage pool, which is off unless you turned it on.',
         'GarlicSaves is needed for PS5 saves, unless you have a jailbroken PS5 that does the work itself.',

@@ -12326,5 +12326,16 @@
 "Go back to the step you were on and try again.": "Quay lại bước bạn đang làm và thử lại.",
 "Save Garage isn’t connected to your Xbox account right now.": "Save Garage hiện chưa kết nối với tài khoản Xbox của bạn.",
 "Choose Check Xbox account, then Use this account.": "Chọn Kiểm tra tài khoản Xbox, sau đó chọn Sử dụng tài khoản này.",
-"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded. Your edits are still on this computer.": "Save Garage hiện chưa kết nối với tài khoản Xbox của bạn nên chưa có gì được gửi hay tải xuống. Các chỉnh sửa của bạn vẫn còn trên máy tính này."
+"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded. Your edits are still on this computer.": "Save Garage hiện chưa kết nối với tài khoản Xbox của bạn nên chưa có gì được gửi hay tải xuống. Các chỉnh sửa của bạn vẫn còn trên máy tính này.",
+"It has no analytics either, and we get nothing when you open it. The app only asks GitHub for updates and Discord how many members our server has.": "Ứng dụng cũng không có công cụ thống kê, và chúng tôi không nhận được gì khi bạn mở nó. Ứng dụng chỉ hỏi GitHub xem có bản cập nhật không và hỏi Discord xem máy chủ của chúng tôi có bao nhiêu thành viên.",
+"I saw a ban screen that names Save Garage": "Tôi thấy một màn hình cấm có tên Save Garage",
+"A picture going around shows a PlayStation screen that says an account was banned for using Save Garage. We don’t know who made it, but it doesn’t match what Sony describes.": "Có một hình ảnh đang lan truyền cho thấy màn hình PlayStation nói rằng một tài khoản bị cấm vì dùng Save Garage. Chúng tôi không biết ai đã tạo ra nó, nhưng nó không khớp với những gì Sony mô tả.",
+"It has no error code.": "Hình không có mã lỗi.",
+"Sony says that a suspended account gets an error code when it tries to sign in. The picture shows none.": "Sony nói rằng tài khoản bị đình chỉ sẽ nhận mã lỗi khi cố đăng nhập. Trong hình không có mã nào.",
+"Its link goes nowhere.": "Liên kết của nó không dẫn đến đâu cả.",
+"The picture sends people to playstation.com/terms-of-service. That page didn’t exist when we checked on 28 December 2026.": "Hình dẫn mọi người đến playstation.com/terms-of-service. Trang đó không tồn tại khi chúng tôi kiểm tra vào ngày 28 tháng 12 năm 2026.",
+"There is no email with it.": "Không có email nào đi kèm.",
+"Sony says it usually emails the reason and how long it lasts. Nobody has shown us one.": "Sony nói rằng họ thường gửi email nêu lý do và thời hạn. Chưa ai cho chúng tôi xem email như vậy.",
+"A picture of a screen is easy to make. If you were suspended over a story save edit, please send us the error code and Sony’s email on Discord, with your personal details covered.": "Hình ảnh một màn hình rất dễ làm. Nếu tài khoản của bạn bị đình chỉ vì chỉnh sửa bản lưu cốt truyện, hãy gửi cho chúng tôi mã lỗi và email của Sony trên Discord, nhớ che thông tin cá nhân.",
+"Sony’s page about suspended accounts": "Trang của Sony về tài khoản bị đình chỉ"
 }

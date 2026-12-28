@@ -12326,5 +12326,16 @@
 "Go back to the step you were on and try again.": "Ga terug naar de stap waar je was en probeer het opnieuw.",
 "Save Garage isn’t connected to your Xbox account right now.": "Save Garage is nu niet verbonden met je Xbox-account.",
 "Choose Check Xbox account, then Use this account.": "Kies Xbox-account controleren en daarna Dit account gebruiken.",
-"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded. Your edits are still on this computer.": "Save Garage is nu niet verbonden met je Xbox-account, dus er is niets verzonden of gedownload. Je wijzigingen staan nog op deze computer."
+"Save Garage isn’t connected to your Xbox account right now, so nothing was sent or downloaded. Your edits are still on this computer.": "Save Garage is nu niet verbonden met je Xbox-account, dus er is niets verzonden of gedownload. Je wijzigingen staan nog op deze computer.",
+"It has no analytics either, and we get nothing when you open it. The app only asks GitHub for updates and Discord how many members our server has.": "Het heeft ook geen gebruiksstatistieken, en wij krijgen niets als je het opent. De app vraagt alleen aan GitHub of er updates zijn en aan Discord hoeveel leden onze server heeft.",
+"I saw a ban screen that names Save Garage": "Ik zag een banscherm waarop Save Garage staat",
+"A picture going around shows a PlayStation screen that says an account was banned for using Save Garage. We don’t know who made it, but it doesn’t match what Sony describes.": "Er gaat een plaatje rond van een PlayStation-scherm waarop staat dat een account is verbannen vanwege Save Garage. We weten niet wie het heeft gemaakt, maar het klopt niet met wat Sony beschrijft.",
+"It has no error code.": "Er staat geen foutcode op.",
+"Sony says that a suspended account gets an error code when it tries to sign in. The picture shows none.": "Sony zegt dat een geschorst account een foutcode krijgt bij het inloggen. Het plaatje laat er geen zien.",
+"Its link goes nowhere.": "De link gaat nergens heen.",
+"The picture sends people to playstation.com/terms-of-service. That page didn’t exist when we checked on 28 December 2026.": "Het plaatje stuurt mensen naar playstation.com/terms-of-service. Die pagina bestond niet toen we op 28 december 2026 keken.",
+"There is no email with it.": "Er is geen e-mail bij.",
+"Sony says it usually emails the reason and how long it lasts. Nobody has shown us one.": "Sony zegt dat het de reden en de duur meestal per e-mail meldt. Niemand heeft ons er een laten zien.",
+"A picture of a screen is easy to make. If you were suspended over a story save edit, please send us the error code and Sony’s email on Discord, with your personal details covered.": "Een plaatje van een scherm is zo gemaakt. Is je account geschorst vanwege een bewerkte save van het verhaal, stuur ons dan op Discord de foutcode en de e-mail van Sony, met je persoonlijke gegevens afgedekt.",
+"Sony’s page about suspended accounts": "Sony’s pagina over geschorste accounts"
 }
