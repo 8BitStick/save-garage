@@ -1016,8 +1016,6 @@ img[src$="jason-portrait-1200.webp"] { --eyes-x: .525; --eyes-y: .275; }
 .wd-stage-card { padding: var(--sg-space-4); border-radius: var(--sg-radius-lg, var(--sg-radius-md)); background: var(--sg-surface-1); border: 1px solid var(--sg-line-1); box-shadow: var(--sg-elev-1); min-width: 0; }
 /* the new Wardrobe (preview; ui/wardrobe/, its own stylesheets): the switch above it, one line where it fits, and no page
    scrolling under the editor while a phone has it full screen */
-.nw3-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sg-space-4); margin-block-end: var(--sg-space-3); }
-.nw3-switch .note { flex: 1 1 22rem; margin: 0; color: var(--sg-text-3); font-size: var(--sg-text-small); }
 .wd-stage-card:has(> .wdx-host) { scroll-margin-block-start: var(--sg-space-3); }
 html:has(.wdx-shell[data-wdx-full="true"]) { overflow: hidden; }
 /* 1.57.0 (wardrobeux): "Play as another character" at the top of Clothing & style and the Barber (app.js clPromo), lit
@@ -1380,6 +1378,26 @@ html:has(.wdx-shell[data-wdx-full="true"]) { overflow: hidden; }
 .bb-src.is-npc { border-style: dashed; }
 .bb-card.is-keep .sh-media .icon { opacity: .45; }
 .bb-cols { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr)); gap: var(--sg-space-2); }
+/* 1.70.0: NPC hairstyles (app.js nhGallery): the person's face, the style in words, its colours as dots, Use this hair */
+.nh-tools { display: grid; gap: var(--sg-space-3); margin-block: var(--sg-space-3); }
+.nh-row { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sg-space-2) var(--sg-space-3); }
+.nh-row .wd-tools { flex: 1 1 16rem; margin: 0; }
+.nh-sel { display: grid; gap: .2rem; font-size: var(--sg-text-label); color: var(--sg-text-2); }
+.nh-sel select { min-block-size: 44px; }
+.nh-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr)); }
+.nh-media.sh-media { aspect-ratio: 1; margin: 0; }
+.nh-media.sh-media img { object-position: 50% 0; }
+.nh-txt { flex: 1 1 auto; display: grid; align-content: start; gap: .25rem; padding: .7rem .8rem; min-inline-size: 0; }
+.nh-dots { display: flex; flex-wrap: wrap; align-items: center; gap: 0; margin-inline-start: -.4rem; }
+.nh-dot { display: grid; place-items: center; inline-size: 2rem; block-size: 2rem; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.nh-sw.bb-sw { inline-size: 1.2rem; block-size: 1.2rem; }
+.nh-dot.is-on .nh-sw { outline: 2px solid var(--sg-text-1); outline-offset: 2px; }
+.nh-more { font-size: var(--sg-text-label); color: var(--sg-text-3); }
+.nh-code { font-size: var(--sg-text-label); color: var(--sg-text-3); }
+.nh-acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sg-space-2); }
+.nh-has { display: inline-flex; align-items: center; gap: .35rem; font-weight: 650; }
+.ns-hairs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sg-space-2) var(--sg-space-3); margin-block: var(--sg-space-3); }
+@media (pointer: coarse) { .nh-dot { inline-size: 2.75rem; block-size: 2.75rem; } }
 .bb-npcc { display: grid; gap: var(--sg-space-2); margin-top: var(--sg-space-4); padding-top: var(--sg-space-4); border-top: 1px solid var(--sg-line-1); }
 .bb-npcc > h4 { margin: 0; font-size: 1rem; font-weight: 650; color: var(--sg-text-1); }
 .bb-npcc > .note { margin: 0; }

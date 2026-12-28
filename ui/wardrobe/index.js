@@ -1,6 +1,6 @@
 // Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 // The new Wardrobe (preview), put together (lane H; ui/wardrobe/CONTRACT.md). ui/app.js imports this file only while
-// "Try the new Wardrobe (preview)" is on, and calls mount(root, host) with an element it keeps across the page's
+// the new Wardrobe is open (the page's Open the new Wardrobe), and calls mount(root, host) with an element it keeps across the page's
 // drawings and the host bridge (app.js nw3Host: the engine, the save's outfit draft, the 3D assets, the page's words).
 // This file draws the shell (its regions), makes the shared context, imports the other modules with the page's version
 // in their address, creates them in a fixed order and mounts each into its region. The modules never import each
@@ -45,13 +45,13 @@ export const SHEETS = Object.freeze(['peek', 'half', 'full']);
 // the keyboard shortcuts the editor answers (the help sheet lists them): [keys, English description, where]
 export const SHORTCUTS = Object.freeze([
   ['Ctrl+Z', 'Undo', ''], ['Ctrl+Shift+Z, Ctrl+Y', 'Redo', ''], ['/', 'Search the clothes', ''],
-  ['?', 'Show the keyboard shortcuts', ''], ['Esc', 'Close a panel, a drawer or Photo mode', ''],
+  ['Ctrl+V', 'Import a share code you copied', ''], ['?', 'Show the keyboard shortcuts', ''], ['Esc', 'Close a panel, a drawer or Photo mode', ''],
   ['F6, Shift+F6', 'Go to the next or previous area', ''], ['←  →  ↑  ↓', 'Move inside a group of buttons', ''],
   ['←  →', 'Turn the character', 'stage'], ['+  -', 'Zoom in or out', 'stage'], ['1-7', 'Camera presets', 'stage'], ['R', 'Reset the camera', 'stage'],
   ['←  →  ↑  ↓', 'Move between tiles', 'browse'], ['Enter', 'Put it on', 'browse'], ['Space', 'Preview it on the model', 'browse'], ['F', 'Add to or remove from favourites', 'browse'],
   ['[  ]', 'Change its colour', 'browse'], ['Delete', 'Take the piece off', 'wearing']]);
 // the editor's main areas, in the order of the page (the skip links at the top of the editor, F6): [area, English name]
-export const AREAS = Object.freeze([['looks', 'Looks'], ['stage', '3D view'], ['browse', 'Browse'], ['wearing', 'Wearing']]);
+export const AREAS = Object.freeze([['looks', 'Outfits'], ['stage', '3D view'], ['browse', 'Browse'], ['wearing', 'Wearing']]);
 // the 3D quality choices: [value, English label]; 'hdp' is High with the HD+ tier (04-hdplus-contract.md), offered only
 // when the assets have it (host.models3d().manifest.hdplus)
 export const QUALITY_CHOICES = Object.freeze([['simple', 'Simple'], ['web', 'Normal'], ['hd', 'High'], ['hdp', 'Highest (HD+)']]);
@@ -135,9 +135,9 @@ function shellHtml(who, studio = false) {
     <div class="wdx-split" data-wdx-split role="separator" tabindex="0" aria-orientation="vertical" aria-controls="wdx-side" aria-label="Resize Browse" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span aria-hidden="true"></span></div>
     <button type="button" class="wdx-grip" data-wdx-grip aria-label="Resize the panel" aria-expanded="true"><span aria-hidden="true"></span></button>
     <div class="wdx-side" id="wdx-side" data-wdx-side>
-      <div class="wdx-side-tabs" role="tablist" aria-label="Wardrobe panels" data-wdx-rove="side">${tab('browse', 'Browse', 'grid')}${src('other', 'NPC clothes', 'bag')}${src('police', 'Police', 'wanted')}${tab('looks', 'Looks', 'sparkles')}</div>
+      <div class="wdx-side-tabs" role="tablist" aria-label="Wardrobe panels" data-wdx-rove="side">${tab('browse', 'Browse', 'grid')}${src('other', 'NPC clothes', 'bag')}${src('police', 'Police', 'wanted')}${tab('looks', 'Outfits', 'hanger')}</div>
       ${panel('browse', 'Browse', 'grid')}
-      ${panel('looks', 'Looks', 'sparkles')}
+      ${panel('looks', 'Outfits', 'hanger')}
     </div>
     <section class="wdx-wearbox" id="wdx-p-wearing" data-wdx-panel-of="wearing" aria-label="Wearing"><div class="wdx-wearing" data-wdx-region="wearing"></div></section>
     <footer class="wdx-foot" data-wdx-region="footer">
@@ -145,11 +145,16 @@ function shellHtml(who, studio = false) {
       <p class="wdx-load" data-wdx-load hidden><span class="wdx-load-t" data-wdx-load-t></span><span class="wdx-load-bar" aria-hidden="true"><span data-wdx-load-fill></span></span></p>
       <p class="wdx-fnote" data-wdx-fnote hidden></p>
       <div class="wdx-acts">
-        <button type="button" class="btn quiet" data-wdx-share>${icon('share')}<span>Share</span></button>
+        <div class="wdx-keep" role="group" aria-label="Save or share this outfit">
+          <button type="button" class="btn small" data-wdx-keep="save">${icon('hanger')}<span>Save outfit</span></button>
+          <button type="button" class="btn small" data-wdx-keep="code">${icon('copy')}<span>Copy code</span></button>
+          <button type="button" class="btn small" data-wdx-keep="import">${icon('upload')}<span>Import code</span></button>
+          <button type="button" class="btn small" data-wdx-share>${icon('share')}<span>Share…</span></button>
+        </div>
         <button type="button" class="btn primary" data-wdx-write aria-haspopup="dialog">${icon('save')}<span data-wdx-write-t>Write to save</span></button>
       </div>
       <nav class="wdx-tabs" aria-label="Wardrobe panels">
-        <button type="button" class="wdx-tab" data-wdx-tab="looks" aria-pressed="false">${icon('sparkles')}<span>Looks</span></button>
+        <button type="button" class="wdx-tab" data-wdx-tab="looks" aria-pressed="false">${icon('sparkles')}<span>Outfits</span></button>
         <button type="button" class="wdx-tab" data-wdx-tab="browse" aria-pressed="true">${icon('grid')}<span>Browse</span></button>
         <button type="button" class="wdx-tab" data-wdx-tab="wearing" aria-pressed="false">${icon('hanger')}<span>Wearing</span><span class="wdx-tab-n" data-wdx-tab-n data-no-i18n aria-hidden="true"></span></button>
         <button type="button" class="wdx-tab" data-wdx-share>${icon('share')}<span>Share</span></button>
@@ -447,6 +452,30 @@ function setSheet(ctx, sheet, say = true) {
 function openPanel(ctx, panel) {
   const ui = ctx.store.get().ui;
   setUi(ctx, {panel, sheet: ui.sheet === 'peek' ? 'half' : ui.sheet});
+}
+
+// 1.70.0: the footer's Save outfit, Copy code and Import code (the owner, 28 Dec 2026: "make it easier to find ways to export
+// and import share codes and also save the outfits you make"). Save outfit opens Outfits with the name box; Import code is
+// the share sheet on its Import side
+function keep(ctx, what) {
+  const o = ctx.store.outfit(ctx.store.get().who);
+  if (what === 'import') { ctx.share.open?.({tab: 'import'}); return; }
+  if (!o.pieces.length) { const text = ctx.t('Put something on first.'); ctx.host.toast?.(text, 'info'); ctx.announce(text); return; }
+  if (what === 'code') { ctx.share.copyCode?.(); return; }
+  if (shell(ctx)?.dataset.wdxLayout === 'tablet' && current) current.ui.drawer = true;
+  if (shell(ctx)?.dataset.wdxLayout === 'phone' && current) current.ui.full = true;
+  openPanel(ctx, 'looks');
+  applyUi(ctx);
+  ctx.looks.openSave?.();
+}
+// a share code pasted anywhere in the editor (also into Browse's search) opens Import with it read
+export const PASTED = /(?:^|[^0-9A-Z])SG[12]-[LJ]-[0-9A-Z]{4}|#wdx=/i;
+function onPaste(ctx, e) {
+  const text = e.clipboardData?.getData?.('text') || '';
+  if (!PASTED.test(text) || text.length > 262144 || e.target?.closest?.('dialog')) return;
+  if (!ctx.root.isConnected || !ctx.share.read) return;
+  e.preventDefault();
+  ctx.share.read(text);
 }
 
 // a tab of the side panel: Looks, or Browse with what it shows (the wardrobe, NPC clothes, Police)
@@ -1001,6 +1030,11 @@ export async function mount(root, host = {}) {
     B.on('toast', d => { if (!d?.text) return; if (d.undo) snack(ctx, ctx.t(d.text), d.kind); else host.toast?.(ctx.t(d.text), d.kind || 'info'); }),
     B.on('viewer:progress', d => drawLoad(ctx, d)),
     B.on('viewer:lost', () => { const t = 'The 3D view stopped and switched to Simple quality.'; note(ctx, t); ctx.announce(t); }),
+    B.on('hairs:open', () => {                 // 1.70.0: the panel is on the 3D view: what lies over it goes
+      if (me.ui.drawer) me.ui.drawer = false;
+      if (me.ui.full && shell(ctx)?.dataset.wdxLayout === 'phone') me.ui.full = false;
+      applyUi(ctx);
+    }),
     B.on('photo:open', () => setUi(ctx, {photo: true})),
     B.on('photo:close', () => setUi(ctx, {photo: false})),
     B.on('error', d => {
@@ -1025,6 +1059,8 @@ export async function mount(root, host = {}) {
     if (t.closest?.('[data-wdx-redo]')) { ctx.builder.redo(); return; }
     if (t.closest?.('[data-wdx-snack-undo]')) { ctx.builder.undo(); q(ctx, '[data-wdx-snack]').hidden = true; return; }
     if (t.closest?.('[data-wdx-snack-close]')) { q(ctx, '[data-wdx-snack]').hidden = true; return; }
+    const kp = t.closest?.('[data-wdx-keep]');
+    if (kp) { keep(ctx, kp.dataset.wdxKeep); return; }
     if (t.closest?.('[data-wdx-share]')) { B.emit('share:open', {}); return; }          // the Share module opens its sheet
     if (t.closest?.('[data-wdx-write]')) { openWrite(ctx); return; }
     if (t.closest?.('[data-wdx-write-go]')) { writeGo(ctx); return; }
@@ -1114,6 +1150,7 @@ export async function mount(root, host = {}) {
   root.addEventListener('change', onChange);
   root.addEventListener('keydown', onKey);
   root.addEventListener('input', onInput);
+  if (typeof document !== 'undefined') document.addEventListener('paste', e => onPaste(ctx, e), {signal: abort.signal});
   me.offs.push(() => root.removeEventListener('click', onClick), () => root.removeEventListener('change', onChange), () => root.removeEventListener('keydown', onKey),
     () => root.removeEventListener('input', onInput));
   const grip = q(ctx, '[data-wdx-grip]');

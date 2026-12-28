@@ -497,6 +497,8 @@ export function create(ctx = {}) {
     const subs = box.querySelector('[data-wdx-subs]'), sh = subsHtml();
     subs.innerHTML = sh;
     subs.hidden = !sh;
+    const nh = box.querySelector('[data-wdx-br-nh]');
+    if (nh) nh.hidden = b.cat !== 'hair' && !/\b(hair|wig|ponytail|braids?|bun|curls?)/i.test(b.q || '');
     if (keep && /^\[data-wdx-(cat|sub)="[a-z0-9_-]+"\]$/i.test(keep)) (box.querySelector(keep) || box.querySelector(`[data-wdx-cat="${b.cat}"]`))?.focus({preventScroll: true});
     const k = activeCount(), fb = box.querySelector('[data-wdx-filters-b]');
     fb.setAttribute('aria-expanded', String(filtersOpen));
@@ -902,6 +904,7 @@ export function create(ctx = {}) {
     if (t.closest('[data-wdx-qclear]')) { const q = box.querySelector('[data-wdx-q]'); q.value = ''; setB({q: ''}); q.focus(); return; }
     const v = t.closest('[data-wdx-view]');
     if (v) { const view = v.dataset.wdxView; ctx.prefs?.set('browseView', view); setB({view}); return; }
+    if (t.closest('[data-wdx-nh]')) { bus?.emit('hairs:open', {}); return; }
     if (t.closest('[data-wdx-reset]')) { box.querySelector('[data-wdx-q]').value = ''; setB({q: '', facets: {}, cat: 'all', sub: 'all', fav: false}); return; }
     const look = t.closest('[data-wdx-br-look]');
     if (look) { wearLook(+look.dataset.wdxBrLook); return; }
@@ -1060,6 +1063,7 @@ export function create(ctx = {}) {
         </div>
         <div class="wdx-br-filters" id="wdx-br-filters" data-wdx-filters hidden></div>
       </div>
+      ${ctx.host?.npcHairs ? `<div class="wdx-br-nh" data-wdx-br-nh hidden><p>Looking for a hairstyle an NPC wears?</p><button type="button" class="btn small" data-wdx-nh>${icon('scissors')}<span>See all NPC hairstyles</span></button></div>` : ''}
       <div class="wdx-br-looks" data-wdx-br-looks hidden></div>
       <div class="wdx-br-scroll" data-wdx-scroll tabindex="0">
         <div class="wdx-br-space" data-wdx-space role="grid" aria-label="Pieces" aria-rowcount="0" aria-colcount="1"></div>

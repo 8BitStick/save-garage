@@ -359,6 +359,7 @@ export function create(ctx = {}) {
       <button type="button" class="wdx-lt-btn" data-wdx-lt-photo aria-pressed="false">${icon('focus')}<span class="wdx-lt-t">Photo mode</span></button>
       <button type="button" class="wdx-lt-btn wdx-lt-hd" data-wdx-lt-own="hd" aria-expanded="false" aria-controls="wdx-lt-pop"><span class="wdx-lt-hdi" aria-hidden="true" data-no-i18n>HD</span><span class="wdx-lt-t">HD textures</span><span class="wdx-lt-tag" data-wdx-lt-hdnow></span></button>
       <button type="button" class="wdx-lt-btn wdx-lt-mk" data-wdx-lt-own="makeup" aria-expanded="false" aria-controls="wdx-lt-pop"><span class="wdx-lt-lips" aria-hidden="true"></span><span class="wdx-lt-t">Make-up</span></button>
+      ${ctx.host?.npcHairs ? `<button type="button" class="wdx-lt-btn wdx-lt-hs" data-wdx-lt-own="hair" aria-expanded="false" aria-controls="wdx-lt-pop">${icon('scissors')}<span class="wdx-lt-t">Hairstyles</span></button>` : ''}
     </div>
     <div class="wdx-lt-pop" id="wdx-lt-pop" data-wdx-lt-pop role="group" hidden></div>
     <p class="wdx-lt-note" data-wdx-lt-note role="status" hidden></p>`;
@@ -399,11 +400,11 @@ export function create(ctx = {}) {
   const popHtml = kind => `${tabsHtml(kind)}<div class="wdx-lt-panel" id="wdx-lt-panel" role="tabpanel" aria-labelledby="wdx-lt-tab-${kind}">${kind === 'mood' ? moodHtml() : kind === 'backdrop' ? backdropHtml() : lightsHtml()}</div>`;
   // 1.70.0: two panels with buttons of their own beside Lighting. HD textures: the 3D quality, which only sat in the bar's
   // More menu (the owner: "easier to find the hd textures"); Make-up: makeup.js, read when it is first needed
-  const OWN = {hd: 'HD textures', makeup: 'Make-up'};
+  const OWN = {hd: 'HD textures', makeup: 'Make-up', hair: 'Hairstyles'};
   const HD_SAY = {simple: 'Light and fast, for phones and older computers.', web: 'Good pictures that load quickly.', hd: 'HD textures and the full models. Takes longer to load.',
     hdp: 'The sharpest skin, fabric and hair there is. Loads the most.'};
   const HD_TAG = {simple: 'Off', web: 'Off', hd: 'On', hdp: 'HD+'};
-  let hdLoad = null, mkMod = null, mkWait = null;
+  let hdLoad = null, mkMod = null, mkWait = null, hsMod = null, hsWait = null;
   const hdState = () => ctx.qualityState?.() || {now: store?.get?.().quality || 'web', choices: []};
   function hdLine() {
     const {now} = hdState();
@@ -419,7 +420,13 @@ export function create(ctx = {}) {
     return mkWait ||= Promise.all(['makeup', 'makeup-list'].map(n => import(`./${n}.js${query()}`))).then(([m, list]) => { mkMod = m.create(ctx, list); return mkMod; })
       .catch(e => { mkWait = null; emit('error', {module: NAME, code: 'makeup', detail: String(e?.message || e)}); return null; });
   }
-  const ownHtml = k => `<div class="wdx-lt-panel" id="wdx-lt-panel">${k === 'hd' ? hdHtml() : mkMod ? mkMod.html() : '<p class="wdx-lt-muted" role="status">Loading…</p>'}</div>`;
+  // Hairstyles (hairs.js): the same kind of panel, for both characters
+  function loadHairs() {
+    return hsWait ||= import(`./hairs.js${query()}`).then(m => (hsMod = m.create(ctx)))
+      .catch(e => { hsWait = null; emit('error', {module: NAME, code: 'hairs', detail: String(e?.message || e)}); return null; });
+  }
+  const faceMod = (k = open) => (k === 'makeup' ? mkMod : k === 'hair' ? hsMod : null), isFace = k => k === 'makeup' || k === 'hair';
+  const ownHtml = k => `<div class="wdx-lt-panel" id="wdx-lt-panel">${k === 'hd' ? hdHtml() : faceMod(k) ? faceMod(k).html() : '<p class="wdx-lt-muted" role="status">Loading…</p>'}</div>`;
   // the character stands in what the open HD textures or Make-up panel leaves free of the stage; with too little room
   // beside it, Make-up is a strip along the floor and the character moves up
   function makeRoom() {
@@ -435,7 +442,7 @@ export function create(ctx = {}) {
     const free = hi - lo;
     cut(pop.getBoundingClientRect());
     if (hi - lo >= 260) { v.makeRoom((lo + hi) / 2 - mid, 0); return; }
-    if (open !== 'makeup') { v.makeRoom(0, 0); return; }
+    if (!isFace(open)) { v.makeRoom(0, 0); return; }
     pop.dataset.wdxStrip = 'true';
     pop.style.setProperty('--wdx-strip', `${Math.round(free - 32)}px`);
     const P = pop.getBoundingClientRect();
@@ -451,18 +458,31 @@ export function create(ctx = {}) {
     ui.querySelector('[data-wdx-mk][aria-pressed="true"]')?.scrollIntoView?.({block: 'nearest', inline: 'center'});
     ctx.viewer?.camera?.('face');
   }
+  async function openHairs() {
+    showPop('hair', false);
+    const m = await loadHairs();
+    if (!m || open !== 'hair') return;
+    await m.load();
+    if (disposed || open !== 'hair') return;
+    m.uncover(true);
+    showPop('hair');
+    ui.querySelector('[data-wdx-hs][aria-pressed="true"]')?.scrollIntoView?.({block: 'nearest', inline: 'center'});
+    ctx.viewer?.camera?.('face');
+  }
   function syncOwn() {
     if (!ui) return;
     const tag = ui.querySelector('[data-wdx-lt-hdnow]'), {now} = hdState();
     if (tag && tag.textContent !== HD_TAG[now]) tag.textContent = HD_TAG[now] || '';
     const mk = ui.querySelector('[data-wdx-lt-own="makeup"]');
     if (mk) { mk.hidden = (store?.get?.().who || 'lucia') !== 'lucia'; mk.dataset.wdxOn = String(!!mkMod?.kit()); if (mk.hidden && open === 'makeup') showPop('', false); }
+    const hs = ui.querySelector('[data-wdx-lt-own="hair"]');
+    if (hs) hs.dataset.wdxOn = String(!!hsMod?.picked());
     const line = ui.querySelector('[data-wdx-lt-hdline]');
     if (line && line.textContent !== hdLine()) line.textContent = hdLine();
     if (open === 'hd') for (const b of ui.querySelectorAll('[data-wdx-lt-q]')) b.setAttribute('aria-pressed', String(b.dataset.wdxLtQ === now));
-    if (open === 'makeup') mkMod?.sync(ui.querySelector('[data-wdx-lt-pop]'));
+    if (isFace(open)) faceMod()?.sync(ui.querySelector('[data-wdx-lt-pop]'));
   }
-  let open = '', last = 'mood';                           // the panel showing: '', 'mood', 'backdrop', 'lights', 'hd' or 'makeup'
+  let open = '', last = 'mood';                           // the panel showing: '', 'mood', 'backdrop', 'lights', 'hd', 'makeup' or 'hair'
   function showPop(kind, focus = true) {
     const pop = ui?.querySelector('[data-wdx-lt-pop]');
     if (!pop) return;
@@ -473,6 +493,7 @@ export function create(ctx = {}) {
     pop.dataset.wdxLtKind = open;
     pop.hidden = !open;
     if (open !== 'makeup') mkMod?.uncover(false);
+    if (open !== 'hair') hsMod?.uncover(false);
     if (!open) { pop.innerHTML = ''; makeRoom(); return; }
     pop.setAttribute('aria-label', PANELS[open] || OWN[open]);
     pop.innerHTML = PANELS[open] ? popHtml(open) : ownHtml(open);
@@ -483,7 +504,7 @@ export function create(ctx = {}) {
   // redraw the open panel, unless a slider or colour in it is being moved (it would lose the pointer)
   function refreshPop() {
     const pop = ui?.querySelector('[data-wdx-lt-pop]');
-    if (!pop || !PANELS[open]) return;                    // HD textures and Make-up change in place (syncOwn)
+    if (!pop || !PANELS[open]) return;                    // HD textures, Make-up and Hairstyles change in place (syncOwn)
     const a = typeof document !== 'undefined' ? document.activeElement : null;
     if (a && pop.contains(a) && a.matches('input')) return;
     const key = a && pop.contains(a) ? [...a.attributes].filter(x => x.name.startsWith('data-wdx-lt-')).map(x => `[${x.name}="${x.value}"]`).join('') : '';
@@ -501,6 +522,7 @@ export function create(ctx = {}) {
   }
   function onInput(e) {
     const t = e.target;
+    if (open === 'hair' && hsMod?.input(e, ui.querySelector('[data-wdx-lt-pop]'))) return;
     if (t.matches?.('[data-wdx-lt-k]')) {
       const i = Number(t.closest('[data-wdx-lt-i]')?.dataset.wdxLtI), k = t.dataset.wdxLtK;
       updateLight(i, {[k]: k === 'colour' ? t.value : Number(t.value)});
@@ -510,9 +532,9 @@ export function create(ctx = {}) {
     const t = e.target.closest?.('button');
     if (!t || !ui?.contains(t)) return;
     if ('wdxLtMain' in t.dataset) showPop(PANELS[open] ? '' : last);
-    else if (t.dataset.wdxLtOwn) { const k = t.dataset.wdxLtOwn; if (open === k) showPop(''); else if (k === 'makeup') openMakeup(); else showPop(k); }
+    else if (t.dataset.wdxLtOwn) { const k = t.dataset.wdxLtOwn; if (open === k) showPop(''); else if (k === 'makeup') openMakeup(); else if (k === 'hair') openHairs(); else showPop(k); }
     else if (t.dataset.wdxLtQ) { ctx.setQuality?.(t.dataset.wdxLtQ); syncOwn(); }
-    else if (open === 'makeup' && mkMod && t.closest('[data-wdx-lt-pop]')) mkMod.click(t, ui.querySelector('[data-wdx-lt-pop]')).then(() => { if (!disposed) syncOwn(); });
+    else if (isFace(open) && faceMod() && t.closest('[data-wdx-lt-pop]')) faceMod().click(t, ui.querySelector('[data-wdx-lt-pop]')).then(() => { if (!disposed) syncOwn(); });
     else if (t.dataset.wdxLtOpen) showPop(t.dataset.wdxLtOpen, 'tab');
     else if (t.matches('[data-wdx-lt-photo]')) { showPop(''); if (photoOpen) closePhoto(); else openPhoto(); }
     else if (t.dataset.wdxLtMood) { apply(t.dataset.wdxLtMood); emit('announce', {text: MOODS.find(m => m[0] === t.dataset.wdxLtMood)?.[1] || ''}); }
@@ -529,13 +551,13 @@ export function create(ctx = {}) {
   }
   // Make-up as a strip: a mouse wheel moves its one row
   function onWheel(e) {
-    const g = e.target.closest?.('[data-wdx-strip="true"] [data-wdx-mk-grid]');
+    const g = e.target.closest?.('[data-wdx-strip="true"] :is([data-wdx-mk-grid], [data-wdx-hs-grid])');
     if (!g || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
     g.scrollLeft += getComputedStyle(g).direction === 'rtl' ? -e.deltaY : e.deltaY;
     e.preventDefault();
   }
   function onKey(e) {
-    if (open === 'makeup' && mkMod?.key(e)) return;
+    if (isFace(open) && faceMod()?.key(e)) return;
     if (e.key === 'Escape' && open) {
       const b = ui.querySelector(OWN[open] ? `[data-wdx-lt-own="${open}"]` : '[data-wdx-lt-main]');
       showPop('');
@@ -771,6 +793,8 @@ export function create(ctx = {}) {
     offs.push(bus.on('layout:change', () => makeRoom()));
     offs.push(bus.on('viewer:progress', d => { hdLoad = d?.hd || null; syncOwn(); }));
     for (const n of ['quality:change', 'char:change', 'store:change', 'makeup:change']) offs.push(bus.on(n, () => syncOwn()));
+    offs.push(bus.on('hairs:open', () => openHairs()));
+    offs.push(bus.on('char:change', () => { if (open === 'hair') openHairs(); }));       // the other character's hairstyles
     // the make-up of the save (or the one picked for it) on her face from the start
     offs.push(bus.on('viewer:ready', () => { const x = mkMod ? null : ctx.host?.makeupNow?.(); if (x && (x.staged || x.saved)) loadMakeup().then(m => { if (m && !disposed && !m.kit()) m.start(); }); }));
   }

@@ -341,10 +341,9 @@ class App(unittest.TestCase):
         self.assertIn('outfitSlots: who => {', body)
         self.assertIn('free: oeFree(f, who, c, sl)', body)
         self.assertIn("staged: oeStaged(f, who, sl.slot)?.by || null", body)
-        # 1.70.0 (wdstudio): a studio over the window: the page's card opens it, the preview switched on and a link too
-        self.assertIn('NW3.open = el.checked;', APP)
+        # 1.70.0 (wdstudio): a studio over the window: the page's card opens it, and a link too
         self.assertIn('NW3.inst = inst;', APP)
-        self.assertIn("if (a === 'nw-open') { nw3Open(); return; }", APP)
+        self.assertIn("if (a === 'nw-open') { nw3Set(true); nw3Open(); return; }", APP)
         self.assertIn('studio: true, done: () => nw3Shut()', APP)
         self.assertIn("el.setAttribute('aria-modal', 'true')", cut(APP, '  function nw3Box() {', '\n  }\n'))
         self.assertIn('nw3Close(); return;', cut(APP, '  function nw3Mount() {', '\n  }\n'))         # another page closes it

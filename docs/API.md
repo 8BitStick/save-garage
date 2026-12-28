@@ -729,6 +729,14 @@ it]` for the nails other characters wear that fit Lucia. They are written as `cu
 or `toenails`, which only Lucia takes: one of each, in the place of the nail her look records hold (a record without one
 gets none) and into the outfit worn. A nail sent as a `piece` is written as its own part.
 
+## GET /api/charlooks/hairs
+
+No save needed, nothing written; the same for every save (1.70.0, engine/npchairs.py). The hairstyles the people of NPC swap
+wear, each style once, `{lucia: [...], jason: [...]}`, the ones most people wear first: `{kit, kind, texture, length, looks:
+[[look id, hair colour, streaks or null], ...]}`, with a fourth entry `1` for a look whose face picture shows no hair. `kind` is the style's type (`ponytail`, `bob`), `texture` `straight`,
+`wavy`, `curly`, `braided`, `twisted` or empty, `length` 1 (shaved) to 9 (very long), 0 when unknown. A style is picked as a
+look with the part `hair` (`charLooks`).
+
 ## GET /api/charlooks/presets
 
 No save needed, nothing written; the same for every save (1.58.0). The generated Character looks

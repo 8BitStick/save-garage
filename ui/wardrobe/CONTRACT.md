@@ -30,25 +30,25 @@ contract"). The machine-readable block at the end is what tests/test_wardrobe3d_
 7. Every module brings its own tests (tests/test_wardrobe3d_<lane-or-module>.py, Node for the JS, as the existing
    tests/test_garage3d_*.py do). Run `node --check` on your files and the full suite before you hand in.
 
-## 1. How it loads (the preview switch)
+## 1. How it loads (the card and the studio)
 
-- ui/app.js shows "Try the new Wardrobe (preview)" at the top of Wardrobe and gear > Outfit editor
-  (`nw3Switch`, input `data-wdx-preview`). It is stored per browser in localStorage `sg-wdx-preview` ('1' on), and is
-  **off by default**. While it is off nothing under ui/wardrobe/ is loaded and the Outfit editor is unchanged.
-- While it is on, the Outfit editor's place holds `<div class="wdx-host" data-wdx-host>` instead of `oeMain`. After
-  every drawing of the page, `nw3Mount` moves one persistent root element (`div.wdx-root`) into that placeholder (the
+- ui/app.js shows a card for the new Wardrobe at the top of Wardrobe and gear > Outfit editor (`nw3Html`): "Best choice",
+  what is in it, and "Open the new Wardrobe" (`data-act="nw-open"`), which opens it as a studio over the window. Since
+  1.70.0 there is no switch. The classic Outfit editor (`oeMain`) stays under the card until the new one was opened in this
+  browser (localStorage `sg-wdx-preview`, '1'; `nw3Set`); from then on "Use the classic Outfit editor" (`nw-classic`) or
+  the studio's own Classic editor brings it back. Until it is opened nothing under ui/wardrobe/ is loaded.
+- The card carries `data-wdx-host`: it marks that the part is shown. After
+  every drawing of the page while the studio is open, `nw3Mount` keeps one persistent root element (`div.wdx-root`) in the studio's frame (the
   page redraws its main area often; the editor is never rebuilt by a redraw). The first time, it does
   `import('./wardrobe/index.js?v=<page version>')` and calls `mount(root, nw3Host())`. On later drawings it calls the
-  handle's `update()`. When the placeholder is gone (another tab, the switch off) it calls `unmount()` and drops the
-  root. A failed import shows "The new Wardrobe couldn't load..." with the switch still there.
-- The old 3D outfit view (W3) is not drawn while the preview is on, so there is one WebGL view at a time.
+  handle's `update()`. When the card is gone (another tab) or Done is pressed it calls `unmount()` and drops the
+  root. A failed import shows "The new Wardrobe couldn't load..." with the classic editor under it.
+- The old 3D outfit view (W3) is not drawn while the studio is open, so there is one WebGL view at a time.
 - The page's declutter passes (More help clamping, warning folding) skip `.wdx-root`.
 - A shared look's link, `#wdx=SG2-L-...` or `#wdx=SG2-J-...` (`SG1-` before 1.57.0; share.js LINK_PREFIX), opens Wardrobe > Outfit editor
   with the preview on for that visit (not stored), on the code's character (app.js openHash, at load and on
   hashchange); share.js then reads `location.hash` and wears the look. Without an open save the page asks for one first,
   as the Wardrobe always does.
-- Switching "Try the new Wardrobe (preview)" on scrolls the editor's card to the top of the window once it has mounted
-  (app.js nw3Reveal), so the stage fills the window under the page's head.
 - Switch-over (later, lane H): the switch goes, the Outfit editor and Saved outfits render the new editor, and the
   w3d*/w3e* rendering code is removed from app.js. The oe* engine paths (oeLoad, oeSet, oeAutoCheck, oeGate) stay. The
   plan, step by step, is section 16.
@@ -176,7 +176,7 @@ outfits, so a draft started over by the shell, another save, is dressed again), 
 
 Persistence: every commit, undo and redo writes `{v: 1, outfits, hist}` to sessionStorage `sg-wdx-draft:<file or
 'demo'>` (the draft and its undo history survive a reload in the same tab). Preferences (camera auto-frame, rail,
-browse view, last mood) go through `ctx.prefs`. My looks, favourites and recents are lane F's (localStorage keys in
+browse view, last mood) go through `ctx.prefs`. My outfits, favourites and recents are lane F's (localStorage keys in
 section 6). Quality is the page's (host.quality), mirrored in the store.
 
 Labels passed to `commit` are short English phrases ("Put on", "Took off", "Loaded a look"); the page translates
@@ -210,6 +210,7 @@ Names are `area:verb`. Payloads are plain objects; ids are 8-hex garment ids; `w
 | `write:request` | index | `{who}` (after index applied `{type: 'slot'}` with the slot picked in the Write sheet) | builder (stage) |
 | `write:done` | builder | `{who, ok, code}` (and `ids`, `names`, `need` on a refusal), exactly once per write:request, failures too (index waits 15 s, then says it failed) | index |
 | `share:open` | index, share | `{}` | share |
+| `hairs:open` | browse | `{}` (1.70.0) | lighting (opens the Hairstyles panel), index (closes the drawer or the full sheet over the 3D view) |
 | `toast` | any | `{text, kind, undo}` (English text, index translates it; `undo`: true shows the shell's own toast with an Undo button that calls builder.undo, else the page's toast) | index |
 | `announce` | any | `{text}` (English) | index (live region) |
 | `error` | any | `{module, code, detail}` | index (logs; shows a quiet note) |
@@ -529,7 +530,7 @@ New, owned by the lane named:
 |---|---|---|
 | Per-character wardrobe manifests on the assets host: `<assets base>wardrobe/<who>.json`, format `save-garage-wardrobe/1` (items grouped by model with colourways, colour family, facets, HD flags, thumbnail sprite cells), under 400 KB gzipped each | C | static files, not an engine endpoint; data.js falls back to the full manifest when missing |
 | `GET /api/models3d` gains `assets.wardrobe: {lucia: path, jason: path}` when the split exists (optional hint) | C | engine/models3d.py index(); the response stays compatible |
-| Optional later: `GET/POST /api/wardrobe-looks` to keep My looks in the data folder (desktop app) | F | only if localStorage proves not enough; a POST needs the same guards as other POSTs (tests/test_api_guards.py) |
+| Optional later: `GET/POST /api/wardrobe-looks` to keep the browser's looks in the data folder (1.70.0: `/api/my-outfits` does it, see section 15) | F | only if localStorage proves not enough; a POST needs the same guards as other POSTs (tests/test_api_guards.py) |
 
 No other engine change is planned. A lane needing one asks lane H to amend this table first.
 
@@ -597,15 +598,16 @@ breaks a caller.
   "events": ["store:change", "host:update", "char:change", "layout:change", "outfit:change", "item:try", "item:preview", "item:preview-end",
              "item:fav", "item:select", "viewer:pick", "viewer:ready", "viewer:progress", "viewer:lost", "camera:change",
              "light:change", "photo:open", "photo:close", "makeup:change", "quality:change", "look:wear", "check:result", "write:request",
-             "write:done", "share:open", "toast", "announce", "error"],
+             "write:done", "share:open", "hairs:open", "toast", "announce", "error"],
   "host": ["contract", "version", "demo", "file", "who", "api", "T", "esc", "lang", "experimental", "platform", "models3d", "loadModels3d",
            "viewerModule", "quality", "setQuality", "guard", "toast", "outfitEditor", "editorDraft", "stageSlot", "lastCheck", "outfitSlots", "lost",
-           "charLooks", "useCharLook", "goTo", "close", "npcLook", "pickModel", "wearNow", "wornNow", "takeEdit"],
-  "strings": ["Try the new Wardrobe (preview)",
-              "An early look at the new 3D Wardrobe. It isn’t finished yet. Turn this off to go back to the Outfit editor you know.",
-              "The new Wardrobe couldn’t load. Turn the preview off to use the Outfit editor.",
+           "charLooks", "useCharLook", "goTo", "close", "npcLook", "pickModel", "wearNow", "wornNow", "takeEdit",
+           "makeupNow", "makeupUse", "myOutfits", "npcHairs", "hairNow", "useHair"],
+  "strings": ["Best choice", "The new Wardrobe", "Open the new Wardrobe", "Use the classic Outfit editor",
+              "The new Wardrobe couldn’t load. The classic Outfit editor is below. Reload the page to try again.",
+              "Save outfit", "Copy code", "Import code", "NPC hairstyles",
               "Try things on. Nothing changes in your save until you write it.", "Write to save",
-              "Write this outfit to your save", "Keyboard shortcuts", "Looks", "Browse", "Wearing"]
+              "Write this outfit to your save", "Keyboard shortcuts", "Outfits", "Browse", "Wearing"]
 }
 ```
 
@@ -666,6 +668,21 @@ breaks a caller.
   - index: `DEBUG_KEY` and the QA hook `window.__wdxDebug`; the phone's Wearing tab and sheet panel; the stage keeps
     30% of the phone's height.
   - words: dev_scratch/i18n/delta_158_wdx_polish.py.
+
+- Contract 1, 1.70.0 (Outfits, codes and Hairstyles, additions only):
+  - the footer has "Save outfit", "Copy code" and "Import code" (`data-wdx-keep`) beside "Share..."; a share code pasted
+    anywhere in the editor (Ctrl+V outside a text field) opens Import with the code read (index.js `onPaste`,
+    `ctx.share.read(text)`). share.js also has `kits(outfit)`, `code(outfit)` and `copyCode(outfit?)`.
+  - the Looks tab is named "Outfits"; the data names (`looks`, `data-wdx-panel-of="looks"`, `sg-wdx-looks`) stay.
+  - one library with the page's My outfits: `host.myOutfits` -> `{list(), add(list), rename(id, name), remove(id)}`
+    (/api/my-outfits). A look kept there too has `app`, the library's id. looks.js `openSave`, `keepAll`, `sync`,
+    `settled`; LOOKS_MAX is 300, as the library's limit. Without the host member the looks stay in the browser.
+  - Hairstyles, hairs.js, a private file of lighting.js as makeup.js is: `host.npcHairs(who)` -> a list of
+    `{kit, kind, name, texture, length, long, looks: [{id, name, a, b, face}], names}`, `hairNow(who)` ->
+    `{id, only, blocked}`, `useHair(who, id | null)`. viewer.js `tryHair(who, id)` shows a look's hair on the
+    character's own head ('' or null: as the page says) and answers false when the assets have no strands for it.
+    `host.npcLook(who).hair` is the look whose hair alone is picked.
+  - bus: `hairs:open` {}, from browse's Hair category.
 
 - Contract 1, 1.70.0 (HD textures and Make-up, additions only):
   - ctx: `setQuality(choice)` and `qualityState()` -> `{now, choices: [[value, English label]]}` (index.js; choice is
@@ -809,7 +826,7 @@ order, each step its own commit, the suite green after each:
    (a host member `start: {panel, source}` added to the contract first), instead of ofMain's cards. Saved outfits'
    staging (ofSetDraft, ofSlotPlan) stays the engine path; Looks reaches it through new host members, documented
    here first.
-4. Remove the switch and the classic view: nw3Switch, the `sg-wdx-preview` key (read once more to clear it), oeMain's
+4. Remove the card and the classic view: nw3Html, the `sg-wdx-preview` key (read once more to clear it), oeMain's
    layout, w3ePicker/w3eHtml, the W3/W3E stage (w3d*/w3e* rendering, w3dMount) and their CSS blocks. Keep the oe*
    engine paths (oeLoad, oeSet, oeAutoCheck, oeGate, oeEdit, the draft shapes), ofSlotPlan, wdEstimate and the m3d*
    loader, which the Garage and Teleport share. Rewrite the UI tests that pin the removed text (02-audit.md 4.2 lists

@@ -7600,7 +7600,7 @@
   }
 
   // ---- The new Wardrobe (preview; ui/wardrobe/CONTRACT.md): a 3D editor built as modules under ui/wardrobe/, shown in
-  // the Outfit editor's place while "Try the new Wardrobe (preview)" is on (this browser, off by default). Its root
+  // the Outfit editor's place once it was opened (this browser; the classic editor is one press away). Its root
   // element is made once and moved into each drawing (as the 3D outfit view's is), and let go when the part isn't
   // shown. nw3Host is the one bridge it has to the page; everything else about it lives in ui/wardrobe/.
   const NW3_KEY = 'sg-wdx-preview';
@@ -7614,15 +7614,24 @@
     NW3.on = !!on; NW3.failed = '';
     try { localStorage.setItem(NW3_KEY, on ? '1' : '0'); } catch { /* this page only */ }
   }
-  const nw3Switch = () => `<div class="nw3-switch"><label class="toggle"><input type="checkbox" role="switch" data-wdx-preview aria-describedby="nw3-help" ${nw3On() ? 'checked' : ''}><span class="track" aria-hidden="true"></span> <strong>Try the new Wardrobe (preview)</strong></label>
-      <p class="note" id="nw3-help">An early look at the new 3D Wardrobe. It isn’t finished yet. Turn this off to go back to the Outfit editor you know.</p></div>`;
   // 1.70.0 (wdstudio): the new Wardrobe is a studio over the window, as the Car Editor Studio and the Map builder are. The
-  // Outfit editor's part shows a card that opens it; [data-wdx-host] marks that the part is shown (nw3Mount)
-  const nw3Html = () => NW3.failed ? `<div class="callout warn" role="alert"><p>The new Wardrobe couldn’t load. Turn the preview off to use the Outfit editor.</p></div>`
-    : `<section class="wds-open" data-wdx-host aria-labelledby="wds-open-h"><div><h3 id="wds-open-h">Dress Lucia and Jason in 3D</h3>
-        <p>Try on every piece, mix colours, save looks and take photos, in a studio of its own.</p>
-        <button type="button" class="btn primary" data-act="nw-open">${ic('shirt')}<span>Open the Wardrobe</span></button></div>
+  // Outfit editor's part opens with a card for it; [data-wdx-host] marks that the part is shown (nw3Mount). 1.70.0 (the
+  // owner, 28 Dec 2026: "make it clear that the wardrobe preview is the best one since it has all features"): the card says
+  // so and what is in it. The classic Outfit editor stays: under the card, or one press away once the new one was opened
+  const NW3_HAS = [['cube', 'Every piece in 3D, with NPC clothes and police outfits'], ['save', 'Save your outfits and wear them in any save'],
+    ['share', 'Copy a share code, or paste one you were sent'], ['sparkles', 'Hairstyles, make-up, HD textures and photos']];
+  const nw3Html = () => `<section class="wds-open" data-wdx-host aria-labelledby="wds-open-h"><div>
+        <p class="wds-best"><span class="wds-best-t">${ic('trophy')}<span>Best choice</span></span> <span>Preview</span></p>
+        <h3 id="wds-open-h">The new Wardrobe</h3>
+        <p>The best way to dress Lucia and Jason. It has every feature, in a 3D studio of its own.</p>
+        <ul class="wds-has">${NW3_HAS.map(([i, t]) => `<li>${ic(i)}<span>${esc(t)}</span></li>`).join('')}</ul>
+        ${NW3.failed ? '<div class="callout warn" role="alert"><p>The new Wardrobe couldn’t load. The classic Outfit editor is below. Reload the page to try again.</p></div>' : ''}
+        <div class="wds-open-acts"><button type="button" class="btn primary" data-act="nw-open">${ic('shirt')}<span>Open the new Wardrobe</span></button>
+          ${nw3On() && !NW3.failed ? `<button type="button" class="btn quiet" data-act="nw-classic">${ic('list')}<span>Use the classic Outfit editor</span></button>` : ''}</div></div>
         <div class="wds-pair" aria-hidden="true">${['lucia', 'jason'].map(w => `<img src="art/${w}-avatar-256.webp" alt="" width="256" height="256" decoding="async">`).join('')}</div></section>`;
+  // a place that is only in the classic editor (My outfits' panel, a pasted code's box, Find any piece): shown on this visit
+  const nw3Classic = () => { NW3.on = false; };
+  const nw3Part = (s, who) => nw3Html() + (nw3On() && !NW3.failed ? '' : `<div class="wds-classic">${oeMain(s, who)}</div>`);
   function nw3Host() {
     const file = () => slotOf(S.slot)?.file || '';
     return {contract: 1, studio: true, done: () => nw3Shut(), version: PAGE_VERSION || '', demo: !!window.SG_DEMO, file, who: () => (S.wd.who === 'jason' ? 'jason' : 'lucia'),
@@ -7678,6 +7687,15 @@
       makeupNow: () => { const f = file(), s = slotOf(S.slot), last = l => (l || []).filter(e => e.part === 'overlay').map(e => e.hash).pop() || '';
         return f ? {staged: last(clEdit(draftOf(f).charLooks).lucia?.custom), saved: last(clEdit(s?.applied?.charLooks).lucia?.custom)} : {staged: '', saved: ''}; },
       makeupUse: (kit, all) => onCharLooks('cl-ah-add', {dataset: {who: 'lucia'}, ahMakeup: true, ahOut: [...all], ...(kit ? {ahEntry: {part: 'overlay', hash: kit}} : {ahEntries: []})}),
+      // 1.70.0: the Hairstyles panel: every hairstyle an NPC wears (nhGallery's list, in its words), the look whose hair is
+      // picked ('' none; only: nothing but that hair is), and a pick through NPC swap's Only the hair (null takes it out)
+      npcHairs: async who => { if (!NH.data) await nhLoad(); const s = slotOf(S.slot); if (!NH.data || !s || !S.items[s.file]?.charLooks) return null; npcfLoad();
+        return nhList(s, who).map(h => ({kit: h.kit, kind: h.kind, name: NH_KIND[h.kind], texture: NH_TEX[h.texture] || '', length: NH_LEN[h.length] || '', long: nhLen(h.length),
+          looks: nhShades(h).map(x => ({id: x.p.id, name: x.p.name, a: x.a, b: x.b, face: x.bare ? '' : npcfUrl(x.p.model)})), names: h.looks.map(x => x.p.name)})); },
+      hairNow: who => { const pick = clEdit(draftOf(file()).charLooks)[who];
+        return {id: pick?.hairFrom || (pick?.preset && pick.preset !== 'own' && pick.parts?.includes('hair') ? pick.preset : ''), only: !!pick?.hairFrom || pick?.parts?.length === 1, blocked: !!(pick?.restore || pick?.preset === 'own')}; },
+      useHair: (who, id) => { if (!['lucia', 'jason'].includes(who)) return; const pick = clEdit(draftOf(file()).charLooks)[who];
+        onCharLooks(id ? 'cl-use' : pick?.hairFrom ? 'cl-from-x' : 'cl-unpick', {dataset: {who, id: id || '', one: 'hair'}}); },
       // 1.60.0 (npcdress): the model the character is dressed as ({id, name, staged} | {mixed} | {own}, label: "Dressing
       // Lucia as Mandy" in English), the model picker (Character looks' own actions, ndPick), and Wear it now over an NPC
       // look (kits [[id, state]] or null to take it back; answers whether it was staged) with what is staged
@@ -7691,6 +7709,13 @@
       npcWearInfo: () => { const R = S.items[file()]; return R && typeof R.npcWear === 'object' ? R.npcWear : null; },
       npcWearStage: (who, kits) => { const f = file(); if (!f) return []; const kept = nwStage(f, who, kits); dkSchedule(); wdRender(false); return kept; },
       npcWearGet: who => nwGet(file(), who),
+      // 1.70.0: My outfits (engine/myoutfits.py) in the studio, one library for the page and the studio. list: the outfits as
+      // kept (null: they couldn't be read), add: their ids (null: it didn't go in, and a toast said why)
+      myOutfits: {
+        list: async () => { if (!MYO.list || MYO.failed) await myoLoad(); return MYO.failed || !MYO.list ? null : JSON.parse(JSON.stringify(MYO.list)); },
+        add: async outfits => { const ids = []; for (let i = 0; i < outfits.length; i += 50) { const r = await myoDo({op: 'add', outfits: outfits.slice(i, i + 50).map(o => oshOutfit(o.character, o, myoName(o.character, o.name)))}); if (!r) return null; ids.push(...r.ids); } return ids; },
+        rename: async (id, name) => !!await myoDo({op: 'rename', id, name}),
+        remove: async id => !!await myoDo({op: 'delete', id})},
       close: () => { nw3Shut(true); nw3Set(false); wdRender(true); }};
   }
   function nw3CharLooks(f) {
@@ -9668,7 +9693,7 @@
     const sub = ['clothing', 'weapons', 'outfits', 'editor', 'fursuit', 'barber', 'tools'].includes(W.sub) ? W.sub : 'clothing';
     const stage = sub === 'weapons' ? wdWeaponsStage(s, gunsHere)
       : sub === 'outfits' ? `<div class="group wd-stage-card">${ofMain(s, who)}</div>`
-      : sub === 'editor' ? `<div class="group wd-stage-card">${nw3Switch()}${nw3On() ? nw3Html() : oeMain(s, who)}</div>`
+      : sub === 'editor' ? `<div class="group wd-stage-card">${nw3Part(s, who)}</div>`
       : sub === 'fursuit' ? fsStage()
       : sub === 'tools' ? wdToolsStage(s, who)
       : sub === 'barber' ? `${clPromo(s, who, 'barber')}<div class="wd-barber">${wdBarberStage(s, who)}</div><div class="wd-eyes">${wdEyesStage(s, who)}</div><div class="cl-stage">${wdCharLooksStage(s, who)}</div>`
@@ -10893,6 +10918,115 @@
       ${total > lim ? `<div class="row"><button type="button" class="btn small quiet" data-act="bb-cmore">${esc(`Show more (${nf.format(total - lim)} left)`)}</button></div>` : ''}
       ${total ? '' : `<p class="note">${esc('Nothing matches that search.')}</p>`}</div>`;
   }
+  // ---- NPC hairstyles (1.70.0; the owner, 28 Dec 2026: "make it easier to find the npc hairstyles"): every hairstyle the
+  // people of NPC swap wear, once each, with the person's face, what kind and how long it is, and a dot per hair colour it is
+  // worn in (GET /api/charlooks/hairs, engine/npchairs.py). It is the Barber's pill NPC hairstyles; NPC swap leads here. Use
+  // this hair is NPC swap's Only the hair ('ns-use', data-one="hair"): the pick, its Review line and what is written are its own.
+  const NH_N = {lucia: 209, jason: 240};             // how many there are, for the pill before they are read (tests/test_npchairs_170.py)
+  const NH = {data: null, busy: false, failed: false}, NH_PAGE = 24;
+  const NH_KIND = {afro: 'Afro', afropuff: 'Afro puff', bob: 'Bob', bouffant: 'Bouffant', boxbraid: 'Box braids', bun: 'Bun', buzzcut: 'Buzz cut', caesar: 'Caesar cut', combover: 'Comb over',
+    cornrows: 'Cornrows', crew: 'Crew cut', curtains: 'Curtains', dreadlocks: 'Dreadlocks', dutchbraid: 'Dutch braid', eartuck: 'Ear tuck', fingerwave: 'Finger waves', flattop: 'Flat top', flow: 'Flow',
+    fohawk: 'Fohawk', frenchbraid: 'French braid', halfbun: 'Half bun', headbandbraid: 'Headband braid', hightop: 'High top', knot: 'Knot', lob: 'Long bob', mohawk: 'Mohawk', mullet: 'Mullet',
+    pigtails: 'Pigtails', pixie: 'Pixie cut', pompadour: 'Pompadour', ponytail: 'Ponytail', quiff: 'Quiff', receding: 'Receding hair', spiky: 'Spiky', topknot: 'Top knot'};
+  const NH_TEX = {straight: 'Straight', wavy: 'Wavy', curly: 'Curly', braided: 'Braided', twisted: 'Twisted'};
+  const NH_LEN = ['', 'Shaved', 'Very short', 'Short', 'Ear length', 'Chin length', 'Shoulder length', 'Collarbone length', 'Long', 'Very long'];
+  const NH_LENS = [['all', 'Any length'], ['short', 'Short hair'], ['medium', 'Medium hair'], ['long', 'Long hair']];
+  const nhLen = n => (n >= 7 ? 'long' : n >= 4 ? 'medium' : n ? 'short' : '');
+  async function nhLoad() {
+    if (NH.busy || NH.data) return;
+    NH.busy = true; NH.failed = false;
+    try { NH.data = await api('/api/charlooks/hairs'); if (!NH.data?.lucia) throw new Error('hairs'); } catch { NH.data = null; NH.failed = true; }
+    NH.busy = false;
+    if (S.tab === 'wardrobe' && S.wd.sub === 'barber') wdRender(true);
+  }
+  // the styles of a character this save can take: with the looks NPC swap has for them, without a hair the game can't draw
+  function nhList(s, who) {
+    const by = new Map((S.items[s.file]?.charLooks?.presets?.[who] || []).map(p => [p.id, p]));
+    return (NH.data?.[who] || []).map(h => ({...h, looks: h.looks.map(([id, a, b, bare]) => ({p: by.get(id), a, b, bare: !!bare})).filter(x => x.p && !clWhole(x.p) && clHasPart(x.p, 'hair') && x.p.coverage?.parts?.hair !== 'none')}))
+      .filter(h => h.looks.length);
+  }
+  // one of a style's looks per hair colour, one whose face picture shows the hair first, then a proven one
+  function nhShades(h) {
+    const out = new Map(), rank = x => (clProven(x.p) ? 4 : clPlayers(x.p) ? 2 : 0) + (npcfUrl(x.p.model) && !x.bare ? 8 : 0);
+    for (const x of [...h.looks].sort((m, n) => rank(n) - rank(m))) { const k = `${x.a}${x.b || ''}`; if (!out.has(k)) out.set(k, x); }
+    return [...out.values()];
+  }
+  const nhDot = x => /^#[0-9a-f]{6}$/.test(x.a || '') ? `<span class="bb-sw nh-sw" aria-hidden="true" style="background:${/^#[0-9a-f]{6}$/.test(x.b || '') ? `linear-gradient(115deg, ${x.a} 0 36%, ${x.b} 36% 62%, ${x.a} 62%)` : x.a}"></span>` : '<span class="bb-sw nh-sw is-none" aria-hidden="true"></span>';
+  function nhGallery(s, who, on) {
+    const W = S.wd, F = W.nh ||= {len: 'all', kind: '', tex: '', q: '', limit: NH_PAGE, at: {}};
+    if (!NH.data) {
+      if (!NH.failed) { setTimeout(nhLoad); return loading('Reading the hairstyles…'); }
+      return `<p class="note" role="alert">${esc('The hairstyles couldn’t be read.')} <button type="button" class="btn small" data-act="nh-retry">${ic('refresh')}<span>${esc('Try again')}</span></button></p>`;
+    }
+    npcfLoad();
+    const list = nhList(s, who), pick = clEdit(draftOf(s.file).charLooks)[who], words = clFold(F.q).split(/\s+/).filter(Boolean);
+    const from = pick?.hairFrom || (pick?.preset && pick.preset !== 'own' && pick.parts?.includes('hair') ? pick.preset : ''), only = !!from && (!!pick.hairFrom || pick.parts.length === 1);
+    const says = h => clFold([NH_KIND[h.kind], NH_TEX[h.texture], NH_LEN[h.length], T(NH_KIND[h.kind]), T(NH_TEX[h.texture] || ''), T(NH_LEN[h.length] || ''), `0x${h.kit}`].join(' '));
+    const hit = h => { const w0 = says(h); return words.every(w => w0.includes(w) || h.looks.some(x => clWordHit(x.p, w))); };
+    const byName = h => (words.length && !words.every(w => says(h).includes(w)) ? h.looks.find(x => words.every(w => says(h).includes(w) || clWordHit(x.p, w))) : null);   // the person searched for, on the card
+    const base = list.filter(h => (!words.length || hit(h)) && (!F.tex || h.texture === F.tex)), byLen = base.filter(h => F.len === 'all' || nhLen(h.length) === F.len);
+    const all = byLen.filter(h => !F.kind || h.kind === F.kind), picked = from && list.find(h => h.looks.some(x => x.p.id === from));
+    const shown = [...(picked ? [picked] : []), ...all.slice(0, F.limit).filter(h => h !== picked)];
+    const pill = ([k, label]) => `<button type="button" class="ga-pill${F.len === k ? ' is-on' : ''}" data-act="nh-len" data-v="${k}" aria-pressed="${F.len === k}"><span>${esc(label)}</span><span class="n" data-no-i18n>${nf.format(base.filter(h => (!F.kind || h.kind === F.kind) && (k === 'all' || nhLen(h.length) === k)).length)}</span></button>`;
+    const kinds = [...new Set(byLen.map(h => h.kind))].map(k => [k, byLen.filter(h => h.kind === k).length]).sort((a, b) => b[1] - a[1]);
+    if (F.kind && !kinds.some(([k]) => k === F.kind)) kinds.push([F.kind, 0]);
+    const opt = (v, label, sel) => `<option value="${esc(v)}"${sel ? ' selected' : ''}>${esc(label)}</option>`;
+    const tools = `<div class="nh-tools"><div class="wd-mode-bar" role="group" aria-label="${esc(T('How long'))}">${NH_LENS.map(pill).join('')}</div>
+        <div class="nh-row"><div class="finder wd-tools"><span class="search">${ic('search')}<input type="search" placeholder="${esc(T('Search hairstyles, like “ponytail” or “Vicki”'))}" aria-label="${esc(T('Search NPC hairstyles'))}" value="${esc(F.q)}" data-nh-q autocomplete="off" spellcheck="false"></span></div>
+          <label class="nh-sel"><span>${esc('Kind')}</span><select data-nh-sel="kind">${opt('', T('Every kind'), !F.kind)}${kinds.map(([k, n]) => opt(k, `${T(NH_KIND[k])} (${nf.format(n)})`, F.kind === k)).join('')}</select></label>
+          <label class="nh-sel"><span>${esc('Texture')}</span><select data-nh-sel="tex">${opt('', T('Any texture'), !F.tex)}${Object.entries(NH_TEX).map(([k, l]) => opt(k, T(l), F.tex === k)).join('')}</select></label></div></div>`;
+    const card = h => {
+      const shades = nhShades(h), cur = h.looks.find(x => x.p.id === F.at[h.kit]) || (h === picked ? h.looks.find(x => x.p.id === from) : null) || byName(h) || shades[0], p = cur.p, url = cur.bare ? '' : npcfUrl(p.model), has = p.id === from;
+      const key = x => `${x.a}${x.b || ''}`, dots = shades.length > 1 ? `<div class="nh-dots" role="group" aria-label="${esc(T('Hair colour'))}">${shades.slice(0, 10).map(x => `<button type="button" class="nh-dot${key(x) === key(cur) ? ' is-on' : ''}" data-act="nh-at" data-kit="${h.kit}" data-id="${esc(x.p.id)}" aria-pressed="${key(x) === key(cur)}" title="${esc(x.p.name)}" aria-label="${esc(`${T('Hair colour')}: ${x.p.name}`)}">${nhDot(x)}</button>`).join('')}${shades.length > 10 ? `<span class="nh-more" data-no-i18n>+${shades.length - 10}</span>` : ''}</div>` : '';
+      const act = has ? `<span class="nh-has">${ic('check')}<span>${esc('Picked')}</span></span>${only ? `<button type="button" class="btn small quiet" data-act="nh-off" data-who="${who}">${esc('Take it out')}</button>` : ''}`
+        : `<button type="button" class="btn small primary" data-act="nh-use" data-kit="${h.kit}" data-id="${esc(p.id)}" data-who="${who}" ${on && !(pick?.restore || pick?.preset === 'own') ? '' : 'disabled'}>${esc('Use this hair')}</button>`;
+      return `<li class="sh-card nh-card${has ? ' on' : ''}" data-nh="${h.kit}"><span class="sh-media nh-media" aria-hidden="true">${ic('scissors')}${url ? `<img src="${esc(url)}" alt="" width="256" height="256" loading="lazy" decoding="async">` : ''}</span>
+        <div class="nh-txt"><strong class="nm">${esc(NH_KIND[h.kind])}</strong><span class="sub">${h.texture ? `<span>${esc(NH_TEX[h.texture])}</span> <span aria-hidden="true">·</span> ` : ''}<span>${esc(NH_LEN[h.length] || 'Other length')}</span></span>
+          <span class="sub"><span>Worn by</span> <span data-no-i18n>${esc(p.name)}</span>${h.looks.length > 1 ? ` <span>${esc(`and ${nf.format(h.looks.length - 1)} more`)}</span>` : ''}</span>${dots}
+          <code class="nh-code" data-no-i18n>0x${h.kit.toUpperCase()}</code></div>
+        <div class="sh-acts nh-acts">${act}</div></li>`;
+    };
+    return `<p class="note">${riskTag('experimental')} <span>${esc(who === 'jason' ? 'Pick a hairstyle and Jason wears it in that person’s colour. His face, body and clothes stay his own.' : 'Pick a hairstyle and Lucia wears it in that person’s colour. Her face, body and clothes stay her own.')}</span> <span>${esc('The dots are the colours it is worn in.')}</span></p>
+      ${on ? '' : `<p class="ns-off">${sign('caution')}<span>${esc('Turn on Experimental options at the top of this page first.')}</span></p>`}
+      ${pick?.restore || pick?.preset === 'own' ? `<p class="ns-off">${sign('caution')}<span>${esc('The own look is picked to go back. Remove that pick in NPC swap first.')}</span></p>` : ''}
+      ${tools}<p class="note" role="status">${esc(all.length === 1 ? '1 hairstyle' : `${nf.format(all.length)} hairstyles`)}</p>
+      <ul class="sh-grid nh-grid" aria-label="${esc(T('NPC hairstyles'))}">${shown.map(card).join('')}</ul>
+      ${all.length ? '' : `<p class="note">${esc('Nothing matches that search.')}</p>`}
+      ${all.length > F.limit ? `<div class="row"><button type="button" class="btn small quiet" data-act="nh-page">${esc(`Show more (${nf.format(all.length - F.limit)} left)`)}</button></div>` : ''}`;
+  }
+  function nhOpen(who) {
+    if (['lucia', 'jason'].includes(who)) S.wd.who = who;
+    Object.assign(S.wd, {sub: 'barber', bbSrc: 'look'}); S.tab = 'wardrobe'; S.mainKey = '';
+    renderMain(); renderPending();
+    const h = $('#bb-h-style');
+    if (h) { h.tabIndex = -1; h.scrollIntoView({block: 'start'}); h.focus({preventScroll: true}); }
+  }
+  function onNpcHairs(a, b) {
+    const F = S.wd.nh ||= {len: 'all', kind: '', tex: '', q: '', limit: NH_PAGE, at: {}}, back = sel => $(sel)?.focus({preventScroll: true});
+    if (a === 'nh-open') { nhOpen(b.dataset.who); return; }
+    if (a === 'nh-retry') { NH.failed = false; wdRender(true); return; }
+    if (a === 'nh-len') { F.len = NH_LENS.some(([k]) => k === b.dataset.v) ? b.dataset.v : 'all'; F.limit = NH_PAGE; wdRender(true); back(`[data-act="nh-len"][data-v="${F.len}"]`); return; }
+    if (a === 'nh-page') { const n = F.limit; F.limit += NH_PAGE; wdRender(true); $$('.nh-card')[n]?.querySelector('button')?.focus({preventScroll: true}); return; }
+    if (a === 'nh-at') { F.at[b.dataset.kit] = b.dataset.id; wdRender(true); back(`[data-act="nh-at"][data-id="${CSS.escape(b.dataset.id)}"]`); return; }
+    if (a === 'nh-use') { F.at[b.dataset.kit] = b.dataset.id; onCharLooks('cl-use', {dataset: {who: b.dataset.who, id: b.dataset.id, one: 'hair'}}); back(`[data-nh="${CSS.escape(b.dataset.kit)}"] button`); return; }
+    if (a === 'nh-off') {                          // another look's hair out of the pick, or the pick that is only a hair
+      const who = b.dataset.who, s = slotOf(S.slot), pick = s && clEdit(draftOf(s.file).charLooks)[who], kit = b.closest('[data-nh]')?.dataset.nh;
+      onCharLooks(pick?.hairFrom ? 'cl-from-x' : 'cl-unpick', {dataset: {who, one: 'hair'}});
+      back(`[data-nh="${CSS.escape(kit || '')}"] button`);
+    }
+  }
+  document.addEventListener('input', e => {
+    if (!e.target?.matches?.('[data-nh-q]')) return;
+    Object.assign(S.wd.nh ||= {}, {q: e.target.value, limit: NH_PAGE, at: {}}); const pos = e.target.selectionStart;
+    wdRender(true);
+    const n = $('[data-nh-q]'); if (n) { n.focus({preventScroll: true}); n.setSelectionRange(pos, pos); }
+  });
+  document.addEventListener('change', e => {
+    const k = e.target?.dataset?.nhSel;
+    if (!k || !S.wd.nh) return;
+    S.wd.nh[k === 'tex' ? 'tex' : 'kind'] = e.target.value; S.wd.nh.limit = NH_PAGE;
+    wdRender(true); $(`[data-nh-sel="${k}"]`)?.focus({preventScroll: true});
+  });
   function bbSection(s, who, kind, R, c, on) {
     const W = S.wd, d = draftOf(s.file), pick = d.barber?.[who]?.[kind] || '', cur = c.current?.[kind];
     const list = R.offer?.[who]?.[kind] || [];
@@ -10939,14 +11073,17 @@
         <span class="txt"><span class="nm">${esc(keepLbl)}</span>${curName ? `<span class="sub"${curNoI18n}>${esc(curName)}</span>` : ''}</span></span></label></li>`;
     const nB = list.filter(x => x.source === 'barber').length, nN = list.filter(x => x.source === 'npc').length, nS = list.length - nB - nN;
     const pill = (k, label, n) => `<button type="button" class="ga-pill${src === k ? ' is-on' : ''}" data-act="bb-src" data-src="${k}" aria-pressed="${src === k}"><span>${esc(label)}</span><span class="n" data-no-i18n>${nf.format(n)}</span></button>`;
-    const tools = kind !== 'style' ? '' : `<div class="bb-tools"><div class="wd-mode-bar" role="group" aria-label="${esc(T('Where it comes from'))}">${pill('all', 'All', list.length)}${pill('barber', 'Barber', nB)}${pill('story', 'Story', nS)}${nN ? pill('npc', 'Other characters', nN) : ''}</div>
-        <div class="finder wd-tools"><span class="search">${ic('search')}<input type="search" placeholder="Search hairstyles" aria-label="Search hairstyles" value="${esc(W.bbQ || '')}" data-bb-q autocomplete="off" spellcheck="false"></span></div></div>`;
+    const tools = kind !== 'style' ? '' : `<div class="bb-tools"><div class="wd-mode-bar" role="group" aria-label="${esc(T('Where it comes from'))}">${pill('all', 'All', list.length)}${pill('barber', 'Barber', nB)}${pill('story', 'Story', nS)}${nN ? pill('npc', 'Other characters', nN) : ''}${pill('look', 'NPC hairstyles', NH.data ? nhList(s, who).length : NH_N[who])}</div>
+        ${src === 'look' ? '' : `<div class="finder wd-tools"><span class="search">${ic('search')}<input type="search" placeholder="Search hairstyles" aria-label="Search hairstyles" value="${esc(W.bbQ || '')}" data-bb-q autocomplete="off" spellcheck="false"></span></div>`}</div>`;
     const more = total > lim ? `<div class="row"><button type="button" class="btn small quiet" data-act="bb-more">${esc(`Show more (${nf.format(total - lim)} left)`)}</button></div>` : '';
+    // 1.70.0: the pill with every hairstyle an NPC wears; it has its own list, in this section's place
+    if (kind === 'style' && src === 'look') return `<section class="group bb-sec" aria-labelledby="bb-h-${kind}"><div class="section-head"><h3 id="bb-h-${kind}">${esc(BB_HEAD[kind])}</h3></div>${now}${code}
+      ${tools}${nhGallery(s, who, wdExp())}</section>`;
     const extra = (kind === 'beard' ? `<p class="note">${esc(`The barber sells ${nf.format(R.beardsSold || 0)} beards. ${nf.format(R.beardsOffered || 0)} are here: for the others, the piece the game wears in his looks isn’t known yet.`)}</p>` : '')
       // 1.57.0: other characters' long straight hair for Lucia (engine storyhair.NPC_STYLES), and the way in for a code
       + (kind === 'style' && nN && (src === 'all' || src === 'npc') ? `<p class="note">${riskTag('experimental')} ${esc('Other characters: long straight hair other characters wear in the game. No player’s save has held one, so the game may swap it for her own hair after a load. Keep a backup of your save.')}</p>` : '')
       // 1.70.0 (Discord, dimmeys three times in one hour and others: "where are the npc hairstyles, I only see the barber's")
-      + (kind === 'style' ? `<p class="note bb-npc-hair"><span>${esc('Want a hairstyle an NPC wears? Find the person in NPC swap and press Only the hair.')}</span> <button type="button" class="link" data-act="ns-open" data-who="${who}">${esc('Open NPC swap')}</button></p>` : '')
+      + (kind === 'style' ? `<p class="note bb-npc-hair"><span>${esc('Want a hairstyle an NPC wears?')}</span> <button type="button" class="btn small" data-act="nh-open" data-who="${who}">${ic('scissors')}<span>${esc('See all NPC hairstyles')}</span></button></p>` : '')
       + (kind === 'style' ? `<p class="note"><button type="button" class="link" data-act="ic-open">${esc('Have a hair code? Add by item code')}</button></p>` : '');
     return `<section class="group bb-sec" aria-labelledby="bb-h-${kind}"><div class="section-head"><h3 id="bb-h-${kind}">${esc(BB_HEAD[kind])}</h3></div>${now}${code}${tools}${extra}
       <ul class="sh-grid bb-grid" aria-labelledby="bb-h-${kind}">${keep}${shown.slice(0, lim).map(card).join('')}</ul>${more}
@@ -13034,7 +13171,13 @@
   function ndLook(f, who) {
     const L = f ? nw3CharLooks(f)?.who?.[who] : null;
     if (!L) return null;
-    const s = slotOf(f), pick = L.picked, staged = !!(s && clPending(s, who));
+    const s = slotOf(f), pick0 = L.picked, staged = !!(s && clPending(s, who));
+    // 1.70.0: with only somebody's hair picked the character stays who they are, in that hair (hair: that look's id)
+    const one = pick0?.preset && pick0.preset !== 'own' && pick0.parts?.length === 1 && pick0.parts[0] === 'hair', hair = pick0?.hairFrom || (one ? pick0.preset : ''), pick = one ? null : pick0;
+    const x = ndBase(L, pick, staged);
+    return hair ? {...x, hair, staged} : x;
+  }
+  function ndBase(L, pick, staged) {
     if (pick?.restore || pick?.preset === 'own') return {own: true, staged};
     if (pick?.preset) { const p = L.presets.find(x => x.id === pick.preset); return {id: pick.preset, name: p?.name || pick.preset, staged}; }
     if (L.now === 'preset' && L.nowId) return {id: L.nowId, name: L.nowName || L.nowId, staged: false};
@@ -13366,7 +13509,8 @@
     if (open) html += '</ul>';
     const empty = f === 'players' && !q.trim() ? 'No player reports yet. Looks players confirm working in the game show here.' : 'No character matches that search.';
     const more = total > lim ? `<div class="row"><button type="button" class="btn small quiet" data-act="ns-more" data-who="${who}">${esc(`Show more (${nf.format(total - lim)} left)`)}</button></div>` : '';
-    return tools + `<p class="note ns-count" role="status">${esc(`${nf.format(total)} characters`)}</p>`
+    const hairs = `<p class="ns-hairs"><span>${esc(who === 'jason' ? 'Only want a hairstyle for Jason?' : 'Only want a hairstyle for Lucia?')}</span> <button type="button" class="btn small" data-act="nh-open" data-who="${who}">${ic('scissors')}<span>${esc('See all NPC hairstyles')}</span></button></p>`;
+    return tools + hairs + `<p class="note ns-count" role="status">${esc(`${nf.format(total)} characters`)}</p>`
       + (on || !page.length ? '' : `<p class="ns-off">${sign('caution')}<span>${esc('Turn on Experimental options at the top of this page first.')}</span></p>`)   // 1.70.0: why Select is greyed out
       + (nsIsCode(q) ? `<div class="callout info bs-link" role="note"><span>${esc(NS_CODE)}</span> <button type="button" class="btn small primary" data-act="ns-code" data-who="${who}">${esc('Put it in Add a character')}</button></div>` : '')
       + npcfNote(page)
@@ -14513,7 +14657,7 @@
       toast(T('Picked in the Barber: it is written when you save your edits.'), 'ok'); return;
     }
     if (a === 'ic-editor') {
-      W3E.adv = true; W3E.code = '0x' + r.hash.toUpperCase(); W.sub = 'editor'; wdRender(true);
+      W3E.adv = true; W3E.code = '0x' + r.hash.toUpperCase(); W.sub = 'editor'; nw3Classic(); wdRender(true);
       toast(T('Pick an outfit to change, then press Add under Advanced options, Add any item. The code is filled in.'), 'info');
     }
   }
@@ -15473,7 +15617,7 @@
     const who = b.dataset.who === 'jason' || b.dataset.who === 'lucia' ? b.dataset.who : S.wd.who === 'jason' ? 'jason' : 'lucia', o = MYO.list?.find(x => x.id === b.dataset.id);
     const back = sel => $(sel)?.focus({preventScroll: true});
     if (a === 'myo-open') {                                    // the button in the Outfit editor, or the toast's
-      Object.assign(MYO, {open: true, edit: '', q: ''});
+      Object.assign(MYO, {open: true, edit: '', q: ''}); nw3Classic();
       if (OSH.open) oshReset(s.file);
       toastEl.classList.remove('show');
       S.wd.who = who; S.wd.sub = 'editor';
@@ -15512,10 +15656,18 @@
     if (a === 'myo-del') {
       const at = $$('.myo-row [data-act="myo-del"]').findIndex(x => x.dataset.id === o.id);
       if (!await myoDo({op: 'delete', id: o.id})) return;
-      MYO.gone = o; wdRender(true);
+      MYO.gone = o; myoStudioDrop(o.id); wdRender(true);
       toast(T('Deleted from My outfits. Your saves keep theirs.'), 'info', {act: 'myo-undo', label: T('Undo')});
       const left = $$('.myo-row [data-act="myo-del"]'); (left[Math.min(at, left.length - 1)] || $('#myo-h'))?.focus({preventScroll: true});
     }
+  }
+  // the studio keeps the same outfits with their pictures in this browser (ui/wardrobe/looks.js KEYS.looks, l.app): one
+  // deleted here goes there too
+  function myoStudioDrop(id) {
+    try {
+      const x = JSON.parse(localStorage.getItem('sg-wdx-looks') || 'null');
+      if (x?.v === 1 && Array.isArray(x.looks)) localStorage.setItem('sg-wdx-looks', JSON.stringify({...x, looks: x.looks.filter(l => l?.app !== id)}));
+    } catch { /* no room or no storage: the studio finds out when it opens */ }
   }
   async function myoUndo() {                                   // a deleted one back in
     const {id: _i, at: _a, ...o} = MYO.gone || {};
@@ -32625,7 +32777,7 @@
     ['Play as another character', [W_EDIT], 'play as mandy vicki viki sexyy sexy red valentina npc character swap change character model swap change model become look like another character skin reskin lucia jason', {tab: 'npcswap'}],
     ['NPC swap', [W_EDIT], 'npc swap play as character swap change character look like another character mandy vicki sexyy red valentina cal jason lucia face hair body skin reskin model swap proven confirmed', {tab: 'npcswap'}],
     ['NPC tattoos', [W_EDIT, 'NPC swap'], 'npc tattoo npc tattoos add tattoo of another character somebody else’s tattoo vicki tattoos kodak tattoos tattoo code tattoo hash', {tab: 'npcswap', find: 'Custom hash'}],
-    ['NPC hairstyles', [W_EDIT, 'NPC swap'], 'npc hairstyle npc hairstyles npc hair hair of another character somebody else’s hair vicki hair ponytail long hair hair code hair hash only the hair', {tab: 'npcswap', find: 'Only the hair'}],
+    ['NPC hairstyles', [W_EDIT, 'NPC swap'], 'npc hairstyle npc hairstyles npc hair hair of another character somebody else’s hair vicki hair ponytail long hair hair code hair hash only the hair', {tab: 'wardrobe', wd: 'barber', nh: true, find: 'NPC hairstyles'}],
     ['Put the own look back', [W_EDIT, 'NPC swap'], 'back to jason back to lucia reset character original look normal jason normal lucia undo npc swap remove npc take off look default face body restore default hair own hair bald no hair get lucia back get jason back default lucia default jason', {tab: 'npcswap'}],
     ['Player model swap', [W_EDIT, 'NPC swap', 'Advanced'], 'model swap player model change model npc character swap', {tab: 'npcswap', find: 'Advanced: Player model swap'}],
     // 1.62.0 (anyhash-162): any hash on a part of the character's look (nsHashHtml)
@@ -32881,6 +33033,7 @@
       S.tab = go.tab;
       if (go.tab === 'world' && /^(Lucia|Jason)$/.test(go.find || '')) S.pp3Who = go.find.toLowerCase();   // a phone shows that column
       if (go.wd) S.wd.sub = go.wd;
+      if (go.nh) S.wd.bbSrc = 'look';           // NPC hairstyles (1.70.0)
       if (go.cat) S.wd.cat = go.cat;            // a Clothing & style category (Tattoos)
       if (go.ofv) S.wd.ofView = go.ofv;        // Saved outfits: which list (rd3-wardrobe)
       if (go.ga) S.ga.sub = go.ga;
@@ -32903,7 +33056,7 @@
   // a pasted code (findCodeResults) into the box of the place it goes; the player reads, looks up or adds it there
   function findPaste(p, file) {
     if (p.vsh) { vshReset(file); VSH.text = p.vsh; }
-    if (p.osh) { oshReset(file); OSH.open = true; OSH.text = p.osh; }
+    if (p.osh) { oshReset(file); OSH.open = true; OSH.text = p.osh; nw3Classic(); }
     if (p.ic && !IC.busy) Object.assign(IC, {code: p.ic, r: null, error: ''});
     if (p.ga) Object.assign(S.ga, {q: p.ga, cls: '', limit: GA_PAGE});
     if (p.mc) MC.typed = p.mc;
@@ -34975,7 +35128,7 @@
     if (a.startsWith('w3d-')) { w3dAct(a, b); return; }
     if (a === 'gg3-try') { gg3Try(b); return; }
     if (a === 'gg3-who') { S.wd.who = b.dataset.who === 'jason' ? 'jason' : 'lucia'; wdRender(true); return; }   // the search stays
-    if (a === 'gg3-editor') { W3E.q = S.wd.q.slice(0, 80); W3E.cat = 'all'; W3E.sub = 'all'; W3E.typed = true; w3eRemember(); S.wd.sub = 'editor'; wdRender(true); $('[data-w3e="q"]')?.focus({preventScroll: true}); return; }
+    if (a === 'gg3-editor') { W3E.q = S.wd.q.slice(0, 80); W3E.cat = 'all'; W3E.sub = 'all'; W3E.typed = true; w3eRemember(); S.wd.sub = 'editor'; nw3Classic(); wdRender(true); $('[data-w3e="q"]')?.focus({preventScroll: true}); return; }
     if (a === 'gg3-more') { (S.wd.gg3Open ||= new Set()).add(b.dataset.key); const m = $('#wd-items'), sl = slotOf(S.slot); if (m && sl) m.innerHTML = wdList(sl); $(`[data-gg3="${CSS.escape(b.dataset.key)}"] .gg3-sw:last-child input`)?.focus({preventScroll: true}); return; }
     if (a.startsWith('w3e-')) { w3eAct(a, b); return; }
     if (a === 'lightbox-close') { lightboxDlg?.close(); return; }
@@ -35219,7 +35372,7 @@
           toast(T('Allowed for this outfit. Press Save edits to this save again.'), 'ok'); }
       }
       S.slot = file; (OE.sel[file] ||= {})[who] = b.dataset.slot;
-      S.wd.who = who; S.wd.sub = 'editor'; S.tab = 'wardrobe'; S.localError = null;
+      S.wd.who = who; S.wd.sub = 'editor'; S.tab = 'wardrobe'; S.localError = null; nw3Classic();
       S.mainKey = ''; renderMain(); renderPending(); renderJob();
       $('#wd-tab-editor')?.scrollIntoView({block: 'start', behavior: motionOK() ? 'smooth' : 'auto'});
       return;
@@ -35702,7 +35855,7 @@
       return;
     }
     if (a === 'bb-src' || a === 'bb-more') {     // the Barber: where the hairstyles come from, and the next page of them
-      if (a === 'bb-src') { S.wd.bbSrc = ['all', 'barber', 'story', 'npc'].includes(b.dataset.src) ? b.dataset.src : 'all'; S.wd.bbLimit = BB_PAGE; }
+      if (a === 'bb-src') { S.wd.bbSrc = ['all', 'barber', 'story', 'npc', 'look'].includes(b.dataset.src) ? b.dataset.src : 'all'; S.wd.bbLimit = BB_PAGE; }
       else S.wd.bbLimit = (S.wd.bbLimit || BB_PAGE) + BB_PAGE;
       wdRender(true);
       $(a === 'bb-src' ? `[data-act="bb-src"][data-src="${CSS.escape(S.wd.bbSrc)}"]` : '[data-act="bb-more"]')?.focus({preventScroll: true});
@@ -35710,6 +35863,7 @@
     }
     if (a === 'nl-more') { onNails(a, b); return; }   // the nail salon: the next page of owned nail polishes
     if (a === 'cl-go') { nw3GoTo(b.dataset.place, b.dataset.who); return; }   // Play as another character: to Character looks or the model swap
+    if (a.startsWith('nh-')) { onNpcHairs(a, b); return; }   // NPC hairstyles (1.70.0)
     if (a.startsWith('pa-')) { onPlayAs(a, b); return; }
     if (a.startsWith('ns-')) { onNpcSwap(a, b); return; }   // NPC swap (1.59.0): Character looks' handler and the model swap's, in one section   // Play as another character, the sheet from the Edit step's main view (playas)
     if (a.startsWith('bs-')) { onBody3d(a, b); return; }    // Body sliders' approximate 3D preview (GitHub #465)
@@ -36109,7 +36263,8 @@
     if (a === 'sd-open') { sdOpen(S.slot, b.dataset.section, JSON.parse(b.dataset.path), b.dataset.label, false); return; }
     if (a === 'sd-more') { const c = S.sd[S.slot].cur; sdOpen(S.slot, c.section, c.path, null, true); return; }
     if (a === 'mb-open') { mbOpen(); return; }
-    if (a === 'nw-open') { nw3Open(); return; }     // the new Wardrobe's studio
+    if (a === 'nw-open') { nw3Set(true); nw3Open(); return; }     // the new Wardrobe's studio
+    if (a === 'nw-classic') { nw3Set(false); wdRender(true); $('.wds-classic')?.scrollIntoView({block: 'nearest'}); $('[data-act="nw-open"]')?.focus({preventScroll: true}); return; }
     if (a === 'tp-fill') {                          // Teleport: the custom fields start from the marker or the save's position
       const s = slotOf(S.slot), P = s && S.world[s.file]?.teleport, st = s && tpx(s.file);
       if (!P || P.problem) return;
@@ -36819,13 +36974,6 @@
       gunsExpSet(el.checked);
       S.mainKey = ''; renderMain(); renderPending(); renderCounts();
       $('[data-guns-exp]')?.focus();
-      return;
-    }
-    if (el.dataset.wdxPreview !== undefined) {     // Try the new Wardrobe (preview), this browser: ui/wardrobe/ in the Outfit editor's place
-      nw3Set(el.checked);
-      NW3.open = el.checked;
-      wdRender(true);
-      if (!NW3.open) $('[data-wdx-preview]')?.focus();
       return;
     }
     if (el.dataset.wdExp !== undefined) {          // Experimental options (this browser): show the wardrobe's unconfirmed options

@@ -142,7 +142,23 @@ export function create(ctx = {}) {
   // with that look's own body, head and hair when the assets have it (viewer-npc.js, <assets>/npc/index.json, read
   // once). npcWant: the look asked for at the last setCharacter (drawn or not); C.npc: the one drawn
   let npcIdx = null, npcWant = '';
-  const npcNow = w => { try { return M?.N ? M.N.lookId(host.npcLook?.(w)) : (host.npcLook?.(w)?.id || ''); } catch { return ''; } };
+  // 1.70.0: and whose hair alone is on ('<look>|<look of the hair>'): the hair picked in NPC swap (Only the hair), or the
+  // one the Hairstyles panel shows (hairTry: a look id, '' for none, null when the panel shows nothing)
+  const hairTry = {lucia: null, jason: null};
+  const npcNow = w => {
+    let x = null;
+    try { x = host.npcLook?.(w) || null; } catch { x = null; }
+    const id = M?.N ? M.N.lookId(x) : (x?.id || ''), hair = hairTry[w] ?? x?.hair ?? '';
+    return hair ? `${id}|${hair}` : id;
+  };
+  // the hair of an NPC look on the character as they are; answers false when the assets have no strands for it
+  async function tryHair(w, id) {
+    if (w !== 'lucia' && w !== 'jason') return false;
+    const x = id ? (await npcIndex())?.[w]?.[id] : null, ok = !id || !!(x?.hair && x.strands);
+    hairTry[w] = id && !ok ? '' : id || null;
+    if (who === w && base && !paused && npcNow(w) !== npcWant) await setCharacter(w, {shape});
+    return ok;
+  }
   function npcIndex() {
     const a = host.models3d?.()?.assets, b = typeof a?.base === 'string' ? a.base : '';
     if (!b || !M?.N) return Promise.resolve(null);
@@ -652,11 +668,12 @@ export function create(ctx = {}) {
     charBusy = cj;
     if (!(await ensureView())) return;
     // the NPC's own model in place of the player's, when the assets have it
-    const nid = npcWant = npcNow(w);
-    if (nid) {
-      const n = (await npcIndex())?.[w]?.[nid];
+    npcWant = npcNow(w);
+    if (npcWant) {
+      const [nid, hid] = npcWant.split('|'), idx = (await npcIndex())?.[w], n = nid ? idx?.[nid] : null, hair = hid ? idx?.[hid] : null;
       if (w !== who || cj !== charJob) return;                  // another character was asked for meanwhile
       C = M.N.charFor(C, n) || C;
+      if (hair?.hair && hair.strands) C = {...C, hair: hair.hair};
     }
     const v = view;
     const job = ++dressJob;
@@ -1921,5 +1938,5 @@ export function create(ctx = {}) {
     el?.querySelector?.('[data-wdx-view]')?.remove?.();
     el = null; dom = {}; stage = null;
   }
-  return {mount, setCharacter, dress, preview, endPreview, camera, highlight, setHidden, setQuality, setStage, renderTo, stats, three, showLook, on, wear, prefetch, pause, holdPose, idle: setIdle, repaint, redraw, makeup, makeRoom, dispose};
+  return {mount, setCharacter, dress, preview, endPreview, camera, highlight, setHidden, setQuality, setStage, renderTo, stats, three, showLook, on, wear, prefetch, pause, holdPose, idle: setIdle, repaint, redraw, makeup, tryHair, makeRoom, dispose};
 }

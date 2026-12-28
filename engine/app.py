@@ -11414,6 +11414,12 @@ class H(BaseHTTPRequestHandler):
                     return self._send(200, charlooks.generated())
             except Exception as e:
                 return self._send(500, {'error': 'internal', 'detail': self._why(e)})
+        if path == '/api/charlooks/hairs':            # NPC hairstyles: each style once, with the looks that wear it (npchairs.gallery, 1.70.0): no save read
+            try:
+                import npchairs
+                return self._send(200, npchairs.gallery())
+            except Exception as e:
+                return self._send(500, {'error': 'internal', 'detail': self._why(e)})
         if path == '/api/charlooks/hash':             # 1.62.0 (anyhash-162): what a typed custom hash is (charlookshash.check): no save read
             q = parse_qs(url.query)
             try:

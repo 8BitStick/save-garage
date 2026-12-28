@@ -69,8 +69,6 @@
   & .wdx-br-cats { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-block-end: .35rem; }
   & .wdx-br-cats .wdx-br-chip { flex: none; }
   & .wdx-acts .btn.primary { padding-inline: .8rem; }
-  & .wdx-acts .btn[data-wdx-share] { flex: none; inline-size: 2.75rem; padding: 0; justify-content: center; }
-  & .wdx-acts .btn[data-wdx-share] > span { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
 /* the two sides: what is worn and Write to save are one panel, the button always at its foot */
@@ -83,7 +81,7 @@
 .wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) .wdx-wearbox { display: block; min-block-size: 0; max-block-size: none; align-self: stretch; border-block-end: 0; border-end-start-radius: 0; border-end-end-radius: 0; scrollbar-width: thin; scrollbar-color: var(--sg-night-700) transparent; }
 .wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) .wdx-foot { flex-direction: column; flex-wrap: nowrap; align-items: stretch; margin-block-start: calc(-1 * var(--wdx-gap)); border-block-start-color: var(--sg-line-2); border-start-start-radius: 0; border-start-end-radius: 0; }
 .wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) .wdx-foot .wdx-sum { flex: none; }
-.wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) .wdx-acts { flex-wrap: wrap; margin: 0; }      /* long words (Arabic, Polish): Share on a line of its own */
+.wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) .wdx-acts { flex-direction: column; align-items: stretch; margin: 0; }
 .wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) .wdx-acts .btn.primary { flex: 1 0 auto; max-inline-size: 100%; justify-content: center; min-block-size: 2.75rem; white-space: nowrap; }
 .wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) .wdx-snack { inset-inline: 0; max-inline-size: none; inline-size: auto; }
 
@@ -159,6 +157,8 @@
 .wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) {
   & .wdx-wear-end { margin-inline-start: auto; }
   & .wdx-acts .btn { padding-inline: 1rem; min-inline-size: 0; }
+  & .wdx-keep { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  & .wdx-keep .btn { padding-inline: .5rem; min-block-size: 2.5rem; font-size: var(--sg-text-small); line-height: 1.15; white-space: normal; text-align: center; }
   & .wdx-wear { grid-template-columns: minmax(0, 1fr); }
   & .wdx-chips { flex-direction: column; align-items: stretch; gap: .35rem; padding: .25rem 0; overflow: visible; }
   & .wdx-chip { flex-wrap: wrap; inline-size: 100%; min-inline-size: 0; max-inline-size: none; box-shadow: none; }
