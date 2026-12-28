@@ -12162,5 +12162,9 @@
 "Takes the place of:": "Заменяет:",
 "The new car’s parts can be changed after you send this save back and download it again.": "Детали новой машины можно изменить после того, как ты отправишь это сохранение обратно и скачаешь его снова.",
 "A player reports that the game crashed when calling a car from there.": "Один игрок сообщает, что игра вылетела, когда он вызвал машину оттуда.",
-"One PS5 player also reports that the character you aren’t playing only follows you around inside the homes, and that the love scenes there don’t start.": "Один игрок на PS5 также сообщает, что персонаж, за которого ты не играешь, в домах просто ходит за тобой, а любовные сцены там не начинаются."
+"One PS5 player also reports that the character you aren’t playing only follows you around inside the homes, and that the love scenes there don’t start.": "Один игрок на PS5 также сообщает, что персонаж, за которого ты не играешь, в домах просто ходит за тобой, а любовные сцены там не начинаются.",
+"Leave out the skin marks (experimental)": "Убрать отметины на коже (экспериментально)",
+"Tick this if the skin looks sunburnt in the game. This face brings skin marks of its own, such as freckles, scars or shading, and on another skin they can turn it red. It fixed Bailey on a PS5. For this look it isn’t tested.": "Включи это, если в игре кожа выглядит обгоревшей на солнце. У этого лица есть свои отметины на коже, например веснушки, шрамы или тени, и на другой коже они могут стать красными. С Bailey это помогло на PS5. Для этого образа не проверено.",
+"A look from NPC swap is sunburnt in the game": "Образ из раздела «Замена на NPC» в игре выглядит обгоревшим",
+"Pick the look again and tick Leave out the skin marks, or keep the own skin.": "Выбери образ ещё раз и включи «Убрать отметины на коже» или оставь свою кожу."
 }

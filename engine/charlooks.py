@@ -492,6 +492,7 @@ WHERE IT WRITES (PlayerAppearance 9653b39d, the character's entry, like storyhai
   other ways back (an earlier download, the Barber, the body sliders).
 
 WHAT IT CHANGES ({'experimental': True, 'lucia': {'preset': id, 'parts': ['face', 'hair', 'body', 'outfit'],
+                  'omitMarks': True (1.70.0: the look without its skin overlays, skin_marks),
                   'ownSkin': True (any look that brings another character's skin, own_skin_strips: 1.60.0 for an
                   unsure look, 1.63.0 for a confirmed look too as an opt-in), 'addPieces': True (a recipe look with
                   RECIPE_PIECES only, 1.62.0), 'redraw': True (EXPERIMENTAL FIRST-ZONE REDRAW, vickiredraw2-164: a
@@ -1170,6 +1171,25 @@ def skin_unsure(p):
     return own_skin_strips(p)
 
 
+def skin_marks(p):
+    """The skin overlays a look's face brings (freckles, shading, scars of that character's own skin). 1.70.0: on the
+    player's skin they can turn it red. Bailey's did on a PS5 (SKIN_FIX), a face with two of them did for
+    sir_galahad172, and Raul, who has two, comes up burnt for ridiona and seven5178 (Discord). 'omitMarks' with a preset
+    leaves them out, off by default: which of the other looks need it nobody has shown."""
+    return [k for k, _ in p.get('face') or [] if ROLES.get(k) == 'overlay']
+
+
+def without_marks(p):
+    off = set(skin_marks(p))
+    return {**p, 'omitMarks': True, **{g: [list(x) for x in p.get(g) or [] if x[0] not in off] for g in ('face', 'worn')}}
+
+
+def marks_entry(p):
+    """read()'s 'marks': how many skin marks the box would leave out; none for a look proven on a console or written whole."""
+    n = 0 if proven(p) or p.get('whole') or p.get('rawworn') else len(skin_marks(p))
+    return {'marks': n} if n else {}
+
+
 def own_skin(p):
     """The look with the player's own skin ('ownSkin'): its kits of SKIN_ROLES out of every group and of the worn
     pieces. The player's own skin kits stay where the records hold them (keeps_own), and reskin() puts the game's own
@@ -1565,7 +1585,7 @@ _BRINGS = {}
 
 def _brings(who, p):
     """(kits, roles, barber kinds) a look puts into the look records, for look_group."""
-    key = (who, p.get('id'), bool(p.get('ownSkin')), bool(p.get('omitScars')))
+    key = (who, p.get('id'), bool(p.get('ownSkin')), bool(p.get('omitScars')), bool(p.get('omitMarks')))
     if key not in _BRINGS:
         kits = {k for g in GROUPS for k, _ in p.get(g) or []}
         kinds = {_bkind(who, k) for k in kits} - {None}
@@ -1952,7 +1972,7 @@ def _text(kits):
 
 
 def _choice(who, c):
-    if not isinstance(c, dict) or set(c) - {'preset', 'parts', 'restore', 'shape', 'size', 'ownSkin', 'omitMandyDecals', 'omitScars', 'addPieces', 'redraw', 'custom', 'bare', 'hashes', 'resetShape'} or ('preset' in c and 'restore' in c):
+    if not isinstance(c, dict) or set(c) - {'preset', 'parts', 'restore', 'shape', 'size', 'ownSkin', 'omitMandyDecals', 'omitScars', 'omitMarks', 'addPieces', 'redraw', 'custom', 'bare', 'hashes', 'resetShape'} or ('preset' in c and 'restore' in c):
         raise fl.FeatureError('bad_request', who)
     if 'resetShape' in c:                          # BODY SLIDERS reset (resetsliders-164): take every slider kit out, alone
         if c['resetShape'] is not True or set(c) - {'resetShape'}:
@@ -1974,6 +1994,8 @@ def _choice(who, c):
                                     or (who, c.get('preset')) != ('lucia', 'mandy')):
         raise fl.FeatureError('bad_request', who)
     if 'omitScars' in c and (not isinstance(c['omitScars'], bool) or (who, c.get('preset')) != ('lucia', 'nicole')):
+        raise fl.FeatureError('bad_request', who)
+    if 'omitMarks' in c and (not isinstance(c['omitMarks'], bool) or 'preset' not in c):   # 1.70.0 (skin_marks)
         raise fl.FeatureError('bad_request', who)
     if 'ownSkin' in c and (not isinstance(c['ownSkin'], bool) or 'preset' not in c):     # 1.60.0 (npcskin)
         raise fl.FeatureError('bad_request', who)
@@ -2055,6 +2077,8 @@ def _choice(who, c):
             raise fl.FeatureError('bad_request', who)
         off = SCAR_DECALS | MAKEUP_DECALS
         p = {**p, 'omitScars': True, **{g: [list(x) for x in p[g] if x[0] not in off] for g in ('face', 'body', 'worn')}}
+    if c.get('omitMarks') and 'face' in parts and skin_marks(p) and not p.get('whole'):   # 1.70.0: nothing to leave out, nothing done
+        p = without_marks(p)
     if c.get('addPieces'):            # 1.62.0 (nikoraid): a recipe look's other pieces too, for a look with them only
         if not recipe_of(p) or (who, pid) not in RECIPE_PIECES:
             raise fl.FeatureError('bad_request', who)
@@ -3546,7 +3570,7 @@ def _short(p):
     kits = [k for k in p['outfit'] if k[1] in OUTFIT_STATES]
     return {'id': p['id'], 'name': p['name'], 'model': p['model'], 'src': 'gen', 'gen': True, 'kind': p['kind'],
             'faceOnly': bool(p.get('faceOnly')), 'tested': proven(p), **({'skinUnsure': True} if skin_unsure(p) else {}),
-            **({'ownSkin': True} if own_skin_strips(p) else {}),       # 1.63.0 (lucskintoggle): the box is offered
+            **({'ownSkin': True} if own_skin_strips(p) else {}), **marks_entry(p),       # 1.63.0 (lucskintoggle): the box is offered
             'kits': {g: len(p[g]) for g in GROUPS}, 'parts': [g for g in GROUPS if p.get(g)],
             'outfit': {'kits': ' '.join(k if s == BASE else '%s.%s' % (k, s) for k, s in kits), 'label': 'cbe62f7c',
                        'flag': 0, 'allowUnwritten': True} if kits else None,
@@ -3688,6 +3712,7 @@ def read(b, lazy=False):
                                     'faceOnly': bool(p.get('faceOnly')), 'coverage': coverage_brief(p),
                                     **({'skinUnsure': True} if skin_unsure(p) else {}),
                                     **({'ownSkin': True} if own_skin_strips(p) else {}),    # 1.63.0 (lucskintoggle)
+                                    **marks_entry(p),                                       # 1.70.0 (omitMarks)
                                     # 1.70.0 (vicki23): the first-zone redraw (vickiredraw2-164) is no longer offered;
                                     # _fit puts what the game drops there, and the redraw's body controls would take
                                     # its room. A pick saved with it still goes through.
@@ -3827,7 +3852,8 @@ def _apply_from(b, choice):
             # 1.70.0 (GitHub #771: a line at the neck): with the player's own skin kept, the other look's face leaves its
             # skin tone out too. Before, it still came with the face, over the body the box had kept the own skin on.
             skin = {'ownSkin': True} if c.get('ownSkin') is True and own_skin_strips(q) else {}
-            more[g][w] = {'preset': pid, 'parts': [g], **skin, **({'hashes': c['hashes']} if 'hashes' in c else {})}
+            marks = {'omitMarks': True} if g == 'face' and c.get('omitMarks') is True else {}
+            more[g][w] = {'preset': pid, 'parts': [g], **skin, **marks, **({'hashes': c['hashes']} if 'hashes' in c else {})}
         first[w] = {k: v for k, v in c.items() if k not in (*FROM.values(), 'custom', 'bare')}
         # the box for the second look's skin alone: the first look has none to leave out, so nothing is asked of it
         if any('ownSkin' in more[g].get(w, {}) for g in FROM) and not own_skin_strips(_preset(w, preset)):
@@ -4039,6 +4065,8 @@ def apply(b, choice):
             log[-1]['omitMandyDecals'] = True
         if kind == 'preset' and arg[0].get('omitScars'):
             log[-1]['omitScars'] = True
+        if kind == 'preset' and arg[0].get('omitMarks'):
+            log[-1]['omitMarks'] = True
         if kind == 'preset' and arg[0].get('ownSkin'):     # 1.60.0 (npcskin): the player's own skin kept
             log[-1]['ownSkin'] = True
         if kind == 'preset' and look_pieces(arg[0], arg[1]):   # 1.60.0 (kodakchain): a look's own pieces worn too

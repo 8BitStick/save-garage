@@ -12162,5 +12162,9 @@
 "Takes the place of:": "取代的車：",
 "The new car’s parts can be changed after you send this save back and download it again.": "把這個存檔傳送回去並重新下載後，就可以更改新車的零件。",
 "A player reports that the game crashed when calling a car from there.": "有玩家回報，從那裡叫車時遊戲當掉了。",
-"One PS5 player also reports that the character you aren’t playing only follows you around inside the homes, and that the love scenes there don’t start.": "一位 PS5 玩家還反映，你沒有操控的角色在住處裡只會跟著你走，那裡的親密場景也不會觸發。"
+"One PS5 player also reports that the character you aren’t playing only follows you around inside the homes, and that the love scenes there don’t start.": "一位 PS5 玩家還反映，你沒有操控的角色在住處裡只會跟著你走，那裡的親密場景也不會觸發。",
+"Leave out the skin marks (experimental)": "去掉皮膚痕跡（實驗性）",
+"Tick this if the skin looks sunburnt in the game. This face brings skin marks of its own, such as freckles, scars or shading, and on another skin they can turn it red. It fixed Bailey on a PS5. For this look it isn’t tested.": "如果遊戲裡皮膚看起來像曬傷，就勾選這一項。這張臉帶有自己的皮膚痕跡，例如雀斑、傷疤或陰影，放在別的皮膚上可能會讓皮膚發紅。在 PS5 上，這樣做修好了 Bailey。這個外觀還沒有測試過。",
+"A look from NPC swap is sunburnt in the game": "「NPC 換裝」的外觀在遊戲裡像曬傷",
+"Pick the look again and tick Leave out the skin marks, or keep the own skin.": "重新選擇這個外觀，勾選「去掉皮膚痕跡」，或者保留原來的皮膚。"
 }

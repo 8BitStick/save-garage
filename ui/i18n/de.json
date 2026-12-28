@@ -12162,5 +12162,9 @@
 "Takes the place of:": "Ersetzt:",
 "The new car’s parts can be changed after you send this save back and download it again.": "Die Teile des neuen Autos lassen sich ändern, nachdem du diesen Spielstand zurückgeschickt und neu heruntergeladen hast.",
 "A player reports that the game crashed when calling a car from there.": "Ein Spieler berichtet, dass das Spiel abgestürzt ist, als er ein Auto von dort gerufen hat.",
-"One PS5 player also reports that the character you aren’t playing only follows you around inside the homes, and that the love scenes there don’t start.": "Ein PS5-Spieler berichtet auch, dass die Figur, die du gerade nicht spielst, dir in den Häusern nur hinterherläuft und dass die Liebesszenen dort nicht starten."
+"One PS5 player also reports that the character you aren’t playing only follows you around inside the homes, and that the love scenes there don’t start.": "Ein PS5-Spieler berichtet auch, dass die Figur, die du gerade nicht spielst, dir in den Häusern nur hinterherläuft und dass die Liebesszenen dort nicht starten.",
+"Leave out the skin marks (experimental)": "Hautmale weglassen (experimentell)",
+"Tick this if the skin looks sunburnt in the game. This face brings skin marks of its own, such as freckles, scars or shading, and on another skin they can turn it red. It fixed Bailey on a PS5. For this look it isn’t tested.": "Setz hier ein Häkchen, wenn die Haut im Spiel nach Sonnenbrand aussieht. Dieses Gesicht bringt eigene Hautmale mit, zum Beispiel Sommersprossen, Narben oder Schattierungen, und auf anderer Haut können sie rot werden. Bei Bailey hat das auf einer PS5 geholfen. Für diesen Look ist es nicht getestet.",
+"A look from NPC swap is sunburnt in the game": "Ein Look aus dem NPC-Tausch hat im Spiel Sonnenbrand",
+"Pick the look again and tick Leave out the skin marks, or keep the own skin.": "Wähle den Look noch einmal und setz das Häkchen bei „Hautmale weglassen“, oder behalte die eigene Haut."
 }

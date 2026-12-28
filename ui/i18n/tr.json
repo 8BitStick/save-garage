@@ -12162,5 +12162,9 @@
 "Takes the place of:": "Yerine geçtiği araç:",
 "The new car’s parts can be changed after you send this save back and download it again.": "Yeni arabanın parçaları, bu kaydı geri gönderip yeniden indirdikten sonra değiştirilebilir.",
 "A player reports that the game crashed when calling a car from there.": "Bir oyuncu, oradan araba çağırdığında oyunun çöktüğünü bildiriyor.",
-"One PS5 player also reports that the character you aren’t playing only follows you around inside the homes, and that the love scenes there don’t start.": "Bir PS5 oyuncusu, oynamadığınız karakterin evlerin içinde yalnızca sizi takip ettiğini ve oradaki aşk sahnelerinin başlamadığını da bildiriyor."
+"One PS5 player also reports that the character you aren’t playing only follows you around inside the homes, and that the love scenes there don’t start.": "Bir PS5 oyuncusu, oynamadığınız karakterin evlerin içinde yalnızca sizi takip ettiğini ve oradaki aşk sahnelerinin başlamadığını da bildiriyor.",
+"Leave out the skin marks (experimental)": "Cilt izlerini dışarıda bırak (deneysel)",
+"Tick this if the skin looks sunburnt in the game. This face brings skin marks of its own, such as freckles, scars or shading, and on another skin they can turn it red. It fixed Bailey on a PS5. For this look it isn’t tested.": "Oyunda cilt güneş yanığı gibi görünüyorsa bunu işaretleyin. Bu yüz çil, yara izi veya gölge gibi kendi cilt izlerini getirir ve başka bir ciltte bunlar kızarıklığa yol açabilir. Bailey’de bir PS5’te işe yaradı. Bu görünüm için test edilmedi.",
+"A look from NPC swap is sunburnt in the game": "NPC değişimi’nden bir görünüm oyunda güneş yanığı gibi",
+"Pick the look again and tick Leave out the skin marks, or keep the own skin.": "Görünümü yeniden seçip Cilt izlerini dışarıda bırak’ı işaretleyin veya kendi cildini koruyun."
 }

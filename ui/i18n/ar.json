@@ -12162,5 +12162,9 @@
 "Takes the place of:": "تحل محل:",
 "The new car’s parts can be changed after you send this save back and download it again.": "يمكن تغيير قطع السيارة الجديدة بعد أن ترسل هذا الحفظ وتنزّله من جديد.",
 "A player reports that the game crashed when calling a car from there.": "أبلغ لاعب أن اللعبة تعطلت عندما استدعى سيارة من هناك.",
-"One PS5 player also reports that the character you aren’t playing only follows you around inside the homes, and that the love scenes there don’t start.": "يذكر لاعب على PS5 أيضًا أن الشخصية التي لا تلعب بها تكتفي بالسير خلفك داخل المنازل، وأن المشاهد الحميمة هناك لا تبدأ."
+"One PS5 player also reports that the character you aren’t playing only follows you around inside the homes, and that the love scenes there don’t start.": "يذكر لاعب على PS5 أيضًا أن الشخصية التي لا تلعب بها تكتفي بالسير خلفك داخل المنازل، وأن المشاهد الحميمة هناك لا تبدأ.",
+"Leave out the skin marks (experimental)": "استبعاد علامات البشرة (تجريبي)",
+"Tick this if the skin looks sunburnt in the game. This face brings skin marks of its own, such as freckles, scars or shading, and on another skin they can turn it red. It fixed Bailey on a PS5. For this look it isn’t tested.": "فعّل هذا الخيار إذا بدت البشرة محروقة من الشمس في اللعبة. هذا الوجه يجلب علامات بشرة خاصة به، مثل النمش أو الندوب أو التظليل، وقد تجعل بشرة أخرى حمراء. هذا أصلح Bailey على PS5. ولم يُختبر مع هذا المظهر.",
+"A look from NPC swap is sunburnt in the game": "مظهر من «تبديل NPC» يبدو محروقًا من الشمس في اللعبة",
+"Pick the look again and tick Leave out the skin marks, or keep the own skin.": "اختر المظهر من جديد وفعّل «استبعاد علامات البشرة»، أو احتفظ بالبشرة الأصلية."
 }
