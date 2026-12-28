@@ -9792,7 +9792,6 @@
 "Turn on Experimental at the top of the Garage tab to change this car’s parts.": "Active Expérimental en haut de l’onglet Garage pour changer les pièces de cette voiture.",
 "An edition car comes as the game delivers it, so its parts can’t be changed here.": "Une voiture d’édition arrive telle que le jeu la livre, donc ses pièces ne peuvent pas être changées ici.",
 "A Standout Vehicle comes with its own parts, so they can’t be changed here.": "Un véhicule standout arrive avec ses propres pièces, donc elles ne peuvent pas être changées ici.",
-"The new car can be upgraded, and changed in the Car Editor Studio, once it is in your save. Save edits first: Save Garage writes those changes into the car’s record, which the new car only gets when it is saved.": "La nouvelle voiture pourra être améliorée, et modifiée dans le Car Editor Studio, une fois dans ta sauvegarde. Enregistre d’abord les modifications : Save Garage écrit ces changements dans la fiche de la voiture, que la nouvelle voiture ne reçoit qu’à l’enregistrement.",
 "Experimental, tested on PS5 by players": "Expérimental, testé sur PS5 par des joueurs",
 "Tested on a PS5 by players: the body changed in the game with no problems. Not tested on an Xbox yet. Keep a backup of your save.": "Testé sur une PS5 par des joueurs : le corps a changé dans le jeu sans problème. Pas encore testé sur Xbox. Garde une copie de ta sauvegarde.",
 "A piece is worn in a way the game hasn’t used for it. Wear it the usual way, or turn on “Also save untested ways of wearing a piece and untested names” under Problems and options.": "Une pièce est portée d’une façon que le jeu n’a pas utilisée pour elle. Porte-la de la façon habituelle, ou active « Enregistrer aussi les façons de porter et les noms non testés » dans Problèmes et options.",
@@ -12157,5 +12156,9 @@
 "Open the new Wardrobe, then press Make-up.": "Ouvre la nouvelle Garde-robe, puis appuie sur Maquillage.",
 "The wardrobe in a story mission is empty or only shows Exit": "La garde-robe d’une mission d’histoire est vide ou n’affiche que Exit",
 "Stuck story missions takes the mission’s own clothes out again, so the game can hand them out.": "Missions d’histoire bloquées retire les vêtements de la mission, pour que le jeu puisse les donner.",
-"Stuck in the mission right now and can’t save there? Close the game, open the last save you made before the mission here and fix that one. Send it back, load it and start the mission again.": "Tu es bloqué dans la mission et tu ne peux pas y sauvegarder ? Ferme le jeu, ouvre ici la dernière sauvegarde faite avant la mission et corrige celle-là. Renvoie-la, charge-la et recommence la mission."
+"Stuck in the mission right now and can’t save there? Close the game, open the last save you made before the mission here and fix that one. Send it back, load it and start the mission again.": "Tu es bloqué dans la mission et tu ne peux pas y sauvegarder ? Ferme le jeu, ouvre ici la dernière sauvegarde faite avant la mission et corrige celle-là. Renvoie-la, charge-la et recommence la mission.",
+"Change the new car": "Modifier la nouvelle voiture",
+"Keep the old car": "Garder l’ancienne voiture",
+"Takes the place of:": "Remplace :",
+"The new car’s parts can be changed after you send this save back and download it again.": "Les pièces de la nouvelle voiture peuvent être modifiées après avoir renvoyé cette sauvegarde et l’avoir téléchargée à nouveau."
 }

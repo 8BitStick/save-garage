@@ -9792,7 +9792,6 @@
 "Turn on Experimental at the top of the Garage tab to change this car’s parts.": "請在「車庫」標籤頁頂部開啟「實驗性」，才能變更這輛車的零件。",
 "An edition car comes as the game delivers it, so its parts can’t be changed here.": "版本車輛會以遊戲交付時的樣子送達，所以無法在這裡變更它的零件。",
 "A Standout Vehicle comes with its own parts, so they can’t be changed here.": "特色車輛自帶專屬零件，所以無法在這裡變更。",
-"The new car can be upgraded, and changed in the Car Editor Studio, once it is in your save. Save edits first: Save Garage writes those changes into the car’s record, which the new car only gets when it is saved.": "新車進入你的存檔後，才能升級並在 Car Editor Studio 中變更。請先儲存修改：Save Garage 會把這些變更寫入車輛記錄，而新車要到儲存時才會有記錄。",
 "Experimental, tested on PS5 by players": "實驗性，已由玩家在 PS5 上測試",
 "Tested on a PS5 by players: the body changed in the game with no problems. Not tested on an Xbox yet. Keep a backup of your save.": "已由玩家在 PS5 上測試：遊戲中的身體變化沒有任何問題。尚未在 Xbox 上測試。請保留存檔的備份。",
 "A piece is worn in a way the game hasn’t used for it. Wear it the usual way, or turn on “Also save untested ways of wearing a piece and untested names” under Problems and options.": "有一件衣物的穿法是遊戲沒給它用過的。照平常的穿法穿，或在「問題和選項」中開啟「同時儲存未經測試的穿法和未經測試的名稱」。",
@@ -12157,5 +12156,9 @@
 "Open the new Wardrobe, then press Make-up.": "開啟新衣櫃，然後按「妝容」。",
 "The wardrobe in a story mission is empty or only shows Exit": "劇情任務裡的衣櫃是空的，或只顯示 Exit",
 "Stuck story missions takes the mission’s own clothes out again, so the game can hand them out.": "「卡住的劇情任務」會把任務自己的衣服再取出來，讓遊戲可以發放。",
-"Stuck in the mission right now and can’t save there? Close the game, open the last save you made before the mission here and fix that one. Send it back, load it and start the mission again.": "現在卡在任務裡，而且在那裡不能儲存？關閉遊戲，在這裡開啟任務之前的最後一個存檔並修復它。傳送回去，載入後重新開始任務。"
+"Stuck in the mission right now and can’t save there? Close the game, open the last save you made before the mission here and fix that one. Send it back, load it and start the mission again.": "現在卡在任務裡，而且在那裡不能儲存？關閉遊戲，在這裡開啟任務之前的最後一個存檔並修復它。傳送回去，載入後重新開始任務。",
+"Change the new car": "更改新車",
+"Keep the old car": "保留舊車",
+"Takes the place of:": "取代的車：",
+"The new car’s parts can be changed after you send this save back and download it again.": "把這個存檔傳送回去並重新下載後，就可以更改新車的零件。"
 }

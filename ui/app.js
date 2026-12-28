@@ -17327,8 +17327,8 @@
     const exp = gaExpOn(file), bad = [];
     for (const [key, a] of Object.entries(g.add)) {
       if (a.edition || !a.spot) continue;
-      const o = spots.get(a.spot);
-      if (o && !o.car && (a.standout ? gaStandoutGarage(o.garage) : ((!o.garage.ambient || exp) && o.garage.kind !== 'impound'))) o.car = {pick: a, key}; else bad.push(key);
+      const o = spots.get(a.spot), out = o?.car?.v && g.remove[o.id] ? o.car.v : null;   // out: the car it takes the place of (gaReplEdit)
+      if (o && (!o.car || out) && (a.standout ? gaStandoutGarage(o.garage) : ((!o.garage.ambient || exp) && o.garage.kind !== 'impound'))) o.car = {pick: a, key, ...(out ? {out} : {})}; else bad.push(key);
     }
     for (const [uid, sh] of Object.entries(g.shared || {})) {         // a shared car into a free spot (vehicleshare.py)
       if (!sh.spot) continue;
@@ -18940,14 +18940,34 @@
   // 1.60.0 (Discord, _sandyyshores_: "swapped-in cars can't be upgraded straight away"): not a game rule but Save
   // Garage's: upgrades and the studio's parts are written into a car's record, and the car swapped in gets its record
   // when the edit is saved
-  const GA_REPL_LATER = 'The new car can be upgraded, and changed in the Car Editor Studio, once it is in your save. Save edits first: Save Garage writes those changes into the car’s record, which the new car only gets when it is saved.';
+// 1.70.0 (GitHub #884, mattia39casti): "Save edits first" didn't help, since Save Garage always starts from the save as
+  // it was downloaded. A replacement is byte for byte the old car's removal and an add in its spot (garage.py), and an
+  // added car's parts, paint and plate can be changed at once: gaReplEdit turns the one into the other when asked
+  const GA_REPL_LATER = 'The new car’s parts can be changed after you send this save back and download it again.';
+  function gaReplCan(file, r) {
+    const G = S.garage[file], sp = (G?.spots || []).find(x => x.id === r?.spot), m = r && gaIndex(G).byId.get(r.model);
+    return !!(m && sp && !r.standout && (!sp.ambient || gaExpOn(file)) && gaIndex(G).props.get(sp.property)?.kind !== 'impound'
+      && (r.police || r.policeSpec || gaAutoRecord(m) === 'donor'));
+  }
+  function gaReplEdit(file, spot) {
+    const g = gaDraft(file), r = g.replace[spot];
+    if (!gaReplCan(file, r)) return null;
+    const {v, label} = gaCarAt(file, spot);
+    delete g.replace[spot];
+    g.remove[spot] = {spot, ident: r.ident, model: v?.model, label};
+    const a = gaPut(g, {model: r.model, spot, record: 'donor', ...(r.police ? {police: true} : {}), ...(r.police && r.variant ? {variant: r.variant} : {}),
+      ...(!r.police && r.policeSpec ? {policeSpec: true} : {})});
+    gaTidy(file);
+    return 'a:' + gaKey(a);
+  }
   // the controls of a car parked in a garage spot. 1.53.0: the card has one main button, Change this car (the old
   // Customize), which opens the car's panel; Mod shop, Remove tracker, Replace and Remove are in that panel
   // (ga3MoreActs). A car taken out or replaced keeps its Keep this car on the card
   function gaCarActions(file, v, o, sid) {
     const g = gaDraft(file), spot = esc(o.id);
     if (g.remove[o.id]) return `<div class="ga-car-acts"><button class="btn small" data-act="ga-rmcar" data-spot="${spot}" aria-describedby="${sid}-n">${ic('restore')}Keep this car</button></div>`;
-    if (g.replace[o.id]) return `<div class="ga-car-acts"><button class="btn small" data-act="ga-repl-undo" data-spot="${spot}" aria-describedby="${sid}-n">${ic('restore')}Keep this car</button></div><p class="note ga-repl-later">${esc(T(GA_REPL_LATER))}</p>`;
+    if (g.replace[o.id]) return `<div class="ga-car-acts"><button class="btn small" data-act="ga-repl-undo" data-spot="${spot}" aria-describedby="${sid}-n">${ic('restore')}Keep this car</button>${gaReplCan(file, g.replace[o.id]) ? `<button class="btn small" data-act="ga-repl-edit" data-spot="${spot}">${ic('wrench')}<span>${esc(T('Change the new car'))}</span></button></div>`
+      : `</div><p class="note ga-repl-later">${esc(T(g.replace[o.id].standout ? 'A Standout Vehicle comes with its own parts, so they can’t be changed here.' : GA_REPL_LATER))}</p>`}`;
     const shRep = vshAt(g, o.id);
     if (shRep?.replace) return `<div class="ga-car-acts"><button class="btn small quiet" data-act="vsh-undo" data-uid="${esc(shRep.uid)}" aria-describedby="${sid}-n">${ic('restore')}Keep this car</button></div>`;
     // every car with a record has a plate to change or (where it can't be) to see why; the panel opens for every car now
@@ -19175,6 +19195,7 @@
             ${rep ? `<div class="ga-repl-banner"><span class="vh">Will be replaced by</span>${ic('arrow-right', true)}${carName((rep.standout || rep.police || rep.policeSpec) ? {label: rep.label} : repM || {label: rep.label || rep.model})}</div>` : ''}
             ${meta}
             ${c?.v ? gaCarActions(s.file, c.v, o, sid) : c?.pick?.shared ? `<div class="ga-car-acts"><button class="btn small quiet" data-act="vsh-undo" data-uid="${esc(c.pick.shared.uid)}">${ic('restore')}Undo</button></div>`
+              : c?.out ? `<p class="note ga-swap-note"><span>${esc(T('Takes the place of:'))}</span> <span data-no-i18n>${esc(X.byId.get(c.out.model)?.label || c.out.label || c.out.model)}</span></p><div class="ga-car-acts"><button class="btn small" data-act="ga-remove" data-key="${esc(c.key)}">${ic('restore')}Keep the old car</button>${stAddWrites(c.pick) ? geBtn('a:' + c.key, m?.label || '') : ''}</div>`
               : c?.pick ? `<div class="ga-car-acts"><button class="btn small quiet" data-act="ga-remove" data-key="${esc(c.key)}">${ic('restore')}Undo</button></div>` : ''}
           </div>
         </div>${panel}</li>`;
@@ -36347,6 +36368,12 @@
         ((spot && ($(`[data-act="ga-replace"][data-spot="${CSS.escape(spot)}"]`) || $(`[data-act="ga-customize"][data-spot="${CSS.escape(spot)}"]`))) || $('#ga-mine-q'))?.focus({preventScroll: true});
         return;
       }
+      if (a === 'ga-repl-edit') {               // the new car's parts and paint at once (#884)
+        const id = gaReplEdit(s.file, b.dataset.spot);
+        if (id) stOpen(S.ga.sub, id);
+        gaRender(); $('[data-ge3d-host]')?.focus({preventScroll: true});
+        return;
+      }
       if (a === 'ga-repl-undo') {               // keep the car that was going to be replaced
         const spot = b.dataset.spot; delete g.replace[spot]; gaTidy(s.file); gaRender();
         ($(`[data-act="ga-replace"][data-spot="${CSS.escape(spot)}"]`) || $(`[data-act="ga-customize"][data-spot="${CSS.escape(spot)}"]`) || $('[data-ga-q]'))?.focus({preventScroll: true});
@@ -36354,6 +36381,8 @@
       }
       if (a === 'ga-remove') {                  // the keyboard goes to the next car's Remove, else to the search
         const all = $$('[data-act="ga-remove"]'), i = all.indexOf(b);
+        const gone = gaPlan(s.file).spots.get(g.add[b.dataset.key]?.spot)?.car;
+        if (gone?.out && gone.key === b.dataset.key) delete g.remove[g.add[b.dataset.key].spot];   // the car it was to replace stays
         delete g.add[b.dataset.key]; gaTidy(s.file); gaRender();
         const left = $$('[data-act="ga-remove"]');
         (left[Math.min(i, left.length - 1)] || $('[data-ga-q]'))?.focus({preventScroll: true});

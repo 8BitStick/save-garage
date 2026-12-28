@@ -9815,7 +9815,6 @@
 "Turn on Experimental at the top of the Garage tab to change this car’s parts.": "Bật Thử nghiệm ở đầu tab Nhà để xe để thay đổi các bộ phận của ô tô này.",
 "An edition car comes as the game delivers it, so its parts can’t be changed here.": "Một chiếc xe phiên bản sẽ xuất hiện khi trò chơi cung cấp nó, vì vậy các bộ phận của nó không thể thay đổi ở đây.",
 "A Standout Vehicle comes with its own parts, so they can’t be changed here.": "Xe Nổi bật có các bộ phận riêng nên không thể thay đổi chúng ở đây.",
-"The new car can be upgraded, and changed in the Car Editor Studio, once it is in your save. Save edits first: Save Garage writes those changes into the car’s record, which the new car only gets when it is saved.": "Chiếc xe mới có thể được nâng cấp và thay đổi trong Car Editor Studio sau khi nó nằm trong tệp lưu của bạn. Lưu các chỉnh sửa trước: Save Garage ghi những thay đổi đó vào bản ghi của ô tô mà ô tô mới chỉ nhận được khi được lưu.",
 "Experimental, tested on PS5 by players": "Thử nghiệm, được người chơi thử nghiệm trên PS5",
 "Tested on a PS5 by players: the body changed in the game with no problems. Not tested on an Xbox yet. Keep a backup of your save.": "Đã được người chơi thử nghiệm trên PS5: thân máy thay đổi trong trò chơi mà không gặp vấn đề gì. Chưa được thử nghiệm trên Xbox. Giữ một bản sao lưu của tệp lưu của bạn.",
 "A piece is worn in a way the game hasn’t used for it. Wear it the usual way, or turn on “Also save untested ways of wearing a piece and untested names” under Problems and options.": "Một mảnh được mòn theo cách mà trò chơi chưa từng sử dụng. Đeo nó theo cách thông thường hoặc bật “Cũng lưu các cách mặc đồ chưa được kiểm tra và các tên chưa được kiểm tra” trong Sự cố và tùy chọn.",
@@ -12157,5 +12156,9 @@
 "Open the new Wardrobe, then press Make-up.": "Mở Tủ quần áo mới rồi nhấn Trang điểm.",
 "The wardrobe in a story mission is empty or only shows Exit": "Tủ quần áo trong một nhiệm vụ câu chuyện bị trống hoặc chỉ hiển thị Lối ra",
 "Stuck story missions takes the mission’s own clothes out again, so the game can hand them out.": "Nhiệm vụ câu chuyện bị mắc kẹt lấy lại quần áo của chính nhiệm vụ đó ra, để trò chơi có thể trao chúng.",
-"Stuck in the mission right now and can’t save there? Close the game, open the last save you made before the mission here and fix that one. Send it back, load it and start the mission again.": "Bạn đang bị kẹt trong nhiệm vụ và không thể lưu ở đó? Hãy đóng trò chơi, mở ở đây bản lưu cuối cùng trước nhiệm vụ và sửa bản đó. Gửi nó trở lại, tải nó và bắt đầu lại nhiệm vụ."
+"Stuck in the mission right now and can’t save there? Close the game, open the last save you made before the mission here and fix that one. Send it back, load it and start the mission again.": "Bạn đang bị kẹt trong nhiệm vụ và không thể lưu ở đó? Hãy đóng trò chơi, mở ở đây bản lưu cuối cùng trước nhiệm vụ và sửa bản đó. Gửi nó trở lại, tải nó và bắt đầu lại nhiệm vụ.",
+"Change the new car": "Đổi chiếc xe mới",
+"Keep the old car": "Giữ chiếc xe cũ",
+"Takes the place of:": "Thay cho:",
+"The new car’s parts can be changed after you send this save back and download it again.": "Có thể đổi phụ tùng của chiếc xe mới sau khi bạn gửi bản lưu này trở lại và tải xuống lại."
 }

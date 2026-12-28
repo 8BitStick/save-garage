@@ -9792,7 +9792,6 @@
 "Turn on Experimental at the top of the Garage tab to change this car’s parts.": "Bu aracın parçalarını değiştirmek için Garaj sekmesinin en üstünde Deneysel’i açın.",
 "An edition car comes as the game delivers it, so its parts can’t be changed here.": "Sürüm aracı oyunun teslim ettiği haliyle gelir, bu yüzden parçaları burada değiştirilemez.",
 "A Standout Vehicle comes with its own parts, so they can’t be changed here.": "Öne çıkan araç kendi parçalarıyla gelir, bu yüzden parçaları burada değiştirilemez.",
-"The new car can be upgraded, and changed in the Car Editor Studio, once it is in your save. Save edits first: Save Garage writes those changes into the car’s record, which the new car only gets when it is saved.": "Yeni araç kayıt dosyanıza girdikten sonra yükseltilebilir ve Car Editor Studio’da değiştirilebilir. Önce düzenlemeleri kaydedin: Save Garage bu değişiklikleri aracın kaydına yazar ve yeni araç kaydını ancak kaydedildiğinde alır.",
 "Experimental, tested on PS5 by players": "Deneysel, oyuncular tarafından PS5’te denendi",
 "Tested on a PS5 by players: the body changed in the game with no problems. Not tested on an Xbox yet. Keep a backup of your save.": "Oyuncular tarafından bir PS5’te denendi: vücut oyunda sorunsuz değişti. Henüz bir Xbox’ta denenmedi. Kaydınızın bir yedeğini saklayın.",
 "A piece is worn in a way the game hasn’t used for it. Wear it the usual way, or turn on “Also save untested ways of wearing a piece and untested names” under Problems and options.": "Bir parça, oyunun onun için kullanmadığı bir şekilde giyiliyor. Onu her zamanki gibi giydirin veya Sorunlar ve seçenekler altında “Ayrıca bir parçanın denenmemiş giyiliş şekillerini ve denenmemiş adları da kaydet” seçeneğini açın.",
@@ -12157,5 +12156,9 @@
 "Open the new Wardrobe, then press Make-up.": "Yeni Gardırop’u aç, sonra Makyaj’a bas.",
 "The wardrobe in a story mission is empty or only shows Exit": "Bir hikâye görevindeki gardırop boş ya da yalnızca Exit gösteriyor",
 "Stuck story missions takes the mission’s own clothes out again, so the game can hand them out.": "Takılan hikâye görevleri, görevin kendi giysilerini geri çıkarır; böylece oyun onları verebilir.",
-"Stuck in the mission right now and can’t save there? Close the game, open the last save you made before the mission here and fix that one. Send it back, load it and start the mission again.": "Şu anda görevde takıldınız ve orada kaydedemiyor musunuz? Oyunu kapatın, görevden önce yaptığınız son kaydı burada açın ve onu düzeltin. Geri gönderin, yükleyin ve göreve yeniden başlayın."
+"Stuck in the mission right now and can’t save there? Close the game, open the last save you made before the mission here and fix that one. Send it back, load it and start the mission again.": "Şu anda görevde takıldınız ve orada kaydedemiyor musunuz? Oyunu kapatın, görevden önce yaptığınız son kaydı burada açın ve onu düzeltin. Geri gönderin, yükleyin ve göreve yeniden başlayın.",
+"Change the new car": "Yeni arabayı değiştir",
+"Keep the old car": "Eski arabayı koru",
+"Takes the place of:": "Yerine geçtiği araç:",
+"The new car’s parts can be changed after you send this save back and download it again.": "Yeni arabanın parçaları, bu kaydı geri gönderip yeniden indirdikten sonra değiştirilebilir."
 }
