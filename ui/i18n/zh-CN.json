@@ -12137,5 +12137,18 @@
 "Open the newest download": "打开最新的下载",
 "Each download has its own folder there, named by its date and time, so the newest is usually at the bottom.": "每次下载在那里都有自己的文件夹，以日期和时间命名，所以最新的通常在最下面。",
 "Check your GarlicSaves limit before you delete anything on the PS5.": "在 PS5 上删除任何内容之前，请先查看你的 GarlicSaves 限额。",
-"Save Garage asked for {0} transfer keys from this computer in the last 12 hours. If you reach the limit during the send, your save stays on this computer until the limit resets.": "过去 12 小时内，Save Garage 从这台电脑请求了 {0} 个传输密钥。如果在发送过程中达到限额，你的存档会留在这台电脑上，直到限额重置。"
+"Save Garage asked for {0} transfer keys from this computer in the last 12 hours. If you reach the limit during the send, your save stays on this computer until the limit resets.": "过去 12 小时内，Save Garage 从这台电脑请求了 {0} 个传输密钥。如果在发送过程中达到限额，你的存档会留在这台电脑上，直到限额重置。",
+"Have a whole list of codes?": "有一整份代码列表？",
+"Paste or type the list here, one piece on each line. A line can have the name, the code and the state, as people share them.": "在这里粘贴或输入列表，每行一件。一行可以包含名称、代码和状态，就像大家分享的那样。",
+"List of item codes": "物品代码列表",
+"Make this outfit from the list": "用列表制作这套服装",
+"Add the list to this outfit": "把列表添加到这套服装",
+"Pieces put in the outfit: {0}": "放入服装的件数：{0}",
+"Left out, Save Garage doesn’t know these codes. Check them for typos:": "未加入，Save Garage 不认识这些代码。请检查是否有输入错误：",
+"Left out, not made for this character:": "未加入，不是为这个角色制作的：",
+"Left out, not clothes (hair, faces and guns have their own pages):": "未加入，不是衣服（头发、面孔和枪有各自的页面）：",
+"Left out, these can’t go in this outfit:": "未加入，不能放进这套服装：",
+"There is no item code in that list. A code is 8 characters, 0 to 9 and A to F.": "这份列表里没有物品代码。代码是 8 个字符，由 0 到 9 和 A 到 F 组成。",
+"Add a whole list of item codes": "添加一整份物品代码列表",
+"Pick an outfit, open Advanced options, then Have a whole list of codes?": "选择一套服装，打开高级选项，然后打开“有一整份代码列表？”"
 }

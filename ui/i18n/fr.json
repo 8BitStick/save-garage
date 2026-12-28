@@ -12134,5 +12134,18 @@
 "Open the newest download": "Ouvrir le dernier téléchargement",
 "Each download has its own folder there, named by its date and time, so the newest is usually at the bottom.": "Chaque téléchargement y a son propre dossier, nommé d’après sa date et son heure, donc le plus récent est en général tout en bas.",
 "Check your GarlicSaves limit before you delete anything on the PS5.": "Vérifie ta limite GarlicSaves avant de supprimer quoi que ce soit sur la PS5.",
-"Save Garage asked for {0} transfer keys from this computer in the last 12 hours. If you reach the limit during the send, your save stays on this computer until the limit resets.": "Save Garage a demandé {0} clés de transfert depuis cet ordinateur ces 12 dernières heures. Si tu atteins la limite pendant l’envoi, ta sauvegarde reste sur cet ordinateur jusqu’à la réinitialisation de la limite."
+"Save Garage asked for {0} transfer keys from this computer in the last 12 hours. If you reach the limit during the send, your save stays on this computer until the limit resets.": "Save Garage a demandé {0} clés de transfert depuis cet ordinateur ces 12 dernières heures. Si tu atteins la limite pendant l’envoi, ta sauvegarde reste sur cet ordinateur jusqu’à la réinitialisation de la limite.",
+"Have a whole list of codes?": "Tu as toute une liste de codes ?",
+"Paste or type the list here, one piece on each line. A line can have the name, the code and the state, as people share them.": "Colle ou tape la liste ici, une pièce par ligne. Une ligne peut contenir le nom, le code et l’état, comme les gens les partagent.",
+"List of item codes": "Liste de codes d’objets",
+"Make this outfit from the list": "Créer cette tenue à partir de la liste",
+"Add the list to this outfit": "Ajouter la liste à cette tenue",
+"Pieces put in the outfit: {0}": "Pièces mises dans la tenue : {0}",
+"Left out, Save Garage doesn’t know these codes. Check them for typos:": "Laissés de côté, Save Garage ne connaît pas ces codes. Vérifie les fautes de frappe :",
+"Left out, not made for this character:": "Laissées de côté, pas faites pour ce personnage :",
+"Left out, not clothes (hair, faces and guns have their own pages):": "Laissés de côté, ce ne sont pas des vêtements (cheveux, visages et armes ont leurs propres pages) :",
+"Left out, these can’t go in this outfit:": "Laissées de côté, elles ne vont pas dans cette tenue :",
+"There is no item code in that list. A code is 8 characters, 0 to 9 and A to F.": "Il n’y a aucun code d’objet dans cette liste. Un code fait 8 caractères, de 0 à 9 et de A à F.",
+"Add a whole list of item codes": "Ajouter toute une liste de codes d’objets",
+"Pick an outfit, open Advanced options, then Have a whole list of codes?": "Choisis une tenue, ouvre les options avancées, puis « Tu as toute une liste de codes ? »"
 }

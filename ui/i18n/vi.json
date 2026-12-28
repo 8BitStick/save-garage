@@ -12134,5 +12134,18 @@
 "Open the newest download": "Mở bản tải xuống mới nhất",
 "Each download has its own folder there, named by its date and time, so the newest is usually at the bottom.": "Mỗi bản tải xuống có thư mục riêng ở đó, đặt tên theo ngày và giờ, nên bản mới nhất thường nằm dưới cùng.",
 "Check your GarlicSaves limit before you delete anything on the PS5.": "Hãy kiểm tra giới hạn GarlicSaves của bạn trước khi xóa bất cứ thứ gì trên PS5.",
-"Save Garage asked for {0} transfer keys from this computer in the last 12 hours. If you reach the limit during the send, your save stays on this computer until the limit resets.": "Save Garage đã yêu cầu {0} khóa truyền từ máy tính này trong 12 giờ qua. Nếu bạn chạm giới hạn trong lúc gửi, bản lưu của bạn sẽ ở lại trên máy tính này cho đến khi giới hạn được đặt lại."
+"Save Garage asked for {0} transfer keys from this computer in the last 12 hours. If you reach the limit during the send, your save stays on this computer until the limit resets.": "Save Garage đã yêu cầu {0} khóa truyền từ máy tính này trong 12 giờ qua. Nếu bạn chạm giới hạn trong lúc gửi, bản lưu của bạn sẽ ở lại trên máy tính này cho đến khi giới hạn được đặt lại.",
+"Have a whole list of codes?": "Bạn có cả một danh sách mã?",
+"Paste or type the list here, one piece on each line. A line can have the name, the code and the state, as people share them.": "Dán hoặc nhập danh sách vào đây, mỗi dòng một món. Một dòng có thể gồm tên, mã và trạng thái, như mọi người vẫn chia sẻ.",
+"List of item codes": "Danh sách mã vật phẩm",
+"Make this outfit from the list": "Tạo bộ đồ này từ danh sách",
+"Add the list to this outfit": "Thêm danh sách vào bộ đồ này",
+"Pieces put in the outfit: {0}": "Số món đã đưa vào bộ đồ: {0}",
+"Left out, Save Garage doesn’t know these codes. Check them for typos:": "Bị bỏ qua, Save Garage không biết các mã này. Hãy kiểm tra lỗi gõ:",
+"Left out, not made for this character:": "Bị bỏ qua, không dành cho nhân vật này:",
+"Left out, not clothes (hair, faces and guns have their own pages):": "Bị bỏ qua, không phải quần áo (tóc, khuôn mặt và súng có trang riêng):",
+"Left out, these can’t go in this outfit:": "Bị bỏ qua, không thể cho vào bộ đồ này:",
+"There is no item code in that list. A code is 8 characters, 0 to 9 and A to F.": "Danh sách này không có mã vật phẩm nào. Một mã gồm 8 ký tự, từ 0 đến 9 và từ A đến F.",
+"Add a whole list of item codes": "Thêm cả danh sách mã vật phẩm",
+"Pick an outfit, open Advanced options, then Have a whole list of codes?": "Chọn một bộ đồ, mở tùy chọn nâng cao, rồi mở “Bạn có cả một danh sách mã?”"
 }

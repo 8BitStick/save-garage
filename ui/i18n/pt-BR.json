@@ -12134,5 +12134,18 @@
 "Open the newest download": "Abrir o download mais recente",
 "Each download has its own folder there, named by its date and time, so the newest is usually at the bottom.": "Cada download tem ali a própria pasta, com a data e a hora como nome, então o mais recente costuma ficar no final.",
 "Check your GarlicSaves limit before you delete anything on the PS5.": "Confira seu limite no GarlicSaves antes de apagar qualquer coisa no PS5.",
-"Save Garage asked for {0} transfer keys from this computer in the last 12 hours. If you reach the limit during the send, your save stays on this computer until the limit resets.": "O Save Garage pediu {0} chaves de transferência deste computador nas últimas 12 horas. Se você atingir o limite durante o envio, seu save fica neste computador até o limite ser renovado."
+"Save Garage asked for {0} transfer keys from this computer in the last 12 hours. If you reach the limit during the send, your save stays on this computer until the limit resets.": "O Save Garage pediu {0} chaves de transferência deste computador nas últimas 12 horas. Se você atingir o limite durante o envio, seu save fica neste computador até o limite ser renovado.",
+"Have a whole list of codes?": "Tem uma lista inteira de códigos?",
+"Paste or type the list here, one piece on each line. A line can have the name, the code and the state, as people share them.": "Cole ou digite a lista aqui, uma peça por linha. Uma linha pode ter o nome, o código e o estado, como as pessoas compartilham.",
+"List of item codes": "Lista de códigos de itens",
+"Make this outfit from the list": "Montar este traje com a lista",
+"Add the list to this outfit": "Adicionar a lista a este traje",
+"Pieces put in the outfit: {0}": "Peças colocadas no traje: {0}",
+"Left out, Save Garage doesn’t know these codes. Check them for typos:": "Ficaram de fora, o Save Garage não conhece estes códigos. Confira se há erros de digitação:",
+"Left out, not made for this character:": "Ficaram de fora, não são feitas para este personagem:",
+"Left out, not clothes (hair, faces and guns have their own pages):": "Ficaram de fora, não são roupas (cabelo, rostos e armas têm suas próprias páginas):",
+"Left out, these can’t go in this outfit:": "Ficaram de fora, não podem ir neste traje:",
+"There is no item code in that list. A code is 8 characters, 0 to 9 and A to F.": "Não há nenhum código de item nessa lista. Um código tem 8 caracteres, de 0 a 9 e de A a F.",
+"Add a whole list of item codes": "Adicionar uma lista inteira de códigos de itens",
+"Pick an outfit, open Advanced options, then Have a whole list of codes?": "Escolha um traje, abra as opções avançadas e depois “Tem uma lista inteira de códigos?”"
 }

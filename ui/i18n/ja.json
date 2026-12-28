@@ -12134,5 +12134,18 @@
 "Open the newest download": "最新のダウンロードを開く",
 "Each download has its own folder there, named by its date and time, so the newest is usually at the bottom.": "ダウンロードごとに日付と時刻の名前が付いたフォルダーがあり、最新のものは通常いちばん下にあります。",
 "Check your GarlicSaves limit before you delete anything on the PS5.": "PS5で何かを削除する前に、GarlicSavesの上限を確認してください。",
-"Save Garage asked for {0} transfer keys from this computer in the last 12 hours. If you reach the limit during the send, your save stays on this computer until the limit resets.": "Save Garageは過去12時間にこのコンピューターから転送キーを{0}個リクエストしました。送信中に上限に達すると、上限がリセットされるまでセーブはこのコンピューターに残ります。"
+"Save Garage asked for {0} transfer keys from this computer in the last 12 hours. If you reach the limit during the send, your save stays on this computer until the limit resets.": "Save Garageは過去12時間にこのコンピューターから転送キーを{0}個リクエストしました。送信中に上限に達すると、上限がリセットされるまでセーブはこのコンピューターに残ります。",
+"Have a whole list of codes?": "コードの一覧がありますか？",
+"Paste or type the list here, one piece on each line. A line can have the name, the code and the state, as people share them.": "ここに一覧を貼り付けるか入力してください。1行に1点です。共有されているとおり、1行に名前、コード、状態を書けます。",
+"List of item codes": "アイテムコードの一覧",
+"Make this outfit from the list": "一覧からこの衣装を作る",
+"Add the list to this outfit": "一覧をこの衣装に追加",
+"Pieces put in the outfit: {0}": "衣装に入れた数：{0}",
+"Left out, Save Garage doesn’t know these codes. Check them for typos:": "除外しました。Save Garageが知らないコードです。入力ミスがないか確認してください：",
+"Left out, not made for this character:": "除外しました。このキャラクター用ではありません：",
+"Left out, not clothes (hair, faces and guns have their own pages):": "除外しました。服ではありません（髪、顔、銃にはそれぞれのページがあります）：",
+"Left out, these can’t go in this outfit:": "除外しました。この衣装には入れられません：",
+"There is no item code in that list. A code is 8 characters, 0 to 9 and A to F.": "この一覧にアイテムコードがありません。コードは0から9とAからFの8文字です。",
+"Add a whole list of item codes": "アイテムコードの一覧をまとめて追加",
+"Pick an outfit, open Advanced options, then Have a whole list of codes?": "衣装を選び、詳細オプションを開いて「コードの一覧がありますか？」を開きます。"
 }

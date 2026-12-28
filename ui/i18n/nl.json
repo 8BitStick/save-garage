@@ -12134,5 +12134,18 @@
 "Open the newest download": "Nieuwste download openen",
 "Each download has its own folder there, named by its date and time, so the newest is usually at the bottom.": "Elke download heeft daar een eigen map met de datum en tijd als naam, dus de nieuwste staat meestal onderaan.",
 "Check your GarlicSaves limit before you delete anything on the PS5.": "Controleer je GarlicSaves-limiet voordat je iets op de PS5 verwijdert.",
-"Save Garage asked for {0} transfer keys from this computer in the last 12 hours. If you reach the limit during the send, your save stays on this computer until the limit resets.": "Save Garage heeft de afgelopen 12 uur {0} overdrachtssleutels aangevraagd vanaf deze computer. Als je tijdens het versturen de limiet bereikt, blijft je save op deze computer tot de limiet wordt gereset."
+"Save Garage asked for {0} transfer keys from this computer in the last 12 hours. If you reach the limit during the send, your save stays on this computer until the limit resets.": "Save Garage heeft de afgelopen 12 uur {0} overdrachtssleutels aangevraagd vanaf deze computer. Als je tijdens het versturen de limiet bereikt, blijft je save op deze computer tot de limiet wordt gereset.",
+"Have a whole list of codes?": "Heb je een hele lijst met codes?",
+"Paste or type the list here, one piece on each line. A line can have the name, the code and the state, as people share them.": "Plak of typ de lijst hier, één stuk per regel. Op een regel mogen de naam, de code en de status staan, zoals mensen ze delen.",
+"List of item codes": "Lijst met itemcodes",
+"Make this outfit from the list": "Deze outfit van de lijst maken",
+"Add the list to this outfit": "De lijst aan deze outfit toevoegen",
+"Pieces put in the outfit: {0}": "Stukken in de outfit gezet: {0}",
+"Left out, Save Garage doesn’t know these codes. Check them for typos:": "Overgeslagen, Save Garage kent deze codes niet. Controleer ze op typefouten:",
+"Left out, not made for this character:": "Overgeslagen, niet voor dit personage gemaakt:",
+"Left out, not clothes (hair, faces and guns have their own pages):": "Overgeslagen, geen kleding (haar, gezichten en wapens hebben hun eigen pagina’s):",
+"Left out, these can’t go in this outfit:": "Overgeslagen, deze kunnen niet in deze outfit:",
+"There is no item code in that list. A code is 8 characters, 0 to 9 and A to F.": "Er staat geen itemcode in die lijst. Een code is 8 tekens, 0 tot 9 en A tot F.",
+"Add a whole list of item codes": "Een hele lijst itemcodes toevoegen",
+"Pick an outfit, open Advanced options, then Have a whole list of codes?": "Kies een outfit, open de geavanceerde opties en dan ‘Heb je een hele lijst met codes?’"
 }

@@ -12134,5 +12134,18 @@
 "Open the newest download": "최신 다운로드 열기",
 "Each download has its own folder there, named by its date and time, so the newest is usually at the bottom.": "다운로드마다 날짜와 시간으로 이름이 붙은 폴더가 따로 있어서, 최신 다운로드는 보통 맨 아래에 있습니다.",
 "Check your GarlicSaves limit before you delete anything on the PS5.": "PS5에서 무엇이든 삭제하기 전에 GarlicSaves 한도를 확인하세요.",
-"Save Garage asked for {0} transfer keys from this computer in the last 12 hours. If you reach the limit during the send, your save stays on this computer until the limit resets.": "Save Garage가 지난 12시간 동안 이 컴퓨터에서 전송 키를 {0}개 요청했습니다. 보내는 중에 한도에 도달하면 한도가 초기화될 때까지 저장 파일은 이 컴퓨터에 남아 있습니다."
+"Save Garage asked for {0} transfer keys from this computer in the last 12 hours. If you reach the limit during the send, your save stays on this computer until the limit resets.": "Save Garage가 지난 12시간 동안 이 컴퓨터에서 전송 키를 {0}개 요청했습니다. 보내는 중에 한도에 도달하면 한도가 초기화될 때까지 저장 파일은 이 컴퓨터에 남아 있습니다.",
+"Have a whole list of codes?": "코드 목록이 통째로 있나요?",
+"Paste or type the list here, one piece on each line. A line can have the name, the code and the state, as people share them.": "여기에 목록을 붙여넣거나 입력하세요. 한 줄에 하나씩입니다. 사람들이 공유하는 대로 한 줄에 이름, 코드, 상태가 함께 있어도 됩니다.",
+"List of item codes": "아이템 코드 목록",
+"Make this outfit from the list": "목록으로 이 의상 만들기",
+"Add the list to this outfit": "목록을 이 의상에 추가",
+"Pieces put in the outfit: {0}": "의상에 넣은 항목: {0}",
+"Left out, Save Garage doesn’t know these codes. Check them for typos:": "제외됨, Save Garage가 모르는 코드입니다. 오타가 없는지 확인하세요:",
+"Left out, not made for this character:": "제외됨, 이 캐릭터용이 아닙니다:",
+"Left out, not clothes (hair, faces and guns have their own pages):": "제외됨, 옷이 아닙니다 (머리, 얼굴, 총은 각자 페이지가 있습니다):",
+"Left out, these can’t go in this outfit:": "제외됨, 이 의상에 넣을 수 없습니다:",
+"There is no item code in that list. A code is 8 characters, 0 to 9 and A to F.": "이 목록에 아이템 코드가 없습니다. 코드는 0~9와 A~F로 된 8자입니다.",
+"Add a whole list of item codes": "아이템 코드 목록 한 번에 추가",
+"Pick an outfit, open Advanced options, then Have a whole list of codes?": "의상을 고르고 고급 옵션을 연 다음 “코드 목록이 통째로 있나요?”를 여세요."
 }

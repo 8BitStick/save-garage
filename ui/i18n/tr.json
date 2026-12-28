@@ -12134,5 +12134,18 @@
 "Open the newest download": "En yeni indirmeyi aç",
 "Each download has its own folder there, named by its date and time, so the newest is usually at the bottom.": "Her indirmenin orada tarih ve saatle adlandırılmış kendi klasörü vardır, bu yüzden en yenisi genellikle en alttadır.",
 "Check your GarlicSaves limit before you delete anything on the PS5.": "PS5'te bir şey silmeden önce GarlicSaves sınırınızı kontrol edin.",
-"Save Garage asked for {0} transfer keys from this computer in the last 12 hours. If you reach the limit during the send, your save stays on this computer until the limit resets.": "Save Garage son 12 saatte bu bilgisayardan {0} aktarım anahtarı istedi. Gönderme sırasında sınıra ulaşırsanız kaydınız, sınır sıfırlanana kadar bu bilgisayarda kalır."
+"Save Garage asked for {0} transfer keys from this computer in the last 12 hours. If you reach the limit during the send, your save stays on this computer until the limit resets.": "Save Garage son 12 saatte bu bilgisayardan {0} aktarım anahtarı istedi. Gönderme sırasında sınıra ulaşırsanız kaydınız, sınır sıfırlanana kadar bu bilgisayarda kalır.",
+"Have a whole list of codes?": "Elinizde bir kod listesi mi var?",
+"Paste or type the list here, one piece on each line. A line can have the name, the code and the state, as people share them.": "Listeyi buraya yapıştırın veya yazın, her satırda bir parça olsun. Bir satırda, insanların paylaştığı gibi ad, kod ve durum bulunabilir.",
+"List of item codes": "Öğe kodları listesi",
+"Make this outfit from the list": "Bu kıyafeti listeden oluştur",
+"Add the list to this outfit": "Listeyi bu kıyafete ekle",
+"Pieces put in the outfit: {0}": "Kıyafete konan parçalar: {0}",
+"Left out, Save Garage doesn’t know these codes. Check them for typos:": "Dışarıda bırakıldı, Save Garage bu kodları tanımıyor. Yazım hatası olup olmadığına bakın:",
+"Left out, not made for this character:": "Dışarıda bırakıldı, bu karakter için yapılmamış:",
+"Left out, not clothes (hair, faces and guns have their own pages):": "Dışarıda bırakıldı, giysi değil (saç, yüz ve silahların kendi sayfaları var):",
+"Left out, these can’t go in this outfit:": "Dışarıda bırakıldı, bu kıyafete konamaz:",
+"There is no item code in that list. A code is 8 characters, 0 to 9 and A to F.": "Bu listede öğe kodu yok. Bir kod 8 karakterdir, 0 ile 9 ve A ile F arası.",
+"Add a whole list of item codes": "Bir öğe kodu listesini topluca ekle",
+"Pick an outfit, open Advanced options, then Have a whole list of codes?": "Bir kıyafet seçin, gelişmiş seçenekleri açın, ardından “Elinizde bir kod listesi mi var?” bölümünü açın."
 }

@@ -8208,7 +8208,7 @@
   // through the Outfit editor's own path (oeSet: Undo and the engine's refusals as before); the engine's check runs by
   // itself after each change, and its findings show on the pieces and above Save edits to this save. With no 3D models (or no
   // WebGL) the same layout shows the outfit's picture and the item catalogue's clothes.
-  const W3E = {cat: 'all', sub: 'all', q: '', limit: 36, sheet: false, adv: false, open: new Set(), order: null, top: null, typed: false, layer: null, code: '',
+  const W3E = {cat: 'all', sub: 'all', q: '', limit: 36, sheet: false, adv: false, open: new Set(), order: null, top: null, typed: false, layer: null, code: '', list: {text: '', open: false, busy: false, out: null},
     fav: false, favBk: false, favText: '', npc: false};   // typed: a search was just typed (w3ePicker may go to Everything); fav: only the favourites; npc: the NPC clothes catalogue is open in the picker
   // the picker remembers its category and search for the session (the page loads again after an update, say), and its
   // place in the list while the same list shows (W3E.top: {list, y}, kept as it scrolls)
@@ -8614,6 +8614,83 @@
     }, 250);
   }
   document.addEventListener('change', e => { if (e.target?.matches?.('[data-oe-ver]')) OEV.state = e.target.value; });
+  // 1.70.0 (highpowe.r, manuel072597 and others on Discord: "where do I put the hashes"): a whole list of codes, as people
+  // share them in chats and pictures, put in an outfit in one go. Reads "Hoodie C6168438 STATE 9ED83011", "CEE6F64D",
+  // "=ITEM:STATE" and one state for the rest ("DEFAULT STATE 44E21C90"): [[item, state or '']], each item once
+  function oeListRead(text) {
+    const out = new Map(), base = [];
+    let last = '';
+    for (const line of String(text || '').slice(0, 20000).split(/[\n\r;,]+/)) {
+      const hex = [...line.matchAll(/(?<![0-9a-z])(?:0x)?([0-9a-f]{8})(?![0-9a-z])/gi)].map(m => ({id: m[1].toLowerCase(), before: line.slice(0, m.index)}));
+      hex.forEach((h, k) => {
+        const said = /\b(default\s+)?(?:state|version)[\s:=#]*$/i.exec(h.before);     // right before the code, not in a piece's name
+        if (said?.[1]) base.push(h.id);
+        else if (said || (k === 1 && hex.length === 2)) { if (last && !out.get(last)) out.set(last, h.id); }
+        else { last = h.id; if (!out.has(last)) out.set(last, ''); }
+      });
+    }
+    const rest = base[0] && base[0] !== AH_BASE ? base[0] : '';       // Base is what a piece without a state gets anyway
+    return [...out].slice(0, OE_LIST_MAX).map(([id, st]) => [id, st || rest]);
+  }
+  const OE_LIST_MAX = 40;
+  const OE_LIST_LEFT = {unknown: 'Left out, Save Garage doesn’t know these codes. Check them for typos:', body: 'Left out, not made for this character:',
+    kind: 'Left out, not clothes (hair, faces and guns have their own pages):', other: 'Left out, these can’t go in this outfit:'};
+  function oeListHtml() {
+    const L = W3E.list, o = L.out;
+    const res = !o ? '' : `<p class="w3e-fine"><b>${esc(T('Pieces put in the outfit: {0}').replace('{0}', nf.format(o.added)))}</b></p>${Object.keys(OE_LIST_LEFT).filter(k => o.left[k]?.length)
+      .map(k => `<p class="w3e-fine"><span>${esc(T(OE_LIST_LEFT[k]))}</span> <span data-no-i18n>${esc(o.left[k].map(id => '0x' + id.toUpperCase()).join(', '))}</span></p>`).join('')}`;
+    return `<details class="w3e-codelist" data-oe-list${L.open ? ' open' : ''}><summary>${esc(T('Have a whole list of codes?'))}</summary>
+      <p class="w3e-fine">${esc(T('Paste or type the list here, one piece on each line. A line can have the name, the code and the state, as people share them.'))}</p>
+      <textarea class="in" rows="5" data-oe="list" aria-label="${esc(T('List of item codes'))}" placeholder="C6168438 STATE 9ED83011&#10;CEE6F64D" autocomplete="off" spellcheck="false" maxlength="20000" data-no-i18n>${esc(L.text)}</textarea>
+      <div class="w3e-adv-row"><button type="button" class="btn small" data-act="oe-list-new" ${L.busy ? 'disabled' : ''}>${ic('hanger')}<span>${esc(T('Make this outfit from the list'))}</span></button>
+        <button type="button" class="btn small quiet" data-act="oe-list-add" ${L.busy ? 'disabled' : ''}>${ic('plus')}<span>${esc(T('Add the list to this outfit'))}</span></button></div>
+      <div role="status" aria-live="polite">${res}</div></details>`;
+  }
+  // fresh: the outfit's own pieces come off first. One Undo takes the whole list back
+  async function oeAddList(s, who, sel, fresh) {
+    const L = W3E.list, list = oeListRead(L.text), c = oeChar(s.file, who);
+    if (L.busy) return;
+    if (!list.length) { toast(T('There is no item code in that list. A code is 8 characters, 0 to 9 and A to F.')); return; }
+    if (oeStaged(s.file, who, sel)?.by === 'replace') { toast('Saved outfits is changing this outfit. Undo it there first.'); return; }
+    const left = {unknown: [], body: [], kind: [], other: []}, ok = [];
+    L.busy = true; L.out = null; wdRender(true);
+    try {
+      for (const [id, st] of list) {
+        let r = null;
+        try { r = await api('/api/item-code?code=' + id); } catch { /* unknown */ }
+        if (!r?.known) left.unknown.push(id);
+        else if (r.route === 'none' && r.why === 'other_body' || r.who?.length && !r.who.includes(who)) left.body.push(id);
+        else if (r.route === 'barber' || r.route === 'weapons' || r.why === 'hair_not_offered') left.kind.push(id);
+        else if (r.route === 'none') left.other.push(id);
+        else ok.push([id, st]);
+      }
+      const hist = (OE.hist[s.file] ||= []), at = hist.length;
+      let added = 0;
+      if (ok.length) {
+        const t = oeNow(s.file, who, c, sel);
+        if (fresh && t?.kits?.length) oeSet(s.file, who, sel, {...t, kits: []});
+        for (const [id, st] of ok) {
+          await oeAddHash(s, who, sel, id, st, []);
+          if (oeNow(s.file, who, c, sel)?.kits?.some(k => k[0] === id)) added++; else left.other.push(id);
+        }
+        if (!added) while (hist.length > at) oeUndoStep(s.file);
+        else hist.splice(at + 1);                               // one Undo for the whole list
+      }
+      L.out = {added, left};
+    } finally { L.busy = false; wdRender(true); }
+  }
+  document.addEventListener('input', e => { if (e.target?.dataset?.oe === 'list') { W3E.list.text = e.target.value; W3E.list.out = null; } });
+  document.addEventListener('toggle', e => { if (e.target?.matches?.('[data-oe-list]')) W3E.list.open = e.target.open; }, true);
+  // a list pasted in the box for one code: the box would run its lines together, so it goes in the list below
+  document.addEventListener('paste', e => {
+    if (e.target?.dataset?.oe !== 'hash') return;
+    const v = e.clipboardData?.getData('text') || '';
+    if (!/\n/.test(v.trim()) || oeListRead(v).length < 2) return;
+    e.preventDefault();
+    Object.assign(W3E.list, {text: v.slice(0, 20000), open: true, out: null});
+    wdRender(true);
+    $('[data-oe="list"]')?.focus({preventScroll: true});
+  });
   // Add any item's Add: the item code (from a pasted line) and the picked version, as [hash, state]
   async function oeVerPick(who, v) {
     let r = OEV.text === v ? OEV.r : null;
@@ -15191,7 +15268,8 @@
             <div class="w3e-adv-row"><input type="text" class="in" data-oe="hash" aria-label="${esc(T('Add any item'))}" placeholder="${esc(T('Type or paste an item code (8 hex), or a whole line with its version'))}" autocomplete="off" spellcheck="false" maxlength="300" data-no-i18n${W3E.code ? ` value="${esc(W3E.code)}"` : ''}>
               <button type="button" class="btn small" data-act="oe-add-hash">${ic('plus')}<span>Add</span></button></div>
             <div class="w3e-anyinfo" data-oe-addinfo${oeAnyPreview(who, W3E.code) ? '' : ' hidden'}>${oeAnyPreview(who, W3E.code)}</div>
-            <div class="w3e-anyver" data-oe-verbox${oeVerHtml() && OEV.text === String(W3E.code || '').trim() ? '' : ' hidden'}>${OEV.text === String(W3E.code || '').trim() ? oeVerHtml() : ''}</div></div>
+            <div class="w3e-anyver" data-oe-verbox${oeVerHtml() && OEV.text === String(W3E.code || '').trim() ? '' : ' hidden'}>${OEV.text === String(W3E.code || '').trim() ? oeVerHtml() : ''}</div>
+            ${oeListHtml()}</div>
           <div class="w3e-adv-sec"><h5>Copy and reset</h5><div class="w3e-adv-row">
             ${others.length ? `<label class="ga-sel"><span>Duplicate to</span><select data-oe="dup"><option value="">${esc(T('Choose an empty outfit'))}</option>${others.map(sl => `<option value="${sl.slot}">${esc(`Outfit ${c.slots.indexOf(sl) + 1}`)}</option>`).join('')}</select></label>` : ''}
             ${t && swaps.length ? `<label class="ga-sel"><span>Swap places with</span><select data-oe="swap"><option value="">${esc(T('Choose an outfit'))}</option>${swaps.map(sl => { const k = c.slots.indexOf(sl) + 1, z = oeSlotLabel(c, sl, s.file, who).name;
@@ -15222,25 +15300,27 @@
     }
     return head + ndCard(s, who, sel) + o;     // 1.60.0 (npcdress): who is dressed, the model picker, Wear it now
   }
-  async function oeAddHash(s, who, slot, hash, pickState) {
+  // many: a list, for a whole list of codes (oeAddList): what would be said goes in it, and nothing is drawn again yet
+  async function oeAddHash(s, who, slot, hash, pickState, many = null) {
+    const say = many ? m => { many.push(m); } : toast;
     const c = oeChar(s.file, who);
     let st = null;
     try { const r = await api(`/api/equip?file=${encodeURIComponent(s.file)}&who=${who}&hash=${encodeURIComponent(hash)}`); st = r.item?.state; hash = r.item?.hash || hash; }
-    catch (e) { toast(oeErr[e.code] || eqErr[e.code] || 'Couldn’t look that hash up.'); return; }
+    catch (e) { say(oeErr[e.code] || eqErr[e.code] || 'Couldn’t look that hash up.'); return; }
     const id = hash.replace(/^0x/i, '').toLowerCase().padStart(8, '0');
     // a garment the catalogue gives only to the other character can never be saved on this one (the check refuses it even
     // with the outfit's "allow" switches): say so now, instead of a refusal at Save (Discord, 6 Dec 2026)
     const ce = WDX?.byId?.get(id), mine = who === 'lucia' ? 'L' : 'J', tr = tryOnOf(id);
     if ((ce?.c && !ce.c.includes(mine)) || (tr && tr.who !== who)) {
-      toast(who === 'lucia' ? 'This is Jason’s piece, so Lucia can’t wear it. Add it to one of Jason’s outfits instead.'
+      say(who === 'lucia' ? 'This is Jason’s piece, so Lucia can’t wear it. Add it to one of Jason’s outfits instead.'
         : 'This is Lucia’s piece, so Jason can’t wear it. Add it to one of Lucia’s outfits instead.');
       return;
     }
     // 1.60.0 (npccodes, GitHub #312): another character's outfit piece gets its name, and the body it is made for
     let np = !ce && !tr ? npcOf(id) : null;
     if (!ce && !tr && !np) { try { const r = await api('/api/item-code?code=' + encodeURIComponent(id)); if (r?.npc) { npcAdd(r.npc); np = r.npc; } } catch { /* unknown, as before */ } }
-    if (np?.otherBody) { toast(T(NPC_OTHER_BODY)); return; }
-    if (np?.who?.length && !np.who.includes(who)) { toast(T(NPC_WRONG_OE[np.who[0]])); return; }
+    if (np?.otherBody) { say(T(NPC_OTHER_BODY)); return; }
+    if (np?.who?.length && !np.who.includes(who)) { say(T(NPC_WRONG_OE[np.who[0]])); return; }
     const known = oeKitInfo(c, id);
     const seen = [c.current, ...c.slots].flatMap(x => x?.kits || []).find(k => k.id === id);
     const state = (ahHex(pickState) ? pickState : '') || seen?.state || c.shown?.[id]?.[0] || st || c.modelStates?.[id] || c.guessStates?.[id] || '44e21c90';   // unknown: BASE, which the check flags as unverified (Boyley1996 local change: a picked version first)
@@ -15259,7 +15339,7 @@
     // piece (not forced) is unaffected. Classified from the 3D manifest item (its body/kind flag and raw slot word).
     const m3it = w3dItem(who, id), m3slot = String(m3it?.slot || '');
     if (force && !t.allowUnwritten && (m3it?.body === true || m3slot === 'full' || /^body/i.test(m3slot))) {
-      toast(T('A body, skin or full-outfit piece can reset the character’s face and body. Turn on “Allow pieces the game hasn’t given” (Experimental) for this outfit first.'));
+      say(T('A body, skin or full-outfit piece can reset the character’s face and body. Turn on “Allow pieces the game hasn’t given” (Experimental) for this outfit first.'));
       return;
     }
     oeSet(s.file, who, slot, {...t, kits: [...t.kits, [id, state]], ...(force ? {allowUnwritten: true} : {})});
@@ -15267,12 +15347,12 @@
     if (force && !tr && !np?.confirmed) { try { if ((await api(`/api/charlooks/hash?who=${who}&part=piece&hash=${id}`))?.cache === true) drawn = T(OE_DRAWN); } catch { /* the usual line */ } }
     const maskTip = oeHeads(s.file).has(id) ? HEAD_TIP : oeMasks(s.file).has(id) ? MASK_TIP : '';   // 1.55.0: the car trunk tip; 1.61.0: HEAD_TIP
     const maskLine = maskTip ? ' ' + T(maskTip) : '';
-    if (tr) toast((allowed ? T(tryOnLine(id)) : `${T(tryOnLine(id))} ${T(tryOnHow())}`) + (tr.sub === 'bags' ? ' ' + T(BAG_LINE) : '') + maskLine);
-    else if (np) toast(drawn ? `${npcName(np) || '0x' + id.toUpperCase()}: ${drawn}` : `${npcName(np) || '0x' + id.toUpperCase()}: ${T(NPC_NOTE)} ${np.confirmed ? npcOkLine(np) : T(NPC_EXP)}${allowed ? '' : ' ' + T(npcAllowLine())}`);
-    else if (maskLine) toast(T(maskTip));
-    else if (drawn) toast(`${T('Added.')} ${drawn}`);
-    else if (!known.name && !st) toast(allowed ? 'Added. Save Garage doesn’t know this code: it is saved only because you are forcing a piece the game hasn’t given.' : 'Added. Save Garage doesn’t know this code, so the outfit can’t be saved with it unless you allow such pieces (experimental).');
-    wdRender(true);
+    if (tr) say((allowed ? T(tryOnLine(id)) : `${T(tryOnLine(id))} ${T(tryOnHow())}`) + (tr.sub === 'bags' ? ' ' + T(BAG_LINE) : '') + maskLine);
+    else if (np) say(drawn ? `${npcName(np) || '0x' + id.toUpperCase()}: ${drawn}` : `${npcName(np) || '0x' + id.toUpperCase()}: ${T(NPC_NOTE)} ${np.confirmed ? npcOkLine(np) : T(NPC_EXP)}${allowed ? '' : ' ' + T(npcAllowLine())}`);
+    else if (maskLine) say(T(maskTip));
+    else if (drawn) say(`${T('Added.')} ${drawn}`);
+    else if (!known.name && !st) say(allowed ? 'Added. Save Garage doesn’t know this code: it is saved only because you are forcing a piece the game hasn’t given.' : 'Added. Save Garage doesn’t know this code, so the outfit can’t be saved with it unless you allow such pieces (experimental).');
+    if (!many) wdRender(true);
   }
   async function onOutfitEditor(a, b) {
     const s = slotOf(S.slot); if (!s) return;
@@ -15395,6 +15475,7 @@
       return;
     }
     else if (a === 'oe-add-hash') { const v = $('[data-oe="hash"]')?.value.trim(); W3E.code = ''; if (v) await oeAddHash(s, who, sel, ...(await oeVerPick(who, v))); return; }
+    else if (a === 'oe-list-new' || a === 'oe-list-add') { await oeAddList(s, who, sel, a === 'oe-list-new'); return; }   // a whole list of codes
     else if (a === 'oe-bare') {                               // Remove all clothing: the game's bare (Nudist) look (barePreset)
       const bare = c.barePreset; if (!bare) return;
       oeSet(s.file, who, sel, {kits: bare.kits.map(k => [...k]), label: bare.label, flag: 0});
@@ -15411,7 +15492,7 @@
     const who = S.wd.who, c = oeChar(s.file, who), k = el.dataset.oe, sel = OE.sel[s.file]?.[who] || 'current';
     if (k === 'slot') { (OE.sel[s.file] ||= {})[who] = el.value; OE.q = ''; wdRender(true); return; }
     if (k === 'hash') { W3E.code = el.value; oeAnyInfo(); return; }   // typed: the code is read by Add (kept through re-renders); the 3D preview follows it
-    if (k === 'q') return;
+    if (k === 'q' || k === 'list') return;
     if (k === 'ack') { oeDraft(s.file, who).acknowledgeUnverified = el.checked; delete OE.check[s.file]; oeAutoCheck(s.file); wdRender(true); $('[data-oe="ack"]')?.focus({preventScroll: true}); return; }
     if (k === 'untested') {                                    // per character (outfiteditor.py UNTESTED)
       const d = oeDraft(s.file, who); if (el.checked) d.allowUntested = true; else delete d.allowUntested;
@@ -32819,6 +32900,7 @@
     ['Story hairstyles', [W_EDIT, W_WD, 'Tools & hair'], 'hair hairstyle chapter 2 braid ponytail lucia', {tab: 'wardrobe', wd: 'tools', find: 'Story hairstyles'}],
     ['Fix Lucia’s look after a story hairstyle', [W_EDIT, W_WD, 'Tools & hair'], 'piercings look fix', {tab: 'wardrobe', wd: 'tools', find: 'Fix Lucia’s look after a story hairstyle'}],
     ['Add by item code', [W_EDIT, W_WD, 'Tools & hair'], 'add item code hash id ids 0x internal name paste outfit ids npc hair lookup put insert hair clothes advanced', {tab: 'wardrobe', wd: 'tools', find: 'Add by item code'}],
+    ['Add a whole list of item codes', [W_EDIT, W_WD, 'Outfit editor'], 'list of codes hashes several item codes outfit hashes paste list npc hashes fit hashes state where do i put insert enter', {tab: 'wardrobe', wd: 'editor', paste: {list: true}}, 'Pick an outfit, open Advanced options, then Have a whole list of codes?'],
     ['Equip item by hash', [W_EDIT, W_WD, 'Tools & hair'], 'hash code equip 0x', {tab: 'wardrobe', wd: 'tools', find: 'Equip item by hash'}],
     ['Remove weapons', [W_EDIT, W_WD, 'Tools & hair'], 'remove delete take out guns weapons melee knives bats golf club wheel locker', {tab: 'wardrobe', wd: 'tools', find: 'Remove weapons'}],
     ['Remove owned clothing', [W_EDIT, W_WD, 'Tools & hair'], 'remove clothes take off mission merch', {tab: 'wardrobe', wd: 'tools', find: 'Remove owned clothing'}],
@@ -32922,7 +33004,7 @@
   const stripTags = h => String(h).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
   // every entry, with the Help answers added (their questions, under Help and their group)
   function findIndex() {
-    const list = FIND.map(([t, w, k, go]) => ({t, w, k, go}));
+    const list = FIND.map(([t, w, k, go, line]) => ({t, w, k, go, ...(line ? {line} : {})}));
     for (const [g, name, , , answers] of HELP)
       for (const [id, q] of answers) list.push({t: stripTags(q), w: ['Help', name], k: '', go: {help: [g, id]}, help: true});
     for (const [t, line, go] of FIXES) list.push({t, w: [W_EDIT, 'Fix a problem'], k: fold(line), go, line});
@@ -33084,6 +33166,7 @@
   // a pasted code (findCodeResults) into the box of the place it goes; the player reads, looks up or adds it there
   function findPaste(p, file) {
     if (p.vsh) { vshReset(file); VSH.text = p.vsh; }
+    if (p.list) { W3E.adv = W3E.list.open = true; nw3Classic(); }       // 1.70.0: a whole list of codes, under Advanced options
     if (p.osh) { oshReset(file); OSH.open = true; OSH.text = p.osh; nw3Classic(); }
     if (p.ic && !IC.busy) Object.assign(IC, {code: p.ic, r: null, error: ''});
     if (p.ga) Object.assign(S.ga, {q: p.ga, cls: '', limit: GA_PAGE});

@@ -12134,5 +12134,18 @@
 "Open the newest download": "Открыть последнюю загрузку",
 "Each download has its own folder there, named by its date and time, so the newest is usually at the bottom.": "У каждой загрузки там своя папка с датой и временем в названии, поэтому самая новая обычно внизу.",
 "Check your GarlicSaves limit before you delete anything on the PS5.": "Проверь свой лимит GarlicSaves, прежде чем удалять что-либо на PS5.",
-"Save Garage asked for {0} transfer keys from this computer in the last 12 hours. If you reach the limit during the send, your save stays on this computer until the limit resets.": "За последние 12 часов Save Garage запросил с этого компьютера ключей передачи: {0}. Если во время отправки ты достигнешь лимита, сохранение останется на этом компьютере, пока лимит не сбросится."
+"Save Garage asked for {0} transfer keys from this computer in the last 12 hours. If you reach the limit during the send, your save stays on this computer until the limit resets.": "За последние 12 часов Save Garage запросил с этого компьютера ключей передачи: {0}. Если во время отправки ты достигнешь лимита, сохранение останется на этом компьютере, пока лимит не сбросится.",
+"Have a whole list of codes?": "Есть целый список кодов?",
+"Paste or type the list here, one piece on each line. A line can have the name, the code and the state, as people share them.": "Вставь или введи список здесь, по одной вещи в строке. В строке могут быть название, код и состояние, как ими обычно делятся.",
+"List of item codes": "Список кодов предметов",
+"Make this outfit from the list": "Собрать этот наряд по списку",
+"Add the list to this outfit": "Добавить список к этому наряду",
+"Pieces put in the outfit: {0}": "Вещей добавлено в наряд: {0}",
+"Left out, Save Garage doesn’t know these codes. Check them for typos:": "Пропущены, Save Garage не знает эти коды. Проверь, нет ли опечаток:",
+"Left out, not made for this character:": "Пропущены, сделаны не для этого персонажа:",
+"Left out, not clothes (hair, faces and guns have their own pages):": "Пропущены, это не одежда (для волос, лиц и оружия есть свои страницы):",
+"Left out, these can’t go in this outfit:": "Пропущены, их нельзя добавить в этот наряд:",
+"There is no item code in that list. A code is 8 characters, 0 to 9 and A to F.": "В этом списке нет кода предмета. Код состоит из 8 символов: от 0 до 9 и от A до F.",
+"Add a whole list of item codes": "Добавить целый список кодов предметов",
+"Pick an outfit, open Advanced options, then Have a whole list of codes?": "Выбери наряд, открой дополнительные параметры, затем «Есть целый список кодов?»"
 }

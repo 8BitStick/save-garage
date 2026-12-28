@@ -1940,6 +1940,14 @@ button.w3e-wpic { cursor: pointer; }
 .w3e-adv-sec.is-exp { grid-column: 1 / -1; }
 .w3e-adv-row { display: flex; flex-wrap: wrap; align-items: end; gap: .5rem; }
 .w3e-adv-row .in { max-width: 12rem; }
+.w3e-codelist { display: grid; gap: .5rem; }
+.w3e-codelist > summary { cursor: pointer; font-weight: 600; font-size: var(--sg-text-small); min-height: 2.75rem; display: flex; align-items: center; gap: .4rem; color: var(--sg-text-1); }
+.w3e-codelist > summary::before { content: ""; width: .4rem; height: .4rem; border-inline-end: 2px solid var(--sg-text-3); border-bottom: 2px solid var(--sg-text-3); transform: rotate(45deg); }
+.w3e-codelist > * + * { margin-top: .5rem; }
+.w3e-anyitem .in { min-height: var(--sg-control-h); padding: .55rem .75rem; border-radius: var(--sg-radius-sm); border: 1px solid var(--sg-input-border); background: var(--sg-input-bg); color: var(--sg-text-1); font: 500 var(--sg-text-small)/1.5 var(--sg-font-text); font-variant-numeric: tabular-nums; }
+.w3e-anyitem .in:focus-visible { outline: 2px solid var(--sg-focus); outline-offset: 2px; border-color: var(--sg-input-border-focus); }
+.w3e-codelist textarea.in { width: 100%; max-width: 32rem; resize: vertical; }
+.w3e-codelist p { overflow-wrap: anywhere; }
 .w3e-states, .w3e-codes { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
 .w3e-states li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3rem .6rem; align-items: end; }
 .w3e-states .oe-hash { grid-column: 1 / -1; justify-self: start; }
