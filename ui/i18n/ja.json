@@ -12165,7 +12165,6 @@
 "Leave out the skin marks (experimental)": "肌の跡を付けない（実験的）",
 "Tick this if the skin looks sunburnt in the game. This face brings skin marks of its own, such as freckles, scars or shading, and on another skin they can turn it red. It fixed Bailey on a PS5. For this look it isn’t tested.": "ゲーム内で肌が日焼けしたように赤く見える場合はオンにしてください。この顔には、そばかす、傷跡、陰影など独自の肌の跡が付いていて、別の肌では赤くなることがあります。Bailey はPS5でこれで直りました。この外見では未確認です。",
 "A look from NPC swap is sunburnt in the game": "NPCスワップの外見がゲーム内で日焼けして見える",
-"Pick the look again and tick Leave out the skin marks, or keep the own skin.": "外見をもう一度選び、「肌の跡を付けない」をオンにするか、元の肌のままにしてください。",
 "Take the restored homes out again": "復元した住居を元に戻す",
 "Closes Jason’s house, the Starlet Motel, the Bayside Apartment and the Y Hotel, and opens the Chapter 5 step again: the way the game leaves a save after the story. Your cars, money and everything else stay.": "Jasonの家、Starlet Motel、Bayside Apartment、Y Hotelを閉じ、チャプター5のステップをもう一度開きます。ストーリー終了後にゲームが残す状態と同じです。車、お金、その他はすべてそのままです。",
 "Before you do this, leave the homes in the game, save somewhere else and download that save. Nobody has tested this on a console yet, so keep that download.": "その前に、ゲーム内で住居を出て別の場所でセーブし、そのセーブをダウンロードしてください。まだ誰もゲーム機で試していないので、そのダウンロードを残しておいてください。",
@@ -12173,5 +12172,8 @@
 "Take the homes out again": "住居を元に戻す",
 "Restored story homes (experimental)": "復元したストーリーの住居（実験的）",
 "A character has no head or no face after NPC swap": "NPCスワップの後、キャラクターに頭や顔がない",
-"In the game, load another save, then the edited one again, two or three times. It can be needed after each start of the game.": "ゲーム内で別のセーブをロードし、もう一度編集したセーブをロードします。これを2、3回繰り返してください。ゲームを起動するたびに必要になることがあります。"
+"In the game, load another save, then the edited one again, two or three times. It can be needed after each start of the game.": "ゲーム内で別のセーブをロードし、もう一度編集したセーブをロードします。これを2、3回繰り返してください。ゲームを起動するたびに必要になることがあります。",
+"Duplicate a car": "車を複製",
+"Press Share on the car, then Duplicate, and pick a free spot.": "車の「共有」を押し、「複製」を押して、空きスペースを選びます。",
+"Pick the look again and tick Keep Jason’s own skin (or Lucia’s). Two players say it fixed Raul. To keep the skin of the look, try Leave out the skin marks instead.": "外見をもう一度選び、「Jason自身の肌を残す」（またはLucia）をオンにしてください。2人のプレイヤーが、これでRaulが直ったと報告しています。外見の肌を使いたい場合は、代わりに「肌の跡を付けない」を試してください。"
 }

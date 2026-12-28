@@ -12165,7 +12165,6 @@
 "Leave out the skin marks (experimental)": "Laisser de côté les marques de peau (expérimental)",
 "Tick this if the skin looks sunburnt in the game. This face brings skin marks of its own, such as freckles, scars or shading, and on another skin they can turn it red. It fixed Bailey on a PS5. For this look it isn’t tested.": "Coche cette case si la peau a l’air brûlée par le soleil dans le jeu. Ce visage apporte ses propres marques de peau, comme des taches de rousseur, des cicatrices ou des ombres, et sur une autre peau elles peuvent la rendre rouge. Cela a corrigé Bailey sur une PS5. Pour cette apparence, ce n’est pas testé.",
 "A look from NPC swap is sunburnt in the game": "Une apparence d’Échange de PNJ a un coup de soleil dans le jeu",
-"Pick the look again and tick Leave out the skin marks, or keep the own skin.": "Choisis de nouveau l’apparence et coche Laisser de côté les marques de peau, ou garde la peau d’origine.",
 "Take the restored homes out again": "Retirer les logements restaurés",
 "Closes Jason’s house, the Starlet Motel, the Bayside Apartment and the Y Hotel, and opens the Chapter 5 step again: the way the game leaves a save after the story. Your cars, money and everything else stay.": "Ferme la maison de Jason, le Starlet Motel, le Bayside Apartment et le Y Hotel, et rouvre l’étape du chapitre 5 : comme le jeu laisse une sauvegarde après l’histoire. Tes voitures, ton argent et tout le reste ne changent pas.",
 "Before you do this, leave the homes in the game, save somewhere else and download that save. Nobody has tested this on a console yet, so keep that download.": "Avant de le faire, quitte les logements dans le jeu, sauvegarde ailleurs et télécharge cette sauvegarde. Personne ne l’a encore testé sur une console, alors garde ce téléchargement.",
@@ -12173,5 +12172,8 @@
 "Take the homes out again": "Retirer les logements",
 "Restored story homes (experimental)": "Logements de l’histoire restaurés (expérimental)",
 "A character has no head or no face after NPC swap": "Un personnage n’a plus de tête ou de visage après l’échange de PNJ",
-"In the game, load another save, then the edited one again, two or three times. It can be needed after each start of the game.": "Dans le jeu, charge une autre sauvegarde, puis de nouveau celle que tu as modifiée, deux ou trois fois. Cela peut être nécessaire à chaque lancement du jeu."
+"In the game, load another save, then the edited one again, two or three times. It can be needed after each start of the game.": "Dans le jeu, charge une autre sauvegarde, puis de nouveau celle que tu as modifiée, deux ou trois fois. Cela peut être nécessaire à chaque lancement du jeu.",
+"Duplicate a car": "Dupliquer une voiture",
+"Press Share on the car, then Duplicate, and pick a free spot.": "Appuie sur Partager sur la voiture, puis sur Dupliquer, et choisis une place libre.",
+"Pick the look again and tick Keep Jason’s own skin (or Lucia’s). Two players say it fixed Raul. To keep the skin of the look, try Leave out the skin marks instead.": "Choisis de nouveau l’apparence et coche Garder la peau de Jason (ou celle de Lucia). Deux joueurs disent que cela a corrigé Raul. Pour garder la peau de l’apparence, essaie plutôt Laisser de côté les marques de peau."
 }

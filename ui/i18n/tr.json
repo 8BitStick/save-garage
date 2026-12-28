@@ -12165,7 +12165,6 @@
 "Leave out the skin marks (experimental)": "Cilt izlerini dışarıda bırak (deneysel)",
 "Tick this if the skin looks sunburnt in the game. This face brings skin marks of its own, such as freckles, scars or shading, and on another skin they can turn it red. It fixed Bailey on a PS5. For this look it isn’t tested.": "Oyunda cilt güneş yanığı gibi görünüyorsa bunu işaretleyin. Bu yüz çil, yara izi veya gölge gibi kendi cilt izlerini getirir ve başka bir ciltte bunlar kızarıklığa yol açabilir. Bailey’de bir PS5’te işe yaradı. Bu görünüm için test edilmedi.",
 "A look from NPC swap is sunburnt in the game": "NPC değişimi’nden bir görünüm oyunda güneş yanığı gibi",
-"Pick the look again and tick Leave out the skin marks, or keep the own skin.": "Görünümü yeniden seçip Cilt izlerini dışarıda bırak’ı işaretleyin veya kendi cildini koruyun.",
 "Take the restored homes out again": "Geri getirilen evleri yeniden çıkar",
 "Closes Jason’s house, the Starlet Motel, the Bayside Apartment and the Y Hotel, and opens the Chapter 5 step again: the way the game leaves a save after the story. Your cars, money and everything else stay.": "Jason’ın evini, Starlet Motel’i, Bayside Apartment’ı ve Y Hotel’i kapatır ve Bölüm 5 adımını yeniden açar: oyunun hikâyeden sonra kaydı bıraktığı hâl. Arabaların, paran ve diğer her şey kalır.",
 "Before you do this, leave the homes in the game, save somewhere else and download that save. Nobody has tested this on a console yet, so keep that download.": "Bunu yapmadan önce oyunda evlerden çık, başka bir yerde kaydet ve o kaydı indir. Bunu henüz kimse konsolda denemedi, bu yüzden o indirmeyi sakla.",
@@ -12173,5 +12172,8 @@
 "Take the homes out again": "Evleri yeniden çıkar",
 "Restored story homes (experimental)": "Geri getirilen hikâye evleri (deneysel)",
 "A character has no head or no face after NPC swap": "NPC değişiminden sonra karakterin başı veya yüzü yok",
-"In the game, load another save, then the edited one again, two or three times. It can be needed after each start of the game.": "Oyunda başka bir kayıt yükle, sonra yeniden düzenlenen kaydı yükle; bunu iki üç kez yap. Oyunu her başlattığında gerekebilir."
+"In the game, load another save, then the edited one again, two or three times. It can be needed after each start of the game.": "Oyunda başka bir kayıt yükle, sonra yeniden düzenlenen kaydı yükle; bunu iki üç kez yap. Oyunu her başlattığında gerekebilir.",
+"Duplicate a car": "Bir arabayı çoğalt",
+"Press Share on the car, then Duplicate, and pick a free spot.": "Arabada Paylaş’a, sonra Çoğalt’a bas ve boş bir yer seç.",
+"Pick the look again and tick Keep Jason’s own skin (or Lucia’s). Two players say it fixed Raul. To keep the skin of the look, try Leave out the skin marks instead.": "Görünümü yeniden seçip Jason’ın kendi tenini koru’yu (veya Lucia’nınkini) işaretleyin. İki oyuncu bunun Raul’u düzelttiğini söylüyor. Görünümün cildini korumak için bunun yerine Cilt izlerini dışarıda bırak’ı deneyin."
 }

@@ -8033,7 +8033,7 @@
 "Style tags": "Thẻ kiểu",
 "Rename": "Đổi tên",
 "New name": "Tên mới",
-"Duplicate": "Trùng lặp",
+"Duplicate": "Nhân đôi",
 "Add to favourites": "Thêm vào mục yêu thích",
 "Remove from favourites": "Xóa khỏi mục yêu thích",
 "Compare with what you’re wearing": "So sánh với những gì bạn đang mặc",
@@ -12165,7 +12165,6 @@
 "Leave out the skin marks (experimental)": "Bỏ các vết trên da (thử nghiệm)",
 "Tick this if the skin looks sunburnt in the game. This face brings skin marks of its own, such as freckles, scars or shading, and on another skin they can turn it red. It fixed Bailey on a PS5. For this look it isn’t tested.": "Chọn mục này nếu da trông như bị cháy nắng trong trò chơi. Khuôn mặt này mang theo các vết da riêng, như tàn nhang, sẹo hoặc mảng tối, và trên làn da khác chúng có thể làm da đỏ lên. Cách này đã sửa được Bailey trên PS5. Với ngoại hình này thì chưa được thử nghiệm.",
 "A look from NPC swap is sunburnt in the game": "Ngoại hình từ Đổi nhân vật NPC bị cháy nắng trong trò chơi",
-"Pick the look again and tick Leave out the skin marks, or keep the own skin.": "Chọn lại ngoại hình và đánh dấu Bỏ các vết trên da, hoặc giữ làn da gốc.",
 "Take the restored homes out again": "Gỡ lại những căn nhà đã khôi phục",
 "Closes Jason’s house, the Starlet Motel, the Bayside Apartment and the Y Hotel, and opens the Chapter 5 step again: the way the game leaves a save after the story. Your cars, money and everything else stay.": "Đóng nhà của Jason, Starlet Motel, Bayside Apartment và Y Hotel, và mở lại bước của Chương 5: đúng như trò chơi để lại bản lưu sau cốt truyện. Xe, tiền và mọi thứ khác của bạn vẫn giữ nguyên.",
 "Before you do this, leave the homes in the game, save somewhere else and download that save. Nobody has tested this on a console yet, so keep that download.": "Trước khi làm, hãy rời khỏi các căn nhà trong trò chơi, lưu ở nơi khác và tải bản lưu đó xuống. Chưa ai thử điều này trên máy chơi game, vì vậy hãy giữ bản tải xuống đó.",
@@ -12173,5 +12172,8 @@
 "Take the homes out again": "Gỡ lại các căn nhà",
 "Restored story homes (experimental)": "Nhà trong cốt truyện đã khôi phục (thử nghiệm)",
 "A character has no head or no face after NPC swap": "Nhân vật không có đầu hoặc không có mặt sau khi đổi nhân vật NPC",
-"In the game, load another save, then the edited one again, two or three times. It can be needed after each start of the game.": "Trong trò chơi, hãy tải một bản lưu khác rồi tải lại bản đã chỉnh sửa, hai hoặc ba lần. Có thể cần làm vậy sau mỗi lần khởi động trò chơi."
+"In the game, load another save, then the edited one again, two or three times. It can be needed after each start of the game.": "Trong trò chơi, hãy tải một bản lưu khác rồi tải lại bản đã chỉnh sửa, hai hoặc ba lần. Có thể cần làm vậy sau mỗi lần khởi động trò chơi.",
+"Duplicate a car": "Nhân đôi một chiếc xe",
+"Press Share on the car, then Duplicate, and pick a free spot.": "Nhấn Chia sẻ ở chiếc xe, rồi Nhân đôi, và chọn một chỗ trống.",
+"Pick the look again and tick Keep Jason’s own skin (or Lucia’s). Two players say it fixed Raul. To keep the skin of the look, try Leave out the skin marks instead.": "Chọn lại ngoại hình và đánh dấu Giữ làn da của riêng Jason (hoặc của Lucia). Hai người chơi nói cách này đã sửa được Raul. Muốn giữ làn da của ngoại hình thì hãy thử Bỏ các vết trên da."
 }

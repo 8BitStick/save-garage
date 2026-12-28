@@ -17707,10 +17707,12 @@
   const vshDraft = file => { const g = gaDraft(file); g.shared ||= {}; return g.shared; };
   // a shared pick's way into the plan: the spot it takes, or the spot of the car it replaces
   const vshAt = (g, spot) => Object.values(g.shared || {}).find(x => x.spot === spot || x.replace === spot) || null;
-  // Share on a car: Copy code and Download file, folded under one button (as an outfit's)
+  // Share on a car: Copy code and Download file, folded under one button (as an outfit's), and Duplicate (1.70.0, 99rpdt47 on
+  // Discord: "is there a way to duplicate cars"): the car's own code read in Import a shared car, where it gets its spot
   const vshMenu = (key, label) => `<details class="osh-menu vsh-menu"><summary class="btn small quiet">${ic('send')}<span>Share</span></summary>
       <div class="osh-pop" role="group" aria-label="${esc(`${T('Share')}: ${label}`)}"><button type="button" class="btn small quiet" data-act="vsh-copy" data-key="${esc(key)}">${ic('copy')}<span>Copy code</span></button>
-        <button type="button" class="btn small quiet" data-act="vsh-file" data-key="${esc(key)}">${ic('download')}<span>Download file</span></button></div></details>`;
+        <button type="button" class="btn small quiet" data-act="vsh-file" data-key="${esc(key)}">${ic('download')}<span>Download file</span></button>
+        <button type="button" class="btn small quiet" data-act="vsh-dup" data-key="${esc(key)}">${ic('plus')}<span>Duplicate</span></button></div></details>`;
   const vshName = (G, words) => (words || []).map(h => (G.appNames || []).find(n => n.hash === h)?.text).filter(Boolean).join(' ');
   // WebKit needs the clipboard write to start in the click, before the share request
   // returns. Resolve the item only with the engine's code for the most recent click.
@@ -17973,7 +17975,7 @@
     if (!G || G.failed || G.problem) return;
     if (VSH.file !== s.file) vshReset(s.file);
     const X = gaIndex(G), g = gaDraft(s.file);
-    if (a === 'vsh-copy' || a === 'vsh-file' || a === 'vsh-all') {
+    if (a === 'vsh-copy' || a === 'vsh-file' || a === 'vsh-all' || a === 'vsh-dup') {
       b.closest('details')?.removeAttribute('open');
       const keys = a === 'vsh-all' ? (G.vehicles || []).filter(v => v.shareable && v.key).map(v => v.key) : [b.dataset.key];
       // truckcode-160 (Discord thread 1581380635505991810): the car as this page shows it, with its Garage changes (a
@@ -17985,13 +17987,20 @@
       const copied = id && vshWrite(request, id);
       const r = await request;
       if (id && id !== vshCopyId) return;
-      if (!r?.cars?.length || r.refused || (id && !r.cars[0]?.code)) { toast(vshSays(r?.refused), 'error'); return; }
+      if (!r?.cars?.length || r.refused || ((id || a === 'vsh-dup') && !r.cars[0]?.code)) { toast(vshSays(r?.refused), 'error'); return; }
       const c = r.cars[0], left = r.cars.filter(x => x.editsLeftOut), withEd = r.cars.some(x => x.withEdits);
       // what the code holds besides the save: the changes made here, or why they aren't in it (the edit refused, or
       // the edit takes the car out of its garage spot)
       const extra = left.length ? ` ${T(r.edits && r.edits !== 'applied' ? 'Your changes in Save Garage couldn’t be added to it, so it is the car as the save holds it. Save shows which change is refused.'
           : 'Your changes take this car out of its garage spot, so it is the car as the save holds it.')}`
         : withEd ? ` ${T('It has your changes to this car in Save Garage.')}` : '';
+      if (a === 'vsh-dup') {
+        vshReset(s.file); VSH.text = c.code; S.ga.sub = 'share';
+        await vshRead(s.file, 'code', c.code);
+        $('#vsh-msg')?.scrollIntoView({block: 'center'});
+        if (left.length) toast(extra.trim(), 'warn');
+        return;
+      }
       if (a === 'vsh-copy') {
         const ok = await copied;
         if (id === vshCopyId) vshClip(c.code, extra, !!left.length, ok, b.closest('details')?.querySelector('summary'));
@@ -32984,6 +32993,7 @@
     ['Paint finish', [W_EDIT, W_GA, 'Car Editor Studio'], 'paint finish type holographic hologram rainbow chameleon colour color shift flip flop pearlescent iridescent glitter giorgio zorrusso', {tab: 'garage', ga: 'studio', stcat: 'paint', find: 'Paint finish'}],
     ['Add a car', [W_EDIT, W_GA], 'add car vehicle new spawn bike pulsebike rocket bike', {tab: 'garage', ga: 'add'}],
     ['Import a shared car', [W_EDIT, W_GA, 'Share & import'], 'share code paste sgv sgv2 sgv1 car vehicle friend import file sgvehicle', {tab: 'garage', ga: 'share', find: 'Import a shared car'}],
+    ['Duplicate a car', [W_EDIT, W_GA, 'Your garages'], 'duplicate dupe copy clone second same car twice another one like it two of the same vehicle', {tab: 'garage', ga: 'mine', find: 'Share'}, 'Press Share on the car, then Duplicate, and pick a free spot.'],
     ['Fire truck', [W_EDIT, W_GA, 'Share & import'], 'fire truck firetruck tanker benson fire department ready made car', {tab: 'garage', ga: 'share', find: 'Ready-made cars'}],
     ['Police & emergency', [W_EDIT, W_GA], 'police cop vcpd sheriff fire ems ambulance lights light bar lightbar siren unmarked police spec montagne riot', {tab: 'garage', ga: 'police'}],
     ['Edition & Special', [W_EDIT, W_GA], 'edition standout special planes helicopters tank rhino lazer turret armed gun truck caracara pulsebike rocket bike jet fuel refuel', {tab: 'garage', ga: 'special'}],
@@ -33055,7 +33065,7 @@
     ['My edits don’t show in the game', 'Usually another save was loaded. Load the save you edited from Load Game.', {help: ['edit', 'not-in-game']}],
     ['The hair, make-up or tattoo shop is stuck', 'Take out the hair, make-up and tattoos an older edit filled the save with.', {tab: 'wardrobe', wd: 'tools', find: 'Why the salon may be stuck'}],
     ['Lucia’s look broke after a story hairstyle', 'Put back the piercings and make-up the game expects.', {tab: 'wardrobe', wd: 'tools', find: 'Fix Lucia’s look after a story hairstyle'}],
-    ['A look from NPC swap is sunburnt in the game', 'Pick the look again and tick Leave out the skin marks, or keep the own skin.', {tab: 'npcswap'}],
+    ['A look from NPC swap is sunburnt in the game', 'Pick the look again and tick Keep Jason’s own skin (or Lucia’s). Two players say it fixed Raul. To keep the skin of the look, try Leave out the skin marks instead.', {tab: 'npcswap'}, 'sunburn sunburned burnt burned red skin darker tanned wrong skin tone raul vicki mandy drequan cal kat'],
     // apocv. and koi.leray on Discord (28 Dec 2026), jdpc-dev on GitHub #771: right after the game starts only hair, teeth and clothes show
     ['A character has no head or no face after NPC swap', 'In the game, load another save, then the edited one again, two or three times. It can be needed after each start of the game.', {tab: 'npcswap'}, 'missing head headless invisible teeth only hair and teeth body gone'],
     ['A mission wants clothes I own taken off', 'Remove owned clothing takes pieces back out of the wardrobe.', {tab: 'wardrobe', wd: 'tools', find: 'Remove owned clothing'}],

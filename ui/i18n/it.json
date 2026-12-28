@@ -12165,7 +12165,6 @@
 "Leave out the skin marks (experimental)": "Escludi i segni sulla pelle (sperimentale)",
 "Tick this if the skin looks sunburnt in the game. This face brings skin marks of its own, such as freckles, scars or shading, and on another skin they can turn it red. It fixed Bailey on a PS5. For this look it isn’t tested.": "Seleziona questa opzione se nel gioco la pelle sembra scottata dal sole. Questo volto porta con sé segni della pelle propri, come lentiggini, cicatrici o ombreggiature, e su un’altra pelle possono farla diventare rossa. Con Bailey ha funzionato su una PS5. Con questo aspetto non è testato.",
 "A look from NPC swap is sunburnt in the game": "Un aspetto di Scambio NPC è scottato dal sole nel gioco",
-"Pick the look again and tick Leave out the skin marks, or keep the own skin.": "Scegli di nuovo l’aspetto e seleziona Escludi i segni sulla pelle, oppure tieni la pelle originale.",
 "Take the restored homes out again": "Togli di nuovo le case ripristinate",
 "Closes Jason’s house, the Starlet Motel, the Bayside Apartment and the Y Hotel, and opens the Chapter 5 step again: the way the game leaves a save after the story. Your cars, money and everything else stay.": "Chiude la casa di Jason, lo Starlet Motel, il Bayside Apartment e l’Y Hotel, e riapre il passaggio del capitolo 5: come il gioco lascia un salvataggio dopo la storia. Le tue auto, i soldi e tutto il resto rimangono.",
 "Before you do this, leave the homes in the game, save somewhere else and download that save. Nobody has tested this on a console yet, so keep that download.": "Prima di farlo, esci dalle case nel gioco, salva altrove e scarica quel salvataggio. Nessuno l’ha ancora provato su una console, quindi conserva quel download.",
@@ -12173,5 +12172,8 @@
 "Take the homes out again": "Togli di nuovo le case",
 "Restored story homes (experimental)": "Case della storia ripristinate (sperimentale)",
 "A character has no head or no face after NPC swap": "Un personaggio non ha la testa o il viso dopo lo scambio NPC",
-"In the game, load another save, then the edited one again, two or three times. It can be needed after each start of the game.": "Nel gioco, carica un altro salvataggio e poi di nuovo quello modificato, due o tre volte. Può servire a ogni avvio del gioco."
+"In the game, load another save, then the edited one again, two or three times. It can be needed after each start of the game.": "Nel gioco, carica un altro salvataggio e poi di nuovo quello modificato, due o tre volte. Può servire a ogni avvio del gioco.",
+"Duplicate a car": "Duplica un’auto",
+"Press Share on the car, then Duplicate, and pick a free spot.": "Premi Condividi sull’auto, poi Duplica, e scegli un posto libero.",
+"Pick the look again and tick Keep Jason’s own skin (or Lucia’s). Two players say it fixed Raul. To keep the skin of the look, try Leave out the skin marks instead.": "Scegli di nuovo l’aspetto e seleziona Mantieni la pelle di Jason (o di Lucia). Due giocatori dicono che così Raul è tornato a posto. Per tenere la pelle dell’aspetto, prova invece Escludi i segni sulla pelle."
 }
