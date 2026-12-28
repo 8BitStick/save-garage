@@ -32867,7 +32867,7 @@
     ['Experimental', [W_EDIT, 'Guns and ammo'], 'experimental switch add guns trunk untested', {tab: 'ammo', find: 'Experimental'}],
     ['Consumables', [W_EDIT], 'adrenaline zombox zombix cigarettes snacks drinks vape joint coke baggie trauma first aid kit energy bar pills pet molly items fill all max remove count how many', {tab: 'consumables'}],
     ['Wardrobe and gear', [W_EDIT], 'clothes clothing outfits wardrobe gear', {tab: 'wardrobe'}],
-    ['Clothing & style', [W_EDIT, W_WD], 'clothes unlock all clothing tops shoes hats jewellery watches jewelry rings chains necklaces earrings glasses masks', {tab: 'wardrobe', wd: 'clothing'}],
+    ['Clothing & style', [W_EDIT, W_WD], 'clothes unlock all clothing tops shoes boots thigh high heels hats jewellery watches jewelry rings chains necklaces earrings glasses masks', {tab: 'wardrobe', wd: 'clothing'}],
     ['Unlock all clothing for both', [W_EDIT, W_WD, 'Clothing & style'], 'unlock everything all clothes add all', {tab: 'wardrobe', wd: 'clothing', find: 'Unlock all clothing for both'}],
     ['Include story items', [W_EDIT, W_WD, 'Clothing & style'], 'story clothes mission items', {tab: 'wardrobe', wd: 'clothing', find: 'Include story items'}],
     ['Include luxury watches', [W_EDIT, W_WD, 'Clothing & style'], 'watches hideout luxury', {tab: 'wardrobe', wd: 'clothing', find: 'Include luxury watches'}],
@@ -32925,13 +32925,13 @@
     ['Drive: front, all or rear', [W_EDIT, W_GA, 'Your garages'], 'awd fwd rwd 4wd drivetrain drive bias front rear all wheel handling experimental', {tab: 'garage', ga: 'mine', find: 'Change this car'}],
     ['Change a car: plate, upgrades, remove or replace', [W_EDIT, W_GA, 'Your garages'], 'customize customise plate licence license turbo nitrous transmission upgrade remove replace delete car', {tab: 'garage', ga: 'mine', find: 'Change this car'}],
     ['Add a car to a free spot', [W_EDIT, W_GA, 'Your garages'], 'empty spot free spot park add car here', {tab: 'garage', ga: 'mine', find: 'Add a car here'}],
-    ['Car Editor Studio', [W_EDIT, W_GA], 'mod shop mods livery underglow neon wheels rims spoiler bumper tint paint plate tuning bigger wheel size tires tyres camber stance wheel spacing wider rear axle wheels stick out wide stance track width spacers decal decals windscreen', {tab: 'garage', ga: 'studio'}],
+    ['Car Editor Studio', [W_EDIT, W_GA], 'mod shop mods underglow neon wheels rims spoiler bumper tint paint plate tuning bigger wheel size tires tyres camber stance wheel spacing wider rear axle wheels stick out wide stance track width spacers decal decals livery liveries fitment stanced suspension lift kit lowered drift drag donk windscreen', {tab: 'garage', ga: 'studio'}],
     ['Paint finish', [W_EDIT, W_GA, 'Car Editor Studio'], 'paint finish type holographic hologram rainbow chameleon colour color shift flip flop pearlescent iridescent glitter giorgio zorrusso', {tab: 'garage', ga: 'studio', stcat: 'paint', find: 'Paint finish'}],
     ['Add a car', [W_EDIT, W_GA], 'add car vehicle new spawn bike pulsebike rocket bike', {tab: 'garage', ga: 'add'}],
     ['Import a shared car', [W_EDIT, W_GA, 'Share & import'], 'share code paste sgv sgv2 sgv1 car vehicle friend import file sgvehicle', {tab: 'garage', ga: 'share', find: 'Import a shared car'}],
     ['Fire truck', [W_EDIT, W_GA, 'Share & import'], 'fire truck firetruck tanker benson fire department ready made car', {tab: 'garage', ga: 'share', find: 'Ready-made cars'}],
     ['Police & emergency', [W_EDIT, W_GA], 'police cop vcpd sheriff fire ems ambulance lights light bar lightbar siren unmarked police spec montagne riot', {tab: 'garage', ga: 'police'}],
-    ['Edition & Special', [W_EDIT, W_GA], 'edition standout special planes helicopters tank rhino lazer caracara pulsebike rocket bike jet fuel refuel', {tab: 'garage', ga: 'special'}],
+    ['Edition & Special', [W_EDIT, W_GA], 'edition standout special planes helicopters tank rhino lazer turret armed gun truck caracara pulsebike rocket bike jet fuel refuel', {tab: 'garage', ga: 'special'}],
     ['Standout vehicles', [W_EDIT, W_GA, 'Edition & Special'], 'standout unique', {tab: 'garage', ga: 'special', find: 'Standout vehicles'}],
     ['Game configuration looks', [W_EDIT, W_GA, 'Edition & Special'], 'widebody comet config hardtop elegy dubsta impaler pig police anime akane wrap itasha', {tab: 'garage', ga: 'special', find: 'Game configuration looks'}],
     ['More standouts from the game’s data', [W_EDIT, W_GA, 'Edition & Special'], 'standout game data bret rebel', {tab: 'garage', ga: 'special', find: 'More standouts from the game’s data'}],
@@ -32981,8 +32981,8 @@
     ['Criminal profile', [W_EDIT, W_WORLD], 'criminal profile professional hardened irredeemable', {tab: 'world', find: 'Criminal profile'}],
     ['Relationship', [W_EDIT, W_WORLD], 'relationship holding hands jason lucia couple', {tab: 'world', find: 'Relationship'}],
     ['Remove body armour', [W_EDIT, W_WORLD], 'armour armor vest body armour', {tab: 'world', find: 'Remove body armour'}],
-    ['Lucia', [W_EDIT, W_WORLD], 'strength cardio focus skills levels health stamina special meter', {tab: 'world', find: 'Lucia'}],
-    ['Jason', [W_EDIT, W_WORLD], 'strength cardio focus skills levels health stamina special meter', {tab: 'world', find: 'Jason'}],
+    ['Lucia', [W_EDIT, W_WORLD], 'strength cardio focus skills levels health stamina special meter max maxed stats full bar bars', {tab: 'world', find: 'Lucia'}],
+    ['Jason', [W_EDIT, W_WORLD], 'strength cardio focus skills levels health stamina special meter max maxed stats full bar bars', {tab: 'world', find: 'Jason'}],
     ['Teleport', [W_EDIT], 'teleport position location move spawn', {tab: 'teleport'}],
     ['Map builder', [W_EDIT], 'map builder creator editor ramp ramps loop deck stunt track race container barrier place spawn objects props cars vehicles helicopter in the world sky base start there', {tab: 'builder'}],
     ['What can go wrong with Teleport', [W_EDIT, 'Teleport'], 'teleport risk bridge overpass rooftop building mission backup', {tab: 'teleport', open: 'tpRisk', find: 'What can go wrong with Teleport'}],
@@ -33065,7 +33065,7 @@
     if (!scored.length && some.length && some.length < words.length) scored = run(some);
     return codes.concat(scored.sort((a, b) => a[0] - b[0]).slice(0, 40).map(x => x[1]));
   }
-  const FIND_SMALL = new Set('a an the my your i me it is are was do does did how what where when why which who can could to in on of for from with and or get put make this that there any some please help find see use'.split(' '));
+  const FIND_SMALL = new Set('a an the my your i me it is are was do does did how what where when why which who can could to in on of for from with and or get put make this that there any some please help find see use input enter not working work'.split(' '));
   function findScored(all, words) {
     // the singular only at the start of a word: "hips" is not "memberships" or "Whiplash"
     const has = (hay, w) => hay.includes(w) || w.length > 3 && w.endsWith('s') && ` ${hay}`.includes(' ' + w.slice(0, -1));

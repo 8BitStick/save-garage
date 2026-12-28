@@ -18,7 +18,11 @@ WANT = {'advanced editor': 'Outfit editor', 'where do i put the outfit code': 'O
         # 1.70.0 (Discord, 26 Dec 2026, dimmeys three times in one hour)
         'npc hairstyles': 'NPC hairstyles', 'where do i find npc hair': 'NPC hairstyles', 'how do i put npc hairstyles on': 'NPC hairstyles',
         'npc tattoos': 'NPC tattoos', 'where do i add npc tattoos': 'NPC tattoos', 'tattoos': 'Tattoos',
-        'wider rear axle': 'Car Editor Studio', 'how to make the rear axle wider': 'Car Editor Studio', 'wheel spacing': 'Car Editor Studio'}
+        'wider rear axle': 'Car Editor Studio', 'how to make the rear axle wider': 'Car Editor Studio', 'wheel spacing': 'Car Editor Studio',
+        # 1.70.0 (Discord, 28 Dec 2026): these found nothing, or only something else
+        'max health': 'Lucia', 'maxed stats': 'Jason', 'turret truck': 'Edition & Special', 'liveries': 'Car Editor Studio',
+        'fitment': 'Car Editor Studio', 'drift': 'Car Editor Studio', 'where to input outfit code': 'Outfit editor',
+        'slider not working': 'Body sliders', 'thigh high boots': 'Clothing & style'}
 
 
 def between(a, b):
