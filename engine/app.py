@@ -971,6 +971,22 @@ def unreachable_code():
     return 'tls_revocation_check' if getattr(G, 'tls_revocation', False) else 'garlic_unreachable'
 
 
+def _open_new(tmp):
+    """The descriptor of a new file for write_private. A FileNotFoundError for a new file means its folder is gone (a
+    cleaner took the data folder while Save Garage ran): it is made again. With the folder there it is Windows refusing
+    the write: Controlled Folder Access answers "file not found" for a file a program may not create, and an antivirus
+    can too (kebbe. on Discord, 1.70.0: 'internal' on /api/update/settings). That is raised as the refusal it is, which
+    os_fail names data_folder_denied."""
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, 'O_BINARY', 0)
+    try:
+        return os.open(str(tmp), flags, 0o600)
+    except FileNotFoundError as e:
+        if not tmp.parent.is_dir():
+            tmp.parent.mkdir(parents=True, exist_ok=True)
+            return os.open(str(tmp), flags, 0o600)
+        raise PermissionError(errno.EACCES, os.strerror(errno.EACCES), str(tmp)) from e
+
+
 def write_private(path, text):
     """Write a file so a reader never sees half of it and it survives a power cut once this returns, readable and
     writable by its owner only (mode 600; on Windows the per-user data folder keeps it to the user)."""
@@ -980,7 +996,7 @@ def write_private(path, text):
     # and anything printed meanwhile (a child's output, a stack dump) would land in it: a config.json that wasn't JSON.
     # stdfds.repair (main.py runs it at start) points a closed one at os.devnull first, so the file never gets one.
     stdfds.repair()
-    fd = os.open(str(tmp), os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, 'O_BINARY', 0), 0o600)
+    fd = _open_new(tmp)
     try:
         with os.fdopen(fd, 'wb') as f:
             f.write(text if isinstance(text, bytes) else text.encode('utf-8'))
