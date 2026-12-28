@@ -22,7 +22,10 @@ WANT = {'advanced editor': 'Outfit editor', 'where do i put the outfit code': 'O
         # 1.70.0 (Discord, 28 Dec 2026): these found nothing, or only something else
         'max health': 'Lucia', 'maxed stats': 'Jason', 'turret truck': 'Edition & Special', 'liveries': 'Car Editor Studio',
         'fitment': 'Car Editor Studio', 'drift': 'Car Editor Studio', 'where to input outfit code': 'Outfit editor',
-        'slider not working': 'Body sliders', 'thigh high boots': 'Clothing & style'}
+        'slider not working': 'Body sliders', 'thigh high boots': 'Clothing & style',
+        # the wardrobe of Bird in the Hand (about ten players): the tool was there, but none of these words found it
+        'wardrobe won’t load': 'Stuck story missions', "wardrobe won't load": 'Stuck story missions', 'chapter 5 wardrobe': 'Stuck story missions',
+        'get changed at the wardrobe': 'Stuck story missions', 'wardrobe empty': 'Stuck story missions'}
 
 
 def between(a, b):
@@ -46,6 +49,12 @@ class PlayersWords(unittest.TestCase):
     def test_words_that_mean_nothing_still_find_nothing(self):
         got = search(['zzqx', 'how do i zzqx', 'where is the'])
         self.assertEqual((got['zzqx'], got['how do i zzqx']), ([], []))
+
+    def test_fix_a_problem_lists_the_stuck_wardrobe(self):
+        fixes = between('  const FIXES = [', '  const fold = ')
+        row = next(l for l in fixes.splitlines() if 'The wardrobe in a story mission is empty' in l)
+        self.assertIn("{tab: 'completion', open: 'compStoryBlock', find: 'Stuck story missions'}", row)
+        self.assertIn("cp3Fold('compStoryBlock'", JS)
 
     def test_the_barber_says_where_npc_hairstyles_are(self):
         i = JS.index('Want a hairstyle an NPC wears?')

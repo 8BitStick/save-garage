@@ -12154,5 +12154,7 @@
 "This outfit has no clothes in it. Put at least one piece in, or pick another outfit, then wear it now.": "Bu kıyafette giysi yok. En az bir parça ekle ya da başka bir kıyafet seç, sonra şimdi giydir.",
 "Freckles": "Çiller",
 "Make-up and freckles in 3D": "3D makyaj ve çiller",
-"Open the new Wardrobe, then press Make-up.": "Yeni Gardırop’u aç, sonra Makyaj’a bas."
+"Open the new Wardrobe, then press Make-up.": "Yeni Gardırop’u aç, sonra Makyaj’a bas.",
+"The wardrobe in a story mission is empty or only shows Exit": "Bir hikâye görevindeki gardırop boş ya da yalnızca Exit gösteriyor",
+"Stuck story missions takes the mission’s own clothes out again, so the game can hand them out.": "Takılan hikâye görevleri, görevin kendi giysilerini geri çıkarır; böylece oyun onları verebilir."
 }

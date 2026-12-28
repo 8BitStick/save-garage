@@ -12154,5 +12154,7 @@
 "This outfit has no clothes in it. Put at least one piece in, or pick another outfit, then wear it now.": "Cette tenue ne contient aucun vêtement. Mets-y au moins une pièce ou choisis une autre tenue, puis porte-la maintenant.",
 "Freckles": "Taches de rousseur",
 "Make-up and freckles in 3D": "Maquillage et taches de rousseur en 3D",
-"Open the new Wardrobe, then press Make-up.": "Ouvre la nouvelle Garde-robe, puis appuie sur Maquillage."
+"Open the new Wardrobe, then press Make-up.": "Ouvre la nouvelle Garde-robe, puis appuie sur Maquillage.",
+"The wardrobe in a story mission is empty or only shows Exit": "La garde-robe d’une mission d’histoire est vide ou n’affiche que Exit",
+"Stuck story missions takes the mission’s own clothes out again, so the game can hand them out.": "Missions d’histoire bloquées retire les vêtements de la mission, pour que le jeu puisse les donner."
 }

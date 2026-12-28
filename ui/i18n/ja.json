@@ -12154,5 +12154,7 @@
 "This outfit has no clothes in it. Put at least one piece in, or pick another outfit, then wear it now.": "この服装には服が入っていません。1点以上入れるか、別の服装を選んでから着せてください。",
 "Freckles": "そばかす",
 "Make-up and freckles in 3D": "メイクとそばかすを3Dで",
-"Open the new Wardrobe, then press Make-up.": "新しいワードローブを開き、「メイク」を押してください。"
+"Open the new Wardrobe, then press Make-up.": "新しいワードローブを開き、「メイク」を押してください。",
+"The wardrobe in a story mission is empty or only shows Exit": "ストーリーミッションのワードローブが空、またはExitしか表示されない",
+"Stuck story missions takes the mission’s own clothes out again, so the game can hand them out.": "「進まないストーリーミッション」がそのミッションの服をいったん取り除くので、ゲームがもう一度渡せるようになります。"
 }

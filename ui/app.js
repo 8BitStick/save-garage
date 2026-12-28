@@ -32989,6 +32989,7 @@
     ['More map controls and how to use the map', [W_EDIT, 'Teleport'], 'teleport map view 2d 3d detailed top-down legend keyboard heights', {tab: 'teleport', open: 'tpMore', find: 'More map controls and how to use the map'}],
     ['All stats', [W_EDIT], 'every stat raw stats search', {tab: 'all'}],
     ['Save data', [W_EDIT], 'json raw save data inspect read-only', {tab: 'data'}],
+    ['Stuck story missions', [W_EDIT, W_COMP], 'stuck story mission wardrobe empty wont load only exit get changed change clothes chapter 5 bird in the hand giorgio penthouse training gear up gun shop nothing to buy', {tab: 'completion', open: 'compStoryBlock', find: 'Stuck story missions'}],
     ['Missions', [W_EDIT], 'story missions chapters chapter progress mission list done not played next up story percentage load menu', {tab: 'missions'}],
     ['Trophies', [W_EDIT], 'trophy trophies platinum awards', {tab: 'trophies'}],
     ['Profile awards', [W_EDIT, 'Trophies'], 'awards profile', {tab: 'trophies', find: 'Profile awards'}],
@@ -33000,6 +33001,7 @@
     ['The hair, make-up or tattoo shop is stuck', 'Take out the hair, make-up and tattoos an older edit filled the save with.', {tab: 'wardrobe', wd: 'tools', find: 'Why the salon may be stuck'}],
     ['Lucia’s look broke after a story hairstyle', 'Put back the piercings and make-up the game expects.', {tab: 'wardrobe', wd: 'tools', find: 'Fix Lucia’s look after a story hairstyle'}],
     ['A mission wants clothes I own taken off', 'Remove owned clothing takes pieces back out of the wardrobe.', {tab: 'wardrobe', wd: 'tools', find: 'Remove owned clothing'}],
+    ['The wardrobe in a story mission is empty or only shows Exit', 'Stuck story missions takes the mission’s own clothes out again, so the game can hand them out.', {tab: 'completion', open: 'compStoryBlock', find: 'Stuck story missions'}],
     ['The wardrobe or a weapon finish looks broken', 'The wardrobe shows a repair here when it finds a problem it can fix.', {tab: 'wardrobe', wd: 'clothing'}],
     ['Money I added can’t be spent', 'Make the bank money spendable, or fix the BuckMe limit.', {tab: 'money', find: 'Bank account'}],
     ['A gang hideout won’t complete', 'Remove the hideout watches it still waits for.', {tab: 'completion', find: 'Gang hideout watches'}],
@@ -33065,7 +33067,7 @@
     if (!scored.length && some.length && some.length < words.length) scored = run(some);
     return codes.concat(scored.sort((a, b) => a[0] - b[0]).slice(0, 40).map(x => x[1]));
   }
-  const FIND_SMALL = new Set('a an the my your i me it is are was do does did how what where when why which who can could to in on of for from with and or get put make this that there any some please help find see use input enter not working work'.split(' '));
+  const FIND_SMALL = new Set('a an the my your i me it is are was do does did how what where when why which who can could to in on of for from with and or get put make this that there any some please help find see use at input enter not working work'.split(' '));
   function findScored(all, words) {
     // the singular only at the start of a word: "hips" is not "memberships" or "Whiplash"
     const has = (hay, w) => hay.includes(w) || w.length > 3 && w.endsWith('s') && ` ${hay}`.includes(' ' + w.slice(0, -1));
