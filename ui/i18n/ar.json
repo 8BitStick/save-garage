@@ -9885,7 +9885,6 @@
 "Kenton’s missions move on when you bring each wreck’s treasures back to his shop. A bulk edit that marked them all found means they don’t appear at the wrecks any more, so Treasure Hunter - Rivals and Maritime Disputes can’t start.": "تتقدم مهمات Kenton عندما تعيد كنوز كل حطام إلى متجره. تعديل جماعي وضع علامة \"تم العثور\" عليها كلها يعني أنها لم تعد تظهر عند الحطام، لذلك لا يمكن أن تبدأ Treasure Hunter - Rivals وMaritime Disputes.",
 "{0} of Kenton’s {1} treasures is marked by a bulk edit while his missions wait. This puts them back to not found, with any N.S. del Ocio doubloon pickup the edit marked, and lowers Kenton sets completed to what the treasures still found count for. Treasures you brought back yourself keep their own time and stay as they are.": "{0} من كنوز Kenton الـ {1} عليه علامة من تعديل جماعي بينما تنتظر مهماته. هذا يعيدها إلى \"لم يتم العثور عليها\"، مع أي التقاط لدبلون N.S. del Ocio وضع التعديل علامة عليه، ويخفض مجموعات Kenton المكتملة إلى ما تكفي له الكنوز التي لا تزال موجودة. الكنوز التي أعدتها بنفسك تحتفظ بوقتها وتبقى كما هي.",
 "{0} of Kenton’s {1} treasures are marked by a bulk edit while his missions wait. This puts them back to not found, with any N.S. del Ocio doubloon pickup the edit marked, and lowers Kenton sets completed to what the treasures still found count for. Treasures you brought back yourself keep their own time and stay as they are.": "{0} من كنوز Kenton الـ {1} عليها علامة من تعديل جماعي بينما تنتظر مهماته. هذا يعيدها إلى \"لم يتم العثور عليها\"، مع أي التقاط لدبلون N.S. del Ocio وضع التعديل علامة عليه، ويخفض مجموعات Kenton المكتملة إلى ما تكفي له الكنوز التي لا تزال موجودة. الكنوز التي أعدتها بنفسك تحتفظ بوقتها وتبقى كما هي.",
-"No Kenton treasure in this save was marked by a bulk edit while his missions wait, so there is nothing to undo.": "لا يوجد في ملف الحفظ هذا كنز لـ Kenton عليه علامة من تعديل جماعي بينما تنتظر مهماته، لذلك لا يوجد ما يُتراجع عنه.",
 "Tested by a player on an Xbox: after this undo, the Island Dreams treasure scan worked again in the game. Not tested on a PS5 yet. Keep a copy of your save.": "اختبره لاعب على Xbox: بعد هذا التراجع عاد مسح كنز Island Dreams يعمل في اللعبة. لم يُختبر على PS5 بعد. احتفظ بنسخة من ملف الحفظ.",
 "Put the treasures back": "أعِد الكنوز",
 "Kenton’s treasures marked found by a bulk edit (experimental)": "كنوز Kenton عليها علامة \"تم العثور\" من تعديل جماعي (تجريبي)",
@@ -12317,5 +12316,11 @@
 "A rooftop, an upper floor or a height far above the ground did not: the game put the player on the ground below instead.": "أما السطح أو الطابق العلوي أو الارتفاع البعيد عن الأرض فلم ينجح: وضعت اللعبة اللاعب على الأرض في الأسفل بدلًا من ذلك.",
 "In the owner’s tests on a PS5 and on PC the game put the player on the ground below instead, so don’t count on it.": "في اختبارات المالك على PS5 وعلى الكمبيوتر وضعت اللعبة اللاعب على الأرض في الأسفل بدلًا من ذلك، فلا تعتمد على هذا الخيار.",
 "The game will most likely still put the player at street level.": "على الأرجح ستضع اللعبة اللاعب على مستوى الشارع رغم ذلك.",
-"The game most likely ignores a height far above the ground.": "على الأرجح تتجاهل اللعبة الارتفاع البعيد عن الأرض."
+"The game most likely ignores a height far above the ground.": "على الأرجح تتجاهل اللعبة الارتفاع البعيد عن الأرض.",
+"{0} of Kenton’s {1} treasures are marked by a bulk edit.": "{0} من كنوز Kenton الـ{1} محددة عبر تعديل جماعي.",
+"His missions are done, so nothing waits for them.": "انتهت مهماته، فلا شيء ينتظرها.",
+"If their wrecks are still on your map with nothing found, this puts those treasures back to not found, so you can dive for them.": "إذا كانت حطامات السفن الخاصة بها لا تزال على خريطتك دون العثور على شيء، فهذا يعيد تلك الكنوز إلى حالة لم يُعثر عليها، لتتمكن من الغوص بحثًا عنها.",
+"Your completion stays as it is.": "تبقى نسبة إكمالك كما هي.",
+"Not known yet: whether the game puts them back at the wrecks after his last mission.": "غير معروف بعد: هل تعيدها اللعبة إلى الحطام بعد مهمته الأخيرة.",
+"No Kenton treasure in this save was marked by a bulk edit, so there is nothing to undo.": "لم يُحدَّد أي كنز لKenton في هذا الحفظ عبر تعديل جماعي، لذا لا يوجد ما يمكن التراجع عنه."
 }

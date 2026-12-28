@@ -9885,7 +9885,6 @@
 "Kenton’s missions move on when you bring each wreck’s treasures back to his shop. A bulk edit that marked them all found means they don’t appear at the wrecks any more, so Treasure Hunter - Rivals and Maritime Disputes can’t start.": "Kenton 的任務會在你把每艘沉船的寶藏帶回他的店時推進。批量編輯把它們全部標記為已找到後，它們不會再出現在沉船處，因此 Treasure Hunter - Rivals 和 Maritime Disputes 無法開始。",
 "{0} of Kenton’s {1} treasures is marked by a bulk edit while his missions wait. This puts them back to not found, with any N.S. del Ocio doubloon pickup the edit marked, and lowers Kenton sets completed to what the treasures still found count for. Treasures you brought back yourself keep their own time and stay as they are.": "Kenton 的 {1} 件寶藏中有 {0} 件在他的任務等待期間被批量編輯標記。此操作會把它們恢復為未找到，連同編輯標記的 N.S. del Ocio 達布隆拾取，並把 Kenton 已完成的套數降到仍找到的寶藏所能支持的數量。你自己帶回的寶藏保留原來的時間，保持不變。",
 "{0} of Kenton’s {1} treasures are marked by a bulk edit while his missions wait. This puts them back to not found, with any N.S. del Ocio doubloon pickup the edit marked, and lowers Kenton sets completed to what the treasures still found count for. Treasures you brought back yourself keep their own time and stay as they are.": "Kenton 的 {1} 件寶藏中有 {0} 件在他的任務等待期間被批量編輯標記。此操作會把它們恢復為未找到，連同編輯標記的 N.S. del Ocio 達布隆拾取，並把 Kenton 已完成的套數降到仍找到的寶藏所能支持的數量。你自己帶回的寶藏保留原來的時間，保持不變。",
-"No Kenton treasure in this save was marked by a bulk edit while his missions wait, so there is nothing to undo.": "這個存檔中沒有在他的任務等待期間被批量編輯標記的 Kenton 寶藏，因此沒有可撤銷的內容。",
 "Tested by a player on an Xbox: after this undo, the Island Dreams treasure scan worked again in the game. Not tested on a PS5 yet. Keep a copy of your save.": "已由一位玩家在 Xbox 上測試：撤銷後，遊戲中 Island Dreams 的寶藏掃描又能用了。尚未在 PS5 上測試。請保留存檔副本。",
 "Put the treasures back": "放回寶藏",
 "Kenton’s treasures marked found by a bulk edit (experimental)": "被批量編輯標記為已找到的 Kenton 寶藏（實驗性）",
@@ -12317,5 +12316,11 @@
 "A rooftop, an upper floor or a height far above the ground did not: the game put the player on the ground below instead.": "屋頂、樓上或遠高於地面的位置則不行：遊戲把玩家放到了下方的地面上。",
 "In the owner’s tests on a PS5 and on PC the game put the player on the ground below instead, so don’t count on it.": "在作者的 PS5 和 PC 測試中，遊戲把玩家放到了下方的地面上，所以別指望它能生效。",
 "The game will most likely still put the player at street level.": "遊戲很可能仍會把玩家放在街道高度。",
-"The game most likely ignores a height far above the ground.": "遠高於地面的高度很可能會被遊戲忽略。"
+"The game most likely ignores a height far above the ground.": "遠高於地面的高度很可能會被遊戲忽略。",
+"{0} of Kenton’s {1} treasures are marked by a bulk edit.": "Kenton 的 {1} 件寶藏中有 {0} 件被批次編輯標記過。",
+"His missions are done, so nothing waits for them.": "他的任務已經完成，所以沒有什麼在等它們。",
+"If their wrecks are still on your map with nothing found, this puts those treasures back to not found, so you can dive for them.": "如果它們的沉船還在你的地圖上，並且顯示什麼都沒找到，這會把這些寶藏改回未找到，讓你可以潛水去找。",
+"Your completion stays as it is.": "你的完成度保持不變。",
+"Not known yet: whether the game puts them back at the wrecks after his last mission.": "目前還不清楚遊戲在他的最後一個任務之後會不會把它們放回沉船處。",
+"No Kenton treasure in this save was marked by a bulk edit, so there is nothing to undo.": "此存檔中沒有被批次編輯標記的 Kenton 寶藏，因此沒有可復原的內容。"
 }
