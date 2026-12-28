@@ -29324,8 +29324,8 @@
                         not_reached: 'Wyman hasn’t asked for money in this save yet.'};
   SF_HELP.wymanPay = 'When a car is ready, Wyman asks for $1,500 on BuckMe. Sometimes BuckMe won’t let you pay, and the car is never delivered.';
   SF_WHAT.wymanPay = 'What it changes: the payment is marked as done, the way the game does it. No money leaves your account, and everything else stays as it is.';
-  SF_AFTER.wymanPay = 'Try to pay on BuckMe first, and use this only if that doesn’t work. After loading the save: wait for Wyman’s text that the money arrived. Keep the save from before.';
-  SF_CREDIT.wymanPay = 'Experimental: Lx152-G4 found it and got the Transgressor and the Kit Car this way on one PS5. The other three cars haven’t been tried yet.';
+  SF_AFTER.wymanPay = 'Try to pay on BuckMe first, and use this only if that doesn’t work. After loading the save: wait for Wyman’s text that the money arrived. Keep the save from before. If the next car’s payment gets stuck too, do it again.';
+  SF_CREDIT.wymanPay = 'Experimental: Lx152-G4 found it and got all five cars this way on one PS5. The payment got stuck for each of them, so it took one round per car.';
   SF_EXP.push('wymanPay');
   const SF_HEIST = {stuck: 'This save is stuck here: characters the mission needs count as dead, although the mission isn’t done.',   // heistrestart.py
                     clear: 'Not stuck: this save doesn’t show the sign of this bug.',
@@ -31574,6 +31574,7 @@
     const nav = `<nav class="crumbs pp3-crumbs" aria-label="Where you are in the save">${crumbs.join(`<span aria-hidden="true">›</span>`)}</nav>`;
     if (!n) return `<div class="pp3 pp3-data">${head}${nav}<div class="empty">Reading…</div></div>`;
     const ro = n.readOnly;
+    const top = x => (x.maxFrom && d[rawKey(n.section, [...n.path, x.maxFrom])]?.newValue) ?? x.max;   // its limit is the field beside it, as typed there (fArmour and fMaxArmour, #818)
     const rows = n.items.map(x => {
       const path = [...n.path, x.key], k = rawKey(n.section, path), dr = d[k], lid = 'sd-' + n.section + '-' + String(x.key).replace(/[^\w-]/g, '_');
       let cell;
@@ -31581,7 +31582,7 @@
       else if (ro || x.readOnly || !['int', 'float', 'bool'].includes(x.kind)) cell = `<span class="lock"><span data-no-i18n>${esc(x.raw)}</span>${x.readOnly ? `, read-only: ${esc(x.readOnly)}` : ''}</span>`;
       else if (x.kind === 'bool') { const on = dr ? dr.newValue : x.raw === 'true';
         cell = `<label class="toggle"><input type="checkbox" data-raw="1" data-section="${n.section}" data-path='${esc(JSON.stringify(path))}' data-orig="${esc(x.raw)}" data-label="${esc(String(x.label))}" ${on ? 'checked' : ''} aria-labelledby="${lid}"><span class="track" aria-hidden="true"></span> ${on ? 'true' : 'false'}</label>`; }
-      else cell = `<input type="number" step="any" ${x.min != null ? `min="${x.min}" max="${x.max}"` : ''} data-raw="1" data-kind="${x.kind}" data-section="${n.section}" data-path='${esc(JSON.stringify(path))}' data-orig="${esc(x.raw)}" data-label="${esc(String(x.label))}" value="${esc(dr ? String(dr.newValue) : x.raw)}" aria-labelledby="${lid}">`;
+      else cell = `<input type="number" step="any" ${x.min != null ? `min="${x.min}" max="${top(x)}"` : ''} ${x.maxFrom ? `data-max-from="${esc(x.maxFrom)}" data-max="${x.max}"` : ''} data-raw="1" data-kind="${x.kind}" data-section="${n.section}" data-path='${esc(JSON.stringify(path))}' data-orig="${esc(x.raw)}" data-label="${esc(String(x.label))}" value="${esc(dr ? String(dr.newValue) : x.raw)}" aria-labelledby="${lid}">`;
       return `<li class="pp3-item${dr ? ' changed' : ''}"><div class="pp3-item-main"><span class="pp3-item-name" id="${lid}" data-no-i18n>${esc(String(x.label))}</span>
         <span class="pp3-raw">${typeof x.key === 'string' && x.label !== x.key ? `<span data-no-i18n>${esc(x.key)}</span>, ` : ''}${esc(x.kind)}</span></div>
         <div class="pp3-val">${cell}<span class="was">${dr ? 'was ' + `<span data-no-i18n>${esc(x.raw)}</span>` : ''}</span>${x.means ? meansTag(x.means) : ''}</div></li>`;
@@ -31620,7 +31621,7 @@
       const ok = el.value.trim() !== '' && Number.isFinite(nv) && (el.dataset.kind !== 'int' || Number.isInteger(nv))
         && (el.min === '' || nv >= Number(el.min)) && (el.max === '' || nv <= Number(el.max));
       el.setAttribute('aria-invalid', ok ? 'false' : 'true');
-      if (!ok) { delete d[k]; el.closest('.pp3-item')?.classList.remove('changed'); renderPending(); renderCounts(); return; }   // why: under the field (pp3Check)
+      if (!ok) { delete d[k]; el.closest('.pp3-item')?.classList.remove('changed'); rawLimits(path, d, k); renderPending(); renderCounts(); return; }   // why: under the field (pp3Check)
     }
     const orig = el.dataset.orig;
     const same = el.type === 'checkbox' ? String(nv) === orig : Number(orig) === nv;
@@ -31628,7 +31629,16 @@
     else d[k] = {section: el.dataset.section, path, value: orig, newValue: nv, label: el.dataset.label};
     el.closest('tr, .pp3-item')?.classList.toggle('changed', !same);
     const was = el.closest('.pp3-item')?.querySelector('.was'); if (was) was.textContent = same ? '' : 'was ' + orig;   // what it was, beside it
+    rawLimits(path, d, k);
     renderPending(); renderCounts();
+  }
+  // The fields beside this one that take their limit from it (fArmour from fMaxArmour, #818): the new limit, checked at once
+  function rawLimits(path, d, k) {
+    for (const el of $$('.pp3-raws input[data-max-from]')) {
+      if (el.dataset.maxFrom !== path[path.length - 1]) continue;
+      el.max = d[k] ? d[k].newValue : el.dataset.max;
+      onRaw(el); pp3Check(el);
+    }
   }
 
   // ids: the stunt types marked done. ticks (1.57.0, #231, experimental): the types whose map tick box is ticked too

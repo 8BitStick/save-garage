@@ -8,6 +8,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import synth
 import featurelib as fl
 import player as P
+import savebrowse
 from test_vest_state import WORN, character, save, states, vest_row
 
 APP = (pathlib.Path(__file__).resolve().parents[1] / 'ui/app.js').read_text(encoding='utf8')
@@ -67,6 +68,48 @@ class StrongVest(unittest.TestCase):
         out, _ = P.apply(two(), {'lucia': {'strongVest': 2 ** 40}})
         self.assertIn(b'"$0x45b925e3":1099511627776.000000,"$0x9f8e2fa0":1099511627776.000000', synth.sections(out)[P.LOOKS])
         self.assertEqual(P.apply(out, {'lucia': {'strongVest': 2 ** 40}}), (out, []))
+
+
+class SaveData(unittest.TestCase):
+    """goofy-somebody (GitHub #818): fMaxArmour went above 150 in the Save data tab, fArmour beside it didn't."""
+    def setUp(self):
+        self.b = two(armour=60.0, top=150.0, cached=True)
+        self.path = next(p for p in self.records([]) if self.rows(p)[P.K_ARMOUR]['raw'].startswith('60'))
+
+    def rows(self, path):
+        return {x['key']: x for x in savebrowse.node(self.b, P.LOOKS, path)['items']}
+
+    def records(self, path):
+        """The path of every armour part, as the page opens them one level at a time."""
+        rows = self.rows(path)
+        if P.K_ARMOUR in rows:
+            yield path
+        for k, x in rows.items():
+            if x['kind'] in ('object', 'array'):
+                yield from self.records(path + [k])
+
+    def edit(self, *pairs):
+        rows = self.rows(self.path)
+        return savebrowse.apply(self.b, [{'section': '%08x' % P.LOOKS, 'path': self.path + [k], 'value': rows[k]['raw'],
+                                          'newValue': v} for k, v in pairs])
+
+    def test_the_armour_follows_the_maximum_of_the_same_edit(self):
+        want = states(self.edit((P.K_MAX, 10000), (P.K_ARMOUR, 10000))[0])['jason']
+        self.assertEqual((want['armour'], want['max']), (10000.0, 10000.0))
+        out, log = self.edit((P.K_ARMOUR, 10000), (P.K_MAX, 10000))       # typed the other way round
+        self.assertEqual((states(out)['jason'], len(log)), (want, 2))
+
+    def test_the_armour_alone_keeps_to_the_maximum_in_the_save(self):
+        for pairs in ([(P.K_ARMOUR, 151)], [(P.K_MAX, 100), (P.K_ARMOUR, 120)]):
+            with self.assertRaises(savebrowse.BrowseError) as e:
+                self.edit(*pairs)
+            self.assertEqual(str(e.exception), 'out_of_range')
+
+    def test_the_page_is_told_which_field_sets_it(self):
+        rows = self.rows(self.path)
+        self.assertEqual((rows[P.K_ARMOUR]['max'], rows[P.K_ARMOUR]['maxFrom']), (150.0, P.K_MAX))
+        self.assertNotIn('maxFrom', rows[P.K_MAX])
+        self.assertIn('rawLimits(path, d, k);', APP)
 
 
 class Page(unittest.TestCase):

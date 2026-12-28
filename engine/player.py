@@ -1011,6 +1011,9 @@ def armour_rule(txt, path):
         return None
 
 
+armour_rule.top = K_MAX          # the field beside it that sets the limit: savebrowse takes an edit of that one first
+
+
 def raw_rules():
     """{(section, key): rule} for savebrowse.FIELD_RULES."""
     return {(CHAR, K_PROFILE): (PROFILE_MIN, PROFILE_MAX), (CHAR, K_PROFILE_LEVEL): PROFILE_LEVEL_UNKNOWN,

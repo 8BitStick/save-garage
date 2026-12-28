@@ -14,8 +14,8 @@ WHAT THE SAVES SHOW (28 Dec 2026, 187 saves read)
   and in the other 176 both are 0. No save has a car paid that he never asked for, and none is from the stuck moment.
 
 WHAT WAS TESTED (Lx152-G4, PS5 Pro, 1.002.001)
-  _paid went from 0 to 2 where _enabled was set, nothing else. After loading, Wyman texted that the money arrived. Done
-  with the Transgressor and the Kit Car. The Riata, the Mamba GT and the Deviant have the same two ids and weren't tried.
+  _paid went from 0 to 2 where _enabled was set, nothing else. After loading, Wyman texted that the money arrived. All
+  five cars came this way. BuckMe refused the payment for each of them again, so the fix was needed once per car.
 
 WHAT IT WRITES
   2 on _payment_paid of every car he has asked for that isn't paid. No money moves.
