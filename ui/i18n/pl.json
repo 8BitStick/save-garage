@@ -12189,5 +12189,6 @@
 "This 3D view doesn’t show the rim colours.": "Ten widok 3D nie pokazuje kolorów felg.",
 "This 3D view shows the primary colour.": "Ten widok 3D pokazuje kolor główny.",
 "Not set: the car wears what its model comes with. Every car in a real save has these colours, so Save Garage only swaps one for another. Still, keep a backup.": "Nie ustawiono: auto ma to, z czym przychodzi jego model. Każde auto w prawdziwym zapisie ma te kolory, więc Save Garage tylko zamienia jeden na inny. Mimo to zachowaj kopię zapasową.",
-"These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "Te kolory zmieniają tylko obraz, zapis ich nie dostaje. Aby zapisać kolor, otwórz jedno ze swoich aut w Car Editor Studio: lakier nadwozia jest w sekcji Lakier."
+"These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "Te kolory zmieniają tylko obraz, zapis ich nie dostaje. Aby zapisać kolor, otwórz jedno ze swoich aut w Car Editor Studio: lakier nadwozia jest w sekcji Lakier.",
+"Part of this body code is missing or was changed. Copy the whole code again, from SGBODY1 to its last digit.": "Brakuje części tego kodu ciała albo została zmieniona. Skopiuj cały kod jeszcze raz, od SGBODY1 do ostatniego znaku."
 }

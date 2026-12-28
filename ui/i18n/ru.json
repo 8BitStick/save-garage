@@ -12189,5 +12189,6 @@
 "This 3D view doesn’t show the rim colours.": "Этот 3D-просмотр не показывает цвета дисков.",
 "This 3D view shows the primary colour.": "Этот 3D-просмотр показывает основной цвет.",
 "Not set: the car wears what its model comes with. Every car in a real save has these colours, so Save Garage only swaps one for another. Still, keep a backup.": "Не задано: у машины то, с чем идёт её модель. Эти цвета есть у каждой машины в настоящем сохранении, поэтому Save Garage лишь меняет один на другой. Всё равно сохрани резервную копию.",
-"These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "Эти цвета меняют только картинку, в сохранение они не попадают. Чтобы сохранить цвет, открой одну из своих машин в Car Editor Studio: окраска кузова в разделе «Краска»."
+"These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "Эти цвета меняют только картинку, в сохранение они не попадают. Чтобы сохранить цвет, открой одну из своих машин в Car Editor Studio: окраска кузова в разделе «Краска».",
+"Part of this body code is missing or was changed. Copy the whole code again, from SGBODY1 to its last digit.": "Часть этого кода тела потеряна или изменена. Скопируй код ещё раз целиком, от SGBODY1 до последнего знака."
 }

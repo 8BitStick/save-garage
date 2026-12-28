@@ -12189,5 +12189,6 @@
 "This 3D view doesn’t show the rim colours.": "Chế độ xem 3D này không hiển thị màu vành xe.",
 "This 3D view shows the primary colour.": "Chế độ xem 3D này hiển thị màu chính.",
 "Not set: the car wears what its model comes with. Every car in a real save has these colours, so Save Garage only swaps one for another. Still, keep a backup.": "Chưa đặt: xe giữ nguyên những gì mẫu xe có sẵn. Mọi xe trong bản lưu thật đều có các màu này, nên Save Garage chỉ đổi màu này lấy màu khác. Dù vậy, hãy giữ một bản sao lưu.",
-"These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "Những màu này chỉ đổi hình ảnh, tệp lưu không nhận chúng. Để lưu một màu, hãy mở một xe của bạn trong Car Editor Studio: sơn thân xe nằm trong mục Sơn."
+"These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "Những màu này chỉ đổi hình ảnh, tệp lưu không nhận chúng. Để lưu một màu, hãy mở một xe của bạn trong Car Editor Studio: sơn thân xe nằm trong mục Sơn.",
+"Part of this body code is missing or was changed. Copy the whole code again, from SGBODY1 to its last digit.": "Một phần của mã cơ thể này bị thiếu hoặc đã bị thay đổi. Hãy sao chép lại toàn bộ mã, từ SGBODY1 đến ký tự cuối cùng."
 }

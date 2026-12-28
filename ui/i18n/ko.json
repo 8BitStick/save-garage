@@ -12189,5 +12189,6 @@
 "This 3D view doesn’t show the rim colours.": "이 3D 화면은 림 색을 보여 주지 않습니다.",
 "This 3D view shows the primary colour.": "이 3D 화면은 첫 번째 색을 보여 줍니다.",
 "Not set: the car wears what its model comes with. Every car in a real save has these colours, so Save Garage only swaps one for another. Still, keep a backup.": "설정 안 됨: 차량은 모델 기본 상태 그대로입니다. 실제 세이브의 모든 차에 이 색들이 있으므로 Save Garage는 하나를 다른 색으로 바꿀 뿐입니다. 그래도 백업을 보관하세요.",
-"These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "이 색상은 그림만 바꾸며 세이브에는 들어가지 않습니다. 색을 저장하려면 내 차를 Car Editor Studio에서 여세요. 차체 도색은 도색에 있습니다."
+"These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "이 색상은 그림만 바꾸며 세이브에는 들어가지 않습니다. 색을 저장하려면 내 차를 Car Editor Studio에서 여세요. 차체 도색은 도색에 있습니다.",
+"Part of this body code is missing or was changed. Copy the whole code again, from SGBODY1 to its last digit.": "이 체형 코드의 일부가 빠졌거나 바뀌었어요. SGBODY1부터 마지막 자리까지 코드 전체를 다시 복사해 주세요."
 }

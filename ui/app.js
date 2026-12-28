@@ -12445,14 +12445,20 @@
   // slider and its amount one of that slider's, within -1.0 to +1.0), each control once. Anything else: null, no throw.
   // 1.69.0: a code copied out of a chat comes with line breaks or spaces in it, or a letter O typed for a zero (which no
   // hex digit is). Both are put right first; the rest is as strict as before.
-  const CL_CODE_MAX = 8 + 64 * 9, CL_CODE_TYPED = CL_CODE_MAX + 128;   // what the box takes: the code with its breaks
+  const CL_CODE_MAX = 8 + 64 * 9, CL_CODE_TYPED = CL_CODE_MAX + 4096;   // what the box takes: the message a code was posted in
+  // 1.70.0 (veryportal on Discord: "an error message about a body code starting with SGBODY1 even though it's in there"):
+  // the name, the quotes or the sentence a code was posted with may stand around it. The code itself is read as strictly
+  // as before: a kit that is cut off, a dot with nothing after it or a kit left behind a gap still makes it invalid.
   function clShapeRead(R, text) {
-    if (typeof text !== 'string' || text.length > CL_CODE_TYPED) return null;
-    const t = text.replace(/\s+/g, '').replace(/^(SGBODY1-)(.*)$/i, (_, head, kits) => head + kits.replace(/o/gi, '0'));
-    if (t.length > CL_CODE_MAX) return null;
-    const m = /^SGBODY1-([0-9a-f]{8}(?:\.[0-9a-f]{8})*)$/i.exec(t);
-    if (!m) return null;
-    const SL = Array.isArray(R?.sliders) ? R.sliders : [], kits = m[1].toLowerCase().split('.');
+    if (typeof text !== 'string' || text.length >= CL_CODE_TYPED) return null;
+    const at = /SGBODY1\s*-/i.exec(text);
+    if (!at) return null;
+    const body = text.slice(at.index + at[0].length).split(/SGBODY1/i)[0];
+    const m = /^(?:\s*[0-9a-fo]){8}(?:\s*\.(?:\s*[0-9a-fo]){8})*/i.exec(body), rest = m ? body.slice(m[0].length) : '';
+    if (!m || !/^(?:$|[\s"'`*_)\]}>»”’,;/\\])/.test(rest) || /^\s*\.\s*(?:$|[0-9a-f])/i.test(rest) || /(?:^|[^0-9a-z])[0-9a-f]{8}(?![0-9a-z])/i.test(rest)) return null;
+    const t = m[0].replace(/\s+/g, '').replace(/o/gi, '0');
+    if (t.length > CL_CODE_MAX - 8) return null;
+    const SL = Array.isArray(R?.sliders) ? R.sliders : [], kits = t.toLowerCase().split('.');
     if (!SL.length || kits.length > SL.length) return null;
     const layer = new Map(), out = {};
     for (const x of SL) {
@@ -12690,7 +12696,11 @@
     else if (a === 'cl-sl-paste') {                          // a shared code: the sliders become exactly the code's
       if (!wdExp()) return;
       const got = clShapeRead(R, $(`#cl-sl-code-${CSS.escape(who)}`)?.value), pk = clEdit(d.charLooks)[who] || {};
-      if (!got) { toast(T('That isn’t a body code. A code starts with SGBODY1.'), 'error'); return; }
+      if (!got) {
+        toast(/SGBODY1/i.test($(`#cl-sl-code-${CSS.escape(who)}`)?.value || '') ? T('Part of this body code is missing or was changed. Copy the whole code again, from SGBODY1 to its last digit.')
+          : T('That isn’t a body code. A code starts with SGBODY1.'), 'error');
+        return;
+      }
       if (pk.restore) { toast(T('Sliders can’t go with putting the own look back. Undo that first.')); return; }
       // shapesync-164 (GitHub #506): make the save hold exactly the code. With no look staged, only the controls that
       // differ from the body the engine writes onto are staged. With a look staged, its own body is the baseline the
@@ -33211,6 +33221,8 @@
   function findCode(q) {
     const t = String(q || '').trim();
     if (!t || t.length > 20000) return null;
+    const bodyAt = /SGBODY1\s*-\s*[0-9A-F]/i.exec(t);
+    if (bodyAt && bodyAt.index) return {kind: 'body', code: t.slice(bodyAt.index)};   // 1.70.0: a name or a quote before it
     const code = /^SG/i.test(t) ? t.replace(/\s+/g, '') : t;
     if (/^SGBODY1-[0-9A-F]/i.test(code)) return {kind: 'body', code};   // 1.62.0: a body code (read strictly in Body sliders, clShapeRead)
     if (/^SGV[12]-[0-9A-Z]/i.test(code)) return {kind: 'car', code};

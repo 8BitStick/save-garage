@@ -12189,5 +12189,6 @@
 "This 3D view doesn’t show the rim colours.": "この3D表示では、ホイールの色は表示されません。",
 "This 3D view shows the primary colour.": "この3D表示では、1番目の色が表示されます。",
 "Not set: the car wears what its model comes with. Every car in a real save has these colours, so Save Garage only swaps one for another. Still, keep a backup.": "未設定：車はモデル本来の状態になります。実際のセーブの車にはどれもこの色が入っているので、Save Garageは1つを別の色に入れ替えるだけです。それでもバックアップを残しておいてください。",
-"These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "この色は表示だけを変え、セーブには入りません。色を保存するには、自分の車をCar Editor Studioで開いてください。ボディ塗装は「塗装」にあります。"
+"These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "この色は表示だけを変え、セーブには入りません。色を保存するには、自分の車をCar Editor Studioで開いてください。ボディ塗装は「塗装」にあります。",
+"Part of this body code is missing or was changed. Copy the whole code again, from SGBODY1 to its last digit.": "この体型コードは一部が欠けているか、変わっています。SGBODY1 から最後の桁まで、コード全体をもう一度コピーしてください。"
 }

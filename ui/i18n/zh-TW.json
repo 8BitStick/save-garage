@@ -12189,5 +12189,6 @@
 "This 3D view doesn’t show the rim colours.": "此 3D 檢視不顯示輪圈顏色。",
 "This 3D view shows the primary colour.": "此 3D 檢視顯示第一顏色。",
 "Not set: the car wears what its model comes with. Every car in a real save has these colours, so Save Garage only swaps one for another. Still, keep a backup.": "未設定：車輛維持車型原本的樣子。真實存檔中的每輛車都有這些顏色，所以 Save Garage 只是把一種換成另一種。不過還是請保留備份。",
-"These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "這些顏色只改變圖片，不會寫入存檔。要儲存顏色，請在 Car Editor Studio 中開啟你的一輛車：車身烤漆在「車漆」裡。"
+"These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "這些顏色只改變圖片，不會寫入存檔。要儲存顏色，請在 Car Editor Studio 中開啟你的一輛車：車身烤漆在「車漆」裡。",
+"Part of this body code is missing or was changed. Copy the whole code again, from SGBODY1 to its last digit.": "這個身體代碼缺了一部分或被改動過。請重新複製完整代碼，從 SGBODY1 到最後一位。"
 }

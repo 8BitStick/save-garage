@@ -12189,5 +12189,6 @@
 "This 3D view doesn’t show the rim colours.": "Deze 3D-weergave toont de velgkleuren niet.",
 "This 3D view shows the primary colour.": "Deze 3D-weergave toont de primaire kleur.",
 "Not set: the car wears what its model comes with. Every car in a real save has these colours, so Save Garage only swaps one for another. Still, keep a backup.": "Niet ingesteld: de auto draagt wat zijn model meebrengt. Elke auto in een echte save heeft deze kleuren, dus Save Garage ruilt er alleen één voor een andere. Maak toch een back-up.",
-"These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "Deze kleuren veranderen alleen de afbeelding, je save krijgt ze niet. Wil je een kleur opslaan, open dan een van je auto’s in de Car Editor Studio: de carrosserielak staat onder Lak."
+"These colours only change the picture, your save doesn’t get them. To save a colour, open one of your cars in the Car Editor Studio: its body paint is under Paint.": "Deze kleuren veranderen alleen de afbeelding, je save krijgt ze niet. Wil je een kleur opslaan, open dan een van je auto’s in de Car Editor Studio: de carrosserielak staat onder Lak.",
+"Part of this body code is missing or was changed. Copy the whole code again, from SGBODY1 to its last digit.": "Een deel van deze lichaamscode ontbreekt of is veranderd. Kopieer de hele code opnieuw, van SGBODY1 tot het laatste cijfer."
 }
