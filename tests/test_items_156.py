@@ -154,7 +154,7 @@ class Names(unittest.TestCase):
                 self.assertIn('isn’t checked here', garments.EVIDENCE[h]['note'])
 
     def test_names_in_every_language(self):
-        self.assertEqual(len(GI.DESC), 15)
+        self.assertEqual(len(GI.DESC), 16)
         for code, d in GI.DESC.items():
             for t in ('Bird in the Hand night vision goggles (costume)', 'Headliners security T-shirt (black)'):
                 with self.subTest(code=code, t=t):
