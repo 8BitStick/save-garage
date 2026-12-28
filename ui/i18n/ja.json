@@ -12210,5 +12210,6 @@
 "Drawing data added for clothes in saved outfits (Jason)": "保存した衣装の服に描画データを追加（Jason）",
 "Drawing data added for clothes in saved outfits (Lucia)": "保存した衣装の服に描画データを追加（Lucia）",
 "My modded outfits turn into default clothes in the game": "改造した衣装がゲームで初期の服になる",
-"Your outfit slots shows which clothes miss their drawing data, and adds it.": "「あなたの衣装スロット」で、描画データが足りない服を確認して追加できます。"
+"Your outfit slots shows which clothes miss their drawing data, and adds it.": "「あなたの衣装スロット」で、描画データが足りない服を確認して追加できます。",
+"Only edited saves own this garage, and the game gives it no name and no place on the map. Players can’t find it in the game, so park the cars you want to drive somewhere else.": "このガレージは編集されたセーブにしかなく、ゲームには名前もマップ上の場所もありません。ゲーム内では見つからないため、運転したい車は別の場所に駐車してください。"
 }

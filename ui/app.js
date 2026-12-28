@@ -2085,6 +2085,11 @@
       problemNear(btn || form, {code: err.code || 'internal', detail: err.detail || ''});
     }
   }
+  // 1.70.0 (.owzyy on Discord: "when I press this, nothing happens"): a file button is off while a task runs, and a
+  // browser gives no click for it, so it says so
+  document.addEventListener('click', e => {
+    if (e.target.closest?.('.file-btn')?.querySelector('input:disabled') && running()) toast(T(ERR.busy));
+  });
   document.addEventListener('click', e => {
     const b = e.target.closest?.('[data-act^="sn-"]');
     if (!b || b.disabled) return;
@@ -16955,6 +16960,10 @@
   const GA_NOT_IN_GAME_TAG = 'No garage in the game';
   const GA_NOT_IN_GAME = 'The game has no garage by this name. Ocean Beach’s garages in the game are Thompson Court, Shore Court and Atlantic Court. Players report that cars put here don’t show on the map or in ScooterBrothers.';
   const GA_NOT_IN_GAME_FIX = 'Add your cars to a garage the game shows instead: remove each car here, then add it again in another garage. Once this one is empty, Remove a garage under Garages and properties (with Experimental on) takes it back out.';
+  // 1.70.0 (GitHub #881, mattia39casti; drewthemcint on Discord): a garage only edited saves own, with no name and no place
+  // on the map in the game's files (3bb3ec12; garagedata.py layout 'mega'). The note stands with it once a save has it
+  const GA_EDITED_ONLY = 'Only edited saves own this garage, and the game gives it no name and no place on the map. Players can’t find it in the game, so park the cars you want to drive somewhere else.';
+  const gaEditedOnly = p => p?.kind === 'garage' && p.layout === 'mega' && p.inGame !== false;
   const GA_KIND = {safehouse: 'Story safehouse', story: 'Story property', impound: 'Impound lot', unavailable: 'Never on sale', edition: 'Edition garage'};
   // GIVING A SAFEHOUSE OUT OF STORY ORDER (garage.py #544): the kinds a blanket give must never hand over. Each is its
   // own opt-in with its own warning, so giving one can never be a side effect of a one-click "give all".
@@ -19175,7 +19184,7 @@
         const meter = tot && grp.head.kind !== 'impound' ? `<span class="ga-bar ga3-gcard-bar" aria-hidden="true"><span class="${free ? 'is-cool' : 'is-warn'}" style="width:${pct}%"></span></span>` : '';
         const parkSub = park.length && grp.head.kind !== 'impound' ? `<span> · </span><span>Parking</span><span data-no-i18n>: </span>${parkFree ? `<span>${esc(`${nf.format(parkFree)} of ${nf.format(park.length)} free`)}</span>` : '<span>Full</span>'}` : '';
         return gcard(grp.pid, `${gaPropIn(grp.head.prop)}${!grp.main ? '<span> · </span><span>Parking</span>' : ''}`, sub + parkSub + kind, thumb(first), meter + inside(grp.allSpots) + waitTag(wait) + (grp.planned ? '<span class="ga3-wait">Will be given</span>' : '')
-          + ((grp.head.prop?.inGame === false) ? `<span class="ga3-wait ga-noingame">${GA_NOT_IN_GAME_TAG}</span>` : ''), grp.planned ? ' is-new' : '');
+          + ((grp.head.prop?.inGame === false) ? `<span class="ga3-wait ga-noingame">${GA_NOT_IN_GAME_TAG}</span>` : gaEditedOnly(grp.head.prop) ? '<span class="ga3-wait ga-noingame">Edited saves only</span>' : ''), grp.planned ? ' is-new' : '');
       }),
       looseCount ? gcard('__loose', '<span>Not in a garage</span>', `<span>${esc(`${nf.format(looseCount)} vehicles`)}</span>`, ic('phone'),
         waitTag(loose.filter(v => g.remove[gaLooseId(v)]).length + edLoose.length)) : '',
@@ -19304,7 +19313,7 @@
         <div class="ga-gsec-head" id="${gaGid(grp.head.key)}">
           <div class="ga-gsec-title">${gaPropTitle(grp.head.prop)}<span class="ga-flags">${headFlags}${grp.planned ? '<span class="ga-flag new">Will be given</span>' : ''}${wait ? `<span class="ga3-wait">${esc(wait === 1 ? '1 change waiting' : `${nf.format(wait)} changes waiting`)}</span>` : ''}</span></div>
         </div>
-        ${(grp.head.prop?.inGame === false) ? ga3Problem(esc(T(GA_NOT_IN_GAME)), esc(T(GA_NOT_IN_GAME_FIX)), '') : ''}
+        ${(grp.head.prop?.inGame === false) ? ga3Problem(esc(T(GA_NOT_IN_GAME)), esc(T(GA_NOT_IN_GAME_FIX)), '') : gaEditedOnly(grp.head.prop) ? ga3Problem(esc(T(GA_EDITED_ONLY)), esc(T(GA_NOT_IN_GAME_FIX)), '') : ''}
         ${body}${parking}</section>`;
     }).filter(Boolean).join('');
 

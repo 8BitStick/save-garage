@@ -12213,5 +12213,6 @@
 "Drawing data added for clothes in saved outfits (Jason)": "已为保存的服装中的衣物添加绘制数据（Jason）",
 "Drawing data added for clothes in saved outfits (Lucia)": "已为保存的服装中的衣物添加绘制数据（Lucia）",
 "My modded outfits turn into default clothes in the game": "我的改装服装在游戏里变成默认衣物",
-"Your outfit slots shows which clothes miss their drawing data, and adds it.": "“你的服装槽位”会显示哪些衣物缺少绘制数据，并可添加。"
+"Your outfit slots shows which clothes miss their drawing data, and adds it.": "“你的服装槽位”会显示哪些衣物缺少绘制数据，并可添加。",
+"Only edited saves own this garage, and the game gives it no name and no place on the map. Players can’t find it in the game, so park the cars you want to drive somewhere else.": "只有编辑过的存档才拥有这个车库，游戏没有给它名称，也没有给它地图位置。玩家在游戏里找不到它，所以想开的车请停到别处。"
 }

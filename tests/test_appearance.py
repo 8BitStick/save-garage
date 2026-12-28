@@ -717,7 +717,7 @@ class InTheBrowser(unittest.TestCase):
             self.assertEqual(state['room'], state['height'])
         self.assertEqual(bar['value'], '90000')
         self.assertTrue(bar['review'])
-        self.assertFalse(bar['canFoldReview'])
+        self.assertTrue(bar['canFoldReview'])                    # 1.70.0 (GitHub #891): the list scrolls in the bar, and folds with it
 
     def test_money_keyboard_focus(self):
         self.assertEqual(self.M['moneyFocus'], {'forward': True, 'back': True})
