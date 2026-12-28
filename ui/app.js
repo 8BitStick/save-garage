@@ -12034,7 +12034,7 @@
   // 1.70.0 (npcplaces, ui/npcplaces.js): the looks by where the person is from (strip clubs, gangs, police, beach ...) in
   // place of "Other people"; without that script the two groups there were
   const NPL = globalThis.SGNpcPlaces || {PLACES: [['story', 'Story characters'], ['people', 'Other people']], of: p => (p.kind === 'people' || p.fullBody ? 'people' : 'story'),
-    hit: () => false, rank: k => (k === 'story' ? 0 : 1), label: k => (k === 'story' ? 'Story characters' : 'Other people')};
+    hit: () => false, old: () => false, rank: k => (k === 'story' ? 0 : 1), label: k => (k === 'story' ? 'Story characters' : 'Other people')};
   const CL_GROUPS = NPL.PLACES;
   const clGroup = p => NPL.of(p);
   // 1.69.0 (npclibrary): whether a look brings a body and skin of its own ('fullBody': the whole looks players shared)
@@ -13513,12 +13513,12 @@
   // S.wd.who. The old places (Barber & salon's Character looks and its card, Tools & hair's model swap, the new
   // Wardrobe's sheet, Find a feature, Help, the Experimental options list) lead here (nsOpen).
   const NS_PAGE = 48;
-  const NS_FILTERS = [['all', 'All'], ['proven', 'Proven on console'], ['players', 'Confirmed by players'], ['body', 'With a body']];
+  const NS_FILTERS = [['all', 'All'], ['proven', 'Proven on console'], ['players', 'Confirmed by players'], ['body', 'With a body'], ['old', 'Older people']];
   // 1.65.0 (kerosene-165): a character the player added ("Add a character (Kerosene)", p.custom) is shown
   // first, in its own group, above the catalogue; it matches the All filter and a search like any other look
   // 1.70.0 (npcplaces): and where the person is from (W.nsP, a row of its own), with any of the filters above
   const nsMatch = (p, f, place = 'all') => p.custom ? f === 'all' && place === 'all' : (place === 'all' || clGroup(p) === place)
-    && (f === 'all' || (f === 'proven' ? clProven(p) : f === 'players' ? clPlayers(p) : clBody(p)));
+    && (f === 'all' || (f === 'proven' ? clProven(p) : f === 'players' ? clPlayers(p) : f === 'old' ? NPL.old(p) : clBody(p)));
   // the groups in the list: the player's added characters first, then proven looks, the ones players confirmed, then each
   // place (1.70.0), the people with a body of their own first in it
   const nsGroup = p => (p.custom ? 'added' : clProven(p) ? 'proven' : clPlayers(p) ? 'players' : clGroup(p));

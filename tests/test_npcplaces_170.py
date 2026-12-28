@@ -16,7 +16,8 @@ JS = r"""
 const fs = require('node:fs'), vm = require('node:vm'), ctx = {};
 vm.createContext(ctx); vm.runInContext(fs.readFileSync(process.argv[1], 'utf8'), ctx);
 const S = ctx.SGNpcPlaces, looks = JSON.parse(fs.readFileSync(0, 'utf8'));
-process.stdout.write(JSON.stringify({places: S.PLACES, of: looks.map(p => S.of(p)), counts: S.counts(looks),
+process.stdout.write(JSON.stringify({old: looks.filter(p => S.old(p)).map(p => p.name), grandpa: ['grandpa', 'elderly', 'old'].map(w => looks.filter(p => S.hit(p, w)).length),
+  places: S.PLACES, of: looks.map(p => S.of(p)), counts: S.counts(looks),
   hits: ['stripper', 'cop', 'bar', 'guard'].map(w => looks.filter(p => S.hit(p, w)).length), odd: [S.of({}), S.of({name: null, kind: 'people'}), S.of(null)],
   rank: [S.rank('story'), S.rank('nowhere')], label: [S.label('strip'), S.label('x')]}));
 """
@@ -54,6 +55,20 @@ class Places(unittest.TestCase):
                 hit = [v for k, v in self.of.items() if k == n or k.startswith(n)]
                 self.assertTrue(hit, n)
                 self.assertEqual(set(hit), {place}, n)
+
+    def test_older_people(self):
+        """Discord, 28 December 2026 (jankam): "any old man npc models?" The game's model names mark them."""
+        old = self.r['old']
+        self.assertGreater(len([n for n in old if '(M, old)' in n]), 20)
+        self.assertGreater(len([n for n in old if '(F, old)' in n]), 20)
+        for n in ('Sugar Daddy (M, old)', 'Genpop Retiree Casual (M, old)', 'Tourist (F, old)'):
+            self.assertIn(n, old)
+        for n in ('Wealthy Old Money (F)', 'Sugar Baby (F, young)', 'Older Jason'):
+            self.assertNotIn(n, old)                                # "old" as a word of the name isn't an age
+        self.assertEqual(self.r['grandpa'][:2], [len(old)] * 2)     # ("old" is found in the name itself)
+        app = (ROOT / 'ui' / 'app.js').read_text('utf-8')
+        self.assertIn("['old', 'Older people']", app)
+        self.assertIn("f === 'old' ? NPL.old(p)", app)
 
     def test_generic_groups_stay_small(self):
         """The two catch-all places are what is left over, not a second "Other people"."""

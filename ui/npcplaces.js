@@ -62,8 +62,12 @@
   }
   const label = k => PLACES.find(p => p[0] === k)?.[1] || '';
   const WORDS = new Map(PLACES.map(p => [p[0], new Set(p[2].split(' '))]));
-  // whether a typed word (lowercase, no accents) means this look's place
-  const hit = (p, w) => !!WORDS.get(of(p))?.has(w);
+  // the game's older people (its model names mark the age: "a_m_o_", shown as "(M, old)"), a filter of their own and
+  // words a search finds them by (Discord, jankam, 28 December 2026: "any old man npc models?")
+  const old = p => /, old\)/.test(p?.name || '');
+  const OLD_WORDS = new Set('older elderly senior seniors retired grandpa grandma grandfather grandmother granny'.split(' '));
+  // whether a typed word (lowercase, no accents) means this look's place, or its age
+  const hit = (p, w) => !!WORDS.get(of(p))?.has(w) || (OLD_WORDS.has(w) && old(p));
   const rank = k => { const i = PLACES.findIndex(p => p[0] === k); return i < 0 ? PLACES.length : i; };
   // the places a list of looks has, in order: [key, label, how many]
   function counts(list) {
@@ -71,7 +75,7 @@
     for (const p of list) n.set(of(p), (n.get(of(p)) || 0) + 1);
     return PLACES.filter(([k]) => n.has(k)).map(([k, l]) => [k, l, n.get(k)]);
   }
-  const api = {PLACES, KEYS, of, label, hit, rank, counts};
+  const api = {PLACES, KEYS, of, label, hit, old, rank, counts};
   if (typeof window !== 'undefined') window.SGNpcPlaces = api;
   else globalThis.SGNpcPlaces = api;
 })();

@@ -266,7 +266,7 @@ class Page(unittest.TestCase):
     def test_filters_and_counts(self):
         lucia = [p for p in self.read['presets']['lucia'] if p['id'] != 'own']
         c = self.r['chips']
-        self.assertEqual(list(c), ['all', 'proven', 'players', 'body'])
+        self.assertEqual(list(c), ['all', 'proven', 'players', 'body', 'old'])
         self.assertEqual([v[0] for v in c.values()], ['All', 'Proven on console', 'Confirmed by players', 'With a body'])
         self.assertEqual(c['all'][1], len(lucia))
         self.assertEqual(c['proven'][1], 4)
