@@ -297,7 +297,7 @@ class Words(unittest.TestCase):
         return {s for s in out if s and not code.search(s) and not s.startswith(('Arrow', 'Save Garage - Copyright'))}
 
     def test_every_word_has_all_languages(self):
-        self.assertEqual(len(LANGS), 15)
+        self.assertEqual(len(LANGS), 16)
         words = self.strings()
         self.assertGreater(len(words), 60)
         for s in sorted(words):

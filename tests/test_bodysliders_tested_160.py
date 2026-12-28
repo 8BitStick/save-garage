@@ -71,7 +71,7 @@ class Wiring(unittest.TestCase):
 
 class Languages(unittest.TestCase):
     def test_every_language(self):
-        self.assertEqual(len(LANGS), 15)
+        self.assertEqual(len(LANGS), 16)
         for code, d in LANGS.items():
             for k in (STATUS, NOTE, 'Experimental', 'Tested on PS5'):
                 self.assertTrue(d.get(k), (code, k))
