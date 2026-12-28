@@ -1793,8 +1793,9 @@ CRASH_WARN_CALL = {
 }
 # the same for one Standout Vehicle whose plain model isn't on the list. {(model, saved preset): why it is listed}
 CRASH_WARN_CALL_STANDOUT = {
-    (J('sultan'), 0x701f3482): "mattia39casti (GitHub #883, 28 Dec 2026, PS5): Moses' Sultan crashed the game when called, the "
-                               'other cars he added did not',
+    (J('sultan'), 0x701f3482): "mattia39casti (GitHub #883, 28 Dec 2026, PS5): Moses' Sultan crashed the game when called and "
+                               'from its garage, the other cars he added did not. 1.70.0 adds the game\'s own car instead of '
+                               'the one of a library (standoutplayers.py); the warning stays until somebody has tried it',
 }
 CRASH_WARN_CALL_TEXT = ('Players report the game can crash when ScooterBrothers delivers this car after it was added. Get '
                         'it from its garage instead of calling it, and keep a backup of your save before you load it.')
