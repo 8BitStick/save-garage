@@ -2975,6 +2975,16 @@
   // the picker, also as a plain button beside the step's main action (1.53.0): under 1.52.0's fold alone, players didn't
   // find where to open a VIctory, Xbox or Whiplash save any more. It opens the fold and brings it into view.
   const localButton = () => onThisComputer() ? `<button type="button" class="btn" data-act="open-local-pick" aria-describedby="olp-d">${ic('pc')}Open a save on this computer</button><span class="note olp-d" id="olp-d">A VIctory, Xbox or Whiplash save, a decrypted file, or an earlier download.</span>` : '';
+  // Mac Xbox VM pull/send: extra controls beside the original open/download/send buttons. The engine runs the scripts.
+  const xboxVmPanel = () => !onThisComputer() ? '' : `<section class="panel xbox-vm" aria-labelledby="xbox-vm-h">
+      <h2 class="h3" id="xbox-vm-h">Xbox saves through the Windows VM</h2>
+      <p class="note">Pull copies the Xbox cloud saves to this Mac so you can edit them here. Send back uses the VM send script and asks you to type SEND TO XBOX. The original PS5 and open-from-computer buttons stay as they are.</p>
+      <div class="row">
+        <button type="button" class="btn" data-act="xbox-vm-pull">${ic('download')}Pull Xbox saves from the Windows VM</button>
+        <button type="button" class="btn" data-act="xbox-vm-send">${ic('send', 1)}Send Xbox saves through the Windows VM</button>
+      </div>
+      <p class="note xbox-vm-status" data-xbox-vm-status role="status"></p>
+    </section>`;
   // an edited file waiting for a download of its PS5 to go back in (Send to PS5, with no download open)
   // 1.60.0 (importsend-160): what the file lacks, and that the download it needs keeps the edits. A decrypted file (one
   // from the GarlicSaves website, Export the file, another platform's) is the save alone: the PS5 takes a save back only
@@ -4122,7 +4132,7 @@
             <input id="ip" class="ip" inputmode="decimal" autocomplete="off" placeholder="192.168.1.50" value="${esc(S.ipTyped || '')}">
             <button class="btn" type="submit">Use this address</button></form>
             <p class="note">The PS5 shows its IP address here:</p>${st3Menu(['Settings', 'Network', 'Connection Status', 'View Connection Status'])}</div></details>
-        ${returnFile ? '' : `<div class="st3-other"><p class="st3-other-h">No PS5 with you, or a save from somewhere else?</p><div class="row">${localButton()}</div>${localFold()}${vodkaConnect()}</div>`}
+        ${returnFile ? '' : `<div class="st3-other"><p class="st3-other-h">No PS5 with you, or a save from somewhere else?</p><div class="row">${localButton()}</div>${xboxVmPanel()}${localFold()}${vodkaConnect()}</div>`}
       </div>
       <details class="caps" data-keep="caps" ${S.keep.caps ? 'open' : ''}><summary><h2 id="caps-h">What you can change</h2>${ic('chevron-down')}</summary>
         <p class="note">Story mode only. Every edit is made on a copy, checked against the value it replaces, and can be put back.</p>
@@ -4788,6 +4798,7 @@
         <p class="note">Unlocking your saves falls back on its own: GarlicSaves first, then Velocity, then Save Garage. Copying them off the PS5 uses GarlicSaves, so if a download is waiting, that wait is the GarlicSaves queue, not Save Garage. Your saves stay safe on this computer.</p>
         ${stepGuide('download')}${gotSave()}</section>
       <div class="stack st3-body">
+        ${xboxVmPanel()}
         ${returnFile && (!S.state.hasSession || !S.state.paired) ? returnNote() : ''}
         ${signinFirst('download')}
         ${savesSafe(S.state)}
@@ -5123,6 +5134,7 @@
         <li><span>${label(x)}</span>: <span data-no-i18n>${esc(skippedName(x))}</span>${saved(x.savedAt)}${SKIP_NOTE[x.why] ? ` <span class="note">${SKIP_NOTE[x.why]}</span>` : ''}${canRemoveSave(x, st) ? ` <button type="button" class="btn small quiet" data-act="remove-save" data-file="${esc(x.file)}" ${running() ? 'disabled' : ''}>${ic('trash')}Remove this save</button>` : ''}</li>`).join('')}</ul></div></div>` : ''}
       ${home ? taskHub(s) : ''}
       ${home && st.localEdit ? `<div class="edit-local">${xboxUI() ? window.SGXboxFlow.localPanel() : localPanel(s)}</div>` : ''}
+      ${home && st.localEdit ? xboxVmPanel() : ''}
       <section ${home ? 'id="panel" aria-labelledby="glance-h"' : `role="tabpanel" id="panel" aria-labelledby="tab-${sel}"`}>${home ? `<h2 class="h3 glance-h" id="glance-h">At a glance</h2>` : ''}${panel(s)}</section>
       ${home && otherWays ? `<div class="edit-more">${otherWays}</div>` : ''}`;
   }
@@ -30561,13 +30573,14 @@
     }
     if (!st.readyToUpload && !target) {
       return `<section class="title-card st3-head">${stepChip('send', st)}<h1>Nothing to send yet</h1><p>Save some edits first. They’ll wait here until you send them.</p></section>
-        <div class="stack st3-body"><div class="row st3-go"><button class="btn primary" data-act="go" data-view="edit">Edit a save</button></div>${sendUnchangedCard(st)}${st.keptSend?.edited || !(st.slots || []).length ? keptCard(st) : ''}${accountChoice(st)}${jobBox('restore upload')}${stallSlot}${CLOUD_HOST}</div>`;
+        <div class="stack st3-body">${xboxVmPanel()}<div class="row st3-go"><button class="btn primary" data-act="go" data-view="edit">Edit a save</button></div>${sendUnchangedCard(st)}${st.keptSend?.edited || !(st.slots || []).length ? keptCard(st) : ''}${accountChoice(st)}${jobBox('restore upload')}${stallSlot}${CLOUD_HOST}</div>`;
     }
     return `
       <section class="title-card st3-head">${stepChip('send', st)}<h1>Send your save back</h1>
         <p>Your edits are ready. The PS5 only takes a save once its old one is gone, so you delete it right before you send, in the steps below.</p>
         ${stepGuide('send')}</section>
       <div class="stack st3-body">
+        ${xboxVmPanel()}
         ${uploading ? '' : ipv6PathCard(st)}
         ${uploading || NO_FILES.includes(job.hint) ? '' : sendMusts(total)}
         ${uploading ? '' : sendSlots(st, edited)}
@@ -32944,9 +32957,9 @@
     if (!S.state || !s || !S.drafts[s.file]) { hideBar(false); return; }
     const busy = running() || !!S.saving;
     const err = {code: 'save_unexpected', detail: String(e?.stack || e?.message || e), at: 0};
-    const full = `<div class="sum"><span id="pending-title">Changes not saved yet</span>${slotLine(s)}</div>
-      <div class="row"><button class="btn quiet" data-act="discard">Discard</button><button class="btn primary" data-act="save" ${busy ? 'disabled' : ''}>${ic(busy ? 'spinner' : 'save')}${busy ? 'Saving…' : 'Save edits to this save'}</button></div>`
-      + localErrLine(S.localError, s) + `<div class="job-line pb-line sv3-msg" data-pb-key="bar|${esc(pbHash(err.detail))}">${problemCard(err, {compact: true})}</div>`;
+    S.saveErrorHtml = localErrLine(S.localError, s) + `<div class="job-line pb-line sv3-msg" data-pb-key="bar|${esc(pbHash(err.detail))}">${problemCard(err, {compact: true})}</div>`;
+    const full = `<span id="pending-title" class="vh">Changes not saved yet</span>
+      <div class="row mast-save-actions"><button type="button" class="btn small" data-act="save-error">${ic('danger')}Save error</button><button class="btn quiet" data-act="discard">Discard changes</button><button class="btn primary" data-act="save" ${busy ? 'disabled' : ''}>${ic(busy ? 'spinner' : 'save')}${busy ? 'Saving…' : 'Save edits to this save'}</button></div>`;
     if (pendingEl.dataset.html !== full) { const back = keepLogs(pendingEl); pendingEl.innerHTML = full; pendingEl.dataset.html = full; back(); }
     pendingEl.hidden = false; pendingEl.classList.remove('is-leaving');
     barHeight();
@@ -32964,7 +32977,7 @@
     // Saving… on this save's button only: the request just sent for it (or for several saves), or a save job that is for it
     const busy = running() || !!S.saving, saving = !!S.saving && (!S.saving.file || S.saving.file === s.file) || (running() && st.job.kind === 'patch' && jobFor(st.job, s));
     main.querySelector('[data-act="attach-local"]')?.classList.toggle('primary', !n && !s.modified);
-    if (!n && !s.modified) { hideBar(true); return; }
+    if (!n && !s.modified && !S.saveAsk && !S.localError) { hideBar(true); return; }
     const w = d.world || {}, now = S.world[s.file], P = now?.player, F = now?.fog;
     const who = k => P?.characters?.find(x => x.key === k);
     const worldList = [w.time && {label: 'Time of day', value: now?.clock ? `${two(now.clock.hour)}:${two(now.clock.minute)}` : '', newValue: `${two(w.time.hour)}:${two(w.time.minute)}`},
@@ -33088,27 +33101,6 @@
     // a PS5 save opened on its own goes straight to the PS5 from the bar (pull request #87); an encrypted one (a jailbroken
     // PS5's, encrypted again on the Edit step) and one from another platform (its destinations there) keep the Edit step
     const direct = !xboxUI() && st.localEdit && !st.encrypted && !otherPlatform(st.platform?.source);
-    const summary = title => st.localEdit && !isDirty && direct
-      ? `<div class="sum"><span id="pending-title">Edits saved on this computer</span>${slotLine(s)}<small>Export the file or send it straight to your PS5.</small></div>
-         <div class="row"><button class="btn" data-act="local-export">${ic('download')}Export the file</button>
-           <button class="btn primary" data-act="local-return">${ic('send', 1)}Send to PS5</button></div>`
-      : st.localEdit && !isDirty && vodkaSave()      // 1.69.0: players took Edits saved for done, and VODKA never had them
-      ? `<div class="sum"><span id="pending-title">Edits saved on this computer</span>${slotLine(s)}<small>${platState('local').result?.target === 'vodka' ? 'The save is in VODKA’s saves.' : 'VODKA doesn’t have them yet. Close VODKA, then put the save in VODKA’s saves.'}</small></div>
-         ${platState('local').result?.target === 'vodka' ? '' : `<div class="row"><button class="btn primary" data-act="vodka-goto">${ic('pc')}Put it in VODKA’s saves</button></div>`}`
-      : st.localEdit && !isDirty
-      ? `<div class="sum"><span id="pending-title">Edits saved on this computer</span>${slotLine(s)}<small>${xboxUI() ? 'Edit another save, or send them back to Xbox.' : 'Export the file, or prepare to send it to the PS5.'}</small></div>`
-      : !n && s.modified && !isDirty
-      ? `<div class="sum"><span id="pending-title">Edits waiting to be sent</span>${slotLine(s)}<small>They were saved earlier. Send them to the PS5, or undo them on the Send back step.</small></div>
-         <div class="row">${canUndoSaved(s) ? '<button class="btn quiet" data-act="undo-saved">' + ic('restore') + 'Undo these edits</button>' : ''}<button class="btn primary" data-act="go" data-view="send">${ic('send', 1)}Go to send back</button></div>`
-      : isDirty
-      ? `<div class="sum">${title}${st.localEdit ? slotLine(s) : saveToLine(s)}<small>${st.localEdit ? 'Saving keeps an edited copy on this computer.' : 'Saving encrypts the save through GarlicSaves and gets it ready to send.'}</small></div>
-         <div class="row"><button class="btn quiet" data-act="review" aria-expanded="${S.reviewOpen}">${S.reviewOpen ? 'Hide list' : 'Review'}</button>
-           <button class="btn quiet" data-act="discard">Discard</button>${copyButton(st)}${saveAllButton(st, busy)}
-           <button class="btn primary" data-act="save" ${busy ? 'disabled' : ''}${saving ? ' aria-busy="true"' : ''}>${ic(saving ? 'spinner' : 'save')}${saving ? 'Saving…' : 'Save edits to this save'}</button></div>`
-      : `<div class="sum"><span id="pending-title">Edits saved</span>${slotLine(s)}<small>${n === 1 ? '1 change.' : `${n} changes.`} ${xboxUI() ? 'Edit another save, or send them back to Xbox.' : 'Edit another save, or send them back to the PS5.'}</small></div>
-         <div class="row"><button class="btn quiet" data-act="review" aria-expanded="${S.reviewOpen}">${S.reviewOpen ? 'Hide list' : 'Review'}</button>${canUndoSaved(s) ? '<button class="btn quiet" data-act="undo-saved">' + ic('restore') + 'Undo these edits</button>' : ''}${copyButton(st)}${saveAllButton(st, busy)}
-           <button class="btn primary" data-act="go" data-view="send">${ic('send', 1)}Go to send back</button></div>`;
-    const review = S.reviewOpen ? `<ul class="review">${list.map(c => `<li><span>${esc(c.label || 'Change')}</span><span>${c.plain != null ? esc(c.plain) : `${esc(fmtChange(c.value))} to ${esc(fmtChange(c.newValue))}`}</span></li>`).join('')}</ul>` : '';
     const job = st.job || {};
     const gate = S.localError;     // a refusal before any job ran (the Outfit editor's check, the request, something unexpected)
     const skip = !gate && !S.saving && job.kind === 'patch' && jobFor(job, s) && job.status === 'done' ? autoSkipCard(job, s) : '';
@@ -33121,18 +33113,26 @@
       : z?.limit && z.add && z.size > z.limit ? `<div class="job-line"><span class="risk danger">${sign('danger')}${esc(`The Autosave can hold at most ${mb(z.limit)} MB. That’s more than the Autosave can take.`)}</span></div>${autosaveNote(s.file)}` : '';
     const auto = st.localEdit || big ? '' : isDirty && isAuto(s) && autoHintOn() ? autoHint(st)      // 1.61.0: once, at the first edit
       : s.file === AUTOSAVE ? autosaveWarn('save') : '';     // 1.52.0: edits to it are easy to lose
-    const localLine = localErrLine(gate, s) + (isDirty || S.saveAsk?.kind === 'undo' ? saveAskLine(S.saveAsk, s) : '') + (isDirty ? saveWaitLine(st) : '');
+    const askLine = (isDirty || S.saveAsk?.kind === 'undo' ? saveAskLine(S.saveAsk, s) : '');
+    const waitLine = isDirty ? saveWaitLine(st) : '';
+    const errLine = localErrLine(gate, s);
     const trunk = oeDraftMask(s.file) ? `<div class="job-line pb-trunk">${ic('car')}<span>${esc(MASK_TIP)}</span></div>` : '';   // 1.55.0: an edited outfit holds a mask
-    // Only a plain unsaved edit may fold. A message, running task or open panel always takes precedence.
-    const panels = big + auto + trunk + (S.copyOpen ? copyPanel(st, s) : '') + review;
-    const foldable = isDirty && n > 0 && !busy && !localLine && !jobLine && !panels;
-    if (!foldable || S.pendingFold?.file !== s.file || S.pendingFold?.selectionId !== st.selectionId) S.pendingFold = null;
+    const panels = big + auto + trunk + (S.copyOpen ? copyPanel(st, s) : '');
+    const jobFailed = job.kind === 'patch' && jobFor(job, s) && job.status === 'error';
+    const hasSaveError = !!(gate || jobFailed || skip);
+    S.saveErrorHtml = hasSaveError ? (errLine + jobLine + panels) : '';
+    S.pendingFold = null;
     const count = n === 1 ? '1 change not saved yet' : `${nf.format(n)} changes not saved yet`;
-    const title = foldable
-      ? `<button type="button" class="pending-fold" id="pending-title" data-act="pending-fold" aria-expanded="${!S.pendingFold}">${count}${ic('chevron-down')}</button>`
-      : `<span id="pending-title">${count}</span>`;
-    const html = S.pendingFold ? title : summary(title);
-    const full = html + localLine + jobLine + panels;
+    const errBtn = hasSaveError ? `<button type="button" class="btn small" data-act="save-error">${ic('danger')}Save error</button>` : '';
+    const saveBtns = isDirty
+      ? `<button class="btn quiet" data-act="discard">Discard changes</button>
+           <button class="btn primary" data-act="save" ${busy ? 'disabled' : ''}${saving ? ' aria-busy="true"' : ''}>${ic(saving ? 'spinner' : 'save')}${saving ? 'Saving…' : 'Save edits to this save'}</button>`
+      : '';
+    const full = (!isDirty && !hasSaveError && !askLine && !saving)
+      ? ''
+      : `<span id="pending-title" class="vh">${esc(isDirty ? count : (hasSaveError ? 'Save error' : 'Save'))}</span>
+         <div class="row mast-save-actions">${errBtn}${saveBtns}</div>${askLine}${waitLine}`;
+    if (!full) { hideBar(true); return; }
     if (pendingEl.dataset.html !== full) {
       const had = pendingEl.querySelector('.sv3-msg')?.outerHTML || '', back = keepLogs(pendingEl);
       pendingEl.innerHTML = full; pendingEl.dataset.html = full;
@@ -33161,7 +33161,81 @@
     setTimeout(done, 400);
   }
   // the page keeps room for the bar, and toasts sit above it
-  const barHeight = () => document.documentElement.style.setProperty('--bar-h', pendingEl.hidden ? '0px' : pendingEl.offsetHeight + 'px');
+  const barHeight = () => document.documentElement.style.setProperty('--bar-h', '0px');
+  function xboxVmSay(text, bad) {
+    const el = document.querySelector('[data-xbox-vm-status]');
+    if (!el) return;
+    el.textContent = text || '';
+    el.classList.toggle('bad', !!bad);
+  }
+  async function xboxVmWait() {
+    for (let i = 0; i < 900; i++) {
+      const st = await api('/api/local-xbox-vm/status');
+      if (st.status === 'running') {
+        xboxVmSay(st.action === 'send' ? 'Sending Xbox saves through the Windows VM…' : 'Pulling Xbox saves through the Windows VM…');
+        await new Promise(r => setTimeout(r, 1000));
+        continue;
+      }
+      return st;
+    }
+    throw Object.assign(new Error('timeout'), {code: 'timeout', detail: 'The Xbox VM task did not finish in time.'});
+  }
+  async function xboxVmPull() {
+    xboxVmSay('Pulling Xbox saves through the Windows VM…');
+    try {
+      await api('/api/local-xbox-vm/pull', {});
+      const st = await xboxVmWait();
+      if (st.status === 'error') { xboxVmSay(st.error || 'The pull failed.', true); return; }
+      const opened = st.result?.opened;
+      xboxVmSay(opened ? 'Pulled saves are open. Reloading…' : (st.result?.needsKeys ? 'Saves were pulled. Load the Xbox key file, then open them from Open a save on this computer.' : 'Saves were pulled. Reloading…'));
+      location.reload();
+    } catch (e) {
+      xboxVmSay(e.detail || e.message || 'The pull failed.', true);
+    }
+  }
+  function xboxVmSendAsk() {
+    document.getElementById('xbox-vm-send')?.remove();
+    const d = document.createElement('dialog');
+    d.className = 'dialog'; d.id = 'xbox-vm-send';
+    d.innerHTML = `<div class="dialog-box"><h2>Send Xbox saves</h2>
+      <p>This uses the Windows VM send script. Type SEND TO XBOX to confirm. Nothing is sent until that phrase matches.</p>
+      <label>Confirmation <input id="xbox-vm-confirm" type="text" autocomplete="off" spellcheck="false"></label>
+      <div class="dialog-actions"><button class="btn" type="button" data-act="xbox-vm-send-cancel">Cancel</button>
+      <button class="btn primary" type="button" data-act="xbox-vm-send-go">Send to Xbox</button></div></div>`;
+    d.addEventListener('click', e => { if (e.target === d) d.close(); });
+    d.addEventListener('close', () => d.remove());
+    document.body.append(d);
+    d.showModal();
+    d.querySelector('#xbox-vm-confirm')?.focus();
+  }
+  async function xboxVmSendGo() {
+    const typed = document.getElementById('xbox-vm-confirm')?.value || '';
+    if (typed !== 'SEND TO XBOX') { xboxVmSay('Type SEND TO XBOX to confirm. Nothing was sent.', true); return; }
+    document.getElementById('xbox-vm-send')?.close();
+    xboxVmSay('Sending Xbox saves through the Windows VM…');
+    try {
+      await api('/api/local-xbox-vm/send', {confirm: typed});
+      const st = await xboxVmWait();
+      if (st.status === 'error') { xboxVmSay(st.error || 'The send failed.', true); return; }
+      xboxVmSay('Send verified.');
+    } catch (e) {
+      xboxVmSay(e.detail || e.message || 'The send failed.', true);
+    }
+  }
+  function openSaveError() {
+    const html = S.saveErrorHtml;
+    if (!html) return;
+    document.getElementById('save-error')?.remove();
+    const d = document.createElement('dialog');
+    d.className = 'dialog'; d.id = 'save-error';
+    d.setAttribute('aria-labelledby', 'save-error-title');
+    d.innerHTML = `<div class="dialog-box"><h2 id="save-error-title">Save error</h2><div class="save-error-body">${html}</div>
+      <div class="dialog-actions"><button class="btn" type="button" data-act="save-error-close">Close</button></div></div>`;
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-act="save-error-close"]')) d.close(); });
+    d.addEventListener('close', () => d.remove());
+    document.body.append(d);
+    d.showModal();
+  }
   new ResizeObserver(barHeight).observe(pendingEl);
 
   // ------------------------------------------------------------ input handling
@@ -33676,6 +33750,10 @@
     if (a === 'sendto') { S.sendTo = b.dataset.user || null; S.mainKey = ''; renderMain(); return; }
     if (a === 'find-open') { findOpen(); return; }
     if (a === 'open-local-pick') { findGo({open: 'localPick'}); return; }
+    if (a === 'xbox-vm-pull') { xboxVmPull(); return; }
+    if (a === 'xbox-vm-send') { xboxVmSendAsk(); return; }
+    if (a === 'xbox-vm-send-go') { xboxVmSendGo(); return; }
+    if (a === 'xbox-vm-send-cancel') { document.getElementById('xbox-vm-send')?.close(); return; }
     if (a === 'vodka-pick') { findGo({open: 'vodka'}); return; }
     if (a === 'vodka-goto') { vodkaGoto(); return; }
     if (a === 'vodka-open') { vodkaOpen(b); return; }
@@ -34660,6 +34738,7 @@
       return;
     }
     if (a === 'review') { S.reviewOpen = !S.reviewOpen; renderPending(); return; }
+    if (a === 'save-error') { openSaveError(); return; }
     if (a === 'discard') {
       const s = slotOf(S.slot);
       if (!s) return;
