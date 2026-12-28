@@ -12166,5 +12166,11 @@
 "Leave out the skin marks (experimental)": "Laisser de côté les marques de peau (expérimental)",
 "Tick this if the skin looks sunburnt in the game. This face brings skin marks of its own, such as freckles, scars or shading, and on another skin they can turn it red. It fixed Bailey on a PS5. For this look it isn’t tested.": "Coche cette case si la peau a l’air brûlée par le soleil dans le jeu. Ce visage apporte ses propres marques de peau, comme des taches de rousseur, des cicatrices ou des ombres, et sur une autre peau elles peuvent la rendre rouge. Cela a corrigé Bailey sur une PS5. Pour cette apparence, ce n’est pas testé.",
 "A look from NPC swap is sunburnt in the game": "Une apparence d’Échange de PNJ a un coup de soleil dans le jeu",
-"Pick the look again and tick Leave out the skin marks, or keep the own skin.": "Choisis de nouveau l’apparence et coche Laisser de côté les marques de peau, ou garde la peau d’origine."
+"Pick the look again and tick Leave out the skin marks, or keep the own skin.": "Choisis de nouveau l’apparence et coche Laisser de côté les marques de peau, ou garde la peau d’origine.",
+"Take the restored homes out again": "Retirer les logements restaurés",
+"Closes Jason’s house, the Starlet Motel, the Bayside Apartment and the Y Hotel, and opens the Chapter 5 step again: the way the game leaves a save after the story. Your cars, money and everything else stay.": "Ferme la maison de Jason, le Starlet Motel, le Bayside Apartment et le Y Hotel, et rouvre l’étape du chapitre 5 : comme le jeu laisse une sauvegarde après l’histoire. Tes voitures, ton argent et tout le reste ne changent pas.",
+"Before you do this, leave the homes in the game, save somewhere else and download that save. Nobody has tested this on a console yet, so keep that download.": "Avant de le faire, quitte les logements dans le jeu, sauvegarde ailleurs et télécharge cette sauvegarde. Personne ne l’a encore testé sur une console, alors garde ce téléchargement.",
+"Keep the homes": "Garder les logements",
+"Take the homes out again": "Retirer les logements",
+"Restored story homes (experimental)": "Logements de l’histoire restaurés (expérimental)"
 }

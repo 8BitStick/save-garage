@@ -12166,5 +12166,11 @@
 "Leave out the skin marks (experimental)": "肌の跡を付けない（実験的）",
 "Tick this if the skin looks sunburnt in the game. This face brings skin marks of its own, such as freckles, scars or shading, and on another skin they can turn it red. It fixed Bailey on a PS5. For this look it isn’t tested.": "ゲーム内で肌が日焼けしたように赤く見える場合はオンにしてください。この顔には、そばかす、傷跡、陰影など独自の肌の跡が付いていて、別の肌では赤くなることがあります。Bailey はPS5でこれで直りました。この外見では未確認です。",
 "A look from NPC swap is sunburnt in the game": "NPCスワップの外見がゲーム内で日焼けして見える",
-"Pick the look again and tick Leave out the skin marks, or keep the own skin.": "外見をもう一度選び、「肌の跡を付けない」をオンにするか、元の肌のままにしてください。"
+"Pick the look again and tick Leave out the skin marks, or keep the own skin.": "外見をもう一度選び、「肌の跡を付けない」をオンにするか、元の肌のままにしてください。",
+"Take the restored homes out again": "復元した住居を元に戻す",
+"Closes Jason’s house, the Starlet Motel, the Bayside Apartment and the Y Hotel, and opens the Chapter 5 step again: the way the game leaves a save after the story. Your cars, money and everything else stay.": "Jasonの家、Starlet Motel、Bayside Apartment、Y Hotelを閉じ、チャプター5のステップをもう一度開きます。ストーリー終了後にゲームが残す状態と同じです。車、お金、その他はすべてそのままです。",
+"Before you do this, leave the homes in the game, save somewhere else and download that save. Nobody has tested this on a console yet, so keep that download.": "その前に、ゲーム内で住居を出て別の場所でセーブし、そのセーブをダウンロードしてください。まだ誰もゲーム機で試していないので、そのダウンロードを残しておいてください。",
+"Keep the homes": "住居を残す",
+"Take the homes out again": "住居を元に戻す",
+"Restored story homes (experimental)": "復元したストーリーの住居（実験的）"
 }

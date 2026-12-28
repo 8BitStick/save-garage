@@ -17394,7 +17394,8 @@
     // the out-of-order-safehouse recovery (RECOVERY, #544) only while read() says it can be, with Experimental on
     if (S.garage[file]?.properties) for (const pid of Object.keys(g.recover || {})) if (!(gaExpSaved() || g.exp) || !S.garage[file].properties.find(p => p.id === pid)?.removal?.recover?.recoverable) delete g.recover[pid];
     // Jason's house (safehouse.py) only while this save can have it back
-    if (S.garage[file]?.house && draftOf(file).restoreSafehouse) {
+    if (S.garage[file]?.house && gaUndoOn(file)) { if (!gaUndoOffer(file) || S.garage[file].house.undo.why) delete draftOf(file).restoreSafehouse; }
+    else if (S.garage[file]?.house && draftOf(file).restoreSafehouse) {
       const d = draftOf(file), homes = (d.restoreSafehouse.homes || []).filter(h => gaHomesOffer(file).includes(h));
       if (homes.length) d.restoreSafehouse.homes = homes; else delete d.restoreSafehouse.homes;
       if (!gaHouseOffer(file) && !homes.length) delete d.restoreSafehouse;
@@ -27524,10 +27525,14 @@
   const GA_HOMES = [['motel', '2bfc1c7d', 'Starlet Motel in Port Gellhorn'], ['bayside', '3bbf01dd', 'Bayside Apartment'], ['yhotel', '5c9c70e7', 'Y Hotel']];
   const gaHomesOffer = file => { const h = S.garage[file]?.house;
     return h?.restorable && ['burnt', 'standing'].includes(h.house) ? GA_HOMES.map(x => x[0]).filter(x => h.homes?.[x] === 'shut') : []; };
-  const gaHouseEdit = r => ({experimental: true, ...(r.homes?.length ? {homes: [...r.homes]} : {})});
-  const gaHouseCount = (r, file) => (S.garage[file]?.house?.alreadyRestored ? 0 : 1) + (r.homes?.length || 0);
+  // the house and the homes taken out again: back to what the game itself holds after the story (safehouse.py, 1.70.0)
+  const gaUndoOffer = file => !!S.garage[file]?.house?.undo?.offer;
+  const gaUndoOn = file => !!draftOf(file).restoreSafehouse?.undo;
+  const gaHouseEdit = r => r.undo ? {experimental: true, undo: true} : ({experimental: true, ...(r.homes?.length ? {homes: [...r.homes]} : {})});
+  const gaHouseCount = (r, file) => r.undo ? 1 : (S.garage[file]?.house?.alreadyRestored ? 0 : 1) + (r.homes?.length || 0);
   function gaHouseReview(file) {
     const r = draftOf(file).restoreSafehouse;
+    if (r.undo) return [{label: 'Restored story homes (experimental)', value: 'open again', newValue: 'closed by the story'}];
     return [...(S.garage[file]?.house?.alreadyRestored ? [] : [{label: 'Jason’s Key Lento house (experimental)', value: 'burnt down', newValue: 'restored'}]),
             ...GA_HOMES.filter(x => r.homes?.includes(x[0])).map(x => ({label: `${x[2]} (experimental)`, value: 'closed by the story', newValue: 'open again'}))];
   }
@@ -27544,7 +27549,7 @@
   function gaHomesHTML(s) {
     const h = S.garage[s.file].house, exp = gaExpOn(s.file), r = draftOf(s.file).restoreSafehouse, offer = gaHomesOffer(s.file);
     if (!GA_HOMES.some(x => ['open', 'shut'].includes(h.homes?.[x[0]])) || !['burnt', 'standing'].includes(h.house)) return '';
-    const ready = exp && (!!r || !gaHouseOffer(s.file));
+    const ready = exp && !r?.undo && (!!r || !gaHouseOffer(s.file));
     const card = ([id, , name]) => {
       const on = !!r?.homes?.includes(id), open = h.homes?.[id] === 'open';
       return `<li class="ga-prop-card ga-prop-break${on ? ' on' : ''}"><label><input type="checkbox" id="ga-home-${id}" data-ga-home="${id}" ${on ? 'checked' : ''} ${ready && offer.includes(id) ? '' : 'disabled'}>
@@ -27553,12 +27558,12 @@
     return `<div class="ga-homes" id="ga-homes"><h5>Open the other story homes too</h5>
         <p class="note">Once Jason’s house is back, these can be entered and slept in again as well. Players on PS5 and Xbox had all of them open in one save. For one Xbox player they stayed shut.</p>
         <p class="note">Not everything in them works: the coffee machine at the Y Hotel and the radio at the Starlet Motel do nothing, and you can’t call your own car from the homes. The car service at the Y Hotel works. After you sleep there, Rent a car can be missing.</p>
-        ${exp && !ready ? '<p class="note">Select “Restore Jason’s house” first. The other homes only work together with it.</p>' : ''}
+        ${exp && !ready && !r?.undo ? '<p class="note">Select “Restore Jason’s house” first. The other homes only work together with it.</p>' : ''}
         <ul class="ga-prop-grid">${GA_HOMES.map(card).join('')}</ul></div>`;
   }
   function gaHouseHTML(s) {
-    const h = S.garage[s.file].house, exp = gaExpOn(s.file), on = !!draftOf(s.file).restoreSafehouse, offer = gaHouseOffer(s.file);
-    if (!h || (!offer && h.house !== 'story' && h.house !== 'standing')) return '';
+    const h = S.garage[s.file].house, exp = gaExpOn(s.file), undo = gaUndoOn(s.file), on = !!draftOf(s.file).restoreSafehouse && !undo, offer = gaHouseOffer(s.file);
+    if (!h || (!offer && !gaUndoOffer(s.file) && h.house !== 'story' && h.house !== 'standing')) return '';
     const state = !offer && h.house === 'standing' ? '<p class="note">Jason’s house is back in this save already.</p>'
       : !offer ? '<p class="note">The story isn’t finished in this save. Play to the end of The End of the Road and download the save again, then the house can come back.</p>'
       : !exp ? '<p class="note">Turn on Experimental at the top of the Garage tab to restore the house.</p>'
@@ -27576,7 +27581,17 @@
         <li>It closes a step of Chapter 5 that the game keeps open. If a game update adds more story, it may not start on this save.</li>
         <li>Only the save from before this edit brings the old state back, so keep that download.</li></ul>` : ''}
       ${state}
-      ${offer ? `<div class="row"><button type="button" class="btn small" id="ga-house-btn" data-act="ga-house" aria-pressed="${on}" ${exp ? '' : 'disabled'}>${ic(on ? 'restore' : 'wrench')}${on ? 'Don’t restore the house' : 'Restore Jason’s house'}</button></div>` : ''}${gaHomesHTML(s)}</div>`;
+      ${offer ? `<div class="row"><button type="button" class="btn small" id="ga-house-btn" data-act="ga-house" aria-pressed="${on}" ${exp ? '' : 'disabled'}>${ic(on ? 'restore' : 'wrench')}${on ? 'Don’t restore the house' : 'Restore Jason’s house'}</button></div>` : ''}${gaHomesHTML(s)}${gaUndoHTML(s)}</div>`;
+  }
+  function gaUndoHTML(s) {
+    if (!gaUndoOffer(s.file)) return '';
+    const u = S.garage[s.file].house.undo, exp = gaExpOn(s.file), on = gaUndoOn(s.file);
+    const why = !u.why ? '' : `<div class="callout"><p>${esc(ERR['save_' + u.why] || 'Save Garage couldn’t check this removal.')}</p>${u.detail ? `<p class="note" data-no-i18n>${esc(u.detail)}</p>` : ''}</div>`;
+    return `<div class="ga-homes ga-undo" id="ga-undo"><h5>Take the restored homes out again</h5>
+        <p class="note">Closes Jason’s house, the Starlet Motel, the Bayside Apartment and the Y Hotel, and opens the Chapter 5 step again: the way the game leaves a save after the story. Your cars, money and everything else stay.</p>
+        <p class="note">Before you do this, leave the homes in the game, save somewhere else and download that save. Nobody has tested this on a console yet, so keep that download.</p>
+        ${why}
+        <div class="row"><button type="button" class="btn small" id="ga-undo-btn" data-act="ga-house-undo" aria-pressed="${on}" ${exp && !u.why ? '' : 'disabled'}>${ic('restore')}${on ? 'Keep the homes' : 'Take the homes out again'}</button></div></div>`;
   }
   // the garages and properties to give: the 17 garages and 3 edition garages; behind Experimental the story safehouses,
   // the property with no garage, the impound lots and the two garages never on sale
@@ -32959,6 +32974,7 @@
     ['Your garages', [W_EDIT, W_GA], 'my cars remove replace plates move car to another garage move between garages', {tab: 'garage', ga: 'mine'}],
     ['Tracker removal', [W_EDIT, W_GA, 'Your garages'], 'tracker red tag mamba randy', {tab: 'garage', ga: 'mine', find: 'Tracker removal'}],
     ['Restore Jason’s house', [W_EDIT, W_GA, 'Garages and properties'], 'key lento keys house burnt burned fire safehouse rebuild whole after chapter 1 motel starlet bayside apartment y hotel all safehouses experimental', {tab: 'garage', ga: 'props', find: 'Restore Jason’s house'}],
+    ['Take the restored homes out again', [W_EDIT, W_GA, 'Garages and properties'], 'remove undo reverse delete get rid of jasons house key lento motel bayside y hotel hotel apartment restored safehouse permanently burnt again experimental', {tab: 'garage', ga: 'props', find: 'Restore Jason’s house'}],
     ['Make Bulletproof', [W_EDIT, W_GA, 'Your garages'], 'bulletproof windows glass run flat tires tyres body armor armour protection experimental', {tab: 'garage', ga: 'mine', find: 'Experimental'}],
     ['Drive: front, all or rear', [W_EDIT, W_GA, 'Your garages'], 'awd fwd rwd 4wd drivetrain drive bias front rear all wheel handling experimental', {tab: 'garage', ga: 'mine', find: 'Change this car'}],
     ['Change a car: plate, upgrades, remove or replace', [W_EDIT, W_GA, 'Your garages'], 'customize customise plate licence license turbo nitrous transmission upgrade remove replace delete car', {tab: 'garage', ga: 'mine', find: 'Change this car'}],
@@ -36196,8 +36212,17 @@
       }
       if (a === 'ga-house') {                  // Jason's house brought back, or the pick taken out (safehouse.py)
         const d = draftOf(S.slot), g = gaDraft(S.slot);
-        if (d.restoreSafehouse) delete d.restoreSafehouse;
+        if (d.restoreSafehouse && !d.restoreSafehouse.undo) delete d.restoreSafehouse;
         else if (gaExpOn(S.slot) && gaHouseOffer(S.slot)) { d.restoreSafehouse = {experimental: true}; delete g.recover[GA_HOUSE]; delete g.unown[GA_HOUSE]; }
+        gaRender(b); renderPending(); renderCounts(); return;
+      }
+      if (a === 'ga-house-undo') {             // the restored homes taken out again, or that pick taken out
+        const d = draftOf(S.slot), g = gaDraft(S.slot);
+        if (d.restoreSafehouse?.undo) delete d.restoreSafehouse;
+        else if (gaExpOn(S.slot) && gaUndoOffer(S.slot) && !S.garage[S.slot].house.undo.why) {
+          d.restoreSafehouse = {experimental: true, undo: true};
+          for (const pid of [GA_HOUSE, ...GA_HOMES.map(x => x[1])]) { delete g.recover[pid]; delete g.unown[pid]; }
+        }
         gaRender(b); renderPending(); renderCounts(); return;
       }
       if (a === 'ga-recover-preview') {        // RECOVERY (#544): what the out-of-order-safehouse recovery would change, on a copy

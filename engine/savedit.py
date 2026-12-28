@@ -505,7 +505,7 @@ def apply(b, edits):
     {'parts': {part: {'rows': [tints]}}, 'slot': hex}}, Jason's fursuit in any colours, experimental); 'restoreSafehouse' is safehouse.py's ({'experimental':
     True}, GitHub #499 and #673: restore Jason's Key Lento house once the story is finished - own property 0x85e736e9
     through the give machinery, switch the estate entry 0x4fdf20e8 on and have the game draw the house standing,
-    experimental, idempotent); 'lookPiercings' is lookrepair.apply_piercings's
+    experimental, idempotent; with 'undo': True take it and the other restored homes out again); 'lookPiercings' is lookrepair.apply_piercings's
     ({'experimental': True, 'lucia': True}, NPC swap's and Character looks' "Take the piercings out of every look record",
     1.62.0); 'mmChar' is mmchar.py's ({'experimental': True, 'lucia': {'add':
     [hex], 'drop': [hex]}, 'jason': {...}, 'model': hex}, the Wardrobe's Character glitches, expcodes' fork); 'fixInventory'

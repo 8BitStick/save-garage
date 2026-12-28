@@ -12166,5 +12166,11 @@
 "Leave out the skin marks (experimental)": "Убрать отметины на коже (экспериментально)",
 "Tick this if the skin looks sunburnt in the game. This face brings skin marks of its own, such as freckles, scars or shading, and on another skin they can turn it red. It fixed Bailey on a PS5. For this look it isn’t tested.": "Включи это, если в игре кожа выглядит обгоревшей на солнце. У этого лица есть свои отметины на коже, например веснушки, шрамы или тени, и на другой коже они могут стать красными. С Bailey это помогло на PS5. Для этого образа не проверено.",
 "A look from NPC swap is sunburnt in the game": "Образ из раздела «Замена на NPC» в игре выглядит обгоревшим",
-"Pick the look again and tick Leave out the skin marks, or keep the own skin.": "Выбери образ ещё раз и включи «Убрать отметины на коже» или оставь свою кожу."
+"Pick the look again and tick Leave out the skin marks, or keep the own skin.": "Выбери образ ещё раз и включи «Убрать отметины на коже» или оставь свою кожу.",
+"Take the restored homes out again": "Снова убрать восстановленные дома",
+"Closes Jason’s house, the Starlet Motel, the Bayside Apartment and the Y Hotel, and opens the Chapter 5 step again: the way the game leaves a save after the story. Your cars, money and everything else stay.": "Закрывает дом Jason, Starlet Motel, Bayside Apartment и Y Hotel и снова открывает шаг главы 5: так игра оставляет сохранение после сюжета. Твои машины, деньги и всё остальное остаются.",
+"Before you do this, leave the homes in the game, save somewhere else and download that save. Nobody has tested this on a console yet, so keep that download.": "Перед этим выйди в игре из домов, сохранись в другом месте и скачай это сохранение. На консоли это ещё никто не проверял, поэтому не удаляй ту загрузку.",
+"Keep the homes": "Оставить дома",
+"Take the homes out again": "Снова убрать дома",
+"Restored story homes (experimental)": "Восстановленные дома из сюжета (экспериментально)"
 }

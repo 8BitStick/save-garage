@@ -12166,5 +12166,11 @@
 "Leave out the skin marks (experimental)": "استبعاد علامات البشرة (تجريبي)",
 "Tick this if the skin looks sunburnt in the game. This face brings skin marks of its own, such as freckles, scars or shading, and on another skin they can turn it red. It fixed Bailey on a PS5. For this look it isn’t tested.": "فعّل هذا الخيار إذا بدت البشرة محروقة من الشمس في اللعبة. هذا الوجه يجلب علامات بشرة خاصة به، مثل النمش أو الندوب أو التظليل، وقد تجعل بشرة أخرى حمراء. هذا أصلح Bailey على PS5. ولم يُختبر مع هذا المظهر.",
 "A look from NPC swap is sunburnt in the game": "مظهر من «تبديل NPC» يبدو محروقًا من الشمس في اللعبة",
-"Pick the look again and tick Leave out the skin marks, or keep the own skin.": "اختر المظهر من جديد وفعّل «استبعاد علامات البشرة»، أو احتفظ بالبشرة الأصلية."
+"Pick the look again and tick Leave out the skin marks, or keep the own skin.": "اختر المظهر من جديد وفعّل «استبعاد علامات البشرة»، أو احتفظ بالبشرة الأصلية.",
+"Take the restored homes out again": "إزالة المنازل المستعادة مجددًا",
+"Closes Jason’s house, the Starlet Motel, the Bayside Apartment and the Y Hotel, and opens the Chapter 5 step again: the way the game leaves a save after the story. Your cars, money and everything else stay.": "يغلق منزل Jason وStarlet Motel وBayside Apartment وY Hotel، ويفتح خطوة الفصل 5 من جديد: كما تترك اللعبة ملف الحفظ بعد القصة. تبقى سياراتك وأموالك وكل شيء آخر.",
+"Before you do this, leave the homes in the game, save somewhere else and download that save. Nobody has tested this on a console yet, so keep that download.": "قبل أن تفعل هذا، غادر المنازل في اللعبة واحفظ في مكان آخر ونزّل ذلك الحفظ. لم يجرّب أحد هذا على جهاز ألعاب بعد، فاحتفظ بذلك التنزيل.",
+"Keep the homes": "الاحتفاظ بالمنازل",
+"Take the homes out again": "إزالة المنازل مجددًا",
+"Restored story homes (experimental)": "منازل القصة المستعادة (تجريبي)"
 }

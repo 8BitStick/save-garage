@@ -12166,5 +12166,11 @@
 "Leave out the skin marks (experimental)": "Cilt izlerini dışarıda bırak (deneysel)",
 "Tick this if the skin looks sunburnt in the game. This face brings skin marks of its own, such as freckles, scars or shading, and on another skin they can turn it red. It fixed Bailey on a PS5. For this look it isn’t tested.": "Oyunda cilt güneş yanığı gibi görünüyorsa bunu işaretleyin. Bu yüz çil, yara izi veya gölge gibi kendi cilt izlerini getirir ve başka bir ciltte bunlar kızarıklığa yol açabilir. Bailey’de bir PS5’te işe yaradı. Bu görünüm için test edilmedi.",
 "A look from NPC swap is sunburnt in the game": "NPC değişimi’nden bir görünüm oyunda güneş yanığı gibi",
-"Pick the look again and tick Leave out the skin marks, or keep the own skin.": "Görünümü yeniden seçip Cilt izlerini dışarıda bırak’ı işaretleyin veya kendi cildini koruyun."
+"Pick the look again and tick Leave out the skin marks, or keep the own skin.": "Görünümü yeniden seçip Cilt izlerini dışarıda bırak’ı işaretleyin veya kendi cildini koruyun.",
+"Take the restored homes out again": "Geri getirilen evleri yeniden çıkar",
+"Closes Jason’s house, the Starlet Motel, the Bayside Apartment and the Y Hotel, and opens the Chapter 5 step again: the way the game leaves a save after the story. Your cars, money and everything else stay.": "Jason’ın evini, Starlet Motel’i, Bayside Apartment’ı ve Y Hotel’i kapatır ve Bölüm 5 adımını yeniden açar: oyunun hikâyeden sonra kaydı bıraktığı hâl. Arabaların, paran ve diğer her şey kalır.",
+"Before you do this, leave the homes in the game, save somewhere else and download that save. Nobody has tested this on a console yet, so keep that download.": "Bunu yapmadan önce oyunda evlerden çık, başka bir yerde kaydet ve o kaydı indir. Bunu henüz kimse konsolda denemedi, bu yüzden o indirmeyi sakla.",
+"Keep the homes": "Evleri tut",
+"Take the homes out again": "Evleri yeniden çıkar",
+"Restored story homes (experimental)": "Geri getirilen hikâye evleri (deneysel)"
 }

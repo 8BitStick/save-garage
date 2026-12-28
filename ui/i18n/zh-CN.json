@@ -12169,5 +12169,11 @@
 "Leave out the skin marks (experimental)": "去掉皮肤痕迹（实验性）",
 "Tick this if the skin looks sunburnt in the game. This face brings skin marks of its own, such as freckles, scars or shading, and on another skin they can turn it red. It fixed Bailey on a PS5. For this look it isn’t tested.": "如果游戏里皮肤看起来像晒伤，就勾选这一项。这张脸带有自己的皮肤痕迹，例如雀斑、伤疤或阴影，放在别的皮肤上可能会让皮肤发红。在 PS5 上，这样做修好了 Bailey。这个外观还没有测试过。",
 "A look from NPC swap is sunburnt in the game": "“NPC 换装”的外观在游戏里像晒伤",
-"Pick the look again and tick Leave out the skin marks, or keep the own skin.": "重新选择这个外观，勾选“去掉皮肤痕迹”，或者保留原来的皮肤。"
+"Pick the look again and tick Leave out the skin marks, or keep the own skin.": "重新选择这个外观，勾选“去掉皮肤痕迹”，或者保留原来的皮肤。",
+"Take the restored homes out again": "重新移除已恢复的住所",
+"Closes Jason’s house, the Starlet Motel, the Bayside Apartment and the Y Hotel, and opens the Chapter 5 step again: the way the game leaves a save after the story. Your cars, money and everything else stay.": "关闭 Jason 的房子、Starlet Motel、Bayside Apartment 和 Y Hotel，并重新打开第 5 章的步骤：与剧情结束后游戏留下的存档状态相同。你的车辆、金钱和其他一切都会保留。",
+"Before you do this, leave the homes in the game, save somewhere else and download that save. Nobody has tested this on a console yet, so keep that download.": "操作前，请先在游戏中离开这些住所，在别处存档，然后下载那个存档。还没有人在主机上测试过，请保留那次下载。",
+"Keep the homes": "保留住所",
+"Take the homes out again": "重新移除住所",
+"Restored story homes (experimental)": "已恢复的剧情住所（实验性）"
 }
