@@ -25,7 +25,6 @@ import pagecheck
 import assetgrant
 import keepawake
 import bootstrap
-import xbox_vm
 
 MAX_RECOVERY = 32 * 1024 * 1024
 # secapp-160: the largest request body taken at all (the biggest upload is encsave.MAX_UPLOAD, 192 MiB), and the largest
@@ -7026,70 +7025,6 @@ def local_edit_files():
     return sorted(entries, key=lambda e: e['modified'], reverse=True)
 
 
-def xbox_vm_close_local():
-    """Close a file opened on its own so a pulled Xbox save can open."""
-    if STATE.get('localEdit'):
-        close_decrypted(STATE.get('selectionId'))
-
-
-def xbox_vm_open_pull(info):
-    """Zip the pulled batch, inspect it, and open the first save the Mac editor can read."""
-    try:
-        return _xbox_vm_open_pull(info)
-    except Fail as e:
-        raise RuntimeError(e.detail or e.code) from e
-
-
-def _xbox_vm_open_pull(info):
-    folder = Path(info.get('macFolder') or '')
-    if not folder.is_dir():
-        raise Fail('xbox_vm_failed', 'The pulled save folder is missing.')
-    data = xbox_vm.zip_batch(folder)
-    if len(data) > platforms.MAX_UPLOAD:
-        slim = folder.parent / (folder.name + '-saves.zip')
-        with zipfile.ZipFile(slim, 'w', compression=zipfile.ZIP_DEFLATED) as zf:
-            for path in sorted(folder.rglob('*')):
-                if not path.is_file():
-                    continue
-                if path.name in ('Save Game Data', 'Save Game Header', 'containers.index') or (
-                        path.suffix.lower() == '.bin' and 'editable' in path.parts):
-                    zf.write(path, path.relative_to(folder).as_posix())
-        data = slim.read_bytes()
-        slim.unlink(missing_ok=True)
-    if not data or len(data) > platforms.MAX_UPLOAD:
-        raise Fail('xbox_vm_failed', 'The pulled saves are too large to open here.')
-    xbox_vm_close_local()
-    stored = platform_store(folder.name + '.zip', data)
-    saves = [s for s in stored.get('saves') or [] if s.get('supported')]
-    opened = None
-    needs_keys = any(s.get('encrypted') for s in saves) and not xbox_keys()
-    if saves and not needs_keys:
-        platform_open(stored['id'], saves[0]['id'], 'xbox' if 'xbox' in (stored.get('platforms') or []) else None)
-        opened = saves[0]
-    return {'inspectId': stored.get('id'), 'saves': [{'id': s.get('id'), 'slot': s.get('slot'), 'title': s.get('title')} for s in saves],
-            'opened': opened, 'needsKeys': needs_keys, 'kind': stored.get('kind'), 'supported': stored.get('supported'),
-            'why': stored.get('why')}
-
-
-def xbox_vm_prepare_send():
-    """Send-back uses the last pulled batch folder. The script still asks for SEND TO XBOX."""
-    if not xbox_vm.last_pull():
-        raise RuntimeError('No pulled Xbox batch is on this Mac. Pull saves first.')
-
-
-def xbox_vm_start(action, confirm=None):
-    if not MAC:
-        raise Fail('xbox_vm_failed', 'Xbox VM pull and send-back run on the Mac.')
-    if JOB['status'] == 'running':
-        raise Fail('busy')
-    try:
-        if action == 'pull':
-            return xbox_vm.start('pull', after_pull=xbox_vm_open_pull)
-        return xbox_vm.start('send', confirm=confirm, before_send=xbox_vm_prepare_send)
-    except RuntimeError as e:
-        raise Fail('xbox_vm_failed', str(e))
-
-
 def close_decrypted(selection):
     with LOCK:
         if JOB['status'] == 'running':
@@ -10827,7 +10762,7 @@ class H(BaseHTTPRequestHandler):
             return False
         REQUEST.loopback = client.is_loopback
         path = urlsplit(self.path).path
-        if not client.is_loopback and (path.startswith(('/api/local-', '/api/xbox-cloud/', '/api/worker/', '/api/mymods/hq', '/api/local-xbox-vm/')) or path in
+        if not client.is_loopback and (path.startswith(('/api/local-', '/api/xbox-cloud/', '/api/worker/', '/api/mymods/hq')) or path in
                 ('/api/open-history', '/api/recover-slot', '/api/offline-backups', '/api/open-backup-slot', '/api/signout')
                 or (getattr(self, 'command', '') == 'POST' and path.startswith('/api/outfit-art'))   # writes to the data folder
                 or (STATE.get('localEdit') and path.startswith('/api/'))):
@@ -10956,8 +10891,6 @@ class H(BaseHTTPRequestHandler):
             return self._xbox('GET', url)
         if path.startswith('/api/local-enc/'):
             return self._enc('GET', url)
-        if path == '/api/local-xbox-vm/status':
-            return self._send(200, xbox_vm.public())
         if path == '/api/local-file':
             with LOCK:
                 if (not STATE.get('localEdit') or parse_qs(url.query).get('selectionId') != [STATE['selectionId']]):
@@ -11571,10 +11504,6 @@ class H(BaseHTTPRequestHandler):
             if path == '/api/local-close':
                 close_decrypted(body.get('selectionId'))
                 return self._send(200, public_state())
-            if path == '/api/local-xbox-vm/pull':
-                return self._send(200, xbox_vm_start('pull'))
-            if path == '/api/local-xbox-vm/send':
-                return self._send(200, xbox_vm_start('send', body.get('confirm') if isinstance(body, dict) else None))
             if path == '/api/local-delete':
                 delete_local_item(body.get('kind'), body.get('id'))
                 return self._send(200, {'ok': True, 'state': public_state()})

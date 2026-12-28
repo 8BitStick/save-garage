@@ -6502,9 +6502,6 @@ details.sp-fold > summary .cp3-picked { margin-inline-start: auto; }
 .foot, .mast-hooks { display: none !important; }
 body { padding-bottom: 0; }
 .save-error-body { display: grid; gap: .6rem; max-height: min(60vh, 28rem); overflow: auto; }
-.xbox-vm { margin-top: var(--sg-space-4); }
-.xbox-vm .xbox-vm-status { white-space: pre-wrap; }
-.xbox-vm .xbox-vm-status.bad { color: var(--sg-bad, #f3413c); }
 @media (max-width: 52rem) {
   .pending:not([hidden]) {
     position: fixed; inset-inline: auto .8rem; bottom: .8rem; margin: 0;
