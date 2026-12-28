@@ -22555,7 +22555,10 @@
     let e;
     if (mo && src.gv) { const m = {from, slot: mo.slot, part: w}; e = {...m, ...pmWords(car, src, m)}; }
     else e = {from, slot, part: w, put: [w], drop: stRecWords(car).filter(x => (cd?.o?.[slot] || []).includes(x) && x !== w), nodraw: true};
-    e.drop = [...new Set([...(e.drop || []), ...old])].filter(x => x !== w);
+    // a part of another car already in the save in that list goes too (Yungdab, GitHub #899: a PMP's 70 % tail light tint
+    // on a Windsor Drop stayed on under the PMP's None, because the Windsor has no such list of its own)
+    const own = pmOwnWords(s.file, car.model), ws = stWordSlot(), other = fit ? [] : stRecWords(car).filter(x => !own.has(x) && ws.get(x) === slot);
+    e.drop = [...new Set([...(e.drop || []), ...old, ...other])].filter(x => x !== w);
     e.mg = true;
     if (fit) { e.x = true; e.fit = slot; }
     st[key] = e;
@@ -25746,7 +25749,11 @@
       delete st[k];
       const M = stChModel(s, car), off = old.includes(hex(w));
       const own = !M ? [] : car.kind === 'add' && pmWrites(s.file, car) ? (M.cats.find(x => x.id === cat)?.opts || []).filter(x => x !== w).map(hex) : M.words.filter(x => M.d.optCat.get(x) === cat || (cat === MM_TYRE_DECAL && !!stDecMemo.set?.has(x >>> 0))).map(hex);
-      st[k] = {from: ST.mgFrom, slot: hex(cat), part: hex(w), put: off ? [] : [hex(w)], drop: [...new Set([...own, ...(k === 'mg:' + cat ? [] : sib), ...old])].filter(x => off || x !== hex(w)), mg: true};
+      // a part of another car already in the save in that list goes too (GitHub #899, as in stMgPick); fitment and engine
+      // options have their own rule (stFitClashHq), as a car can have several of one list
+      const fw = x => !!MMHQ.fitWords?.[String(x)], lists = Object.values(MMHQ.data).filter(d => d?.optCat);
+      const other = fw(w) ? [] : stRecWords(car).filter(h => { const x = parseInt(h, 16) >>> 0; return x !== w && !fw(x) && !M?.d.optCat.has(x) && lists.some(d => d.optCat.get(x) === cat); });
+      st[k] = {from: ST.mgFrom, slot: hex(cat), part: hex(w), put: off ? [] : [hex(w)], drop: [...new Set([...own, ...(k === 'mg:' + cat ? [] : sib), ...old, ...other])].filter(x => off || x !== hex(w)), mg: true};
     }
     pmDropEmpty(s.file, car); gaTidy(s.file);
   }
