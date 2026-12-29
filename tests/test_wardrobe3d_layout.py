@@ -90,7 +90,8 @@ class Css(unittest.TestCase):
     def test_grid_gives_the_stage_the_room(self):
         shell = CSS[CSS.index('.wdx-shell {'):CSS.index('}', CSS.index('.wdx-shell {'))]
         self.assertIn('grid-template-areas: "bar bar" "stage side" "wear foot";', shell)
-        self.assertIn('grid-template-columns: minmax(min(360px, 100%), 1fr) var(--wdx-browse-w);', shell)
+        self.assertIn('grid-template-columns: var(--wdx-stage-w) minmax(var(--wdx-browse-w), 1fr);', shell)
+        self.assertIn('--wdx-stage-w: clamp(240px, 26cqi, 380px);', shell)
         self.assertNotIn('--wdx-rail-w', CSS, 'no Looks rail column')
         # one tab at a time beside the stage; the phone keeps its sheet (the side panel's parts join its grid)
         self.assertIn('.wdx-shell:not([data-wdx-layout="phone"])[data-wdx-panel="looks"] .wdx-p-browse', CSS)

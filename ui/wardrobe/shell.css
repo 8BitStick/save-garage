@@ -17,8 +17,9 @@
   --wdx-tube-glow: var(--sg-glow-orchid);
   --wdx-gap: var(--sg-space-3);
   /* the side panel's width from the editor's own width (container units), resizable (the splitter sets --wdx-browse-w);
-     at least 440 px so Browse keeps its category list beside the pieces, and the stage never under 360 px */
+     at least 440 px so Browse keeps its category list beside the pieces. The stage stays narrow, not short. */
   --wdx-browse-w: clamp(440px, 37cqi, 680px);
+  --wdx-stage-w: clamp(240px, 26cqi, 380px);
   /* 1.61.0 (wdxui): one depth ladder for the whole editor. The page's card is the floor; the 3D booth and the dock are
      cut into it (darker, lit from above); pieces, chips and menus are raised off it */
   --wdx-booth: #0b0a21;
@@ -32,7 +33,7 @@
   --wdx-main-h: clamp(380px, calc(100dvh - 22.75rem), 1080px);
   --wdx-dir: 1;
   position: relative; display: grid; gap: var(--wdx-gap);
-  grid-template-columns: minmax(min(360px, 100%), 1fr) var(--wdx-browse-w);
+  grid-template-columns: var(--wdx-stage-w) minmax(var(--wdx-browse-w), 1fr);
   grid-template-areas: "bar bar" "stage side" "wear foot";
   grid-template-rows: auto var(--wdx-main-h) auto;
   color: var(--sg-text-1); font: var(--sg-text-weight) var(--sg-text-body)/var(--sg-leading-ui) var(--sg-font-text);
@@ -402,7 +403,7 @@
 .wdx-shell[data-wdx-photo="true"] :is(.wdx-side, .wdx-wearbox, .wdx-foot, .wdx-grip) { display: none; }
 
 /* ---- compact (1024 to 1279): the same, a little tighter */
-.wdx-shell[data-wdx-layout="compact"] { --wdx-browse-w: clamp(440px, 42cqi, 560px); }
+.wdx-shell[data-wdx-layout="compact"] { --wdx-browse-w: clamp(440px, 42cqi, 560px); --wdx-stage-w: clamp(220px, 24cqi, 320px); }
 
 /* ---- tablet: the stage alone, the side panel a drawer over its end side; the dock under it */
 .wdx-shell[data-wdx-layout="tablet"] {
