@@ -70,18 +70,8 @@ const icon = (name, cls = '') => `<svg class="icon${cls ? ' ' + cls : ''}" aria-
 // names is the optional shipped names index (npcNames(), item_id hex -> {name, cat}). npcnameflip-168: the curated
 // human name from that index wins (nm), because a garment's own g.n is the raw model code (garment_s01_... ) for
 // thousands of NPC pieces and reads worse than the shipped name; g.n is the fallback when the index has no entry, and
-// a hash is never the visible label. Without an index (as the tests call it) the name falls back to g.n, then a
-// slot word, never the hash.
-const SLOT_WORD = Object.freeze({tops: 'Top', bottoms: 'Bottom', shoes: 'Shoes', outerwear: 'Outerwear', hats: 'Hat',
-  full: 'Full outfit', neck: 'Neckwear', gloves: 'Gloves', masks: 'Mask', watches: 'Watch', bracelets: 'Bracelet',
-  accessories: 'Accessory', hair: 'Hair', beards: 'Beard', other: 'Clothing piece'});
-export function shownName(id, nm, gn, slot) {
-  const hash = String(id || '').toLowerCase();
-  const named = s => typeof s === 'string' && s && s.toLowerCase() !== hash && !HEX8.test(s) && !/^garment[_ ]/i.test(s) && !/^0x[0-9a-f]{8}$/i.test(s);
-  if (named(nm)) return nm;
-  if (named(gn)) return gn;
-  return SLOT_WORD[filterOf(slot)] || 'Clothing piece';
-}
+// the hash (id) is the last resort. The hash still shows as the small secondary line. Without an index (as the tests
+// call it) the name falls back to g.n, then the hash, exactly as before.
 export function catalogFrom(manifest, who, names) {
   const items = manifest && manifest.items && manifest.items[who] ? manifest.items[who] : {};
   const idx = names && typeof names === 'object' ? names : null;
@@ -92,7 +82,7 @@ export function catalogFrom(manifest, who, names) {
     const gn = typeof g.n === 'string' && g.n ? g.n : '';
     const nm = idx && idx[id] && typeof idx[id].name === 'string' && idx[id].name ? idx[id].name : '';
     out.push({id, who, slot: String(g.slot || ''), filter: filterOf(g.slot), body: g.body === true,
-      name: shownName(id, nm, gn, g.slot), hasModel: !!(g.src && g.src.web)});
+      name: nm || gn || id, hasModel: !!(g.src && g.src.web)});
   }
   out.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : a.id < b.id ? -1 : 1));
   return out;
@@ -106,18 +96,14 @@ export function catalogFrom(manifest, who, names) {
 let NAMES = null, namesPending = null;
 export function npcNames() { return NAMES; }
 export function loadNames() {
-  if (NAMES && Object.keys(NAMES).length) return Promise.resolve(NAMES);
+  if (NAMES) return Promise.resolve(NAMES);
   if (namesPending) return namesPending;
   if (typeof fetch === 'undefined' || typeof import.meta === 'undefined') { NAMES = {}; return Promise.resolve(NAMES); }
-  let url, fallback;
-  try {
-    const base = new URL(import.meta.url);
-    url = new URL('./npc-names.json' + base.search, base).href;
-    fallback = new URL('./npc-names.json', base).href;
-  } catch { NAMES = {}; return Promise.resolve(NAMES); }
-  const read = href => fetch(href, {credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store'})
-    .then(r => (r && r.ok ? r.json() : null));
-  namesPending = read(url).then(j => (j && typeof j === 'object' && Object.keys(j).length ? j : (fallback !== url ? read(fallback) : j)))
+  let url;
+  try { const base = new URL(import.meta.url); url = new URL('./npc-names.json' + base.search, base).href; }
+  catch { NAMES = {}; return Promise.resolve(NAMES); }
+  namesPending = fetch(url, {credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'force-cache'})
+    .then(r => (r && r.ok ? r.json() : {}))
     .then(j => { NAMES = j && typeof j === 'object' ? j : {}; namesPending = null; return NAMES; })
     .catch(() => { NAMES = {}; namesPending = null; return NAMES; });
   return namesPending;
@@ -128,8 +114,7 @@ export function policeFrom(pieces, manifest, who) {
   const items = manifest && manifest.items && manifest.items[who] ? manifest.items[who] : {};
   return pieces.filter(p => p[1] === who && HEX8.test(p[0])).map(([id, w, state, group, name, worn]) => {
     const g = items[id] || {};
-    const nm = NAMES && NAMES[id] && typeof NAMES[id].name === 'string' ? NAMES[id].name : '';
-    return {id, who: w, state, slot: String(g.slot || ''), filter: group, body: false, name: shownName(id, nm || name, g.n, g.slot), worn, hasModel: !!(g.src && g.src.web)};
+    return {id, who: w, state, slot: String(g.slot || ''), filter: group, body: false, name, worn, hasModel: !!(g.src && g.src.web)};
   }).sort((a, b) => b.hasModel - a.hasModel);     // the ones with a picture first, else in the list's order
 }
 
@@ -214,7 +199,7 @@ export function create(ctx = {}, opts = {}) {
     const no3d = e.hasModel ? '' : `<span class="wdx-oc-pill">${icon('eyeoff')}<span>No 3D</span></span>`;
     return `<button type="button" class="wdx-oc-tile${previewId === e.id ? ' wdx-is-preview' : ''}" role="gridcell" data-wdx-oc-try data-wdx-id="${esc(e.id)}" data-wdx-who="${esc(e.who)}" title="${esc(tr('Try on'))}: ${esc(e.name)}" data-no-i18n>
       <span class="wdx-oc-picwrap">${pic}<span class="wdx-oc-badges">${no3d}</span><span class="wdx-oc-on">${icon('check')}</span></span>
-      <span class="wdx-oc-txt"><span class="wdx-oc-name" data-no-i18n>${esc(e.name)}</span>${POLICE && e.worn ? `<span class="wdx-oc-hash" data-no-i18n>${esc(e.worn)}</span>` : ''}</span>
+      <span class="wdx-oc-txt"><span class="wdx-oc-name" data-no-i18n>${esc(e.name)}</span><span class="wdx-oc-hash" data-no-i18n>${esc(POLICE ? e.worn || tr('Police outfit') : e.id)}</span></span>
       <span class="wdx-oc-limit" data-wdx-oc-limit hidden></span>
     </button>`;
   }
@@ -353,14 +338,8 @@ export function create(ctx = {}, opts = {}) {
   const kitKey = kits => (kits || []).map(k => k[0] + ':' + k[1]).sort().join(',');
   // a worn piece's friendly name (the catalogue's, so a dropped piece is named, not a bare hash), falling back to the hash
   function nameOf(id, who) {
-    try { const hit = catalogue(who).find(e => e.id === id); if (hit && hit.name && hit.name !== id) return hit.name; } catch { /* wear label then */ }
-    try {
-      const offer = (npcInfo() || {})[who]?.offer || [];
-      const row = offer.find(x => x && x.hash === id);
-      if (row && typeof row.label === 'string' && row.label && row.label !== id) return row.label;
-    } catch { /* hash then */ }
-    try { const nm = NAMES && NAMES[id] && NAMES[id].name; if (typeof nm === 'string' && nm && nm !== id) return nm; } catch { /* hash then */ }
-    return shownName(id, '', '', '');
+    try { const hit = catalogue(who).find(e => e.id === id); if (hit && hit.name) return hit.name; } catch { /* hash then */ }
+    return id;
   }
   // a short, named list of pieces (up to 3, then "and N more"); the names are raw catalogue names, so data-no-i18n
   function nameList(ids, who) {

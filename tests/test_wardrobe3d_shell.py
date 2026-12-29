@@ -343,8 +343,7 @@ class Css(unittest.TestCase):
         self.assertIn('prefers-reduced-motion: reduce', CSS)
         self.assertIn('[dir="rtl"] .wdx .wdx-flip { transform: scaleX(-1); }', CSS)
         self.assertIn('[dir="rtl"] .wdx-shell { --wdx-dir: -1; }', CSS)
-        self.assertIn('.wdx-foot {\n  grid-area: foot; position: static;', CSS, 'the footer stays in the page')
-        self.assertIn('.wdx-acts [data-wdx-write] { display: none; }', CSS)
+        self.assertIn('position: sticky; inset-block-end: 0', CSS, 'the footer sticks')
         self.assertIn('html:has(.wdx-shell[data-wdx-full="true"]) { overflow: hidden; }', (UI / 'styles.css').read_text('utf-8'))
 
     def test_icons(self):

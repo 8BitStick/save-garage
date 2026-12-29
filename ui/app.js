@@ -7700,11 +7700,6 @@
         return c.slots.map((sl, i) => { const x = oeSlotLabel(c, sl, f, who);
           return {slot: sl.slot, number: i + 1, listed: sl.listed !== false, name: x.name && x.name !== 'Outfit' ? x.name : '', empty: !x.t, pieces: x.t ? x.t.kits.length : 0,
             free: oeFree(f, who, c, sl), edited: x.edited, staged: oeStaged(f, who, sl.slot)?.by || null}; }); },
-      // the clothes in one outfit slot, as the Outfit editor shows them (draft first, else the save)
-      outfitOf: (who, slot) => { const f = file(), c = f && OE.data[f] && !OE.data[f].loading ? oeChar(f, who) : null;
-        if (!c || c.problem || !slot) return null;
-        const t = oeNow(f, who, c, slot);
-        return t ? {slot, label: t.label, flag: t.flag || 0, allowUnwritten: !!t.allowUnwritten, kits: (t.kits || []).map(k => [k[0], k[1]])} : {slot, label: null, flag: 0, allowUnwritten: false, kits: []}; },
       // 1.60.0 (editpremade, oeOpen): the saved outfit Change it in the Outfit editor asked for, handed over once:
       // {who, slot, label, flag, allowUnwritten, kits: [[id, state]]} as the Outfit editor shows that slot (the draft's
       // target, else the save's record), or null. The editor makes it the draft, in that slot, so Write to save puts the
@@ -7788,15 +7783,13 @@
     if (!NW3.root) { NW3.root = document.createElement('div'); NW3.root.className = 'wdx-root'; }
     if (!NW3.box) nw3Box();
     if (NW3.root.parentNode !== NW3.box) NW3.box.append(NW3.root);
-    const mast = document.querySelector('.mast');
-    if (mast) document.documentElement.style.setProperty('--sg-mast-h', `${Math.ceil(mast.getBoundingClientRect().height)}px`);
     if (NW3.inst) { NW3.inst.update?.(); return; }
     // a drawing while the editor is still mounting (the save's outfits arrived meanwhile, say): it hears it once mounted
     if (NW3.run) { NW3.again = true; return; }
     const root = NW3.root;
     NW3.again = false;
     NW3.run = import('./wardrobe/index.js' + m3dVer()).then(m => m.mount(root, nw3Host()))
-      .then(inst => { if (NW3.root === root) { NW3.inst = inst; root.classList.add('is-ready'); renderPending(); if (NW3.again) { NW3.again = false; inst?.update?.(); } } else inst?.unmount?.(); })
+      .then(inst => { if (NW3.root === root) { NW3.inst = inst; root.classList.add('is-ready'); if (NW3.again) { NW3.again = false; inst?.update?.(); } } else inst?.unmount?.(); })
       .catch(e => { console.error('New Wardrobe:', e); if (NW3.root === root) { nw3Close(); NW3.failed = String(e?.message || 'module'); S.mainKey = ''; renderMain(); } })
       .finally(() => { NW3.run = null; if (NW3.root && !NW3.inst && !NW3.failed) nw3Mount(); });
   }
@@ -9416,7 +9409,7 @@
     const n = e.n || '', g = /^garment_s01_([a-z]+)_(?:fr1|mr1)_\d{3}_\d{3}$/.exec(n);
     if (g) return gnType(g[1]) || types[g[1]] || g[1];
     if (n) { const x = n.replace(WD_STRIP, '').replace(/_/g, ' '); return x.charAt(0).toUpperCase() + x.slice(1); }
-    return 'Clothing piece';
+    return '0x' + e.id.toUpperCase();
   }
   // Readable names (engine/garmentnames.py via the catalogue's 'labels', or the engine's labelParts): [words, style,
   // colour, variant, src]. DISPLAY ONLY: nothing the page sends depends on them. The words are shown as they are (type
@@ -9824,10 +9817,10 @@
       : wdClothingStage(s, gunsHere);
     return head + wdExpPanel() + `<h3 class="wd3-step-h wd3-what-h">What do you want to do?</h3>` + wdSubTabs(s, gunsHere, sub)
       + (sub === 'fursuit' ? '' : sub === 'editor' ? '' : wd3Who(s, who))
-      + (sub === 'editor' && nw3On() ? '' : `<div class="wd3-sum-warn" id="wd3-sum-warn" aria-live="polite">${wdSummary(s, true)}</div>`)
+      + `<div class="wd3-sum-warn" id="wd3-sum-warn" aria-live="polite">${wdSummary(s, true)}</div>`
       + `<div class="wd-stage" id="wd-stage" role="tabpanel" aria-labelledby="wd-tab-${sub}">${stage}</div>`
-      + (sub === 'editor' && nw3On() ? '' : `<section class="wd3-foot" aria-labelledby="wd3-foot-h"><h3 class="wd3-step-h" id="wd3-foot-h">Space in this save</h3>
-        <div class="wd-sum wd3-sum" id="wd-sum" aria-live="polite">${wdSummary(s)}</div></section>`);
+      + `<section class="wd3-foot" aria-labelledby="wd3-foot-h"><h3 class="wd3-step-h" id="wd3-foot-h">Space in this save</h3>
+        <div class="wd-sum wd3-sum" id="wd-sum" aria-live="polite">${wdSummary(s)}</div></section>`;
   }
 
   // "Fix the inventory" (engine invrepair.py, staged as fixInventory, experimental): a character whose inventory breaks a
@@ -35223,7 +35216,7 @@
     // Saving… on this save's button only: the request just sent for it (or for several saves), or a save job that is for it
     const busy = running() || !!S.saving, saving = !!S.saving && (!S.saving.file || S.saving.file === s.file) || (running() && st.job.kind === 'patch' && jobFor(st.job, s));
     main.querySelector('[data-act="attach-local"]')?.classList.toggle('primary', !n && !s.modified);
-    if (!n && !s.modified && !S.saveAsk && !S.localError && !document.querySelector('[data-wdx-host] [data-wdx-write]')) { hideBar(true); return; }
+    if (!n && !s.modified) { hideBar(true); return; }
     const w = d.world || {}, now = S.world[s.file], P = now?.player, F = now?.fog;
     const who = k => P?.characters?.find(x => x.key === k);
     const worldList = [w.time && {label: 'Time of day', value: now?.clock ? `${two(now.clock.hour)}:${two(now.clock.minute)}` : '', newValue: `${two(w.time.hour)}:${two(w.time.minute)}`},
@@ -35390,12 +35383,10 @@
       ? `<button class="btn quiet" data-act="discard">Discard changes</button>
            <button class="btn primary" data-act="save" ${busy ? 'disabled' : ''}${saving ? ' aria-busy="true"' : ''}>${ic(saving ? 'spinner' : 'save')}${saving ? 'Saving…' : 'Save edits to this save'}</button>`
       : '';
-    const wardrobeWrite = document.querySelector('[data-wdx-host] [data-wdx-write]')
-      ? `<button type="button" class="btn" data-act="wdx-write">${ic('save')}Write to save</button>` : '';
-    const full = (!isDirty && !hasSaveError && !askLine && !saving && !wardrobeWrite)
+    const full = (!isDirty && !hasSaveError && !askLine && !saving)
       ? ''
       : `<span id="pending-title" class="vh">${esc(isDirty ? count : (hasSaveError ? 'Save error' : 'Save'))}</span>
-         <div class="row mast-save-actions">${wardrobeWrite}${errBtn}${saveBtns}</div>${askLine}${waitLine}`;
+         <div class="row mast-save-actions">${errBtn}${saveBtns}</div>${askLine}${waitLine}`;
     if (!full) { hideBar(true); return; }
     if (pendingEl.dataset.html !== full) {
       const had = pendingEl.querySelector('.sv3-msg')?.outerHTML || '', back = keepLogs(pendingEl);
@@ -37155,7 +37146,6 @@
       renderPending(); renderCounts(); return;
     }
     if (a === 'save') { saveGuard(() => saveSlot(S.slot)); return; }
-    if (a === 'wdx-write') { document.querySelector('[data-wdx-host] [data-wdx-write]')?.click(); return; }
     if (a === 'sv3-keep' || a === 'sv3-drop') {   // the drafts kept from before a restart: back, or gone
       const key = b.dataset.key, o = DK.offers[key];
       if (!o) return;
