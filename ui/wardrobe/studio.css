@@ -21,17 +21,19 @@
 .wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) {
   --wds-l: clamp(27rem, 27vw, 28.5rem);      /* under browse.css's 440 px: the kinds lie over the cards, as in Police */
   --wds-r: clamp(18.5rem, 19vw, 22rem);
+  --wds-stage: clamp(16rem, 28vw, 22rem);    /* earlier outfit editor preview: a narrow column, same height */
   --wds-bar: 3.5rem;
   position: relative; inset: auto; z-index: auto; padding: var(--wdx-gap); background: transparent;
-  grid-template-columns: var(--wds-l) minmax(0, 1fr) var(--wds-r); grid-template-rows: var(--wds-bar) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(var(--wds-l), 1fr) var(--wds-stage) var(--wds-r); grid-template-rows: var(--wds-bar) minmax(0, 1fr) auto;
   grid-template-areas: "bar bar bar" "side stage wear" "side stage foot";
 }
-.wds .wdx-shell[data-wdx-layout="compact"] { --wds-l: 20.5rem; --wds-r: 17rem; }
+.wds .wdx-shell[data-wdx-layout="compact"] { --wds-l: 20.5rem; --wds-r: 17rem; --wds-stage: clamp(15rem, 28vw, 20rem); }
 .wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) :is(.wdx-split, .wdx-back, .wdx-full-b, .wdx-grip) { display: none; }
 
 /* the middle: the character, a card as the two beside it */
 .wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) .wdx-stage {
-  grid-area: stage; border: 1px solid var(--sg-line-2); border-radius: var(--sg-radius-lg); background: var(--sg-surface-sunken); box-shadow: none;
+  grid-area: stage; inline-size: 100%; max-inline-size: var(--wds-stage); min-inline-size: 0; justify-self: stretch;
+  border: 1px solid var(--sg-line-2); border-radius: var(--sg-radius-lg); background: var(--sg-surface-sunken); box-shadow: none;
 }
 .wds .wdx-shell .wdx-stage::after { content: none; }              /* no neon tube in the studio */
 .wds .wdx-shell:is([data-wdx-layout="desktop"], [data-wdx-layout="compact"]) {
