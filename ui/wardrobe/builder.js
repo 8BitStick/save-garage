@@ -53,6 +53,8 @@ const TUCKED = ['cf0f312f', '7374b376', 'f8a80346'];     // tucked_short_tshirt,
 // torso armour, pouches and loadout vests: the game wears these over a shirt. The brown SWAT pouch vest c59565e5 and
 // the story SWAT vests already keep a shirt on because their 3D slot is accessory; the other colours were filed as top.
 const OVER_SHIRT = new Set(['0054d0a6', '03fc7fc1', '087faa9f', '0a366b46', '0ee1c578', '0f4b5b7b', '114d08bc', '156cf7e4', '1b3f8f56', '1caf6113', '1d55fdcc', '1fbdfc74', '20bd8eb6', '22887958', '24fa27f3', '2557dbe0', '2a434c52', '31ba4b84', '320ce940', '32e13df1', '363c369b', '36f93df2', '3754f40b', '376eb31c', '39a91d80', '39fc8baa', '3cb0712c', '4012f4be', '42340e60', '42ff1758', '4336720c', '441ead35', '45be4a85', '4689c69b', '47ac5d37', '49abd2e8', '4c10e248', '4f08b5c2', '517118be', '5432de98', '55361623', '5599fb5b', '5c535057', '5eeafd66', '6368ad3b', '63e05668', '63eebfa8', '66f675b8', '67544036', '67f39f31', '6a2f99fe', '6ef3077f', '706b681a', '7232b3af', '75ef06a0', '7bd81ed9', '7be93d71', '7df051f0', '7e14276e', '81b5e051', '82c4094b', '858eaa22', '888e416d', '8996ba56', '89c2df2b', '8b1e35e0', '8c81e84d', '8e64001c', '8fad27e6', '92501c6a', '95abba1e', '95c86b13', '99a420d8', '9a99d035', '9b02140e', '9b271dea', '9e268724', '9ec9cd82', 'a49208a6', 'a51741f8', 'a557781b', 'a6025386', 'a8edb977', 'aa9decef', 'ab4aad24', 'afd8aa88', 'b098d3c6', 'b0ba1d17', 'b6190f0c', 'b9845101', 'bd056885', 'c07229a3', 'c361c738', 'c4132fdc', 'c51820d3', 'c54160ca', 'c59565e5', 'c6c3585d', 'cba8f54a', 'cd651598', 'cf6b169f', 'd543e190', 'd927cddd', 'e11d3a03', 'e3b5bbc2', 'e4e69d15', 'e5eb1363', 'e6dbb01b', 'ea59d65e', 'ebe5bbee', 'ee68e407', 'f00672bb', 'f15df5ea', 'f3bc6047', 'f53fc43b', 'f6b59a13', 'fa8efcb2', 'fafc9dae', 'fc1a65c3', 'fcf85606']);
+// pouch and loadout vests: the game wears these on a SWAT vest. Their 3D part is often top, the same as the vest.
+const POUCH = new Set(['1d55fdcc', '2557dbe0', '320ce940', '6368ad3b', 'bd056885', 'c59565e5', 'd927cddd', 'fa8efcb2']);
 const ONE_PIECE = new Set(['top', 'bottom', 'full']);   // the 3D parts a one-piece ('full') takes off, and that take it off
 // the engine's codes for one garment that are never written (outfiteditor.HARD_CODES), and the two of them the outfit's
 // allowUnwritten lets through as 'unwritten_garment'
@@ -232,6 +234,11 @@ export function create(ctx = {}) {
   const part = (id, w) => item(id, w)?.part || m3d(id, w)?.slot || '';
   const model = (id, w) => item(id, w)?.model || m3d(id, w)?.drawable || id;
   const overShirt = id => OVER_SHIRT.has(id) || !!rules?.armour?.has(id) || drawn.lucia.get(id)?.over || drawn.jason.get(id)?.over;
+  // pouch: a loadout or pouch vest. vest: torso armour worn with those pouches. '' for anything else.
+  function kitRole(id, w) {
+    if (POUCH.has(id) || /pouch|loadout/i.test(`${model(id, w)} ${item(id, w)?.name || ''}`)) return 'pouch';
+    return overShirt(id) ? 'vest' : '';
+  }
   const char = w => (rules?.chars[w] && !rules.chars[w].problem && rulesFor === file() ? rules.chars[w] : null);
   // whether two wardrobe slots are a pair the engine says the game wears together (outfiteditor.LAYERS)
   const layerPair = (a, z) => a !== z && (rules?.layers || []).some(p => Array.isArray(p) && p.includes(a) && p.includes(z));
@@ -246,7 +253,10 @@ export function create(ctx = {}) {
   function clash(g, x, w) {
     const a = wslot(g, w), z = wslot(x, w), pg = part(g, w), px = part(x, w);
     // armour over a shirt: the working brown pouch vest and story SWAT vests already keep the shirt, as accessory
-    if (overShirt(g) !== overShirt(x) && (!pg || !px || pg === 'top' || px === 'top' || pg === 'outer' || px === 'outer' || pg === 'accessory' || px === 'accessory')) return 'layer';
+    if (overShirt(g) !== overShirt(x) && (SHIRT_SLOTS.has(a) || SHIRT_SLOTS.has(z) || !pg || !px || pg === 'top' || px === 'top' || pg === 'outer' || px === 'outer' || pg === 'accessory' || px === 'accessory')) return 'layer';
+    // a SWAT vest and its pouches: Coa Cartel wears SWAT vest, green, with a pouch vest, and the game shows both
+    const rg = kitRole(g, w), rx = kitRole(x, w);
+    if (rg && rx && rg !== rx) return 'layer';
     if (a && z && a === z) return pieceLayer(g, x) ? 'layer' : 'slot';
     let r = null;
     if (pg && px) {
@@ -653,7 +663,10 @@ export function create(ctx = {}) {
   function target(who) {
     const w = who_(who), o = now(w);
     const kits = o.pieces.map(p => [p.id, stateOf(p, w)]).filter(k => k[1]);
-    return {kits, label: HEX8.test(o.label || '') ? o.label : rules ? rules.generic : '00000000', flag: kits.length ? o.flag || 0 : 0,
+    // a name this save no longer holds (the outfit was loaded, then the save was downloaded again) is refused as
+    // bad_label, though the game still shows every piece. Write the game's own Outfit name instead.
+    const knownLabel = !HEX8.test(o.label || '') || !char(w) || (char(w).labels || []).some(l => l.hash === o.label) || o.label === (rules?.generic || GENERIC);
+    return {kits, label: knownLabel && HEX8.test(o.label || '') ? o.label : rules ? rules.generic : '00000000', flag: kits.length ? o.flag || 0 : 0,
       ...(o.allowUnwritten && kits.length ? {allowUnwritten: true} : {})};
   }
   // what stops Write to save, from a check of the draft (res: its answer; else the last one): [{code, ids, need}], the

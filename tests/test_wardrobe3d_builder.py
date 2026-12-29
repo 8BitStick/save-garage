@@ -322,6 +322,9 @@ class Words(unittest.TestCase):
             self.assertIn(f"'{k}'", re.search(r'export const ACTIONS = Object.freeze\(\[(.*?)\]\)', SRC).group(1))
         self.assertIn("export const STATUS = Object.freeze(['safe', 'added', 'experimental', 'refused', 'unknown']);", SRC)
         self.assertIn("if (overShirt(g) !== overShirt(x)", SRC)
+        self.assertIn("if (rg && rx && rg !== rx) return 'layer';", SRC)
+        self.assertIn('const POUCH = new Set(', SRC)
+        self.assertIn('knownLabel', SRC)
         self.assertIn('list.push(...TUCKED)', SRC)
 
 
