@@ -569,12 +569,13 @@ export function create(ctx = {}) {
     const fsub = labels().sub[x.sub] || '';
     // the whole name on hover (a tile's line is cut short): the name and its colour, as the game writes them
     const rawName = x.name || it.name || '';
-    const shown = rawName && rawName !== id && !/^[0-9a-f]{8}$/i.test(rawName) ? rawName : (fsub || 'Clothing piece');
-    const full = [shown, cname].filter(Boolean).join(', ');
+    // tileName, not shown: shown() above picks the tile's colour, and a local const of that name hides it for the whole function
+    const tileName = rawName && rawName !== id && !/^[0-9a-f]{8}$/i.test(rawName) ? rawName : (fsub || 'Clothing piece');
+    const full = [tileName, cname].filter(Boolean).join(', ');
     return `<div role="gridcell" class="${cls}" data-wdx-i="${i}" data-wdx-tile="${id}" aria-colindex="${col + 1}">
       <button type="button" class="wdx-tile-b" data-wdx-try tabindex="${i === focusIdx ? 0 : -1}">
         ${picHtml(x, id, w, full)}
-        <span class="wdx-tile-txt"><span class="wdx-tile-name" data-no-i18n title="${esc(full)}">${esc(shown)}</span>${cname ? `<span class="wdx-tile-col" data-no-i18n>${esc(cname)}</span>` : ''}${fsub ? `<span class="wdx-tile-sub">${esc(fsub)}</span>` : ''}</span>
+        <span class="wdx-tile-txt"><span class="wdx-tile-name" data-no-i18n title="${esc(full)}">${esc(tileName)}</span>${cname ? `<span class="wdx-tile-col" data-no-i18n>${esc(cname)}</span>` : ''}${fsub ? `<span class="wdx-tile-sub">${esc(fsub)}</span>` : ''}</span>
         <span class="wdx-tile-corner">${corner.map(m => `<span class="wdx-mark wdx-mark-${m.key}">${icon(m.icon)}<span class="vh">${esc(m.words)}</span></span>`).join('')}</span>
         <span class="wdx-tile-pills">${pills.map(m => `<span class="wdx-pill wdx-pill-${m.key}">${icon(m.icon)}<span>${esc(m.words === 'No 3D model' ? 'No 3D' : m.words)}</span></span>`).join('')}${other.map(m => `<span class="wdx-mark wdx-mark-${m.key}" title="${esc(m.words)}">${icon(m.icon)}<span class="vh">${esc(m.words)}</span></span>`).join('')}</span>
         ${fav ? '<span class="vh">Favourite</span>' : ''}
