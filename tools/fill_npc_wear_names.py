@@ -48,10 +48,21 @@ def readable(h, label, cat):
     return gen_npcwear._label({'model': model, 'characters': people}, cat or 'other', h)
 
 
+def police_pieces():
+    """Police piece rows from the generated list: hash -> (name, cat)."""
+    text = (ROOT / 'ui' / 'wardrobe' / 'police-list.js').read_text()
+    out = {}
+    for m in __import__('re').finditer(
+            r"\['([0-9a-f]{8})', '[^']+', '[^']+', '([^']+)', '([^']*)'", text):
+        out[m.group(1)] = (m.group(3), m.group(2))
+    return out
+
+
 def main():
     names = json.loads(NAMES.read_text())
     added = 0
     kept = 0
+    rewritten = 0
     for h, piece in npcwear.PIECES.items():
         current = names.get(h) if isinstance(names.get(h), dict) else None
         have = (current or {}).get('name')
@@ -59,13 +70,32 @@ def main():
             kept += 1
             continue
         cat = piece.get('cat') or 'other'
-        label = readable(h, piece.get('label'), cat)
+        label = readable(h, piece.get('label') or have, cat)
         if not label or label.lower() == h:
             continue
         names[h] = {'cat': (current or {}).get('cat') or CAT.get(cat, 'accessory'), 'name': label}
         added += 1
+    for h, current in list(names.items()):
+        have = (current or {}).get('name') if isinstance(current, dict) else ''
+        if isinstance(have, str) and not raw_label(h, have):
+            continue
+        cat = (current or {}).get('cat') if isinstance(current, dict) else 'accessory'
+        label = readable(h, have, cat or 'other')
+        if not label or raw_label(h, label):
+            continue
+        names[h] = {'cat': cat or 'accessory', 'name': label}
+        rewritten += 1
+    for h, (label, cat) in police_pieces().items():
+        current = names.get(h) if isinstance(names.get(h), dict) else None
+        have = (current or {}).get('name')
+        if isinstance(have, str) and not raw_label(h, have):
+            continue
+        if not label or raw_label(h, label):
+            continue
+        names[h] = {'cat': (current or {}).get('cat') or CAT.get(cat, cat or 'accessory'), 'name': label}
+        added += 1
     NAMES.write_text(json.dumps(dict(sorted(names.items())), separators=(',', ':'), ensure_ascii=False))
-    print('kept %d existing names, added %d wear names, total %d' % (kept, added, len(names)))
+    print('kept %d existing names, added %d wear names, rewrote %d raw names, total %d' % (kept, added, rewritten, len(names)))
 
 
 if __name__ == '__main__':

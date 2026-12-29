@@ -307,13 +307,13 @@ export function create(ctx = {}) {
   const named = (id, w) => nameOf(id, w) !== '0x' + id.toUpperCase();
   function nameOf(id, w) {
     const n = names[w].get(id) || item(id, w)?.name;
-    if (n) return n;
+    if (n && n !== id && !/^[0-9a-f]{8}$/i.test(n) && !/^0x[0-9a-f]{8}$/i.test(n)) return n;
     const C = rules?.chars[w];
     for (const r of C ? [C.raw.current, ...(C.raw.slots || [])] : []) {
       const k = r?.kits?.find(x => x.id === id);
       if (k && (k.label || k.name)) return k.label || k.name;
     }
-    return '0x' + id.toUpperCase();
+    return 'Clothing piece';
   }
   // names in the page's language for pieces worn (data.names, once per piece)
   function askNames(w) {

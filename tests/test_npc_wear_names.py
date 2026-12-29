@@ -27,3 +27,17 @@ class WearNames(unittest.TestCase):
 
     def test_curated_piece_without_a_shop_name_gets_its_label(self):
         self.assertEqual(NAMES['c3eec7e4']['name'], 'Chrome Hearts pants')
+
+    def test_screenshot_hashes_have_names(self):
+        self.assertEqual(NAMES['01400238']['name'], 'Key Lento Shark Sweatshirt (Burgundy)')
+        self.assertEqual(NAMES['0186221c']['name'], 'Retro Sprunk Sweatshirt (Stained & Faded Yellow)')
+        self.assertEqual(NAMES['024fa33c']['name'], 'Winged Lightning T-Shirt (White)')
+
+    def test_no_shipped_name_is_a_hash_or_raw_garment_code(self):
+        bad = []
+        for h, row in NAMES.items():
+            name = (row or {}).get('name') or ''
+            low = name.lower()
+            if not name or low == h or low.startswith('garment_') or low.startswith('garment '):
+                bad.append(h)
+        self.assertEqual(bad, [], 'unnamed shipped pieces: %s' % bad[:12])

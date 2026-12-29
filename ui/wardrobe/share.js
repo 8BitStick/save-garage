@@ -348,7 +348,7 @@ export function create(ctx = {}) {
     g.strokeStyle = 'rgba(255,255,255,.08)'; g.lineWidth = 2;
     for (let i = 0; i < show; i++) {
       const id = ids[i], y = top + i * rowH, it = (() => { try { return ctx.data?.item?.(id, who); } catch { return null; } })();
-      const nm = pieceName(id, who) || `0x${id.toUpperCase()}`, kind = it?.cat ? t(cats.get(it.cat) || '') : '';
+      const nm = pieceName(id, who) || 'Clothing piece', kind = it?.cat ? t(cats.get(it.cat) || '') : '';
       g.fillStyle = accent; g.beginPath(); g.arc(rtl ? x1 - 6 : x0 + 6, y + (many ? 18 : 22), 5, 0, Math.PI * 2); g.fill();
       const nx = rtl ? x1 - 26 : x0 + 26;
       g.fillStyle = '#f6f3ff'; g.font = `600 ${many ? 26 : 30}px ${fText}`;
