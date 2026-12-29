@@ -223,6 +223,19 @@ class SavedOutfits(unittest.TestCase):
         self.assertEqual(savedit._draws({'outfits': {'lucia': 'all'}}, 'jason'), None)
         self.assertEqual(savedit._draws(MANDY, 'lucia'), [])
 
+    def test_police_pieces_need_drawing_data(self):
+        """A POLICE vest and a pouch vest have drawing data, and the shops do not sell them."""
+        for kit in ('0054d0a6', '06a85376', '1d55fdcc', '2557dbe0', 'd927cddd', 'bd056885'):
+            self.assertTrue(D.garment(kit), kit)
+
+    def test_unused_second_zone_clothing_can_make_room(self):
+        """A game clothing entry in the second zone can be reused when no outfit or look still holds that piece."""
+        held = set()
+        self.assertTrue(D._spare(L.CACHE_A, '1c7144bd', b'game-bytes', held))
+        self.assertFalse(D._spare(0, '1c7144bd', b'game-bytes', held))
+        self.assertFalse(D._spare(L.CACHE_A, '1c7144bd', b'game-bytes', {'1c7144bd'}))
+        self.assertTrue(D._spare(0, '1c7144bd', L.CUSTOM_CACHE['1c7144bd'], held))
+
     def test_shop_clothes_are_left_out(self):
         import items
         shop = next('%08x' % i for i in items.ITEMS if '%08x' % i in npcpiecedata.PIECES) \

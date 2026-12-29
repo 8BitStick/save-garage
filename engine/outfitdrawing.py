@@ -11,8 +11,11 @@ the outfit on, twice, before the main one makes it show: the game has the entrie
 So, as the last step of an edit that touches outfits or looks: each such garment that is worn or in a saved outfit and has no
 entry inside the 23 gets one, where an entry is empty. The clothes worn come first, then the outfits the edit changes, then
 the other saved outfits in their order, as long as there is room. When the empty places run out, the entry of a garment that
-no outfit of the character holds any more makes room, when it is byte for byte one Save Garage writes. Nothing else is
-overwritten and no other byte of the save changes.
+no outfit of the character holds any more makes room, when it is byte for byte one Save Garage writes. The second zone can
+also reuse the game's own clothing entry when no outfit, the worn record, or a look record still holds that piece: an Xbox
+save of 29 Dec 2026 kept a full cache of hats and shades from outfits that had been cleared, so a POLICE vest written into a
+saved outfit got no entry and the game took the vest out. The first zone stays as the game wrote it, unless the entry is
+Save Garage's own. Nothing else is overwritten and no other byte of the save changes.
 
 CLOTHES BEFORE JEWELLERY (the owner, 28 Dec 2026: "save npc fits in game so you don't have to make 12 saves per outfit"). An
 outfit of a character of the story is about nine garments, of which four or five need an entry, and one or two of those are
@@ -36,6 +39,7 @@ import featurelib as fl
 import items
 import npcpiecedata
 import outfits as O
+import policeweardata
 
 K_LABEL = '$0xce95106e'                                         # the name of an outfit, in its record
 NAME = {'lucia': 'Lucia', 'jason': 'Jason'}
@@ -45,7 +49,7 @@ NAME = {'lucia': 'Lucia', 'jason': 'Jason'}
 def garment(k):
     """Whether the game needs an entry for this piece and Save Garage has one: a piece of clothing the shops don't sell."""
     return k in L.CUSTOM_CACHE and int(k, 16) not in items.ITEMS \
-        and (k in npcpiecedata.PIECES or (H.where_of(k) or {}).get('part') == 'piece')
+        and (k in npcpiecedata.PIECES or k in policeweardata.PIECES or (H.where_of(k) or {}).get('part') == 'piece')
 
 
 # glasses, watch, bracelet, necklace, earrings (charlookshash.SLOTS), and the families of models without such a slot
@@ -83,6 +87,27 @@ def _own(t, who, picked=()):
     for e in st['cache'][1] if st['cache'] else ():
         seen.setdefault(L._kitid(e), e)
     return {k: e for k, e in seen.items() if (garment(k) or k in L.EYE_COLOUR_KITS) and e != L.CUSTOM_CACHE[k] and k not in picked}
+
+
+def _look_kits(t, who):
+    """Kits in the character's look records, which are not saved outfits. A cache entry one of those still holds stays."""
+    held = set()
+    for r in json.loads(bytes(t[slice(*L._entry(t, who)[L.K_SAVED])])):
+        slot = int(r['$key'], 16)
+        if slot in L.OUTFIT_SLOTS or slot == L.WORN:
+            continue
+        held |= {x[L.K_KIT]['$data'][2:].lower() for x in r.get(L.K_KITS) or []}
+    return held
+
+
+def _spare(i, k, entry, held):
+    """Whether cache place i can take a new clothing entry. Save Garage's own unused entry can, in either zone. The
+    game's own clothing entry can, in the second zone, when no outfit, worn record or look record still holds the piece."""
+    if not garment(k) or k in held:
+        return False
+    if entry == L.CUSTOM_CACHE.get(k):
+        return True
+    return L.CACHE_A <= i < L.CACHE_A + L.CACHE_B
 
 
 def _outfits(t, who, first=(), had=()):
@@ -129,6 +154,7 @@ def _plan(t, who, first=(), had=(), own=None):
     span, entries = st['cache']
     ids = [L._kitid(e) for e in entries]
     mine, held = _outfits(t, who, first, had)
+    spare = held | _look_kits(t, who)
     worn = {k for k, _ in (st['kits'][1] or [])} if st['kits'] else set()
     need = [k for k in mine if garment(k) and k not in ids[:L.CACHE_N]]
     recolour = [i for i, k in enumerate(ids) if k in own and entries[i] == L.CUSTOM_CACHE[k]]
@@ -138,11 +164,12 @@ def _plan(t, who, first=(), had=(), own=None):
     while end and entries[end - 1] == L.EMPTY_ENTRY:
         end -= 1                                             # the first zone's empty places after the last entry there
     room = [i for i in range(L.CACHE_A, L.CACHE_A + L.CACHE_B) if entries[i] == L.EMPTY_ENTRY] + list(range(end, L.CACHE_A))
-    room += [i for i in range(end) if garment(ids[i]) and ids[i] not in held and entries[i] == L.CUSTOM_CACHE[ids[i]]]
+    room += [i for i in range(end) if _spare(i, ids[i], entries[i], spare)]
+    room += [i for i in range(L.CACHE_A, L.CACHE_A + L.CACHE_B) if i not in room and _spare(i, ids[i], entries[i], spare)]
     big = sum(k in worn or not small(k) for k in need)        # these come first in need; a small piece's entry makes room
     if big > len(room):                                       # for them (the last outfit's first), and is reported as left out
         give = [i for i in [*range(end), *range(L.CACHE_A, L.CACHE_A + L.CACHE_B)] if garment(ids[i]) and small(ids[i]) and i not in room and ids[i] not in worn
-                and entries[i] == L.CUSTOM_CACHE[ids[i]]]
+                and (entries[i] == L.CUSTOM_CACHE[ids[i]] or L.CACHE_A <= i < L.CACHE_A + L.CACHE_B)]
         give = sorted(give, key=lambda i: -mine.index(ids[i]) if ids[i] in mine else -len(mine))[:big - len(room)]
         room += give
         need += [ids[i] for i in give]
