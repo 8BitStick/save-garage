@@ -232,8 +232,9 @@ class SavedOutfits(unittest.TestCase):
         """A game clothing entry in the second zone can be reused when no outfit or look still holds that piece."""
         held = set()
         self.assertTrue(D._spare(L.CACHE_A, '1c7144bd', b'game-bytes', held))
-        self.assertFalse(D._spare(0, '1c7144bd', b'game-bytes', held))
+        self.assertTrue(D._spare(0, '1c7144bd', b'game-bytes', held))
         self.assertFalse(D._spare(L.CACHE_A, '1c7144bd', b'game-bytes', {'1c7144bd'}))
+        self.assertFalse(D._spare(0, '1c7144bd', b'game-bytes', {'1c7144bd'}))
         self.assertTrue(D._spare(0, '1c7144bd', L.CUSTOM_CACHE['1c7144bd'], held))
 
     def test_shop_clothes_are_left_out(self):

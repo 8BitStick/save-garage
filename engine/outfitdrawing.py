@@ -11,11 +11,11 @@ the outfit on, twice, before the main one makes it show: the game has the entrie
 So, as the last step of an edit that touches outfits or looks: each such garment that is worn or in a saved outfit and has no
 entry inside the 23 gets one, where an entry is empty. The clothes worn come first, then the outfits the edit changes, then
 the other saved outfits in their order, as long as there is room. When the empty places run out, the entry of a garment that
-no outfit of the character holds any more makes room, when it is byte for byte one Save Garage writes. The second zone can
+no outfit of the character holds any more makes room, when it is byte for byte one Save Garage writes. Either zone can
 also reuse the game's own clothing entry when no outfit, the worn record, or a look record still holds that piece: an Xbox
-save of 29 Dec 2026 kept a full cache of hats and shades from outfits that had been cleared, so a POLICE vest written into a
-saved outfit got no entry and the game took the vest out. The first zone stays as the game wrote it, unless the entry is
-Save Garage's own. Nothing else is overwritten and no other byte of the save changes.
+save of 29 Dec 2026 kept a full cache of hats and shades from outfits that had been cleared, so new police pieces written
+into saved outfits got no entry and the game took those pieces out. An entry a record still holds stays. Nothing else is
+overwritten and no other byte of the save changes.
 
 CLOTHES BEFORE JEWELLERY (the owner, 28 Dec 2026: "save npc fits in game so you don't have to make 12 saves per outfit"). An
 outfit of a character of the story is about nine garments, of which four or five need an entry, and one or two of those are
@@ -101,13 +101,13 @@ def _look_kits(t, who):
 
 
 def _spare(i, k, entry, held):
-    """Whether cache place i can take a new clothing entry. Save Garage's own unused entry can, in either zone. The
-    game's own clothing entry can, in the second zone, when no outfit, worn record or look record still holds the piece."""
+    """Whether cache place i can take a new clothing entry. Save Garage's own unused entry can. The game's own clothing
+    entry can too, in either zone, when no outfit, worn record or look record still holds the piece."""
     if not garment(k) or k in held:
         return False
     if entry == L.CUSTOM_CACHE.get(k):
         return True
-    return L.CACHE_A <= i < L.CACHE_A + L.CACHE_B
+    return i < L.CACHE_A + L.CACHE_B
 
 
 def _outfits(t, who, first=(), had=()):
@@ -144,7 +144,19 @@ def _outfits(t, who, first=(), had=()):
     return [k for k in order if k in worn or not small(k)] + [k for k in order if k not in worn and small(k)], held
 
 
-def _plan(t, who, first=(), had=(), own=None):
+def _outfit_kits(t, who):
+    """Kits in the worn record and the saved outfits."""
+    held = set()
+    st = L.worn_state(t, who)
+    if st['kits'] and st['kits'][1]:
+        held |= {k for k, _ in st['kits'][1]}
+    for r in json.loads(bytes(t[slice(*L._entry(t, who)[L.K_SAVED])])):
+        if int(r['$key'], 16) in L.OUTFIT_SLOTS:
+            held |= {x[L.K_KIT]['$data'][2:].lower() for x in r.get(L.K_KITS) or []}
+    return held
+
+
+def _plan(t, who, first=(), had=(), own=None, known=None):
     """((start, end), new entries, pieces placed, pieces without room) or None when every piece has its entry. own: the
     save's own entries of garments (_own), which go in place of Save Garage's."""
     own = own or {}
@@ -157,6 +169,8 @@ def _plan(t, who, first=(), had=(), own=None):
     spare = held | _look_kits(t, who)
     worn = {k for k, _ in (st['kits'][1] or [])} if st['kits'] else set()
     need = [k for k in mine if garment(k) and k not in ids[:L.CACHE_N]]
+    if known:
+        need = [k for k in need if k not in known] + [k for k in need if k in known]
     recolour = [i for i, k in enumerate(ids) if k in own and entries[i] == L.CUSTOM_CACHE[k]]
     if not need and not recolour:
         return None
@@ -193,7 +207,8 @@ def apply(b, who=L.WHO, before=None, picked=None):
             was = fl.Save(before).text(L.LOOKS) if before else None
             had = _drawn(was, w) if before else ()
             own = _own(was, w, (picked or {}).get(w, ())) if before else {}
-            plan = _plan(t, w, who[w] if isinstance(who, dict) else (), had, own)
+            known = _outfit_kits(was, w) if was else None
+            plan = _plan(t, w, who[w] if isinstance(who, dict) else (), had, own, known)
         except (fl.FeatureError, KeyError, ValueError, IndexError, TypeError, StopIteration):
             continue
         if plan is None:
@@ -237,7 +252,7 @@ def missing(b):
     out, t = {}, fl.Save(b).text(L.LOOKS)
     for w in ('lucia', 'jason'):
         try:
-            plan = _plan(t, w, own=_own(t, w))
+            plan = _plan(t, w, own=_own(t, w), known=_outfit_kits(t, w))
         except (fl.FeatureError, KeyError, ValueError, IndexError, TypeError, StopIteration):
             continue
         if plan and (plan[2] or plan[3]):

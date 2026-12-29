@@ -89,7 +89,7 @@ EXTRA = {
         'e636a054': ('Tactical pants, sand',), '1d320b58': ('Security guard cargo pants, navy',), '230f4b5f': ('Security guard cargo pants, brown',),
         'fcba3b82': ('Tactical boots, black',), '28179fec': ('Tactical boots, brown',), '4dffa674': ('Tactical boots, dark brown',), '75a0666c': ('Tactical boots, olive',),
         '32603a66': ('Tactical boots, green',), 'bd0b1d92': ('Tactical boots, sand',), '3afd148f': ('Tactical boots, light gray',), '27657c53': ('Tactical boots, tan',),
-        'bca90f56': ('Tactical boots, gray',), 'c7b6bb9c': ('Combat boots, black',), '4ded9179': ('Combat boots, gray',), 'c3667410': ('Combat boots, olive',),
+        'bca90f56': ('Tactical boots, gray',), 'c7b6bb9c': ('Combat boots, black', '1e2f0834'), '4ded9179': ('Combat boots, gray',), 'c3667410': ('Combat boots, olive',),
         'e652d22b': ('Combat boots, brown',),
         '89174c8c': ('Tactical gloves, moss',), '39b90033': ('Tactical gloves, olive',), 'e3305e00': ('Tactical gloves, desert',), '90b6ae31': ('Tactical gloves, gray',),
         'dad60a57': ('Tactical gloves, navy',), 'cb6f3efa': ('Short tactical gloves, tan',), 'c3731da1': ('Short tactical gloves, olive',),
@@ -246,7 +246,10 @@ def build():
             add(v['who'], h, fit(v['who'], h, BASE), (re.search(r'\(worn by (.*)\)$', v['label']) or [0, ''])[1])
     for who, more in EXTRA.items():
         for h, (_, *state) in more.items():
-            add(who, h, fit(who, h, state[0] if state else BASE), '')
+            want = fit(who, h, state[0] if state else BASE)
+            add(who, h, want, '')
+            if state:
+                got[who, h]['state'] = want
     for sid, who, name, kits in MADE:
         sets.append((sid, who, name, [(h, got[who, h]['state'] if (who, h) in got else fit(who, h, BASE)) for h in kits]))
     rows = []
