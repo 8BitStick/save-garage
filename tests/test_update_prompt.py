@@ -323,7 +323,8 @@ class Bootstrap(unittest.TestCase):
             return installs, (Path(td) / 'update' / 'staged').exists()
 
     def test_automatic_updates_on(self):
-        self.assertEqual(self.run_boot({}), ([NEXT], True))
+        self.assertEqual(self.run_boot({'autoUpdate': True}), ([NEXT], True))
+        self.assertEqual(self.run_boot({}), ([], False))
 
     def test_automatic_updates_off(self):
         self.assertEqual(self.run_boot({'autoUpdate': False}), ([], False))
@@ -332,7 +333,7 @@ class Bootstrap(unittest.TestCase):
 
     def test_skipped_version(self):
         self.assertEqual(self.run_boot({'skipVersion': NEXT}), ([], False))
-        self.assertEqual(self.run_boot({'skipVersion': '1.48.5'}), ([NEXT], True))
+        self.assertEqual(self.run_boot({'skipVersion': '1.48.5', 'autoUpdate': True}), ([NEXT], True))
         self.assertEqual(self.run_boot({'skipVersion': NEXT, 'autoUpdate': False}, chosen=NEXT), ([NEXT], True))
 
 

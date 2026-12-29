@@ -1198,12 +1198,12 @@ def load_signin():
     return a
 
 
-# Updates (engine/updater.py): a check at start-up and every 6 hours while autoUpdate is on (the default). A release
+# Updates (engine/updater.py): a check at start-up and every 6 hours while autoUpdate is on (off unless config.json says true). A release
 # build downloads and stages a newer signed version, installed on the next start; a source checkout or any other
 # layout only shows that one is out. The page's update prompt can install one version the user chooses
 # (/api/update/install) and skip one (skipVersion).
 UPDATER = updater.Updater(VERSION, updater.detect(ROOT, VERSION, DESKTOP), proxy=G.proxy,
-                          busy=lambda: JOB['status'] == 'running', auto=CFG.get('autoUpdate', True) is not False,
+                          busy=lambda: JOB['status'] == 'running', auto=CFG.get('autoUpdate', False) is True,
                           skip=CFG.get('skipVersion'))
 RESTART = threading.Event()                                 # set by /api/update/restart: main() starts Save Garage again
 SRV = {'s': None}

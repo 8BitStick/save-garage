@@ -90,9 +90,9 @@ def installed_version(root):
 
 
 def auto_on(layout):
-    """Whether automatic updates are on: "autoUpdate" in config.json in the data folder (on unless it is false)."""
+    """Whether automatic updates are on: "autoUpdate" in config.json in the data folder (off unless it is true)."""
     cfg = updater.read_json(layout.data / 'config.json') or {}
-    return cfg.get('autoUpdate', True) is not False
+    return cfg.get('autoUpdate', False) is True
 
 
 def skipped(layout):
