@@ -9409,7 +9409,7 @@
     const n = e.n || '', g = /^garment_s01_([a-z]+)_(?:fr1|mr1)_\d{3}_\d{3}$/.exec(n);
     if (g) return gnType(g[1]) || types[g[1]] || g[1];
     if (n) { const x = n.replace(WD_STRIP, '').replace(/_/g, ' '); return x.charAt(0).toUpperCase() + x.slice(1); }
-    return '0x' + e.id.toUpperCase();
+    return 'Clothing piece';
   }
   // Readable names (engine/garmentnames.py via the catalogue's 'labels', or the engine's labelParts): [words, style,
   // colour, variant, src]. DISPLAY ONLY: nothing the page sends depends on them. The words are shown as they are (type

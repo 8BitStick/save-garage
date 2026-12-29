@@ -321,6 +321,8 @@ class Words(unittest.TestCase):
         for k in ('wear', 'remove', 'state', 'hide', 'pin', 'clear', 'load', 'slot', 'label', 'allow'):
             self.assertIn(f"'{k}'", re.search(r'export const ACTIONS = Object.freeze\(\[(.*?)\]\)', SRC).group(1))
         self.assertIn("export const STATUS = Object.freeze(['safe', 'added', 'experimental', 'refused', 'unknown']);", SRC)
+        self.assertIn("if (overShirt(g) !== overShirt(x)", SRC)
+        self.assertIn('list.push(...TUCKED)', SRC)
 
 
 if __name__ == '__main__':

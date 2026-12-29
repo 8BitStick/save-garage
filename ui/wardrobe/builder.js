@@ -48,6 +48,11 @@ const MAX_KITS = 60;                            // outfiteditor.MAX_KITS (the en
 const CHECK_DELAY = 350;                        // ms after a change before the engine's check (app.js oeAutoCheck)
 // the underwear slots (equip.SLOT_NAME): slotid_wardrobe_undergarments_lower and _upper, which a one-piece keeps
 const UNDER = new Set(['75eb6957', '3edc3c10']);
+const SHIRT_SLOTS = new Set(['025dd593', 'f3c4b861']);   // tshirts/tanktops and shirts
+const TUCKED = ['cf0f312f', '7374b376', 'f8a80346'];     // tucked_short_tshirt, tucked_long_tshirt, tucked_mid_tshirt
+// torso armour, pouches and loadout vests: the game wears these over a shirt. The brown SWAT pouch vest c59565e5 and
+// the story SWAT vests already keep a shirt on because their 3D slot is accessory; the other colours were filed as top.
+const OVER_SHIRT = new Set(['0054d0a6', '03fc7fc1', '087faa9f', '0a366b46', '0ee1c578', '0f4b5b7b', '114d08bc', '156cf7e4', '1b3f8f56', '1caf6113', '1d55fdcc', '1fbdfc74', '20bd8eb6', '22887958', '24fa27f3', '2557dbe0', '2a434c52', '31ba4b84', '320ce940', '32e13df1', '363c369b', '36f93df2', '3754f40b', '376eb31c', '39a91d80', '39fc8baa', '3cb0712c', '4012f4be', '42340e60', '42ff1758', '4336720c', '441ead35', '45be4a85', '4689c69b', '47ac5d37', '49abd2e8', '4c10e248', '4f08b5c2', '517118be', '5432de98', '55361623', '5599fb5b', '5c535057', '5eeafd66', '6368ad3b', '63e05668', '63eebfa8', '66f675b8', '67544036', '67f39f31', '6a2f99fe', '6ef3077f', '706b681a', '7232b3af', '75ef06a0', '7bd81ed9', '7be93d71', '7df051f0', '7e14276e', '81b5e051', '82c4094b', '858eaa22', '888e416d', '8996ba56', '89c2df2b', '8b1e35e0', '8c81e84d', '8e64001c', '8fad27e6', '92501c6a', '95abba1e', '95c86b13', '99a420d8', '9a99d035', '9b02140e', '9b271dea', '9e268724', '9ec9cd82', 'a49208a6', 'a51741f8', 'a557781b', 'a6025386', 'a8edb977', 'aa9decef', 'ab4aad24', 'afd8aa88', 'b098d3c6', 'b0ba1d17', 'b6190f0c', 'b9845101', 'bd056885', 'c07229a3', 'c361c738', 'c4132fdc', 'c51820d3', 'c54160ca', 'c59565e5', 'c6c3585d', 'cba8f54a', 'cd651598', 'cf6b169f', 'd543e190', 'd927cddd', 'e11d3a03', 'e3b5bbc2', 'e4e69d15', 'e5eb1363', 'e6dbb01b', 'ea59d65e', 'ebe5bbee', 'ee68e407', 'f00672bb', 'f15df5ea', 'f3bc6047', 'f53fc43b', 'f6b59a13', 'fa8efcb2', 'fafc9dae', 'fc1a65c3', 'fcf85606']);
 const ONE_PIECE = new Set(['top', 'bottom', 'full']);   // the 3D parts a one-piece ('full') takes off, and that take it off
 // the engine's codes for one garment that are never written (outfiteditor.HARD_CODES), and the two of them the outfit's
 // allowUnwritten lets through as 'unwritten_garment'
@@ -95,6 +100,7 @@ export function create(ctx = {}) {
   const published = {lucia: 0, jason: 0};          // the newest check whose answer is in the strip
   const retries = {};                              // reads of the save's outfits asked again while they load, by file
   const eq = {lucia: new Map(), jason: new Map()};   // /api/equip answers by garment: {known, compatible, slot, state, owned} | null
+  const drawn = {lucia: new Map(), jason: new Map()}; // /api/charlooks/hash: {slot, states, over} from the drawing data
   const names = {lucia: new Map(), jason: new Map()};
   const asked = {lucia: new Set(), jason: new Set()};
 
@@ -133,6 +139,7 @@ export function create(ctx = {}) {
         labels: Array.isArray(c.labels) ? c.labels : []};
     }
     return {raw: d, chars, layers: Array.isArray(d?.layers) ? d.layers : [], pieceLayers: Array.isArray(d?.pieceLayers) ? d.pieceLayers : [[], []],
+      armour: new Set([...(Array.isArray(d?.armourPieces) ? d.armourPieces : []), ...(Array.isArray(d?.vestPieces) ? d.vestPieces : [])].filter(h => HEX8.test(h))),
       maxKits: Number.isInteger(d?.maxKits) ? d.maxKits : MAX_KITS, generic: HEX8.test(d?.generic || '') ? d.generic : GENERIC};
   }
   // the slot pairs a character's records and the game's whole outfits wear together (wardrobe slots as far as known)
@@ -211,6 +218,7 @@ export function create(ctx = {}) {
     for (const w of ['lucia', 'jason']) if (char(w)) fillSaved(w);
     const w = who_();
     lookups(w);
+    drawLookups(w);
     publish(w, null);
     schedule(w);
     render();
@@ -220,9 +228,10 @@ export function create(ctx = {}) {
   const item = (id, w) => { try { return ctx.data?.item?.(id, w) || null; } catch { return null; } };
   const m3d = (id, w) => { try { return host.models3d?.()?.manifest?.items?.[w]?.[id] || null; } catch { return null; } };
   // its wardrobe slot (hex): the save's (as the engine reads it), else the catalogue's, else the engine's lookup
-  const wslot = (id, w) => rules?.chars[w]?.wslot.get(id) || item(id, w)?.slot || eq[w].get(id)?.slot || null;
+  const wslot = (id, w) => rules?.chars[w]?.wslot.get(id) || item(id, w)?.slot || eq[w].get(id)?.slot || drawn[w].get(id)?.slot || null;
   const part = (id, w) => item(id, w)?.part || m3d(id, w)?.slot || '';
   const model = (id, w) => item(id, w)?.model || m3d(id, w)?.drawable || id;
+  const overShirt = id => OVER_SHIRT.has(id) || !!rules?.armour?.has(id) || drawn.lucia.get(id)?.over || drawn.jason.get(id)?.over;
   const char = w => (rules?.chars[w] && !rules.chars[w].problem && rulesFor === file() ? rules.chars[w] : null);
   // whether two wardrobe slots are a pair the engine says the game wears together (outfiteditor.LAYERS)
   const layerPair = (a, z) => a !== z && (rules?.layers || []).some(p => Array.isArray(p) && p.includes(a) && p.includes(z));
@@ -236,6 +245,8 @@ export function create(ctx = {}) {
   // the game wears together); null leaves x alone
   function clash(g, x, w) {
     const a = wslot(g, w), z = wslot(x, w), pg = part(g, w), px = part(x, w);
+    // armour over a shirt: the working brown pouch vest and story SWAT vests already keep the shirt, as accessory
+    if (overShirt(g) !== overShirt(x) && (!pg || !px || pg === 'top' || px === 'top' || pg === 'outer' || px === 'outer' || pg === 'accessory' || px === 'accessory')) return 'layer';
     if (a && z && a === z) return pieceLayer(g, x) ? 'layer' : 'slot';
     let r = null;
     if (pg && px) {
@@ -276,7 +287,9 @@ export function create(ctx = {}) {
   // the ways of wearing a piece the game writes for it (the toggle shows when there is more than one)
   function wearStates(p, w) {
     const C = char(w), def = gameState(p.id, w);
-    const list = C ? [...(C.shown[p.id] || []), def, p.state] : [...(item(p.id, w)?.states || []), def, p.state];
+    const list = [...(C?.shown[p.id] || []), ...(item(p.id, w)?.states || []), ...(drawn[w].get(p.id)?.states || []), def, p.state];
+    const slot = wslot(p.id, w);
+    if (SHIRT_SLOTS.has(slot) || item(p.id, w)?.sub === 'shirt' || item(p.id, w)?.sub === 'tshirt') list.push(...TUCKED);
     return uniq(list.filter(s => HEX8.test(s || '')));
   }
   function stateWord(h, w) {
@@ -307,13 +320,13 @@ export function create(ctx = {}) {
   const named = (id, w) => nameOf(id, w) !== '0x' + id.toUpperCase();
   function nameOf(id, w) {
     const n = names[w].get(id) || item(id, w)?.name;
-    if (n) return n;
+    if (n && n !== id && !/^[0-9a-f]{8}$/i.test(n) && !/^0x[0-9a-f]{8}$/i.test(n)) return n;
     const C = rules?.chars[w];
     for (const r of C ? [C.raw.current, ...(C.raw.slots || [])] : []) {
       const k = r?.kits?.find(x => x.id === id);
       if (k && (k.label || k.name)) return k.label || k.name;
     }
-    return '0x' + id.toUpperCase();
+    return NONAME;
   }
   // names in the page's language for pieces worn (data.names, once per piece)
   function askNames(w) {
@@ -338,6 +351,22 @@ export function create(ctx = {}) {
       if (disposed || file() !== f) return;
       eq[w].set(id, r ? {known: !!r.known, compatible: !!r.compatible, slot: HEX8.test(r.slot || '') ? r.slot : null,
         state: HEX8.test(r.state || '') ? r.state : null, owned: !!r.owned} : null);
+    }
+    if (open.length) { publish(w, ext().checks?.[w] || null); render(); }
+  }
+  async function drawLookups(w) {
+    if (!engine() || typeof host.api !== 'function') return;
+    const f = file();
+    const open = now(w).pieces.map(p => p.id).filter(id => !drawn[w].has(id)).slice(0, 24);
+    for (const id of open) {
+      drawn[w].set(id, null);
+      let r = null;
+      try { r = await host.api(`/api/charlooks/hash?who=${w}&part=piece&hash=${id}`); } catch { r = null; }
+      if (disposed || file() !== f) return;
+      const slot = HEX8.test(r?.where?.slot || r?.slot || '') ? (r.where?.slot || r.slot) : null;
+      const states = Array.isArray(r?.states) ? r.states.filter(s => HEX8.test(s)) : [];
+      const over = r?.where?.label === 'armortorso' || r?.where?.category === 'f8bb65be' || r?.where?.category === '62835de4';
+      drawn[w].set(id, r ? {slot, states, over} : null);
     }
     if (open.length) { publish(w, ext().checks?.[w] || null); render(); }
   }
@@ -1069,10 +1098,10 @@ export function create(ctx = {}) {
       offs.push(bus.on('outfit:change', d => {
         const w = who_(d?.who);
         if (store.get().selected && !now(w).pieces.some(p => p.id === store.get().selected)) store.set({selected: null});
-        fillSaved(w); askNames(w); publish(w, null); lookups(w); schedule(w); render();
+        fillSaved(w); askNames(w); publish(w, null); lookups(w); drawLookups(w); schedule(w); render();
       }));
       offs.push(bus.on('item:fav', d => { if (d?.from !== NAME) Promise.resolve().then(render); }));   // a heart elsewhere (after looks.js kept it)
-      offs.push(bus.on('char:change', d => { const w = who_(d?.who); fillSaved(w); askNames(w); publish(w, ext().checks?.[w] || null); lookups(w); schedule(w); render(); demoNames(w); }));
+      offs.push(bus.on('char:change', d => { const w = who_(d?.who); fillSaved(w); askNames(w); publish(w, ext().checks?.[w] || null); lookups(w); drawLookups(w); schedule(w); render(); demoNames(w); }));
       offs.push(bus.on('host:update', () => {
         const exp = experimental();
         ensure().then(() => { if (exp !== expWas) { expWas = exp; render(); } });
